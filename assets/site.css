@@ -76,3 +76,45 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding-block:32p
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer b{color:var(--ink);font-weight:600}
 @media print{header,footer{display:none}}
+/* ---------- colour and Dr. Sugar layer (one place for every page) ---------- */
+:root{--c1:#0f8b8d;--c2:#7b3fa0;--c3:#e0723a;--c4:#2f6fd6;--c5:#d1477a;--c6:#3a9a4a}
+.band{position:relative;overflow:hidden;background:linear-gradient(120deg,#0c4a6e 0%,#0b6f71 55%,#5b2a80 100%);isolation:isolate}
+.band::before,.band::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none}
+.band::before{width:340px;height:340px;right:-90px;top:-120px;background:radial-gradient(circle,#3cc4c4,transparent 70%);animation:kyh-drift 14s ease-in-out infinite alternate}
+.band::after{width:260px;height:260px;left:-80px;bottom:-130px;background:radial-gradient(circle,#f2c14e,transparent 70%);animation:kyh-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes kyh-drift{to{transform:translate(-40px,30px) scale(1.15)}}
+.band h1{text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.grid>.card:nth-child(6n+1){--c:var(--c1)}.grid>.card:nth-child(6n+2){--c:var(--c2)}.grid>.card:nth-child(6n+3){--c:var(--c3)}
+.grid>.card:nth-child(6n+4){--c:var(--c4)}.grid>.card:nth-child(6n+5){--c:var(--c5)}.grid>.card:nth-child(6n+6){--c:var(--c6)}
+.grid>.card{border-top:5px solid var(--c,var(--brand2));transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.grid>.card i{color:var(--c,var(--brand2))}
+.grid>a.card i::after{content:" →";display:inline-block;transition:transform .18s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--c,#0f8b8d) 70%,transparent);border-color:var(--c,var(--brand2))}
+a.card:hover i::after{transform:translateX(4px)}
+h2 a,h2{position:relative}
+main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.big:nth-child(1){color:var(--c1)}.stats>div:nth-child(2) .big{color:var(--c2)}.stats>div:nth-child(3) .big{color:var(--c3)}.stats>div:nth-child(4) .big{color:var(--c4)}
+.shot{transition:transform .18s,box-shadow .18s}.shot:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(12,74,110,.6)}
+.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+/* pointer that nudges toward the main button on the home page */
+.kyh-point{position:relative}
+.kyh-point::after{content:"👆 Start here";position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:700 13px Inter,sans-serif;background:#f2c14e;color:#3a2a00;padding:4px 10px;border-radius:999px;animation:kyh-bob 1.4s ease-in-out infinite;pointer-events:none}
+.btns{margin-bottom:28px}
+@keyframes kyh-bob{50%{transform:translate(-50%,-5px)}}
+/* Dr. Sugar helper: a small button bottom-right, tips open only on a tap or once per visitor */
+.drs{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
+.drs-btn{width:72px;height:72px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:linear-gradient(135deg,#3cc4c4,#7b3fa0);box-shadow:0 8px 20px -6px rgba(12,74,110,.55);animation:kyh-float 3.2s ease-in-out infinite;overflow:hidden}
+.drs-btn img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes kyh-float{50%{transform:translateY(-6px) rotate(-3deg)}}
+.drs-pop{width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c2);border-radius:16px;padding:14px 16px 12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);transform-origin:bottom right;animation:kyh-pop .28s cubic-bezier(.2,1.4,.4,1)}
+.drs-pop[hidden]{display:none}
+.drs-pop b{display:block;font-size:16px;margin-bottom:4px}
+.drs-pop p{margin:0 0 10px;color:var(--mute)}
+.drs-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.drs-pop li a{display:block;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.drs-pop li a:hover{background:color-mix(in srgb,var(--c1) 18%,var(--soft))}
+.drs-x{float:right;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);min-width:32px;min-height:32px;margin:-8px -8px 0 0}
+@keyframes kyh-pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
+@media(max-width:600px){.drs-btn{width:58px;height:58px}}
+@media print{.drs{display:none}}
+@media(prefers-reduced-motion:reduce){.band::before,.band::after,.drs-btn,.kyh-point::after{animation:none}.grid>.card,.shot,.btn{transition:none}}

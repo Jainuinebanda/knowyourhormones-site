@@ -16,3 +16,39 @@
     }catch(e){} setTimeout(fit,500);setTimeout(fit,1500);});
   });
 })();
+/* Dr. Sugar helper: colour, a pointer on the home page, and a small pop-up with section links.
+   The pop-up opens by itself only once per visitor (after a few seconds), never blocks the page,
+   and closes with the cross, Escape or a tap outside. Swap the picture by replacing assets/dr-sugar.svg. */
+(function(){
+  if(window.top!==window)return;
+  var css=document.querySelector('link[href$="assets/site.css"]');var root=css?css.getAttribute('href').replace('assets/site.css',''):'';
+  var on=document.querySelector('nav a.on');var sec=on?on.textContent.trim():'';
+  var home=!!document.querySelector('.hero');
+  if(home){var b=document.querySelector('.hero .btns .btn');if(b)b.classList.add('kyh-point');}
+  var tips={
+    '':['Hi, I\'m Dr. Sugar!','Here are the quickest ways in.'],
+    'Notes':['Pick a topic','Each note opens on its own page, from electrolytes to reproductive endocrinology.'],
+    'Clinical tools':['Busy OPD?','Quick access sorts every tool into OPD, research and student modes.'],
+    'Lab guide':['Reading a report?','The lab interpreter and gene engine sit together here.'],
+    'Pathways':['Step by step','Pick adult or paediatric and follow the boxes.'],
+    'DM residents':['Exam season?','Exam corner cases for DM residents live here.'],
+    'Media':['Learn by looking','Infographics, Journal Daily and the podcast.'],
+    'About':['Hello from Dr Rohil Jain','Follow @TheSugarDr on YouTube for short videos.']
+  };
+  var t=tips[sec]||tips[''];
+  var links=[['Quick access (OPD mode)','clinical-tools/quick-access/'],['All clinical tools','clinical-tools/'],['Notes','notes/'],['Infographics','infographics/'],['YouTube @TheSugarDr','https://www.youtube.com/@TheSugarDr']];
+  var w=document.createElement('div');w.className='drs';
+  var li=links.map(function(l){var ext=/^https?:/.test(l[1]);return '<li><a href="'+(ext?l[1]:root+l[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a></li>'}).join('');
+  w.innerHTML='<div class="drs-pop" id="drs-pop" role="dialog" aria-label="Dr. Sugar tips" hidden><button class="drs-x" type="button" aria-label="Close">×</button><b></b><p></p><ul>'+li+'</ul></div>'+
+    '<button class="drs-btn" type="button" aria-expanded="false" aria-controls="drs-pop" aria-label="Open Dr. Sugar tips"><img src="'+root+'assets/dr-sugar.svg" alt="" width="72" height="72"></button>';
+  w.querySelector('b').textContent=t[0];w.querySelector('p').textContent=t[1];
+  document.body.appendChild(w);
+  var pop=w.querySelector('.drs-pop'),btn=w.querySelector('.drs-btn');
+  function show(v){pop.hidden=!v;btn.setAttribute('aria-expanded',v);}
+  btn.addEventListener('click',function(){show(pop.hidden)});
+  w.querySelector('.drs-x').addEventListener('click',function(){show(false);btn.focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){show(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(!pop.hidden&&!w.contains(e.target))show(false)});
+  var seen=false;try{seen=localStorage.getItem('kyh-drs-seen')==='1'}catch(e){}
+  if(!seen)setTimeout(function(){show(true);try{localStorage.setItem('kyh-drs-seen','1')}catch(e){}},4000);
+})();
