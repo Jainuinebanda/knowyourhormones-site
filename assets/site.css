@@ -102,7 +102,8 @@ main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;
 .btns{margin-bottom:28px}
 @keyframes kyh-bob{50%{transform:translate(-50%,-5px)}}
 /* Dr. Sugar helper: a small button bottom-right, tips open only on a tap or once per visitor */
-.drs{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
+.drs{position:fixed;right:16px;bottom:16px;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
+.drs>*{pointer-events:auto}
 .drs-btn{width:72px;height:72px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:linear-gradient(135deg,#3cc4c4,#7b3fa0);box-shadow:0 8px 20px -6px rgba(12,74,110,.55);animation:kyh-float 3.2s ease-in-out infinite;overflow:hidden}
 .drs-btn img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(4px)}
 @keyframes kyh-float{50%{transform:translateY(-6px) rotate(-3deg)}}
@@ -116,6 +117,15 @@ main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;
 .drs-pop li a:hover{background:color-mix(in srgb,var(--c1) 18%,var(--soft))}
 .drs-x{float:right;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);min-width:32px;min-height:32px;margin:-8px -8px 0 0}
 @keyframes kyh-pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
-@media(max-width:600px){.drs-btn{width:58px;height:58px}}
+.drs-btn[hidden]{display:none}
+.drs-btn.drs-in{animation:kyh-in .6s cubic-bezier(.2,1.5,.4,1),kyh-float 3.2s ease-in-out .6s infinite}
+@keyframes kyh-in{from{opacity:0;transform:translateY(60px) scale(.4) rotate(-20deg)}}
+.drs-welcome{border-top-color:var(--c1)}
+.drs-roles{display:grid;gap:8px}
+.drs-roles button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.drs-roles button span{font-size:22px}
+.drs-roles button:nth-child(1):hover{border-color:var(--c1)}.drs-roles button:nth-child(2):hover{border-color:var(--c2)}.drs-roles button:nth-child(3):hover{border-color:var(--c4)}
+.drs-skip{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+@media(max-width:600px){.drs-btn{width:58px;height:58px}.drs{left:16px;align-items:flex-end}.drs-pop{width:100%}}
 @media print{.drs{display:none}}
-@media(prefers-reduced-motion:reduce){.band::before,.band::after,.drs-btn,.kyh-point::after{animation:none}.grid>.card,.shot,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.band::before,.band::after,.drs-btn,.drs-btn.drs-in,.drs-pop,.kyh-point::after{animation:none}.grid>.card,.shot,.btn{transition:none}}
