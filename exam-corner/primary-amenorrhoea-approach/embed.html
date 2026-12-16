@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approach to Primary Amenorrhoea — Head-to-Toe Workup for DM Residents</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a2f;--panel2:#18223d;--line:#26324f;
+  --ink:#e8ecf6;--mute:#9aa6c3;--accent:#f2a33a;--teal:#3cc6b6;--rose:#ef6f8b;
+  --violet:#9c8cff;--green:#5fd38d;--red:#ff6b6b;--amber:#ffcf5a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--teal)}
+header{background:linear-gradient(135deg,#1a1240 0%,#0f2a3d 60%,#0b1020 100%);border-bottom:1px solid var(--line);padding:34px 22px 26px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.brand{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.brand b{color:var(--accent)}
+h1{font-size:30px;line-height:1.2;margin:12px 0 6px}
+h1 span{color:var(--accent)}
+.sub{color:var(--mute);max-width:860px}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,16,32,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding:30px 0 8px}
+h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#111;font-size:15px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--teal)}
+.lead{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:19px;font-weight:700}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px;margin:1px 2px 1px 0;border:1px solid}
+.t-red{color:var(--red);border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+.t-grn{color:var(--green);border-color:rgba(95,211,141,.45);background:rgba(95,211,141,.08)}
+.t-amb{color:var(--amber);border-color:rgba(255,207,90,.45);background:rgba(255,207,90,.08)}
+.t-vio{color:var(--violet);border-color:rgba(156,140,255,.45);background:rgba(156,140,255,.08)}
+.t-teal{color:var(--teal);border-color:rgba(60,198,182,.45);background:rgba(60,198,182,.08)}
+.callout{border-left:4px solid var(--accent);background:rgba(242,163,58,.07);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.callout.teal{border-color:var(--teal);background:rgba(60,198,182,.07)}
+.callout.rose{border-color:var(--rose);background:rgba(239,111,139,.07)}
+.callout.vio{border-color:var(--violet);background:rgba(156,140,255,.07)}
+.callout b.h{display:block;margin-bottom:3px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.6px}
+th{background:#1d2848;color:#fff;text-align:left;padding:9px 10px;font-weight:600;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+td.sys{font-weight:700;color:var(--accent);white-space:nowrap}
+tr.grp td{background:#16203a!important;color:var(--teal);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.case{color:var(--rose);font-weight:600}
+.quad{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;min-width:640px}
+.quad .hd{background:#1d2848;border-radius:10px;padding:10px;font-weight:700;display:grid;place-items:center;text-align:center;font-size:13px}
+.quad .cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13.5px}
+.quad .cell h4{margin:0 0 4px;font-size:14px}
+.quad .cell.hit{border:2px solid var(--rose);box-shadow:0 0 0 3px rgba(239,111,139,.12)}
+.flow{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.step .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal);color:#062;display:grid;place-items:center;font-weight:800;color:#03201c}
+.arrow{text-align:center;color:var(--mute);font-size:18px;line-height:1}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:2px 0}
+.dx{font-size:17px;font-weight:700;color:var(--rose)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;color:var(--mute);font-size:12.5px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+@media print{
+  body{background:#fff;color:#000}
+  nav{display:none}
+  header{background:#fff}
+  .card,.kpi,.step,.quad .cell,details{background:#fff;border-color:#bbb}
+  th{background:#eee;color:#000}
+  td{border-color:#ccc}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="brand"><b>@thesugardoc</b> · Dr Rohil Jain · DM Endocrinology · AIMS Kochi · knowyourhormones.in</div>
+  <h1>Approach to <span>Primary Amenorrhoea</span> — Head-to-Toe Workup</h1>
+  <p class="sub">A DM-resident template for primary amenorrhoea. Each step shows what to ask and look for, and which differentials it opens or closes.</p>
+ </div>
+</header>
+
+<nav><div class="wrap">
+ <a href="#frame">Framework</a><a href="#hx">History</a><a href="#ex">Examination</a>
+ <a href="#labs">Labs</a><a href="#tx">Treatment</a>
+ <a href="#gen">Genetic syndromes</a><a href="#viva">Viva pearls</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- FRAMEWORK -->
+<section id="frame">
+ <h2><span class="n">1</span>Definition &amp; the first-pass framework</h2>
+ <div class="grid g3">
+  <div class="kpi"><div class="k">Evaluate if</div><div class="v">No menses by 15 y</div><div class="s">with normal secondary sexual characteristics</div></div>
+  <div class="kpi"><div class="k">Evaluate if</div><div class="v">No breast by 13 y</div><div class="s">delayed puberty — do not wait for 15</div></div>
+  <div class="kpi"><div class="k">Evaluate if</div><div class="v">No menses 3 y after thelarche</div><div class="s">or by 14 y with hirsutism / cyclic pain</div></div>
+ </div>
+
+ <h3>The 2 × 2 that organises everything: breasts × uterus</h3>
+ <p class="lead">Breasts = has there been oestrogen? Uterus = were Müllerian structures formed (no AMH exposure)? Then FSH splits the "no breasts" row.</p>
+ <div class="tbl" style="border:none">
+ <div class="quad">
+  <div></div><div class="hd">Uterus PRESENT</div><div class="hd">Uterus ABSENT</div>
+  <div class="hd">Breasts ABSENT</div>
+  <div class="cell"><h4>Hypogonadism</h4>
+   <b>High FSH:</b> Turner, 46,XX GD (isolated / syndromic — Perrault, WSS), 46,XY GD (Swyer), 17OHD in 46,XX, galactosaemia, APS-1, chemo/RT<br>
+   <b>Low/normal FSH:</b> CDGP, CHH/Kallmann, hypopituitarism, sellar mass, functional (anorexia, illness)</div>
+  <div class="cell"><h4>Rare — usually 46,XY</h4>17α-hydroxylase deficiency (46,XY), LH-receptor inactivation (Leydig hypoplasia), gonadal regression / agonadism<br><span class="tag t-amb">Trap</span> an unoestrogenised prepubertal uterus is often "not seen" on transabdominal USG → re-image (MRI / after oestrogen priming)</div>
+  <div class="hd">Breasts PRESENT</div>
+  <div class="cell"><h4>Outflow / axis</h4>Imperforate hymen, transverse vaginal septum, cervical agenesis; PCOS, hyperprolactinaemia, thyroid, FHA, non-classic CAH, pregnancy</div>
+  <div class="cell"><h4>Müllerian absence</h4><b>MRKH</b> — normal pubic hair, normal female T, 46,XX<br><b>CAIS</b> — scant pubic/axillary hair, male-range T, 46,XY</div>
+ </div>
+ </div>
+ <div class="callout"><b class="h">Order of thinking</b>Pregnancy test → SMR (breast &amp; pubic hair separately) → pelvic USG for uterus → FSH/LH/E2/PRL/TSH → karyotype if FSH high or uterus absent → targeted syndromic tests guided by the head-to-toe findings.</div>
+</section>
+
+<!-- HISTORY -->
+<section id="hx">
+ <h2><span class="n">2</span>History — head to toe</h2>
+ <p class="lead">Take it system by system. The right-hand column tells you what a positive answer means.</p>
+ <div class="tbl"><table>
+  <thead><tr><th style="width:13%">Domain</th><th style="width:31%">What to ask</th><th style="width:32%">If positive, think</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="3">Pubertal &amp; menstrual</td></tr>
+  <tr><td class="sys">Puberty</td><td>Age at thelarche, pubarche, axillary hair, growth spurt; any spotting ever</td><td>No thelarche = no oestrogen (hypogonadism). Pubarche without thelarche = adrenal androgens present, gonads failing</td></tr>
+  <tr><td class="sys">Cyclic pain</td><td>Monthly lower-abdominal pain, urinary retention, abdominal swelling</td><td>Outflow obstruction — imperforate hymen, transverse septum (haematocolpos)</td></tr>
+  <tr><td class="sys">Androgen excess</td><td>Acne, hirsutism, voice change, clitoral growth</td><td>PCOS, NC-CAH, 5α-RD / 17β-HSD3 in 46,XY, androgen-secreting tumour</td></tr>
+  <tr class="grp"><td colspan="3">Head &amp; neuro</td></tr>
+  <tr><td class="sys">Smell</td><td>Can she smell food, perfume, gas leak?</td><td>Anosmia/hyposmia → Kallmann (ANOS1, FGFR1, PROKR2, CHD7, SOX10)</td></tr>
+  <tr><td class="sys">Sellar</td><td>Headache, vomiting, visual blurring/field loss, polyuria, galactorrhoea</td><td>Craniopharyngioma, prolactinoma, hypophysitis; CDI → sellar / Wolfram</td></tr>
+  <tr><td class="sys">Hearing</td><td>Onset, laterality, progression, speech development, vertigo, ear discharge, hearing aids</td><td>SNHL + POI → <b>Perrault</b>; also <b>WSS</b>, Turner (mid-frequency SNHL), Kallmann-SOX10/CHD7, CHARGE, Wolfram, Alström, mitochondrial</td></tr>
+  <tr><td class="sys">Vision</td><td>Night blindness, falling vision, colour vision</td><td>Optic atrophy (Wolfram), rod-cone dystrophy (Alström, Bardet–Biedl), cataract (galactosaemia)</td></tr>
+  <tr><td class="sys">Neuro</td><td>Seizures, gait imbalance, tremor, abnormal posturing, slurred speech, tingling, school performance</td><td>Extrapyramidal (WSS); ataxia/neuropathy (Perrault — TWNK, CLPP, HSD17B4, LARS2); leukodystrophy (EIF2B-ovarioleukodystrophy); POLG</td></tr>
+  <tr class="grp"><td colspan="3">Skin, hair, mucosa</td></tr>
+  <tr><td class="sys">Hair</td><td>Onset, pattern (patchy / diffuse / frontotemporal), scarring, eyebrows &amp; lashes, progression to totalis</td><td>Alopecia areata (APS-1/2, autoimmune POI); progressive non-scarring alopecia from childhood → <b>WSS</b></td></tr>
+  <tr><td class="sys">Mucocutaneous</td><td>Recurrent oral thrush, nail dystrophy, vitiligo, hyperpigmentation, tetany/cramps</td><td>APS-1 (candidiasis + hypoparathyroidism + Addison); APS-2</td></tr>
+  <tr class="grp"><td colspan="3">Metabolic &amp; systemic</td></tr>
+  <tr><td class="sys">Glycaemia</td><td>Polyuria, polydipsia, weight change, DKA, age at diagnosis, treatment</td><td>DM + deafness → WSS, Wolfram, MIDD (m.3243A&gt;G), Alström, TRMA; DM + autoimmune → APS</td></tr>
+  <tr><td class="sys">Adrenal</td><td>Salt craving, fatigue, postural giddiness; headaches from hypertension</td><td>Addison (APS); hypertension + hypokalaemia → 17α-hydroxylase deficiency</td></tr>
+  <tr><td class="sys">Nutrition / functional</td><td>Diet, weight loss, exercise, stress, sleep, eating attitudes</td><td>Functional hypothalamic amenorrhoea (low FSH)</td></tr>
+  <tr><td class="sys">Chronic illness</td><td>GI symptoms, dyspnoea, renal disease, transfusions</td><td>Coeliac, IBD, CKD, thalassaemia (iron overload)</td></tr>
+  <tr><td class="sys">Iatrogenic</td><td>Chemotherapy (alkylators), pelvic/cranial RT, ovarian surgery, antipsychotics</td><td>Gonadotoxic POI; hyperprolactinaemia</td></tr>
+  <tr class="grp"><td colspan="3">Birth &amp; development</td></tr>
+  <tr><td class="sys">Antenatal</td><td>Maternal virilisation in pregnancy</td><td>Aromatase deficiency (CYP19A1) / POR deficiency</td></tr>
+  <tr><td class="sys">Birth</td><td>Birth weight, neonatal lymphoedema of hands/feet, ambiguous genitalia, neonatal jaundice/sepsis/cataract</td><td>Turner (lymphoedema, SGA); DSD; classic galactosaemia</td></tr>
+  <tr><td class="sys">Development</td><td>Milestones, schooling, IQ</td><td>WSS (mild ID), Perrault (some), fragile-X family, BBS</td></tr>
+  <tr><td class="sys">Hernia</td><td>Inguinal hernia / swelling in childhood</td><td>CAIS (testis in canal)</td></tr>
+  <tr class="grp"><td colspan="3">Family</td></tr>
+  <tr><td class="sys">Pedigree</td><td>Consanguinity (degree), affected siblings &amp; sex, early menopause in mother/aunts, male infertility, ID in males, deafness, diabetes, anosmia</td><td>Consanguinity + affected sibs → <b>autosomal recessive</b>. Early menopause + ID/tremor in males → FMR1 premutation. AD → FOXL2 (BPES), NR5A1</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<!-- EXAM -->
+<section id="ex">
+ <h2><span class="n">3</span>Examination — head to toe</h2>
+ <p class="lead">Start with anthropometry and vitals, then go cranially to caudally. Do the genital exam last, with consent and a chaperone.</p>
+ <div class="tbl"><table>
+  <thead><tr><th style="width:13%">Region</th><th style="width:31%">Look for</th><th style="width:32%">Points to</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="3">Anthropometry &amp; vitals</td></tr>
+  <tr><td class="sys">Height</td><td>Height SDS vs MPH, growth chart, bone age</td><td>Short (&lt; MPH by &gt;2 SD target range) → Turner, hypopituitarism, chronic disease. Tall/normal → 46,XX GD, aromatase deficiency</td></tr>
+  <tr><td class="sys">Proportions</td><td>Arm span − height, US:LS ratio</td><td>Span &gt; height by &gt;5 cm and low US:LS → eunuchoid (long-standing sex-steroid deficiency, open epiphyses). Low US:LS with short limbs → SHOX (Turner)</td></tr>
+  <tr><td class="sys">BMI</td><td>Weight, waist, fat distribution</td><td>Low BMI → FHA; obesity → Alström/BBS, PCOS; lean with insulin resistance → lipodystrophy</td></tr>
+  <tr><td class="sys">BP</td><td>Both arms + one leg; radio-femoral delay</td><td>HTN + hypokalaemia → 17OHD; arm-leg gradient → coarctation (Turner)</td></tr>
+  <tr class="grp"><td colspan="3">Head</td></tr>
+  <tr><td class="sys">Hair</td><td>Pattern &amp; extent of alopecia, eyebrows, lashes, low posterior hairline</td><td>Progressive diffuse/frontotemporal → WSS; patchy, exclamation-mark hairs → alopecia areata (APS); low hairline → Turner</td></tr>
+  <tr><td class="sys">Face</td><td>Triangular face, hypertelorism, prominent nasal bridge, ptosis, blepharophimosis, epicanthus inversus, midline defects</td><td>WSS facies; <b>BPES (FOXL2)</b>; septo-optic dysplasia</td></tr>
+  <tr><td class="sys">Eyes</td><td>Visual acuity, fields (confrontation), fundus: optic atrophy, pigmentary retinopathy, coloboma; cataract</td><td>Sellar mass; Wolfram; Alström/BBS; CHARGE; galactosaemia</td></tr>
+  <tr><td class="sys">Ears</td><td>Shape, low-set, tags; <b>Rinne &amp; Weber</b>, whisper test</td><td>Rinne +ve (AC &gt; BC) with central Weber = bilateral symmetric SNHL. Ear malformation → CHARGE</td></tr>
+  <tr><td class="sys">Nose</td><td>Formal smell test (UPSIT / coffee, peppermint, alcohol pad)</td><td>Kallmann</td></tr>
+  <tr><td class="sys">Mouth</td><td>High-arched palate, cleft lip/palate, dental agenesis, micrognathia, candidiasis, enamel hypoplasia, buccal pigment</td><td>Turner (palate, micrognathia); Kallmann-FGFR1 (cleft, dental agenesis); APS-1 (candida, enamel); Addison</td></tr>
+  <tr class="grp"><td colspan="3">Neck &amp; chest</td></tr>
+  <tr><td class="sys">Neck</td><td>Webbing, short neck, goitre</td><td>Turner; autoimmune thyroiditis (APS); WSS hypothyroidism</td></tr>
+  <tr><td class="sys">Breasts</td><td>Tanner B stage (palpate glandular tissue, not fat), nipple spacing, galactorrhoea</td><td>B1 = no oestrogen; shield chest/wide nipples → Turner; galactorrhoea → PRL</td></tr>
+  <tr><td class="sys">CVS</td><td>Murmur (BAV, coarctation), cardiomyopathy</td><td>Turner; Alström</td></tr>
+  <tr class="grp"><td colspan="3">Skin &amp; limbs</td></tr>
+  <tr><td class="sys">Skin</td><td>Acanthosis, multiple naevi, vitiligo, hyperpigmentation, lipoatrophy, café-au-lait, hirsutism score</td><td>Acanthosis → insulin resistance (WSS, lipodystrophy, Alström); naevi → Turner; vitiligo/pigment → APS</td></tr>
+  <tr><td class="sys">Hands</td><td>Short 4th metacarpal, Madelung deformity, cubitus valgus, nail hypoplasia, polydactyly, arachnodactyly, lymphoedema</td><td>Turner; BBS (polydactyly); long slender fingers — eunuchoid habitus</td></tr>
+  <tr><td class="sys">Spine</td><td>Scoliosis, kyphosis</td><td>Turner, MRKH-MURCS (vertebral)</td></tr>
+  <tr class="grp"><td colspan="3">Abdomen &amp; genitalia</td></tr>
+  <tr><td class="sys">Abdomen</td><td>Hepatomegaly, pelvic mass, inguinal swellings</td><td>NAFLD (insulin resistance); haematometra; inguinal gonads (CAIS)</td></tr>
+  <tr><td class="sys">External genitalia</td><td>Pubic hair stage, clitoral size (index &gt;35 mm²), labial fusion, urethral &amp; vaginal openings, bulging hymen; vaginal length by probe if acceptable</td><td>Clitoromegaly → androgen excess/DSD; blind short vagina → MRKH/CAIS; bulging bluish hymen → imperforate hymen</td></tr>
+  <tr class="grp"><td colspan="3">Nervous system</td></tr>
+  <tr><td class="sys">Neuro</td><td>Cognition (MMSE/IQ), dystonia, chorea, dysarthria, cerebellar signs, peripheral neuropathy, reflexes, mirror movements</td><td>WSS (extrapyramidal, often emerges in 2nd decade); Perrault (ataxia, neuropathy); Kallmann-ANOS1 (synkinesia)</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<!-- LABS -->
+<section id="labs">
+ <h2><span class="n">4</span>Laboratory &amp; imaging workup</h2>
+ <p class="lead">Tier 1 goes to everyone with primary amenorrhoea. Tiers 2–3 are sent according to the 2 × 2 and the head-to-toe clues.</p>
+ <div class="tbl"><table>
+  <thead><tr><th style="width:17%">Test</th><th style="width:30%">Why / interpretation</th><th style="width:27%">Rules in / out</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="3">Tier 1 — everyone</td></tr>
+  <tr><td class="sys">Urine/serum β-hCG</td><td>Always, even in primary amenorrhoea</td><td>Pregnancy</td></tr>
+  <tr><td class="sys">FSH, LH</td><td>FSH &gt;25 IU/L = hypergonadotropic (ESHRE 2024: a single raised FSH suffices in the right context). Low/normal → central or functional</td><td>Divides gonadal from central causes</td></tr>
+  <tr><td class="sys">Oestradiol</td><td>Confirms hypo-oestrogenism</td><td>—</td></tr>
+  <tr><td class="sys">Prolactin, TSH ± FT4</td><td>Hyperprolactinaemia, hypothyroidism (can cause delayed puberty)</td><td>PRL / thyroid causes</td></tr>
+  <tr><td class="sys">Total testosterone</td><td>Male-range → 46,XY (CAIS, 5α-RD, 17β-HSD3) or tumour; mild ↑ → PCOS/CAH</td><td>CAIS, androgen excess</td></tr>
+  <tr><td class="sys">Pelvic USG</td><td>Uterus, ovaries, endometrium, haematocolpos, renal tract</td><td>Müllerian presence; outflow obstruction</td></tr>
+  <tr><td class="sys">CBC, RFT, LFT, ESR, TTG-IgA</td><td>Occult chronic disease</td><td>Coeliac, CKD, anaemia</td></tr>
+  <tr class="grp"><td colspan="3">Tier 2 — hypergonadotropic or uterus absent</td></tr>
+  <tr><td class="sys">Karyotype (≥30 metaphases)</td><td>Mandatory for every hypergonadotropic girl and every absent uterus. Add FISH on a 2nd tissue (buccal) or more cells if Turner is suspected and blood is 46,XX</td><td>Turner, mosaicism, 46,XY GD, CAIS</td></tr>
+  <tr><td class="sys">Y-material PCR/FISH</td><td>Turner with virilisation or marker chromosome</td><td>Gonadoblastoma risk → gonadectomy</td></tr>
+  <tr><td class="sys">MRI pelvis</td><td>Gold standard for uterus/gonads; a hypo-oestrogenic uterus is tiny and missed on USG</td><td>MRKH vs hypoplastic uterus; streak gonads</td></tr>
+  <tr><td class="sys">AMH</td><td>Undetectable in ovarian dysgenesis; supports POI diagnosis</td><td>Residual follicle pool</td></tr>
+  <tr><td class="sys">FMR1 CGG repeat</td><td>ESHRE: offer to all with POI (premutation 55–200)</td><td>Fragile-X premutation</td></tr>
+  <tr><td class="sys">Autoimmune screen</td><td>21-hydroxylase Ab (best marker of autoimmune POI), TPO Ab, GAD/IA-2/ZnT8, TTG</td><td>Autoimmune POI, APS-2, T1DM</td></tr>
+  <tr><td class="sys">K⁺, renin, progesterone, DOC/corticosterone</td><td>High progesterone + high DOC + low renin + hypokalaemia</td><td>17α-hydroxylase deficiency</td></tr>
+  <tr><td class="sys">Ca, PO₄, PTH, Mg</td><td>Hypoparathyroidism</td><td>APS-1</td></tr>
+  <tr><td class="sys">Bone age, DEXA</td><td>Open epiphyses dictate pace of oestrogen; baseline BMD</td><td>Plan HRT; osteoporosis</td></tr>
+  <tr class="grp"><td colspan="3">Tier 3 — syndromic clues</td></tr>
+  <tr><td class="sys">Pure-tone audiometry, BERA</td><td>Type and severity of SNHL; baseline</td><td>Perrault, WSS, Turner</td></tr>
+  <tr><td class="sys">HbA1c, FPG, C-peptide, lipids, LFT</td><td>High C-peptide + negative Abs → insulin-resistant, non-autoimmune DM</td><td>WSS, Alström, lipodystrophy vs T1DM</td></tr>
+  <tr><td class="sys">IGF-1</td><td>Low IGF-1 is a recognised WSS feature</td><td>Supports WSS</td></tr>
+  <tr><td class="sys">MRI brain</td><td>White-matter disease ± basal-ganglia iron (NBIA pattern) in WSS; leukodystrophy in EIF2B</td><td>WSS, ovarioleukodystrophy</td></tr>
+  <tr><td class="sys">ECG ± echo</td><td>T-wave abnormalities in WSS; BAV/coarctation in Turner</td><td>WSS; Turner</td></tr>
+  <tr><td class="sys">Fundus / ophthalmology</td><td>Optic atrophy, retinal dystrophy</td><td>Wolfram, Alström, BBS</td></tr>
+  <tr><td class="sys">Genetics</td><td>POI/DSD gene panel or <b>exome sequencing</b> (best in consanguinity); targeted DCAF17 if strong WSS phenotype</td><td>WSS (DCAF17), Perrault genes, isolated POI genes</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<!-- TX -->
+<section id="tx">
+ <h2><span class="n">5</span>Treatment</h2>
+ <p class="lead">Doses are common teaching ranges (ESHRE 2024 POI guideline and puberty-induction practice). Adjust them to bone age, comorbidity and the patient's wishes.</p>
+ <div class="tbl"><table>
+  <thead><tr><th style="width:16%">Domain</th><th style="width:44%">Plan</th></tr></thead>
+  <tbody>
+  <tr><td class="sys">Puberty induction (oestrogen)</td><td>
+   <b>Transdermal 17β-oestradiol preferred.</b><br>
+   • Open epiphyses: start 3–6 µg/24 h (⅛–¼ of a 25 µg patch, overnight) → step up every 6 mo over 2–3 y<br>
+   • Adult, fused epiphyses: start 12.5–25 µg/24 h → step up every 3–6 mo to adult 50–100 µg/24 h over ~12–24 mo<br>
+   • Oral alternative: 17β-E2 0.25–0.5 mg/d → 1–2 mg/d<br>
+   • Avoid ethinyl-oestradiol COCs for induction</td></tr>
+  <tr><td class="sys">Progestogen</td><td>Add once breakthrough bleeding occurs, or after ~2 y of oestrogen / adult E2 dose: micronised progesterone 200 mg/d × 12 d/month, or dydrogesterone 10 mg × 12–14 d/month</td></tr>
+  <tr><td class="sys">Long-term HRT</td><td>Continue until at least the average age of natural menopause (~50 y)</td></tr>
+  <tr><td class="sys">Bone</td><td>Ca 1000–1200 mg/d (diet first), vitamin D to sufficiency, weight-bearing exercise; DEXA at baseline, then every few years</td></tr>
+  <tr><td class="sys">Fertility</td><td>Spontaneous conception is essentially nil with streak gonads. Option: oocyte donation IVF after adequate uterine preparation</td></tr>
+  <tr><td class="sys">Diabetes</td><td>Lifestyle + metformin first line; pioglitazone is reasonable for insulin resistance + NAFLD in a lean individual; insulin when uncontrolled. Annual eye, kidney and foot screening</td></tr>
+  <tr><td class="sys">Hearing</td><td>ENT/audiology: hearing aids; cochlear implant if severe-profound</td></tr>
+  <tr><td class="sys">Hair</td><td>Cosmetic: wigs, scalp camouflage; dermatology support</td></tr>
+  <tr><td class="sys">Neuro surveillance</td><td>Yearly neuro exam for dystonia, dysarthria, cognitive decline; MRI brain baseline; EEG if seizures occur</td></tr>
+  <tr><td class="sys">Other endocrine</td><td>TSH yearly (hypothyroidism in WSS); IGF-1 periodically; lipids, LFT</td></tr>
+  <tr><td class="sys">Genetic counselling</td><td>AR: 25% recurrence per pregnancy for carrier parents; carrier testing in siblings; cascade testing; consanguinity counselling for the next generation</td></tr>
+  <tr><td class="sys">Psychosocial</td><td>Body image, infertility, alopecia, hearing disability; peer/support groups</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<!-- GENETIC -->
+<section id="gen">
+ <h2><span class="n">6</span>Genetic syndromes presenting as primary amenorrhoea</h2>
+ <p class="lead">Use as a bedside lookup: match the extra-gonadal clue to a syndrome, then choose the confirmatory test.</p>
+ <div class="tbl"><table style="min-width:1020px">
+  <thead><tr><th style="width:13%">Syndrome</th><th style="width:13%">Gene · inheritance</th><th style="width:8%">Karyotype</th><th style="width:10%">Gonadal axis / uterus</th><th style="width:27%">Key associations (head-to-toe clue)</th><th style="width:15%">Confirm with</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="6">Hypergonadotropic — 46,XX or 45,X</td></tr>
+  <tr><td class="sys">Turner</td><td>45,X / mosaic; SHOX haploinsufficiency</td><td>45,X etc.</td><td>↑FSH · uterus +</td><td>Short stature, webbed neck, low hairline, shield chest, cubitus valgus, short 4th MC, BAV/coarctation, horseshoe kidney, SNHL, autoimmunity</td><td>Karyotype 30 cells ± FISH 2nd tissue</td></tr>
+  <tr><td class="sys">Isolated 46,XX GD / POI genes</td><td>FSHR, BMP15 (XL), GDF9, NOBOX, FIGLA, NR5A1, STAG3, SYCE1, MCM8/9, HFM1… · mostly AR</td><td>46,XX</td><td>↑FSH · uterus +</td><td>Non-syndromic; normal or tall stature; eunuchoid</td><td>POI gene panel / exome</td></tr>
+  <tr><td class="sys">Perrault</td><td>CLPP, ERAL1, GGPS1, HARS2, HSD17B4, LARS2, RMND1, TWNK · AR</td><td>46,XX</td><td>↑FSH · uterus +/hypoplastic</td><td>SNHL (often childhood) + ovarian dysgenesis; ± ataxia, neuropathy, ID (gene-dependent). Males: SNHL only</td><td>Exome / deafness-POI panel</td></tr>
+  <tr><td class="sys"><b>Woodhouse–Sakati</b></td><td>DCAF17 · AR (consanguineous, Middle East, South Asia)</td><td>46,XX / 46,XY</td><td>↑FSH (primary) · uterus hypoplastic</td><td>Hypogonadism, progressive childhood alopecia → totalis, sparse brows, DM (insulin-resistant), SNHL, mild ID, extrapyramidal (dystonia, dysarthria), low IGF-1, hypothyroidism, ECG T-wave changes, triangular face</td><td>DCAF17 sequencing / exome; MRI brain</td></tr>
+  <tr><td class="sys">BPES type I</td><td>FOXL2 · AD</td><td>46,XX</td><td>↑FSH (POI) · uterus +</td><td>Blepharophimosis, ptosis, epicanthus inversus, telecanthus</td><td>FOXL2</td></tr>
+  <tr><td class="sys">APS-1 (APECED)</td><td>AIRE · AR</td><td>46,XX</td><td>↑FSH · uterus +</td><td>Mucocutaneous candidiasis, hypoparathyroidism, Addison; alopecia, vitiligo, enamel hypoplasia, keratitis</td><td>Anti-IFN-ω Ab, AIRE</td></tr>
+  <tr><td class="sys">APS-2</td><td>Polygenic (HLA) · complex</td><td>46,XX</td><td>↑FSH (usually 2° amen.)</td><td>Addison + AITD ± T1DM, alopecia, vitiligo</td><td>21-OH Ab, TPO, GAD</td></tr>
+  <tr><td class="sys">Classic galactosaemia</td><td>GALT · AR</td><td>46,XX</td><td>↑FSH · uterus +</td><td>Neonatal jaundice, sepsis, cataract; POI in most females despite diet; speech dyspraxia</td><td>GALT enzyme / gene</td></tr>
+  <tr><td class="sys">FMR1 premutation</td><td>55–200 CGG · X-linked</td><td>46,XX</td><td>↑FSH (usually 2°)</td><td>Family: fragile-X ID in boys, FXTAS tremor-ataxia in grandfathers</td><td>FMR1 repeat</td></tr>
+  <tr><td class="sys">Aromatase deficiency</td><td>CYP19A1 · AR</td><td>46,XX</td><td>↑FSH · uterus +</td><td>Maternal virilisation, 46,XX DSD at birth, multicystic ovaries, tall, delayed BA, ↑androgens</td><td>CYP19A1</td></tr>
+  <tr><td class="sys">17α-hydroxylase / 17,20-lyase def.</td><td>CYP17A1 · AR</td><td>46,XX or 46,XY</td><td>↑FSH · uterus + (XX) / − (XY)</td><td>Hypertension, hypokalaemia, absent pubic &amp; axillary hair, ↑progesterone/DOC, ↓renin</td><td>Steroid profile, CYP17A1</td></tr>
+  <tr><td class="sys">Ovarioleukodystrophy</td><td>EIF2B2/4/5 · AR</td><td>46,XX</td><td>↑FSH</td><td>POI + leukodystrophy (vanishing white matter), cognitive/motor decline</td><td>MRI brain, EIF2B genes</td></tr>
+  <tr><td class="sys">POLG / mitochondrial</td><td>POLG, TWNK · AR/AD</td><td>46,XX</td><td>↑FSH</td><td>PEO, ptosis, ataxia, neuropathy, parkinsonism</td><td>Exome / mtDNA</td></tr>
+  <tr><td class="sys">Wolfram</td><td>WFS1 · AR</td><td>46,XX</td><td>Variable</td><td>DIDMOAD: DI, DM (insulin-deficient), optic atrophy, deafness</td><td>Fundus, WFS1</td></tr>
+  <tr><td class="sys">Alström</td><td>ALMS1 · AR</td><td>46,XX</td><td>Variable</td><td>Childhood obesity, cone-rod dystrophy, SNHL, insulin resistance/T2DM, cardiomyopathy</td><td>Fundus/ERG, ALMS1</td></tr>
+  <tr class="grp"><td colspan="6">46,XY with female phenotype</td></tr>
+  <tr><td class="sys">Swyer (46,XY CGD)</td><td>SRY, NR5A1, MAP3K1, DHH · YL/AD/AR</td><td>46,XY</td><td>↑FSH · uterus +</td><td>Normal height or tall, female genitalia, streak gonads; gonadoblastoma risk → gonadectomy</td><td>Karyotype, gene panel</td></tr>
+  <tr><td class="sys">CAIS</td><td>AR · X-linked</td><td>46,XY</td><td>N/↑LH, male T · uterus −</td><td>Breasts +, scant pubic/axillary hair, blind vagina, inguinal hernia/testes</td><td>Karyotype, AR gene</td></tr>
+  <tr class="grp"><td colspan="6">Eugonadal — Müllerian anomaly</td></tr>
+  <tr><td class="sys">MRKH</td><td>Mostly sporadic; WNT4 (with hyperandrogenism), HNF1B, LHX1, TBX6</td><td>46,XX</td><td>Normal FSH/E2 · uterus −</td><td>Breasts +, normal pubic hair, renal agenesis/ectopia, vertebral (MURCS), hearing loss</td><td>MRI pelvis, renal USG</td></tr>
+  <tr class="grp"><td colspan="6">Hypogonadotropic</td></tr>
+  <tr><td class="sys">Kallmann / CHH</td><td>ANOS1 (XL), FGFR1, PROKR2, CHD7, SOX10, FGF8… · XL/AD/AR/oligogenic</td><td>46,XX</td><td>↓/N FSH · uterus +</td><td>Anosmia, synkinesia, renal agenesis, cleft lip/palate, dental agenesis, SNHL (SOX10/CHD7)</td><td>Smell test, MRI olfactory bulbs, CHH panel</td></tr>
+  <tr><td class="sys">CHARGE</td><td>CHD7 · AD (de novo)</td><td>46,XX</td><td>↓FSH</td><td>Coloboma, heart defects, choanal atresia, growth/developmental delay, ear anomalies + deafness</td><td>CHD7</td></tr>
+  <tr><td class="sys">Bardet–Biedl</td><td>BBS1–BBS2x · AR</td><td>46,XX</td><td>Variable</td><td>Rod-cone dystrophy, postaxial polydactyly, obesity, renal anomalies, ID</td><td>Fundus, BBS panel</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<!-- VIVA -->
+<section id="viva">
+ <h2><span class="n">7</span>Viva pearls</h2>
+ <details open><summary>"Uterine agenesis" on USG in a 46,XX girl with high FSH — do you believe it?</summary>
+ Usually not. Without AMH the Müllerian ducts persist, so a 46,XX girl with gonadal dysgenesis should have a uterus; without oestrogen it is just tiny and prepubertal. Confirm with MRI, or re-scan after 6–12 months of oestrogen. If it is truly absent with high FSH, recheck the karyotype for 46,XY.</details>
+ <details><summary>Why eunuchoid rather than SHOX-short proportions?</summary>
+ Sex-steroid deficiency delays epiphyseal fusion, so the long bones keep growing: arm span ends up more than height and the US:LS ratio falls. In Turner, SHOX deficiency shortens the limbs, so height is low and the arm span is not increased.</details>
+ <details><summary>How do you read Rinne AC &gt; BC with a central Weber?</summary>
+ Rinne positive on both sides with Weber not lateralising means either normal hearing or a bilateral symmetric sensorineural loss. Given the history, it is bilateral SNHL. Document it with pure-tone audiometry.</details>
+ <details><summary>Absent pubic hair in a 20-year-old — what does it tell you?</summary>
+ The adrenal androgens are also low (A0 P1). Think 17OHD, adrenal insufficiency or panhypopituitarism, or a combined gonadal and adrenarche failure. In WSS and other severe hypogonadal states, pubic hair is often sparse because ovarian androgen is missing too. Check DHEAS.</details>
+ <details><summary>Oral or transdermal oestrogen?</summary>
+ Transdermal 17β-oestradiol. It is more physiological, avoids first-pass hepatic effects, has a neutral effect on SHBG/IGF-1 and a lower VTE signal, and is easier to titrate in small steps.</details>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+ <b>Dr Rohil Jain</b> · @thesugardoc · DM Endocrinology, AIMS Kochi · knowyourhormones.in<br>
+ Doses are educational ranges, not prescriptions; individualise.<br>
+ Key references: ESHRE/ASRM/CREWHIRL/IMS Evidence-based guideline on POI (Hum Reprod Open 2024; hoae065) · GeneReviews: Woodhouse–Sakati syndrome; Perrault syndrome · WSS reviews — Orphanet J Rare Dis 2023 and Wakim et al, J Rare Dis 2024 · "New insights into Perrault syndrome", Hum Genet 2022;141:805–819 · Williams Textbook of Endocrinology 15e — Female reproductive axis &amp; Puberty chapters.
+</div></footer>
+
+</body>
+</html>
