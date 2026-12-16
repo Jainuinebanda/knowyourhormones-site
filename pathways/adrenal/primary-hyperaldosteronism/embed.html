@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary Aldosteronism — Clinical Protocol (Endocrine Society 2025)</title>
+<style>
+:root{
+  --ink:#14213D;
+  --slate:#3A5A7D;
+  --teal:#0F6E64;
+  --teal-light:#E4F2EF;
+  --amber:#B4600A;
+  --amber-light:#FCEEDC;
+  --coral:#A9291E;
+  --coral-light:#FBEAE8;
+  --sage:#3F7A52;
+  --sage-light:#E9F3EC;
+  --paper:#F7F5EF;
+  --card:#FFFFFF;
+  --line:#DCD6C8;
+  --text:#26241E;
+  --muted:#6B675C;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--text);font-family:var(--sans);}
+body{padding-bottom:60px;}
+
+/* ---------- Header ---------- */
+.masthead{
+  background:var(--ink);
+  color:#F4F1E8;
+  padding:28px 24px 22px;
+  border-bottom:6px solid var(--teal);
+}
+.masthead .eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#9FB4CE;
+  margin-bottom:8px;
+}
+.masthead h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(22px,3.4vw,34px);
+  margin:0 0 6px;
+  letter-spacing:-0.01em;
+}
+.masthead .sub{
+  font-size:14px;
+  color:#C7D0DE;
+  max-width:760px;
+  line-height:1.5;
+}
+.masthead .tag{
+  display:inline-block;
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  padding:4px 10px;
+  border-radius:2px;
+  color:#DCE4EF;
+}
+
+/* ---------- Stepper nav ---------- */
+.stepper{
+  display:flex;
+  overflow-x:auto;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 2px 8px rgba(20,33,61,0.06);
+}
+.step-btn{
+  flex:1 1 auto;
+  min-width:150px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  background:none;
+  border:none;
+  border-bottom:3px solid transparent;
+  cursor:pointer;
+  font-family:var(--sans);
+  text-align:left;
+  color:var(--muted);
+  transition:.15s;
+}
+.step-btn:hover{background:var(--paper);}
+.step-btn.active{
+  color:var(--ink);
+  border-bottom-color:var(--teal);
+  background:var(--teal-light);
+}
+.step-num{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:600;
+  color:var(--teal);
+  min-width:22px;
+}
+.step-btn.active .step-num{color:var(--teal);}
+.step-label{
+  font-size:12.5px;
+  line-height:1.25;
+  font-weight:600;
+}
+.step-label small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;margin-top:1px;}
+
+/* ---------- Panels ---------- */
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 10px;}
+.panel{display:none;animation:fade .25s ease;}
+.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+.section-title{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:600;
+  color:var(--ink);
+  margin:0 0 4px;
+}
+.section-desc{
+  font-size:13.5px;
+  color:var(--muted);
+  margin:0 0 22px;
+  max-width:700px;
+  line-height:1.55;
+}
+
+/* ---------- Flow nodes ---------- */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;}
+.node{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:14px 18px;
+  position:relative;
+  margin:0 auto 0;
+  width:100%;
+  max-width:640px;
+}
+.node.center{text-align:center;}
+.node-title{font-weight:700;font-size:14.5px;color:var(--ink);}
+.node-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.connector{
+  width:2px;height:26px;background:var(--line);margin:0 auto;
+}
+.connector.arrow::after{
+  content:"";
+  display:block;
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:7px solid var(--line);
+  margin:0 auto;
+  transform:translateY(19px);
+}
+
+.decision{
+  background:var(--slate);
+  color:#fff;
+  border-radius:6px;
+  padding:14px 20px;
+  text-align:center;
+  font-weight:700;
+  font-size:14px;
+  max-width:520px;
+  margin:0 auto;
+}
+
+.branch-row{
+  display:grid;
+  gap:14px;
+  margin:18px auto 0;
+  max-width:900px;
+}
+.branch-row.cols-2{grid-template-columns:1fr 1fr;}
+.branch-row.cols-3{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:760px){
+  .branch-row.cols-2, .branch-row.cols-3{grid-template-columns:1fr;}
+}
+
+.branch{
+  border-radius:6px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:var(--card);
+}
+.branch .lbl{
+  font-family:var(--mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:700;
+  margin-bottom:6px;
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:20px;
+}
+.branch.pos{border-color:var(--coral);background:var(--coral-light);}
+.branch.pos .lbl{color:var(--coral);background:#F6D9D6;}
+.branch.neg{border-color:var(--sage);background:var(--sage-light);}
+.branch.neg .lbl{color:var(--sage);background:#D8ECDE;}
+.branch.mid{border-color:var(--amber);background:var(--amber-light);}
+.branch.mid .lbl{color:var(--amber);background:#F5DFC0;}
+.branch.info{border-color:var(--slate);background:#EEF2F7;}
+.branch.info .lbl{color:var(--slate);background:#DCE4EF;}
+
+.branch h4{margin:0 0 6px;font-size:13.5px;color:var(--ink);}
+.branch p{margin:0 0 6px;font-size:12.3px;line-height:1.55;color:var(--text);}
+.branch ul{margin:6px 0 0;padding-left:18px;font-size:12.3px;line-height:1.6;}
+.branch .value{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:rgba(0,0,0,0.04);padding:1px 5px;border-radius:3px;}
+
+.outcome{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:5px;
+  font-size:11.8px;
+  font-weight:600;
+}
+.outcome.go-red{background:var(--coral);color:#fff;}
+.outcome.go-green{background:var(--sage);color:#fff;}
+.outcome.go-amber{background:var(--amber);color:#fff;}
+.outcome.go-slate{background:var(--slate);color:#fff;}
+
+/* callout / evidence box */
+.callout{
+  background:var(--card);
+  border-left:4px solid var(--teal);
+  border-radius:4px;
+  padding:12px 16px;
+  margin:20px 0;
+  font-size:12.6px;
+  line-height:1.6;
+}
+.callout.warn{border-left-color:var(--coral);}
+.callout.tip{border-left-color:var(--amber);}
+.callout strong{color:var(--ink);}
+
+/* rec box */
+.rec-box{
+  background:var(--ink);
+  color:#F4F1E8;
+  border-radius:8px;
+  padding:18px 20px;
+  margin-bottom:22px;
+}
+.rec-box .grade{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:11px;
+  background:var(--teal);
+  padding:3px 9px;
+  border-radius:20px;
+  margin-bottom:8px;
+}
+.rec-box p{margin:0;font-size:14px;line-height:1.55;font-family:var(--serif);}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0 26px;border:1px solid var(--line);border-radius:6px;}
+table{border-collapse:collapse;width:100%;font-size:12.3px;background:var(--card);}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);}
+thead th{
+  background:var(--ink);color:#F4F1E8;font-weight:600;font-family:var(--sans);
+  font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+}
+tbody tr:nth-child(even){background:#FAF8F2;}
+td.mono, th.mono{font-family:var(--mono);}
+
+/* accordion for tech remarks */
+details.tech{
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin:10px auto 0;
+  max-width:640px;
+  background:var(--card);
+}
+details.tech summary{
+  cursor:pointer;
+  padding:10px 16px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--slate);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+details.tech summary::-webkit-details-marker{display:none;}
+details.tech summary::before{content:"+";font-family:var(--mono);color:var(--teal);font-weight:700;}
+details.tech[open] summary::before{content:"–";}
+details.tech .body{padding:0 16px 14px;font-size:12.3px;line-height:1.6;color:var(--text);}
+details.tech .body ul{padding-left:18px;margin:6px 0;}
+
+.footnote{
+  font-size:11px;color:var(--muted);text-align:center;margin:36px auto 8px;max-width:700px;line-height:1.6;
+}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="eyebrow">Ashok Pillai Unit · DM Endocrinology Reference</div>
+  <h1>Primary Aldosteronism — Diagnosis &amp; Management Protocol</h1>
+  <div class="sub">A working clinical algorithm distilled from the Endocrine Society 2025 Clinical Practice Guideline (Adler et al., <em>J Clin Endocrinol Metab</em> 2025;110:2453–2495). Built for bedside/OPD decision-making, not a substitute for the full guideline.</div>
+  <div class="tag">10 GRADE questions → 4-stage pathway: Screen → Confirm → Subtype → Treat</div>
+</div>
+
+<div class="stepper" id="stepper">
+  <button class="step-btn active" data-panel="p1"><span class="step-num">1</span><span class="step-label">Screening<small>Who &amp; how</small></span></button>
+  <button class="step-btn" data-panel="p2"><span class="step-num">2</span><span class="step-label">Probability &amp; Confirmation<small>Aldosterone suppression testing</small></span></button>
+  <button class="step-btn" data-panel="p3"><span class="step-num">3</span><span class="step-label">Subtyping<small>CT + AVS + dexamethasone test</small></span></button>
+  <button class="step-btn" data-panel="p4"><span class="step-num">4</span><span class="step-label">Treatment<small>Surgery vs MRA titration</small></span></button>
+  <button class="step-btn" data-panel="p5"><span class="step-num">5</span><span class="step-label">Reference Tables<small>Cutoffs · meds · AVS indices</small></span></button>
+</div>
+
+<div class="wrap">
+
+<!-- ============ PANEL 1: SCREENING ============ -->
+<div class="panel active" id="p1">
+  <div class="section-title">Stage 1 — Who to screen, and how</div>
+  <p class="section-desc">Questions 1 &amp; 3. PA affects 5.9% of primary-care hypertensives and up to 30% in referral centres; only 25–37% have hypokalaemia, so ARR-based screening (not potassium) is the tool.</p>
+
+  <div class="rec-box">
+    <span class="grade">Rec 1 · Conditional · ⊕⊕OO</span>
+    <p>In <strong>all individuals with hypertension</strong>, screen for PA. Applicable &gt;16 years old.</p>
+  </div>
+
+  <div class="flow">
+    <div class="node center">
+      <div class="node-title">Individual with hypertension (age &gt;16y)</div>
+      <div class="node-sub">Higher pre-test groups: resistant HTN (11–29%), HTN + hypokalaemia (28%), HTN + adrenal incidentaloma (4.4%), HTN + AF (42.5%), young-onset HTN 18–40y (16.2%), HTN + T2DM (11–19%)</div>
+    </div>
+    <div class="connector arrow"></div>
+    <div class="node center" style="border-color:var(--teal);background:var(--teal-light);">
+      <div class="node-title">Measure: Aldosterone + Renin (PRA or DRC) + Potassium</div>
+      <div class="node-sub">Seated, morning, no dietary sodium restriction. K⁺ drawn slowly, no fist-clenching, plasma separated within 30 min — measured to correctly interpret aldosterone, not as the screening test itself.</div>
+    </div>
+  </div>
+
+  <details class="tech">
+    <summary>Managing interfering antihypertensives before screening (Tables 6 &amp; 7)</summary>
+    <div class="body">
+      <strong>No withdrawal</strong> — acceptable if pretest probability is low; repeat with minimal/full withdrawal if negative but suspicious, or if positive on a β-blocker/clonidine (false positive risk).<br><br>
+      <strong>Minimal withdrawal</strong> (4 wks): stop MRAs, amiloride/triamterene. (2 wks): stop β-blockers, clonidine/α-methyldopa. Substitute hydralazine, α1-blockers, non-DHP CCBs, or moxonidine.<br><br>
+      <strong>Full withdrawal</strong> (4 wks): as above + other diuretics. (2 wks): + β-blockers, ACEi, ARB, dihydropyridine CCBs, clonidine, SGLT2i.<br><br>
+      <em>Raise renin / lower ARR (false negative risk):</em> MRAs, diuretics, ENaC inhibitors, ARBs, ACEi, SGLT2i.<br>
+      <em>Lower renin / raise ARR (false positive risk):</em> β-blockers, clonidine/α-methyldopa, NSAIDs.
+    </div>
+  </details>
+
+  <div class="connector arrow" style="margin-top:18px;"></div>
+  <div class="decision">Meets biochemical criteria for PA?</div>
+  <div class="connector arrow"></div>
+
+  <div class="branch-row cols-2">
+    <div class="branch pos">
+      <span class="lbl">Positive screen</span>
+      <h4>Both conditions met</h4>
+      <p>1. Renin suppressed: PRA <span class="value">≤1 ng/mL/h</span> or DRC <span class="value">≤8.2 mU/L</span><br>
+      AND aldosterone inappropriately high: <span class="value">≥10 ng/dL (immunoassay)</span> or <span class="value">≥7.5 ng/dL (LC-MS/MS)</span></p>
+      <p>2. ARR elevated: <span class="value">Aldo(ng/dL)/PRA &gt;20</span> or <span class="value">Aldo(pmol/L)/DRC &gt;70</span> (immunoassay); ~25% lower cutoff for LC-MS/MS</p>
+      <div class="outcome go-red">Concern for false positive (β-blocker/clonidine)? → withdraw 2 wks, retest. Otherwise → PA likely, proceed to Stage 2</div>
+    </div>
+    <div class="branch neg">
+      <span class="lbl">Negative screen</span>
+      <h4>Criteria not met</h4>
+      <p>Check for false-negative drivers: hypokalaemia lowering aldosterone; MRA/ENaC-inhibitor use (strong confounders); high pretest probability; renin low with aldosterone 5–10 ng/dL.</p>
+      <div class="outcome go-amber">If any present → correct K⁺, withdraw interfering meds if safe, retest on a different day</div>
+      <div class="outcome go-green">If none present → PA unlikely; manage as primary hypertension</div>
+    </div>
+  </div>
+
+  <div class="callout tip"><strong>Re-screen later if:</strong> unexplained worsening/resistant hypertension develops, new spontaneous or diuretic-induced hypokalaemia, or new atrial fibrillation without structural heart disease/hyperthyroidism.</div>
+  <div class="callout warn"><strong>Pitfall:</strong> low renin alone ≠ PA (seen also with high-salt diet, Liddle syndrome). Nonsuppressed... i.e. a <em>non-suppressed</em> aldosterone together with low renin is required.</div>
+</div>
+
+<!-- ============ PANEL 2: CONFIRMATION ============ -->
+<div class="panel" id="p2">
+  <div class="section-title">Stage 2 — Estimating lateralization probability &amp; confirmatory testing</div>
+  <p class="section-desc">Question 4 (Fig. 2). The goal is not a binary "PA yes/no" but a probabilistic estimate of <em>lateralizing</em> disease, to decide who needs AVS.</p>
+
+  <div class="rec-box">
+    <span class="grade">Rec 4 · Conditional · ⊕OOO</span>
+    <p>Reserve aldosterone suppression testing for <strong>intermediate-probability</strong> lateralizing PA in individuals who want to pursue surgical eligibility.</p>
+  </div>
+
+  <div class="flow">
+    <div class="node center"><div class="node-title">Positive PA screen</div></div>
+    <div class="connector arrow"></div>
+    <div class="node center" style="border-color:var(--amber);background:var(--amber-light);">
+      <div class="node-title">Consider genetic screening for familial hyperaldosteronism first</div>
+      <div class="node-sub">If: age of HTN onset &lt;~20y, 1st-degree relative with PA, or family history of early-onset HTN/CVA &lt;40y. If confirmed → bilateral, no AVS needed, no aldosterone suppression testing needed.</div>
+    </div>
+    <div class="connector arrow"></div>
+    <div class="decision">Does the individual desire &amp; is a candidate for surgery?</div>
+  </div>
+
+  <div class="branch-row cols-2">
+    <div class="branch neg"><span class="lbl">No</span><h4>Not a surgical candidate / declines surgery</h4>
+      <p>Proceed directly to MRA therapy (Stage 4) — no further lateralization work-up required.</p></div>
+    <div class="branch info"><span class="lbl">Yes</span><h4>Assess probability of lateralizing PA</h4>
+      <p>Based on: hypokalaemia, magnitude of aldosterone elevation, degree of renin suppression.</p></div>
+  </div>
+
+  <div class="connector arrow" style="margin-top:18px;"></div>
+
+  <div class="branch-row cols-3">
+    <div class="branch neg">
+      <span class="lbl">Low probability</span>
+      <h4>Testing not clinically necessary</h4>
+      <p>Normokalaemia + aldosterone <span class="value">&lt;~11 ng/dL (immunoassay)</span> or <span class="value">&lt;~8 ng/dL (LC-MS/MS)</span></p>
+      <div class="outcome go-green">→ Empiric MRA trial (patient preference)</div>
+    </div>
+    <div class="branch mid">
+      <span class="lbl">Intermediate probability</span>
+      <h4>Shared decision-making</h4>
+      <p>Prefer empiric MRA trial <em>or</em> proceed to aldosterone suppression testing ± AVS.</p>
+      <div class="outcome go-amber">→ If testing chosen: see protocols below</div>
+    </div>
+    <div class="branch pos">
+      <span class="lbl">High probability</span>
+      <h4>Aldosterone suppression testing can be bypassed</h4>
+      <p>Severe PA features: hypokalaemia, DRC <span class="value">&lt;2 mU/L</span> or PRA <span class="value">&lt;0.2 ng/mL/h</span> with aldosterone <span class="value">&gt;20 ng/dL (immuno)</span> / <span class="value">&gt;15 ng/dL (LC-MS/MS)</span></p>
+      <div class="outcome go-red">→ Straight to Adrenal CT (Stage 3). Consider surgery without AVS if age &lt;35y, severe PA, &gt;1.0 cm unilateral adrenal mass</div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Why testing is bypassed at the extremes:</strong> at very low probability the post-test gain is negligible (pursuing a formal diagnosis is not justified); at very high probability, false-negative aldosterone suppression results risk missing surgically curable disease — the risk of a false negative exceeds the value of confirmation.</div>
+
+  <div class="section-title" style="font-size:17px;margin-top:30px;">Aldosterone suppression test options (Table 8)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Test</th><th>Resources</th><th>Protocol (brief)</th><th>PA unlikely if…</th></tr></thead>
+      <tbody>
+        <tr><td>Oral sodium loading</td><td class="mono">Low</td><td>4–5 g Na⁺/day × 3–4 days; 24h urine on final day</td><td class="mono">Urinary aldosterone &lt;10 mcg/nmol/24h creatinine</td></tr>
+        <tr><td>Captopril challenge</td><td class="mono">Moderate</td><td>50 mg captopril after 1h seated; recheck aldosterone/renin at 2h</td><td class="mono">Post-captopril aldo &lt;10 ng/dL (immuno) / &lt;7.5 ng/dL (LC-MS/MS), with suppressed renin</td></tr>
+        <tr><td>Saline infusion (seated preferred)</td><td class="mono">Moderate</td><td>2L normal saline over 4h (500 mL/h), seated</td><td class="mono">Aldosterone &lt;5.8 ng/dL (LC-MS/MS) or &lt;7.8 ng/dL (immunoassay)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">Correct hypokalaemia before any suppression test — hypokalaemia causes false-negative results. Saline infusion is contraindicated if BP is uncontrolled or with heart failure / advanced CKD (pulmonary oedema risk).</div>
+
+  <div class="connector arrow"></div>
+  <div class="branch-row cols-2">
+    <div class="branch pos"><span class="lbl">Test positive</span><h4>Failure to suppress</h4><p>→ Proceed to Stage 3 (Adrenal CT + AVS)</p></div>
+    <div class="branch neg"><span class="lbl">Test negative</span><h4>Suppresses appropriately</h4><p>→ MRA therapy (Stage 4). Note: false negatives occur — greater degree of nonsuppression still correlates with likelihood of lateralization on AVS.</p></div>
+  </div>
+</div>
+
+<!-- ============ PANEL 3: SUBTYPING ============ -->
+<div class="panel" id="p3">
+  <div class="section-title">Stage 3 — Subtyping: CT, adrenal venous sampling, and cortisol co-secretion</div>
+  <p class="section-desc">Questions 6 &amp; 8. CT alone misclassifies ~38% of cases against AVS as the reference standard — small APAs can be invisible on CT, and nonfunctioning macroadenomas (common &gt;35y) cannot be distinguished from an APA on imaging.</p>
+
+  <div class="rec-box">
+    <span class="grade">Rec 6 · Conditional · ⊕⊕OO</span>
+    <p>In individuals with PA considering surgery, use <strong>CT + adrenal venous sampling</strong> together — not CT alone — to decide medical vs surgical treatment.</p>
+  </div>
+
+  <div class="flow">
+    <div class="node center"><div class="node-title">Adrenal CT scan</div><div class="node-sub">Detects adrenal morphology; does NOT establish functional lateralization</div></div>
+    <div class="connector arrow"></div>
+    <div class="decision">Is AVS required?</div>
+  </div>
+
+  <div class="branch-row cols-2" style="margin-top:16px;">
+    <div class="branch pos">
+      <span class="lbl">AVS indicated (most cases)</span>
+      <h4>Desires &amp; is candidate for adrenalectomy</h4>
+      <p>Required to reliably differentiate lateralizing from bilateral disease — CT alone associated with lower post-operative biochemical cure (OR 0.27).</p>
+    </div>
+    <div class="branch neg">
+      <span class="lbl">4 exceptions — AVS may be skipped</span>
+      <ul>
+        <li>Age &lt;35y + marked PA (spontaneous hypokalaemia, aldosterone &gt;30 ng/dL immuno / &gt;22.5 ng/dL LC-MS/MS, suppressed renin) + &gt;1.0 cm unilateral adenoma on CT</li>
+        <li>Unilateral macroadenoma with concurrent clinically significant cortisol autonomy</li>
+        <li>Familial hyperaldosteronism (types I–IV) — bilateral by definition</li>
+        <li>Primary bilateral macronodular adrenal hyperplasia (PBMAH)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:17px;margin-top:30px;">AVS interpretation — three key indices (Table 9)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Index</th><th>Formula</th><th>Cutoff</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Selectivity index (SI)</td><td class="mono">[cortisol]<sub>AV</sub>/[cortisol]<sub>IVC</sub></td><td class="mono">&gt;1.4–3 unstim; &gt;5 cosyntropin-stim</td><td>Confirms successful adrenal vein cannulation</td></tr>
+        <tr><td>Lateralization index (LI)</td><td class="mono">high-side ÷ low-side aldo/cortisol ratio</td><td class="mono">≥4</td><td>Distinguishes lateralizing vs bilateral PA</td></tr>
+        <tr><td>Contralateral suppression index (CSI)</td><td class="mono">low-side aldo/cortisol ÷ IVC aldo/cortisol</td><td class="mono">&lt;1</td><td>Confirms contralateral gland suppression</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">Pre-AVS prerequisites: normal serum potassium, suppressed renin, and BP controlled — safe antihypertensives during AVS (minimal renin effect) include selective α1-blockers and long-acting CCBs. Cosyntropin stimulation improves SI but its effect on lateralization accuracy is debated (~19% discordance pre- vs post-cosyntropin in one cohort).</div>
+
+  <div class="section-title" style="font-size:17px;margin-top:30px;">Dexamethasone suppression test — every PA + adrenal adenoma</div>
+  <div class="rec-box">
+    <span class="grade">Rec 8 · Conditional · ⊕OOO</span>
+    <p>Perform a 1-mg overnight dexamethasone suppression test in <strong>all individuals with PA and an adrenal adenoma</strong> — 5–27% have autonomous cortisol co-secretion.</p>
+  </div>
+  <div class="flow">
+    <div class="node center"><div class="node-title">1 mg dexamethasone PO 23:00–24:00 → serum cortisol 08:00–09:00 next AM</div></div>
+    <div class="connector arrow"></div>
+  </div>
+  <div class="branch-row cols-2">
+    <div class="branch pos"><span class="lbl">Cortisol &gt;1.8 μg/dL (50 nmol/L)</span><h4>Autonomous cortisol secretion (ACS) suggested</h4>
+    <p>Further Cushing evaluation per Endocrine Society CS guideline. During AVS, consider adrenal-vein metanephrine (SI &gt;12, LI &gt;4) since cortisol co-secretion can confound cortisol-based selectivity/lateralization. Anticipate post-op glucocorticoid insufficiency — check early-morning cortisol after surgery.</p></div>
+    <div class="branch neg"><span class="lbl">Cortisol ≤1.8 μg/dL</span><h4>No significant ACS</h4><p>Proceed with standard AVS interpretation using cortisol-corrected ratios.</p></div>
+  </div>
+</div>
+
+<!-- ============ PANEL 4: TREATMENT ============ -->
+<div class="panel" id="p4">
+  <div class="section-title">Stage 4 — Definitive treatment</div>
+  <p class="section-desc">Questions 2, 5, 7, 9 &amp; 10. Surgery outperforms medical therapy on hard outcomes in lateralizing disease (lower SBP, fewer antihypertensives, lower stroke risk: OR 1.82 favouring surgery) — but adequately renin-de-suppressed MRA therapy narrows this gap substantially.</p>
+
+  <div class="decision" style="margin-bottom:18px;">Lateralization status?</div>
+  <div class="branch-row cols-2">
+    <div class="branch pos">
+      <span class="lbl">Lateralizing PA</span>
+      <h4>Surgical candidate + desires surgery</h4>
+      <p><strong>Unilateral (total) laparoscopic adrenalectomy.</strong> Expect biochemical cure in most; BP cure in a significant proportion. Not a candidate / declines → treat as bilateral (MRA).</p>
+    </div>
+    <div class="branch info">
+      <span class="lbl">Bilateral PA / lateralization unknown / non-surgical candidate</span>
+      <h4>Lifelong MRA therapy</h4>
+      <p>Mild PA typically bilateral — can bypass AVS entirely and proceed straight to medical therapy.</p>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:17px;margin-top:32px;">Medical therapy: agent selection</div>
+  <div class="rec-box">
+    <span class="grade">Rec 9 &amp; 10 · Conditional · ⊕OOO</span>
+    <p><strong>Spironolactone first-line</strong> over other MRAs (cost/availability) and over ENaC inhibitors (amiloride/triamterene), except where spironolactone is contraindicated (hyperkalaemia, advanced CKD, pregnancy) or a non-spironolactone MRA is indicated for another reason (e.g. heart failure → finerenone).</p>
+  </div>
+
+  <div class="section-title" style="font-size:17px;margin-top:26px;">MRA initiation &amp; titration algorithm (Fig. 3)</div>
+  <div class="flow">
+    <div class="node center" style="border-color:var(--teal);background:var(--teal-light);">
+      <div class="node-title">Start MRA</div>
+      <div class="node-sub">Spironolactone 12.5–25 mg/d (or eplerenone 25 mg od–bid); consider 50 mg/d if severe PA/marked hypokalaemia. Stop K⁺ supplements within 2–4 days unless severely hypokalaemic. Reduce/stop unnecessary non-MRA antihypertensives. Recommend low-sodium diet (&lt;5 g salt/day / &lt;85.5 mmol Na⁺/day).</div>
+    </div>
+    <div class="connector arrow"></div>
+    <div class="node center">
+      <div class="node-title">Check BP, potassium, renal function, renin at 2–3 months</div>
+      <div class="node-sub">(sooner if clinically indicated)</div>
+    </div>
+    <div class="connector arrow"></div>
+  </div>
+
+  <div class="branch-row cols-3">
+    <div class="branch pos">
+      <span class="lbl">BP uncontrolled, renin NOT suppressed</span>
+      <p>Underlying MR blockade adequate — hypertension has another driver.</p>
+      <div class="outcome go-red">Add / increase non-MRA antihypertensive</div>
+    </div>
+    <div class="branch mid">
+      <span class="lbl">BP uncontrolled + renin suppressed, OR persistent hypokalaemia</span>
+      <p>MR blockade insufficient.</p>
+      <div class="outcome go-amber">Increase MRA dose (spironolactone in 25–50 mg steps; eplerenone in 25–100 mg steps). Most de-suppress renin at spironolactone-equivalent 50–100 mg/day. Re-check electrolytes/renal function/renin 2–3 months after each change.</div>
+    </div>
+    <div class="branch neg">
+      <span class="lbl">BP controlled</span>
+      <p>Primary goal met.</p>
+      <div class="outcome go-green">Renin normal/increased → routine follow-up. Renin still suppressed + other non-MRA agents in use → consider off-titrating those first before further MRA increases (insufficient evidence to increase MRA further for low renin alone once BP is controlled on monotherapy)</div>
+    </div>
+  </div>
+
+  <div class="callout tip"><strong>Target:</strong> a rise in renin from pretreatment baseline (no fixed threshold specified) is used as a marker of adequate MR blockade in individuals whose BP remains uncontrolled — associated with lower mortality, stroke, and AF risk in observational data. One consensus anchor: PRA &gt;1.0 ng/mL/h or DRC &gt;10 mU/L.</div>
+
+  <div class="section-title" style="font-size:17px;margin-top:30px;">Follow-up &amp; side-effect management</div>
+  <div class="branch-row cols-2">
+    <div class="branch info"><h4>Routine monitoring</h4><p>Serum electrolytes, renal function, renin within 2–3 months of any dose change. Once stable: BP + annual K⁺/renal function. More frequent biochemical checks if CKD or combined MRA + ACEi/ARB. Expect an early treatment-related fall in GFR (days–weeks) that usually stabilises — a marker of efficacy, not typically a reason to stop unless progressive.</p></div>
+    <div class="branch mid"><h4>Spironolactone gynaecomastia</h4><p>Dose-related; may appear 1–2 months in, more often ≥6 months. Dose reduction to ≤50 mg/day resolves most cases. Alternatives if needed: eplerenone (greater MR selectivity, fewer androgen/progesterone effects) or amiloride.</p></div>
+  </div>
+
+  <div class="section-title" style="font-size:17px;margin-top:26px;">Special situations</div>
+  <div class="branch-row cols-2">
+    <div class="branch info"><h4>CKD stage ≥3</h4><p>Renin de-suppression may be unrealistic — impaired renin production plus hyperkalaemia risk at higher MRA doses. Finerenone has trial evidence for CV/renal outcomes in diabetic CKD/heart failure. Mitigate hyperkalaemia with diuretics, SGLT2 inhibitors, or potassium binders (patiromer) as needed.</p></div>
+    <div class="branch info"><h4>Bilateral PA, medically refractory</h4><p>Unilateral adrenalectomy can be considered even without lateralizing AVS in select cases when MRA is poorly tolerated/ineffective — evidence is limited.</p></div>
+  </div>
+</div>
+
+<!-- ============ PANEL 5: REFERENCE TABLES ============ -->
+<div class="panel" id="p5">
+  <div class="section-title">Quick-reference tables</div>
+  <p class="section-desc">Pulled directly from the guideline for bedside/OPD use.</p>
+
+  <div class="section-title" style="font-size:16px;">ARR cut points by assay &amp; renin unit (Table 5)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Renin measure</th><th>Suppressed renin cutoff</th><th>ARR — immunoassay aldo</th><th>ARR — LC-MS/MS aldo</th></tr></thead>
+      <tbody>
+        <tr><td>PRA</td><td class="mono">≤1 ng/mL/h</td><td class="mono">Aldo(ng/dL)/PRA &gt;20</td><td class="mono">Aldo(ng/dL)/PRA &gt;15</td></tr>
+        <tr><td>DRC</td><td class="mono">≤8.2 mU/L</td><td class="mono">Aldo(pmol/L)/DRC &gt;70</td><td class="mono">Aldo(pmol/L)/DRC &gt;52</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">Aldosterone positivity threshold (with suppressed renin): <span class="value">≥10 ng/dL (277 pmol/L)</span> immunoassay or <span class="value">≥7.5 ng/dL (208 pmol/L)</span> LC-MS/MS. Local lab cutoffs should be used where available — no threshold is perfect; interpret against pre-test probability.</div>
+
+  <div class="section-title" style="font-size:16px;margin-top:26px;">MRA / ENaC-inhibitor dosing &amp; cost (Table 10)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Drug</th><th>Typical starting dose</th><th>Possible max dose</th><th>Relative cost</th></tr></thead>
+      <tbody>
+        <tr><td>Spironolactone</td><td class="mono">12.5–25 mg/d</td><td class="mono">200 mg/d</td><td>$</td></tr>
+        <tr><td>Eplerenone</td><td class="mono">25–50 mg bid</td><td class="mono">200 mg bid</td><td>$$–$$$</td></tr>
+        <tr><td>Finerenone</td><td class="mono">10–20 mg/d (limited PA data)</td><td class="mono">Unknown</td><td>$$$$</td></tr>
+        <tr><td>Amiloride</td><td class="mono">5–10 mg/d</td><td class="mono">40 mg/d</td><td>$</td></tr>
+        <tr><td>Triamterene</td><td class="mono">50–100 mg/d</td><td class="mono">300 mg/d</td><td>$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin-top:26px;">Prevalence of PA by clinical subgroup (Table 3)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Prevalence</th></tr></thead>
+      <tbody>
+        <tr><td>Hypertension — primary care</td><td class="mono">5.9% (3.2–14.0%)</td></tr>
+        <tr><td>Hypertension — referral centres</td><td class="mono">7.2% (0.7–21.9%)</td></tr>
+        <tr><td>Hypertension, age 18–40y</td><td class="mono">16.2%</td></tr>
+        <tr><td>Grade 1 / 2 / 3 hypertension</td><td class="mono">3.9–15.7% / 9.7–21.6% / 11.9–19%</td></tr>
+        <tr><td>Resistant hypertension</td><td class="mono">11.3–29.1%</td></tr>
+        <tr><td>Hypertension + hypokalaemia</td><td class="mono">28.1%</td></tr>
+        <tr><td>Hypertension + adrenal incidentaloma</td><td class="mono">4.4% (0.4–24.6%)</td></tr>
+        <tr><td>Hypertension + atrial fibrillation*</td><td class="mono">42.5%</td></tr>
+        <tr><td>Hypertension + type 2 diabetes</td><td class="mono">11.3–19.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote">*If unexplained by structural heart disease/hyperthyroidism.</div>
+
+  <div class="section-title" style="font-size:16px;margin-top:10px;">Interfering medications — effect direction (Table 7)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Effect</th><th>Medications</th></tr></thead>
+      <tbody>
+        <tr><td>↓ Renin (false positive risk)</td><td>β-blockers, clonidine/α-methyldopa, NSAIDs</td></tr>
+        <tr><td>↑ Renin (false negative risk)</td><td>MRAs, diuretics (incl. amiloride/triamterene), ARBs, ACEi, SGLT2 inhibitors</td></tr>
+        <tr><td>↓ Aldosterone</td><td>ARBs, ACEi, β-blockers, clonidine/α-methyldopa</td></tr>
+        <tr><td>↑ Aldosterone</td><td>Diuretics, MRAs, combined OCP/HRT, drospirenone</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn"><strong>Special populations note:</strong> pregnancy, heart failure, elderly, and CKD each alter renin–aldosterone interpretation — individualised expert assessment recommended rather than applying standard adult cutoffs directly (see guideline text, Implementation Considerations, Question 3).</div>
+</div>
+
+</div>
+
+<div class="footnote">
+  Source: Adler GK, Stowasser M, Correa RR, et al. Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline. <em>J Clin Endocrinol Metab.</em> 2025;110(9):2453–2495. doi:10.1210/clinem/dgaf284.<br>
+  This tool summarises conditional (Grade 2), low-to-very-low certainty (⊕⊕OO to ⊕OOO) recommendations — individualise per patient context, local resources, and shared decision-making as the guideline stipulates throughout.
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.step-btn');
+const panels = document.querySelectorAll('.panel');
+buttons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    buttons.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>

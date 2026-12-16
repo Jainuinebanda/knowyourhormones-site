@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGLT2 Inhibitors & Erythrocytosis | knowyourhormones.in</title>
+<meta name="description" content="How SGLT2 inhibitors raise haemoglobin: selective HIF-2alpha activation, erythrocytosis prevalence 5-17%, the thrombosis evidence, and management with phlebotomy — evidence-based endocrinology notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F7F3;
+    --card:#FFFFFF;
+    --ink:#13291F;
+    --ink-soft:#4C6357;
+    --ink-faint:#7C9184;
+    --green:#157A5C;
+    --green-deep:#0E5B44;
+    --green-tint:#E2F1E9;
+    --lime:#C9DE4C;
+    --amber:#B96A1B;
+    --amber-tint:#FBF0E0;
+    --red:#B03A36;
+    --red-tint:#F9E9E7;
+    --blue:#2C6E8F;
+    --blue-tint:#E4EFF4;
+    --lcd:#0E2019;
+    --lcd-text:#9FEDB6;
+    --line:#D6E4DA;
+    --rail-w:232px;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--lime);color:var(--ink)}
+
+  /* ---------- signature: test-strip reading progress ---------- */
+  #stripbar{
+    position:fixed;top:0;left:0;right:0;height:5px;z-index:60;
+    background:rgba(19,41,31,.08);
+  }
+  #stripfill{
+    position:absolute;top:0;left:0;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--green-deep),var(--green));
+    transition:width .1s linear;
+  }
+  #strippad{
+    position:absolute;top:-3px;left:0;width:24px;height:11px;border-radius:6px;
+    background:var(--lime);border:2px solid var(--green-deep);
+    margin-left:-24px;opacity:0;transition:opacity .2s;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(242,247,243,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .wordmark{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;
+    color:var(--ink);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:baseline;gap:9px;
+  }
+  .wordmark .dot{width:11px;height:11px;border-radius:50%;background:var(--green);align-self:center;flex:none}
+  .wordmark .tld{color:var(--green);font-weight:700}
+  .site-tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-faint);
+  }
+  nav.toclinks{display:flex;gap:4px;flex-wrap:wrap}
+  nav.toclinks a{
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;
+    padding:6px 12px;border-radius:99px;transition:.15s;
+  }
+  nav.toclinks a:hover{background:var(--green-tint);color:var(--green-deep)}
+  nav.toclinks a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:64px 24px 40px;
+    display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--green-deep);font-weight:500;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--green)}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;
+    margin-bottom:22px;
+  }
+  h1 .st{color:var(--green)}
+  .dek{font-size:19px;color:var(--ink-soft);max-width:56ch;margin-bottom:26px}
+  .dek strong{color:var(--ink)}
+  .meta-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:6px 13px;color:var(--ink-soft);
+  }
+  .chip.hi{background:var(--green-tint);border-color:var(--green);color:var(--green-deep)}
+
+  /* meter card */
+  .meter-wrap{display:flex;justify-content:center}
+  .meter{
+    width:min(340px,100%);background:var(--card);
+    border:1.5px solid var(--line);border-radius:26px;
+    padding:26px 26px 22px;box-shadow:0 24px 50px -22px rgba(19,41,31,.28);
+  }
+  .meter-screen{
+    background:var(--lcd);border-radius:14px;padding:20px 20px 16px;
+    box-shadow:inset 0 0 0 3px rgba(159,237,182,.12), inset 0 3px 14px rgba(0,0,0,.5);
+    position:relative;overflow:hidden;
+  }
+  .meter-screen::after{ /* subtle LCD scanline sheen */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px);
+  }
+  .scr-label{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    color:rgba(159,237,182,.62);text-transform:uppercase;margin-bottom:6px;
+  }
+  .scr-value{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:52px;
+    color:var(--lcd-text);letter-spacing:.01em;line-height:1;
+    text-shadow:0 0 18px rgba(159,237,182,.35);
+  }
+  .scr-value .unit{font-size:15px;font-weight:500;color:rgba(159,237,182,.75);margin-left:6px}
+  .scr-sub{
+    display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;color:rgba(159,237,182,.62);
+  }
+  .scr-sub .flag{color:var(--lime);font-weight:700}
+  .meter-strip{ /* the test strip protruding from the meter */
+    height:15px;margin:0 auto;margin-top:18px;border-radius:0 0 7px 7px;
+    width:64%;background:linear-gradient(180deg,#E8E4D8,#DDD8CA);
+    border:1.5px solid #C9C3B2;border-top:none;position:relative;
+  }
+  .meter-strip::before{ /* reagent pad */
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:44px;height:8px;border-radius:0 0 5px 5px;background:var(--lime);
+  }
+  .meter-caption{
+    text-align:center;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:14px;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .meter{animation:floaty 7s ease-in-out infinite}
+
+  /* ---------- layout: rail + content ---------- */
+  .shell{
+    max-width:1180px;margin:0 auto;padding:24px 24px 0;
+    display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);gap:48px;
+    align-items:start;
+  }
+  aside.rail{position:sticky;top:84px;padding-bottom:40px}
+  .rail-title{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;padding-left:16px;
+  }
+  .rail ol{list-style:none}
+  .rail a{
+    display:flex;gap:11px;align-items:baseline;text-decoration:none;
+    font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    padding:7px 16px;border-left:2px solid var(--line);transition:.15s;
+  }
+  .rail a .n{
+    font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);
+    transition:.15s;
+  }
+  .rail a:hover{color:var(--green-deep);border-left-color:var(--green)}
+  .rail a.active{color:var(--green-deep);border-left-color:var(--green)}
+  .rail a.active .n{color:var(--green)}
+  .rail a:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+
+  main{min-width:0;padding-bottom:32px}
+
+  section{scroll-margin-top:96px;margin-bottom:72px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;
+    color:var(--green);letter-spacing:.04em;
+  }
+  h2{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:clamp(27px,3vw,34px);letter-spacing:-.02em;line-height:1.15;
+  }
+  .sec-sub{color:var(--ink-soft);font-size:16.5px;max-width:66ch;margin-bottom:26px}
+  h3{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;
+    letter-spacing:-.01em;margin:34px 0 14px;color:var(--ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  h3::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--lime);border:1.5px solid var(--green);flex:none}
+  p{margin-bottom:14px;max-width:70ch}
+  p b, li b{color:var(--ink)}
+  code{
+    font-family:"JetBrains Mono",monospace;font-size:.86em;
+    background:var(--green-tint);color:var(--green-deep);
+    padding:1.5px 6px;border-radius:5px;font-weight:500;
+  }
+
+  /* step cards (mechanism) */
+  .steps{display:grid;gap:14px;margin:20px 0}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;
+  }
+  .step-n{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;
+    color:var(--green);line-height:1.1;
+  }
+  .step h4{font-family:"Bricolage Grotesque",sans-serif;font-size:17.5px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+  .step p{font-size:15.5px;margin-bottom:8px}
+  .step ul{margin:8px 0 2px;padding-left:2px;list-style:none}
+  .step li{font-size:15px;color:var(--ink-soft);padding-left:20px;position:relative;margin-bottom:5px}
+  .step li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.55}
+  .mono-tag{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+    color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 7px;
+  }
+  .badge{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 10px;vertical-align:2px;margin-left:8px;
+  }
+  .badge.most{background:var(--green-tint);color:var(--green-deep)}
+  .badge.old{background:#EFEDE3;color:#8A7B4F}
+
+  /* enzyme grid */
+  .enzyme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+  .enzyme{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;border-top:3px solid var(--green);
+  }
+  .enzyme.legacy{border-top-color:#B9B08C}
+  .enzyme h4{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:var(--green-deep);margin-bottom:6px}
+  .enzyme p{font-size:14.5px;color:var(--ink-soft);margin:0}
+
+  /* callouts */
+  .callout{
+    border-radius:var(--radius);padding:18px 20px;margin:20px 0;
+    border:1px solid var(--line);border-left:4px solid var(--green);background:var(--card);
+  }
+  .callout .co-label{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--green-deep);
+    display:flex;gap:8px;align-items:center;
+  }
+  .callout p{font-size:15.5px;margin-bottom:8px}
+  .callout p:last-child{margin-bottom:0}
+  .callout.high{border-left-color:var(--amber);background:var(--amber-tint)}
+  .callout.high .co-label{color:var(--amber)}
+  .callout.low{border-left-color:var(--blue);background:var(--blue-tint)}
+  .callout.low .co-label{color:var(--blue)}
+  .callout.pearl{border-left-color:var(--lime);background:#F8FAE4}
+  .callout.pearl .co-label{color:#77731B}
+
+  /* timeline */
+  .timeline{margin:22px 0 8px;position:relative;padding-left:26px}
+  .timeline::before{
+    content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--green),var(--lime));
+  }
+  .t-item{position:relative;padding-bottom:22px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{
+    content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;
+    border-radius:50%;background:var(--card);border:2.5px solid var(--green);
+  }
+  .t-year{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;color:var(--green-deep)}
+  .t-item p{font-size:15.5px;margin:2px 0 0}
+
+  /* device group cards */
+  .dev-group{margin-bottom:26px}
+  .dev-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:14px;
+  }
+  .dev-card h4{
+    font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .dev-card ul{list-style:none;margin-top:4px}
+  .dev-card li{font-size:15px;color:var(--ink-soft);padding-left:20px;position:relative;margin-bottom:6px}
+  .dev-card li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.5}
+  .context-tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--blue);
+    background:var(--blue-tint);border-radius:99px;padding:3px 10px;
+  }
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+  thead th{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;text-align:left;
+    background:var(--green-deep);color:#EAF6EF;padding:12px 16px;
+  }
+  tbody td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  tbody tr:nth-child(even){background:#F7FAF7}
+  td .val{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink);font-size:14.5px}
+  td:first-child{color:var(--ink);font-weight:600}
+  .zone{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;
+    width:26px;height:26px;border-radius:7px;text-align:center;line-height:26px;
+    color:#fff;margin-right:8px;font-size:13px;
+  }
+  .zA{background:var(--green)}.zB{background:#7A9E3B}.zC{background:var(--amber)}.zD{background:#C25536}.zE{background:var(--red)}
+
+  /* LCD target chips inline */
+  .lcd-chip{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13.5px;
+    background:var(--lcd);color:var(--lcd-text);border-radius:7px;padding:2px 9px;
+    box-shadow:inset 0 0 0 2px rgba(159,237,182,.15);white-space:nowrap;
+  }
+
+  /* TIR cards */
+  .tir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:18px 0}
+  .tir{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .tir .tir-head{
+    background:var(--green-tint);padding:12px 18px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15.5px;color:var(--green-deep);
+  }
+  .tir .tir-body{padding:14px 18px}
+  .tir dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px}
+  .tir dt{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .tir dd{color:var(--ink-soft)}
+
+  /* formula */
+  .formula{
+    background:var(--card);border:1px dashed var(--green);border-radius:var(--radius);
+    padding:22px;margin:18px 0;text-align:center;
+  }
+  .formula .f-main{
+    font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:500;color:var(--ink);
+    display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+  }
+  .frac{display:inline-flex;flex-direction:column;text-align:center}
+  .frac .top{border-bottom:2px solid var(--ink);padding:0 10px 3px}
+  .frac .bot{padding-top:3px}
+  .formula .f-note{font-size:13px;color:var(--ink-faint);margin-top:10px;font-family:"JetBrains Mono",monospace}
+
+  /* revision box */
+  .revise{
+    background:var(--ink);border-radius:18px;padding:30px 30px 26px;color:#DCEDE2;margin:8px 0 40px;
+  }
+  .revise h3{color:var(--lcd-text);margin-top:0}
+  .revise h3::before{background:var(--lime)}
+  .revise ul{list-style:none;columns:2;column-gap:36px}
+  .revise li{
+    font-size:14.5px;padding-left:20px;position:relative;margin-bottom:10px;break-inside:avoid;color:#C4DCCB;
+  }
+  .revise li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+  .revise .rv-num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--lcd-text)}
+
+  /* footer */
+  footer{
+    border-top:1px solid var(--line);background:var(--card);
+  }
+  .foot-inner{
+    max-width:1180px;margin:0 auto;padding:34px 24px 44px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;
+  }
+  .foot-inner .fm{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px}
+  .foot-inner .fm span{color:var(--green)}
+  .foot-note{font-size:13px;color:var(--ink-faint);max-width:60ch}
+  .foot-note a{color:var(--green-deep);font-weight:600}
+  .foot-credit{font-size:13px;color:var(--ink-soft);margin-top:10px;display:flex;align-items:center;gap:8px}
+  .foot-credit::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);border:1.5px solid var(--green);flex:none}
+  .foot-credit b{color:var(--green-deep)}
+
+  @media (prefers-reduced-motion:reduce){
+    .meter{animation:none}
+    #stripfill{transition:none}
+  }
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:44px}
+    .meter-wrap{order:-1}
+    .meter{width:min(300px,100%);animation:none}
+    .shell{grid-template-columns:1fr;gap:0}
+    aside.rail{position:static;padding:0 0 8px}
+    .rail ol{display:flex;overflow-x:auto;gap:8px;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+    .rail-title{display:none}
+    .rail a{border:1px solid var(--line);border-radius:99px;white-space:nowrap;padding:6px 14px}
+    .rail a.active{background:var(--green-tint);border-color:var(--green)}
+    .revise ul{columns:1}
+    nav.toclinks{display:none}
+  }
+  @media print{
+    #stripbar,header,aside.rail,.meter-wrap{display:none}
+    body{background:#fff;font-size:12px}
+    .shell{display:block;padding:0}
+    section{page-break-inside:avoid}
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div id="stripbar" role="presentation"><div id="stripfill"></div><div id="strippad"></div></div>
+
+<header>
+  <div class="head-inner">
+    <a class="wordmark" href="../../../"><span class="dot"></span>knowyourhormones<span class="tld">.in</span></a>
+    <span class="site-tag">Evidence-based Endocrinology · Notes</span>
+    <nav class="toclinks" aria-label="Section shortcuts">
+      <a href="#effect">Effect</a>
+      <a href="#mechanism">Mechanism</a>
+      <a href="#toofar">When it goes too far</a>
+      <a href="#eko">Epidemiology</a>
+      <a href="#trinetx">TriNetX data</a>
+      <a href="#mgmt">Management</a>
+      <a href="#verdict">Verdict</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="eyebrow">Endocrine notes · Cardio-diabetes pharmacology</span>
+    <h1>SGLT2 Inhibitors &amp;<br><span class="st">Erythrocytosis.</span></h1>
+    <p class="dek">The quiet <strong>0.6–0.7 g/dL haemoglobin climb</strong> on SGLT2 inhibition — selective <strong>HIF-2α</strong> activation, renal-anaemia potential, the <strong>5–17%</strong> who overshoot into erythrocytosis, whether it clots, and why <strong>phlebotomy</strong> beats drug withdrawal.</p>
+    <div class="meta-chips">
+      <span class="chip hi">Hb +0.6–0.7 g/dL</span>
+      <span class="chip">Mechanism · SIRT1 → HIF-2α</span>
+      <span class="chip">Prevalence · 5–17%</span>
+      <span class="chip">Thrombosis · mostly no</span>
+    </div>
+  </div>
+  <div class="meter-wrap">
+    <div class="meter" aria-hidden="true">
+      <div class="meter-screen">
+        <div class="scr-label">Mean Hb rise on SGLT2i · pooled</div>
+        <div class="scr-value">0.6–0.7<span class="unit">g/dL</span></div>
+        <div class="scr-sub"><span>Selective HIF-2α · SIRT1</span><span class="flag">ERYTHROPOIETIC ✓</span></div>
+      </div>
+      <div class="meter-strip"></div>
+      <div class="meter-caption">Erythrocytosis in 5–17% · Hct &gt; 60% case reports exist</div>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+<aside class="rail" aria-label="Table of contents">
+  <p class="rail-title">On this page</p>
+  <ol>
+    <li><a href="#effect"><span class="n">01</span>The erythropoietic effect</a></li>
+    <li><a href="#mechanism"><span class="n">02</span>The proposed mechanism</a></li>
+    <li><a href="#renal"><span class="n">03</span>SGLT2i for renal anaemia</a></li>
+    <li><a href="#toofar"><span class="n">04</span>When it goes too far</a></li>
+    <li><a href="#eko"><span class="n">05</span>Epidemiology</a></li>
+    <li><a href="#risk"><span class="n">06</span>Risk factors</a></li>
+    <li><a href="#clot"><span class="n">07</span>Severe outcomes?</a></li>
+    <li><a href="#trinetx"><span class="n">08</span>The TriNetX deep dive</a></li>
+    <li><a href="#mgmt"><span class="n">09</span>Management</a></li>
+    <li><a href="#verdict"><span class="n">10</span>Verdict &amp; takeaways</a></li>
+  </ol>
+</aside>
+
+<main>
+
+  <!-- ==================== 01 EFFECT ==================== -->
+  <section id="effect">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The erythropoietic effect, measured</h2></div>
+    <p class="sec-sub">The haemoglobin rise on SGLT2 inhibitors is <b>real, consistent, and clinically meaningful</b> — reproducible across RCTs, real-world cohorts, and even advanced CKD.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Parameter</th><th>Magnitude</th></tr></thead>
+        <tbody>
+          <tr><td><b>Mean Hb increase</b></td><td><span class="lcd-chip">0.6–0.7 g/dL</span> (Packer 2024)</td></tr>
+          <tr><td><b>Real-world studies</b></td><td>0.35–0.37 g/dL (Lewis 2025, JAMA Netw Open) · up to <span class="lcd-chip">1.0 g/dL</span> (Korean study, 2025)</td></tr>
+          <tr><td><b>Haematocrit increase</b></td><td>1.4–1.5% (Lewis) · 3.5% (Korean study)</td></tr>
+          <tr><td><b>Anaemia correction in HF</b></td><td><b>2–3× more likely</b> vs placebo (DAPA-HF)</td></tr>
+          <tr><td><b>Advanced CKD (stage 3b/4)</b></td><td>Robust Hct increase <b>despite compromised renal EPO synthesis</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 02 MECHANISM ==================== -->
+  <section id="mechanism">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The proposed mechanism — selective HIF-2α</h2></div>
+    <p class="sec-sub">Four linked pathways — and one <b>critical distinction</b> from the HIF-PHD inhibitors that makes SGLT2i mechanistically unique.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4>The four-pathway table</h4>
+          <ul>
+            <li><b>↓ HIF-1α</b> — decreased inflammation, cardiorenal protection.</li>
+            <li><b>↑ HIF-2α</b> (via deacetylation) — <b>selective EPO stimulation</b>.</li>
+            <li><span class="mono-tag">SIRT1 → PGC-1α → HNF4</span> — hepatic EPO gene transcription.</li>
+            <li><b>↓ Hepcidin</b> — improved iron availability for erythropoiesis.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4>The critical distinction from HIF-PHD inhibitors</h4>
+          <ul>
+            <li><b>HIF-PHDi: non-selective</b> — raise <i>both</i> HIF-1α and HIF-2α; HIF-1α is <b>pro-inflammatory</b> and may ↑ CV events.</li>
+            <li><b>SGLT2i: selective</b> — <b>↓ HIF-1α, ↑ HIF-2α</b> → potentially safer cardiorenal profile.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout pearl">
+      <div class="co-label">◆ Anchor reference</div>
+      <p>Packer M. <b>SGLT2 Inhibitors for Renal Anemia</b>. Am J Nephrol 2024;55:255–259 — the mechanistic spine of this whole page.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 03 RENAL ANEMIA ==================== -->
+  <section id="renal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>SGLT2i as treatment for renal anaemia?</h2></div>
+    <p class="sec-sub">The provocative flip side: if the Hb rise is real and selective, should SGLT2i be <em>evaluated as therapy</em> for renal anaemia?</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4>Advantages over current options</h4>
+          <ul>
+            <li><b>Far less CV risk than ESAs</b>.</li>
+            <li><b>Safer HIF profile than HIF-PHD inhibitors</b> (section 02).</li>
+            <li>Incremental benefits: <b>↓ hyperkalaemia</b>, <b>↓ ESKD progression</b>.</li>
+            <li><b>Hepatic EPO synthesis may re-emerge</b> as a source in advanced CKD.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 TOO FAR ==================== -->
+  <section id="toofar">
+    <div class="sec-head"><span class="sec-num">04</span><h2>When it goes too far — the index case</h2></div>
+    <p class="sec-sub">SGLT2i-induced erythrocytosis as an <b>adverse event</b>: Tukker et al. (Circ Heart Fail 2023) — symptomatic polycythaemia on dapagliflozin.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Detail</th><th>Finding</th></tr></thead>
+        <tbody>
+          <tr><td>Patient</td><td><b>57M</b>, Barth syndrome, HFrEF — dapagliflozin 10 mg</td></tr>
+          <tr><td>Peak Hb</td><td><span class="lcd-chip">12.5 mmol/L ≈ 20.1 g/dL</span></td></tr>
+          <tr><td>Peak Hct</td><td><span class="lcd-chip">61%</span></td></tr>
+          <tr><td>Symptoms</td><td>Cyanosis (lips/nose/fingers), dyspnoea, fatigue</td></tr>
+          <tr><td>EPO</td><td>10.6 U/L — <b>not suppressed → secondary erythrocytosis</b></td></tr>
+          <tr><td>JAK2 / CALR / MPL</td><td>All negative — not a myeloproliferative process</td></tr>
+          <tr><td>Management</td><td>Dapagliflozin stopped + <b>phlebotomy 500 cc</b></td></tr>
+          <tr><td>Outcome</td><td>Hb/Hct improved but <b>remained slightly elevated at 3 months</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 05 EPIDEMIOLOGY ==================== -->
+  <section id="eko">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Epidemiology — the other reporters</h2></div>
+    <p class="sec-sub">Four independent cohorts converge on prevalence between <b>~5% and ~17%</b>, depending on definition and population.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Study</th><th>Population</th><th>Erythrocytosis prevalence</th></tr></thead>
+        <tbody>
+          <tr><td><b>Lewis et al.</b> (JAMA Netw Open 2025)</td><td>137,552 T2DM patients (Israel)</td><td><span class="lcd-chip">+5.5%</span> SGLT2i vs DPP-4i · <span class="lcd-chip">+5.8%</span> vs GLP-1RA</td></tr>
+          <tr><td><b>Korean study</b> (2025)</td><td>6,787 patients, single-centre</td><td><span class="lcd-chip">16.9%</span> developed erythrocytosis</td></tr>
+          <tr><td><b>Chen et al.</b> (Sci Rep 2026)</td><td>&gt;200,000 TriNetX patients</td><td>HR <span class="lcd-chip">1.95 (M) / 1.87 (F)</span> vs DPP-4i</td></tr>
+          <tr><td><b>Danish HFrEF study</b> (2025)</td><td>3,138 SGLT2i-treated</td><td>109.5 vs 26.8 per 1000 PY · IRR <span class="lcd-chip">4.10</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 06 RISK ==================== -->
+  <section id="risk">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Risk factors for erythrocytosis</h2></div>
+    <p class="sec-sub">Who overshoots — the effect sizes to remember.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Risk factor</th><th>Effect size</th></tr></thead>
+        <tbody>
+          <tr><td><b>Male sex</b></td><td>OR <span class="lcd-chip">3.24–4.12</span></td></tr>
+          <tr><td><b>Smoking</b></td><td>OR <span class="lcd-chip">2.00–2.41</span></td></tr>
+          <tr><td><b>BMI ≥ 25</b></td><td>OR <span class="lcd-chip">1.97</span></td></tr>
+          <tr><td><b>Empagliflozin &gt; dapagliflozin</b></td><td>OR <span class="lcd-chip">1.16</span></td></tr>
+          <tr><td><b>Concurrent testosterone therapy</b></td><td>Additive risk — monitor closely</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 07 CLOT ==================== -->
+  <section id="clot">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Severe outcomes — thrombosis: signal or noise?</h2></div>
+    <p class="sec-sub">One database study says thrombosis risk rises; three others say no. Read all four side by side.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Study</th><th>Finding</th></tr></thead>
+        <tbody>
+          <tr><td><b>Chen et al.</b> (Sci Rep 2026)</td><td>Erythrocytosis associated with <b>↑ arterial/venous thromboembolic events</b> (HR <span class="lcd-chip">1.7–2.5</span>)</td></tr>
+          <tr><td><b>Lewis et al.</b> (JAMA Netw Open 2025)</td><td>Erythrocytosis <b>NOT</b> associated with thrombosis — HR 0.92 (MI) · 1.56 (VTE) · 1.26 (stroke)</td></tr>
+          <tr><td><b>Danish HFrEF</b> (2025)</td><td>No increased 1-year TE risk — HR 0.85 (CI 0.44–1.65)</td></tr>
+          <tr><td><b>Korean study</b> (2025)</td><td>Thrombosis 0.5% — <b>driven by underlying conditions, not erythrocytosis per se</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="co-label">◆ How to weigh this</div>
+      <p><b>Most large studies find no thrombotic signal</b> — the lone positive (Chen) is also the study with the heaviest confounding (see its own limitations, section 08). Severe cases still occur, so routine Hb/Hct monitoring is warranted rather than panic.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 08 TRINETX ==================== -->
+  <section id="trinetx">
+    <div class="sec-head"><span class="sec-num">08</span><h2>The TriNetX deep dive — design, ORs, limitations</h2></div>
+    <p class="sec-sub">Chen et al. (Sci Rep 2026) in three layers: the design, the effect sizes, and the caveats its authors disclose.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4>Study design</h4>
+          <ul>
+            <li>Retrospective cohort — <span class="mono-tag">TriNetX Research Collaborative Network</span>, 98 US healthcare organisations.</li>
+            <li>Active comparators: DPP-4i and GLP-1RA — <b>1:1 propensity-score matched</b>.</li>
+            <li><b>Excluded</b>: stage 4–5 CKD (eGFR &lt; 30), ESRD, post-renal transplant, pre-existing erythrocytosis, lymphoid/haematologic malignancy.</li>
+            <li><b>Erythrocytosis definitions</b>: Hb &gt;16.5 (M) / &gt;16.0 (F) g/dL · Hct &gt;54% (M, severe) / &gt;48% (F).</li>
+            <li><b>Index dates</b> — Part 1: SGLT2i vs comparators at drug initiation · Part 2: with vs without erythrocytosis at SGLT2i initiation · Part 3: treated vs untreated erythrocytosis at its development date.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4>Odds ratios by outcome and sex</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Analysis (OR)</th><th>Sex</th><th>Stroke/TIA</th><th>MI</th><th>MACE</th><th>VTE</th><th>Limb ischaemia</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="2">SGLT2i vs DPP-4i</td><td>M</td><td>0.912 ↓</td><td>0.997</td><td>0.906 ↓</td><td>0.940 ↓</td><td>0.987</td></tr>
+                <tr><td>F</td><td>1.744 ↑</td><td>0.948 ↓</td><td>0.867 ↓</td><td>0.862 ↓</td><td>0.944 ↓</td></tr>
+                <tr><td rowspan="2">SGLT2i vs GLP-1RA</td><td>M</td><td>1.017</td><td>1.124 ↑</td><td>0.982 ↓</td><td>1.070 ↑</td><td>1.006</td></tr>
+                <tr><td>F</td><td>1.004</td><td>1.115 ↑</td><td>0.973 ↓</td><td>1.083 ↑</td><td>1.042 ↑</td></tr>
+                <tr><td rowspan="2">Erythrocytosis vs none (within SGLT2i)</td><td>M</td><td><b>1.892</b></td><td><b>2.492</b></td><td>—</td><td><b>2.093</b></td><td><b>1.823</b></td></tr>
+                <tr><td>F</td><td><b>1.744</b></td><td><b>2.331</b></td><td>—</td><td><b>1.960</b></td><td><b>1.734</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h4>Limitations the authors disclose</h4>
+          <ul>
+            <li><b>Retrospective design</b> — cannot establish causality.</li>
+            <li><b>ICD-10 coding</b> — classification bias; under-reporting of outcomes.</li>
+            <li><b>No severity data</b> — residual confounding.</li>
+            <li><b>Sustained vs transient erythrocytosis indistinguishable</b> — single elevated labs dilute the true signal.</li>
+            <li><b>No pre/post-treatment Hb/Hct</b> — treatment effectiveness unassessable; single vs multiple treatments unclear.</li>
+            <li><b>Predominantly White population</b> — limited generalisability; sex-separated analysis limits power.</li>
+            <li><b>Confounding by indication in Part 3</b> — treated patients likely sicker → inflated HRs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 09 MANAGEMENT ==================== -->
+  <section id="mgmt">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Management of SGLT2i-associated erythrocytosis</h2></div>
+    <p class="sec-sub">What clinicians actually did — and which strategy carried risk. Evidence: Gangat et al. (Blood 2021), 30 patients; outcomes from Chen et al. (Sci Rep 2026).</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Intervention</th><th>% of patients</th><th>Associated risk</th></tr></thead>
+        <tbody>
+          <tr><td><b>Antiplatelet therapy</b></td><td><span class="lcd-chip">47%</span></td><td><b>↑ all thromboembolic outcomes</b></td></tr>
+          <tr><td><b>Phlebotomy / blood donation</b></td><td><span class="lcd-chip">23%</span></td><td><b>No significant increase</b> in outcomes</td></tr>
+          <tr><td><b>SGLT2i discontinuation</b></td><td><span class="lcd-chip">23%</span></td><td><b>↑ Stroke/TIA, MI, limb ischaemia</b></td></tr>
+          <tr><td><b>Anticoagulation</b></td><td><span class="lcd-chip">17%</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout pearl">
+      <div class="co-label">◆ The two-line summary</div>
+      <p><b>Phlebotomy emerges as the preferred intervention</b> when treatment is needed. <b>Discontinuation does NOT appear protective — may even be harmful</b> (confounded, but concerning).</p>
+    </div>
+  </section>
+
+  <!-- ==================== 10 VERDICT ==================== -->
+  <section id="verdict">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Verdict &amp; key takeaways</h2></div>
+    <p class="sec-sub">Both columns are honest — the therapy debate and the caution list, side by side.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4><span class="badge most">For</span> SGLT2i as erythropoietic therapy</h4>
+          <ul>
+            <li>Corrects anaemia in HF/CKD.</li>
+            <li><b>Selective HIF-2α activation</b> — safer than HIF-PHDi.</li>
+            <li>Proven cardiorenal protection.</li>
+            <li>↓ Hepcidin → improved iron utilisation.</li>
+            <li>Most large studies: erythrocytosis <b>not</b> linked to thrombosis (one exception).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4><span class="badge old">Caution</span> — the other column</h4>
+          <ul>
+            <li>Case reports of severe symptomatic polycythaemia (Hct &gt; 60%).</li>
+            <li>CKD patients may develop erythrocytosis <b>more rapidly</b>.</li>
+            <li>Discontinuation may not fully mitigate risk.</li>
+            <li>Uncertainty about long-term outcomes.</li>
+            <li>One large database study (Chen) found ↑ TE risk.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h4>Who to watch closely</h4>
+          <p><b>High-risk patients</b> — male, smoker, high baseline Hb, concurrent testosterone — get <b>routine Hb/Hct monitoring</b>. Empagliflozin may carry slightly higher risk than dapagliflozin. When intervention is needed: <b>phlebotomy may be safest</b>; discontinuation or drug change should be individualised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REVISION ==================== -->
+  <div class="revise">
+    <h3>One-pass revision — the numbers that matter</h3>
+    <ul>
+      <li>Mean Hb rise <span class="rv-num">0.6–0.7</span> g/dL · Hct +<span class="rv-num">1.4–3.5%</span> · anaemia correction in HF <span class="rv-num">2–3×</span> (DAPA-HF)</li>
+      <li>Mechanism: <span class="rv-num">↓ HIF-1α, ↑ HIF-2α</span> via SIRT1 · <span class="rv-num">SIRT1→PGC-1α→HNF4</span> hepatic EPO · <span class="rv-num">↓ hepcidin</span></li>
+      <li>HIF-PHDi = non-selective (↑ both) · SGLT2i = <span class="rv-num">selective</span> → safer profile</li>
+      <li>Index case: Hct <span class="rv-num">61%</span>, Hb <span class="rv-num">≈20.1</span> g/dL, EPO <span class="rv-num">10.6</span> U/L (secondary), JAK2/CALR/MPL negative</li>
+      <li>Prevalence <span class="rv-num">5–17%</span>: Lewis +5.5/+5.8% · Korean 16.9% · Chen HR 1.95/1.87 · Danish IRR <span class="rv-num">4.10</span></li>
+      <li>Risk: male OR <span class="rv-num">3.24–4.12</span> · smoking <span class="rv-num">2.00–2.41</span> · BMI≥25 <span class="rv-num">1.97</span> · empagliflozin &gt; dapa</li>
+      <li>Thrombosis: Chen HR <span class="rv-num">1.7–2.5</span> vs Lewis/Danish/Korean — <span class="rv-num">no signal</span></li>
+      <li>Within-SGLT2i erythrocytosis ORs: stroke <span class="rv-num">1.89/1.74</span> · MI <span class="rv-num">2.49/2.33</span> · VTE <span class="rv-num">2.09/1.96</span> · limb <span class="rv-num">1.82/1.73</span> (M/F)</li>
+      <li>Erythrocytosis definition: Hb &gt;<span class="rv-num">16.5</span> (M) / &gt;<span class="rv-num">16.0</span> (F) · Hct &gt;<span class="rv-num">54%</span> / &gt;<span class="rv-num">48%</span></li>
+      <li>Management: antiplatelet <span class="rv-num">47%</span> (↑ all TE) · phlebotomy <span class="rv-num">23%</span> (<span class="rv-num">no risk increase</span>) · discontinuation <span class="rv-num">23%</span> (↑ stroke/TIA, MI, limb) · anticoag <span class="rv-num">17%</span></li>
+      <li>Phlebotomy = <span class="rv-num">preferred</span> · discontinuation <span class="rv-num">not protective</span></li>
+    </ul>
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="fm">knowyourhormones<span>.in</span></div>
+      <p class="foot-note">Notes compiled from a teaching deck on SGLT2 inhibitors and erythrocytosis (Packer 2024 · Tukker 2023 · Lewis 2025 · Chen 2026 · Gangat 2021). Educational content — verify against current guidelines and your institution's protocols before clinical application.</p>
+      <p class="foot-credit">Content by <b>Dr.&nbsp;Rohil Jain</b>, MD, Senior Resident, Endocrinology</p>
+    </div>
+    <p class="foot-note"><a href="../../../">← Back to knowyourhormones.in</a></p>
+  </div>
+</footer>
+
+<script>
+  // smooth in-page scrolling (click-driven, capture-safe)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',a.getAttribute('href')); }
+    });
+  });
+
+  // test-strip reading progress
+  const fill = document.getElementById('stripfill');
+  const pad = document.getElementById('strippad');
+  function updBar(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    fill.style.width = p + '%';
+    pad.style.left = p + '%';
+    pad.style.opacity = p > 2 ? 1 : 0;
+  }
+  document.addEventListener('scroll', updBar, {passive:true});
+  updBar();
+
+  // active TOC highlighting
+  const links = [...document.querySelectorAll('.rail a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-15% 0px -70% 0px'});
+  secs.forEach(s => io.observe(s));
+
+</script>
+</body>
+</html>
+

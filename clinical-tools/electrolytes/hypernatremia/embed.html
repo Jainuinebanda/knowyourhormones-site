@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypernatremia Calculator &amp; Treatment Guide</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2430;--mut:#5b6876;--line:#dde3ea;
+--blue:#b23c17;--blue2:#8a2c0c;--ok:#2e7d32;--okbg:#e8f6ec;--warn:#f9a825;
+--warnbg:#fff8e1;--bad:#c62828;--badbg:#fdecea;--info:#0277bd;--infobg:#e3f2fd;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;padding:18px 22px}
+header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;color:var(--blue2);font-size:16px}
+.card h4{margin:14px 0 6px;font-size:14px;color:var(--blue2)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);font-weight:600}
+input,select{width:100%;padding:7px 8px;margin-top:3px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+button{padding:8px 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:var(--blue2)}button.ghost{background:#eceff3;color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{background:#e7ecf2;color:var(--ink);font-weight:500}
+.tabs button.on{background:var(--blue);color:#fff;font-weight:600}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f0f3f7;font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.box{padding:10px 12px;border-radius:6px;margin:8px 0;border-left:4px solid}
+.ok{background:var(--okbg);border-color:var(--ok)}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.bad{background:var(--badbg);border-color:var(--bad)}
+.info{background:var(--infobg);border-color:var(--info)}
+.big{font-size:20px;font-weight:700;color:var(--blue2)}
+.mut{color:var(--mut);font-size:13px}
+footer{padding:16px 22px;color:var(--mut);font-size:12px;text-align:center}
+@media print{.tabs,button,header{display:none}.panel{display:block!important}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header>
+  <h1>Hypernatremia Calculator &amp; Treatment Guide</h1>
+  <p>Serum Na &gt; 145 mEq/L · decision support only — every projection must be confirmed by a measured serum sodium.</p>
+</header>
+
+<div class="wrap">
+
+<div class="card">
+  <h3>Patient data</h3>
+  <div class="grid">
+    <label>Age group
+      <select id="age">
+        <option value="adultM">Adult male</option>
+        <option value="adultF">Adult female</option>
+        <option value="elderM">Elderly male (&gt;65)</option>
+        <option value="elderF">Elderly female (&gt;65)</option>
+        <option value="child">Child (1–17 y)</option>
+        <option value="infant">Infant (1–12 mo)</option>
+        <option value="termNB">Term newborn</option>
+        <option value="pretermNB">Preterm newborn</option>
+      </select></label>
+    <label>Current weight (kg)<input id="wt" type="number" step="0.01" value="70"></label>
+    <label>Birth weight (kg, neonates)<input id="bwt" type="number" step="0.01"></label>
+    <label>Temperature (°C)<input id="temp" type="number" step="0.1" value="37"></label>
+    <label>Serum Na (mEq/L)<input id="na" type="number" step="0.1" value="158"></label>
+    <label>Serum K (mEq/L)<input id="k" type="number" step="0.1" value="4"></label>
+    <label>Glucose (mg/dL)<input id="glu" type="number" step="1" value="95"></label>
+    <label>BUN (mg/dL)<input id="bun" type="number" step="1" value="20"></label>
+    <label>Measured osmolality (mosm/kg)<input id="mosm" type="number" step="1"></label>
+    <label>Urine osmolality (mosm/kg)<input id="uosm" type="number" step="1" value="700"></label>
+    <label>Urine output (mL/24 h)<input id="uop" type="number" step="10" value="900"></label>
+    <label>Urine urea (mmol/L)<input id="uur" type="number" step="1"></label>
+    <label>Urine glucose (mg/dL)<input id="uglu" type="number" step="1"></label>
+    <label>Onset
+      <select id="chron">
+        <option value="chronic">Chronic / unknown (&gt;48 h)</option>
+        <option value="acute">Acute (&lt;24 h, documented)</option>
+      </select></label>
+    <label>Symptoms
+      <select id="sx">
+        <option value="none">None / mild</option>
+        <option value="mod">Moderate (lethargy, irritability, weakness)</option>
+        <option value="severe">Severe (seizure, coma, focal deficit)</option>
+      </select></label>
+    <label>Circulation
+      <select id="shock">
+        <option value="no">Perfusion adequate</option>
+        <option value="yes">Shock / severe dehydration</option>
+      </select></label>
+    <label>Volume state
+      <select id="vol">
+        <option value="dep">Hypovolaemic (water &gt; salt loss)</option>
+        <option value="eu">Euvolaemic (pure water loss)</option>
+        <option value="over">Hypervolaemic (Na overload / oedema)</option>
+      </select></label>
+    <label>Mannitol given
+      <select id="mann"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    <label>Renal function
+      <select id="renal"><option value="ok">Normal</option><option value="imp">Impaired / AKI / CKD</option></select></label>
+  </div>
+  <p style="margin-top:12px">
+    <button type="button" onclick="runAll()">Recalculate everything</button>
+    <button type="button" class="ghost" onclick="window.print()">Print</button>
+  </p>
+  <div id="banner"></div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button data-p="p1" class="on" onclick="tab('p1',this)">1 · Severity &amp; osmolality</button>
+  <button data-p="p2" onclick="tab('p2',this)">2 · Cause work-up</button>
+  <button data-p="p3" onclick="tab('p3',this)">3 · Water deficit</button>
+  <button data-p="p4" onclick="tab('p4',this)">4 · Fluid prescription</button>
+  <button data-p="p5" onclick="tab('p5',this)">5 · Rate &amp; monitoring</button>
+  <button data-p="p6" onclick="tab('p6',this)">6 · Neonatal</button>
+  <button data-p="p7" onclick="tab('p7',this)">7 · Dialysis &amp; mannitol</button>
+  <button data-p="p8" onclick="tab('p8',this)">8 · Formulae</button>
+</div>
+
+<div class="panel on" id="p1"><div class="card"><h3>Severity, osmolality and the osmolal gap</h3><div id="sevOut"></div></div></div>
+<div class="panel" id="p2"><div class="card"><h3>Paired serum / urine osmolality work-up</h3><div id="dxOut"></div></div></div>
+<div class="panel" id="p3"><div class="card"><h3>Free water deficit</h3>
+  <div class="grid">
+    <label>Target Na (mEq/L)<input id="tgtNa" type="number" step="1" value="145"></label>
+    <label>&nbsp;<button type="button" class="ghost" onclick="autoTarget()">Set protocol target</button></label>
+    <label>Under-correction policy
+      <select id="under">
+        <option value="full">Full correction to target</option>
+        <option value="two">2/3 correction (infants)</option>
+        <option value="half">Half correction (neonates / young children)</option>
+      </select></label>
+  </div>
+  <div id="defOut"></div></div></div>
+<div class="panel" id="p4"><div class="card"><h3>Fluid choice, volume and rate</h3>
+  <div class="grid">
+    <label>Infusate
+      <select id="inf">
+        <option value="0">5 % dextrose / free water — 0</option>
+        <option value="34">0.2 % saline — 34 mEq/L</option>
+        <option value="77" selected>0.45 % saline — 77 mEq/L</option>
+        <option value="154">0.9 % saline — 154 mEq/L</option>
+        <option value="custom">Custom (see mixing table)</option>
+      </select></label>
+    <label>Custom infusate Na (mEq/L)<input id="infC" type="number" step="1"></label>
+    <label>K added to bag (mEq/L)<input id="infK" type="number" step="1" value="0"></label>
+    <label>Enteral feed / oral water (mL/24 h)<input id="enteral" type="number" step="10" value="0"></label>
+  </div>
+  <div id="fluidOut"></div></div></div>
+<div class="panel" id="p5"><div class="card"><h3>Correction rate &amp; monitoring</h3>
+  <div class="grid">
+    <label>Baseline Na (mEq/L)<input id="mBase" type="number" step="0.1" value="158"></label>
+    <label>Current Na (mEq/L)<input id="mCur" type="number" step="0.1" value="158"></label>
+    <label>Hours since baseline<input id="mHrs" type="number" step="0.5" value="6"></label>
+  </div>
+  <div id="monOut"></div></div></div>
+<div class="panel" id="p6"><div class="card"><h3>Neonatal hypernatremia — Turkish Neonatal Society 2018</h3><div id="neoOut"></div></div></div>
+<div class="panel" id="p7"><div class="card"><h3>Dialysis indications &amp; mannitol</h3><div id="specOut"></div></div></div>
+<div class="panel" id="p8"><div class="card"><h3>Formula sheet &amp; constants</h3><div id="formOut"></div></div></div>
+
+</div>
+
+<footer>Institutional hypernatremia protocol · clinical decision support, not a substitute for bedside judgement. Verify every dose before administration.</footer>
+
+<script>
+/* ================= helpers ================= */
+function $(id){return document.getElementById(id);}
+function num(id){var e=$(id);if(!e)return null;var n=parseFloat(e.value);return isFinite(n)?n:null;}
+function val(id){var e=$(id);return e?e.value:'';}
+function r(x,d){if(x===null||x===undefined||!isFinite(x))return '—';var p=Math.pow(10,d||0);return (Math.round(x*p)/p).toString();}
+function tab(id,btn){
+  var ps=document.querySelectorAll('.panel');for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');
+  $(id).classList.add('on');
+  var bs=document.querySelectorAll('#tabs button');for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+  btn.classList.add('on');
+}
+function isNeo(){var a=val('age');return a==='termNB'||a==='pretermNB';}
+function isPed(){var a=val('age');return a==='child'||a==='infant'||isNeo();}
+function tbwFactor(){
+  var a=val('age');
+  if(a==='pretermNB')return .8; if(a==='termNB')return .75; if(a==='infant')return .7;
+  if(a==='child')return .6; if(a==='adultM')return .6; if(a==='adultF')return .5;
+  if(a==='elderM')return .5; return .45;
+}
+function severity(na){
+  if(na===null)return null;
+  if(na<=145)return {t:'Not hypernatraemic',c:'ok'};
+  if(na<150)return {t:'Mild (146–149)',c:'info'};
+  if(na<170)return {t:'Moderate (150–169)',c:'warn'};
+  return {t:'Severe (≥170)',c:'bad'};
+}
+function protocolTarget(){
+  var na=num('na'); if(na===null)return 145;
+  if(isNeo()&&na>=170)return 150;
+  return 145;
+}
+function autoTarget(){$('tgtNa').value=protocolTarget();runAll();}
+/* allowed rates */
+function limits(){
+  var chron=val('chron'),sx=val('sx'),acute=(chron==='acute'||sx==='severe');
+  if(acute)return {hr:1,day:12,label:'Acute or symptomatic — initial 1 mEq/L/h, maximum 12 mEq/L/day'};
+  if(isNeo())return {hr:0.5,day:10,label:'Chronic neonatal — ≤0.5 mEq/L/h; ≤12 mEq/L/day, 10 is safer'};
+  return {hr:0.5,day:9,label:'Chronic, no or mild symptoms — ≤0.5 mEq/L/h, total 8–10 mEq/day'};
+}
+function maintenance(wt){ /* Holliday–Segar mL/day */
+  if(wt===null)return null;
+  if(wt<=10)return wt*100;
+  if(wt<=20)return 1000+(wt-10)*50;
+  return 1500+(wt-20)*20;
+}
+function insensible(){
+  var wt=num('wt'),t=num('temp'); if(wt===null)return null;
+  var extra=(t!==null&&t>37)?3.5*(t-37):0;
+  return wt*(14+extra);
+}
+function fluidRule(na){
+  if(na===null)return null;
+  if(na<150) return {f:'Hypotonic maintenance or enteral water',c:null,d:'—',note:'Below the table threshold: treat the cause and replace water enterally where possible.'};
+  if(na<=160) return {f:'0.2 % saline (34 mEq/L)',c:34,d:'1–2',note:'If enterally fed, subtract the feed volume from the total fluid.'};
+  if(na<=175) return {f:'0.45 % saline (77 mEq/L)',c:77,d:'2–3',note:'When Na &gt; 165, start with 0.9 % saline and step the sodium content down according to the observed rate of fall.'};
+  return {f:'Custom fluid with Na 10–15 mEq/L below the patient',c:na-12,d:'3–4',note:'Example: a baby with Na 180 is started on a fluid of about 170 mEq/L, made by adding 3 % NaCl to the base fluid.'};
+}
+function mixer(c){
+  if(c===null||!isFinite(c))return '';
+  if(c>154&&c<=513){
+    var v3=(c-154)/(513-154)*1000;
+    return 'To make 1 L at '+r(c,0)+' mEq/L: <b>'+r(v3,0)+' mL of 3 % NaCl + '+r(1000-v3,0)+' mL of 0.9 % saline</b>.';
+  }
+  if(c>=0&&c<=154){
+    var v9=c/154*1000;
+    return 'To make 1 L at '+r(c,0)+' mEq/L: <b>'+r(v9,0)+' mL of 0.9 % saline + '+r(1000-v9,0)+' mL of 5 % dextrose</b>.';
+  }
+  return 'Concentration above 513 mEq/L is outside the mixing range of 3 % NaCl.';
+}
+function infusateNa(){
+  var s=val('inf');
+  if(s==='custom'){var c=num('infC');return c===null?null:c;}
+  return parseFloat(s);
+}
+
+/* ================= banner ================= */
+function banner(){
+  var na=num('na'),s=severity(na),L=limits();
+  if(!s){$('banner').innerHTML='';return;}
+  var h='<div class="box '+s.c+'"><b>Serum Na '+na+' mEq/L — '+s.t+'.</b> ';
+  if(val('shock')==='yes') h+='<b>Shock takes priority:</b> restore perfusion with 0.9 % NaCl 10–20 mL/kg over 10–20 min before any free-water replacement. ';
+  h+=L.label+'. ';
+  if(na>200) h+='<b>Na &gt; 200 — consider peritoneal dialysis.</b>';
+  else if(na>180) h+='<b>Na &gt; 180 — dialysis is an indication in this protocol.</b>';
+  $('banner').innerHTML=h+'</div>';
+}
+
+/* ================= panel 1 ================= */
+function sevPanel(){
+  var na=num('na'),glu=num('glu'),bun=num('bun'),mo=num('mosm'),s=severity(na);
+  if(na===null){$('sevOut').innerHTML='Enter a serum sodium.';return;}
+  var calc=2*na+(glu||0)/18+(bun||0)/2.8, gap=(mo===null)?null:mo-calc;
+  var h='<table><tr><th>Classification</th><td>'+s.t+'</td></tr>'+
+    '<tr><th>Calculated plasma osmolality</th><td class="n">'+r(calc,1)+' mosm/kg <span class="mut">2×Na + glucose/18 + BUN/2.8</span></td></tr>';
+  if(gap!==null) h+='<tr><th>Osmolal gap</th><td class="n">'+r(gap,1)+' mosm/kg</td></tr>';
+  h+='</table>';
+  if(gap!==null){
+    if(gap>55) h+='<div class="box bad"><b>Osmolal gap &gt; 55 mosm/kg.</b> If mannitol is being used for cerebral oedema, stop further dosing — beyond this gap mannitol causes renal vasoconstriction and acute kidney injury.</div>';
+    else if(gap>10) h+='<div class="box warn">Gap above 10 — unmeasured osmoles present (mannitol, glycol, ketones). Keep the gap under 55 mosm/kg if mannitol is running.</div>';
+    else h+='<div class="box ok">No significant osmolal gap.</div>';
+  } else if(val('mann')==='yes'){
+    h+='<div class="box warn">Mannitol recorded but no measured osmolality entered — send one, since the osmolal gap must be kept below 55 mosm/kg.</div>';
+  }
+  h+='<div class="box info">Hypernatraemia is always a state of hyperosmolality, so unlike hyponatraemia there is no pseudo- or translocational variant to exclude. The clinical question is only whether the kidney is conserving water appropriately.</div>';
+  $('sevOut').innerHTML=h;
+}
+
+/* ================= panel 2 ================= */
+function dxPanel(){
+  var na=num('na'),glu=num('glu'),bun=num('bun'),uosm=num('uosm'),uop=num('uop'),
+      uur=num('uur'),uglu=num('uglu'),wt=num('wt');
+  if(na===null){$('dxOut').innerHTML='Enter a serum sodium.';return;}
+  var sosm=2*na+(glu||0)/18+(bun||0)/2.8;
+  var h='<table><tr><th>Index</th><th>Value</th><th>Reading</th></tr>';
+  h+='<tr><td>Serum osmolality</td><td class="n">'+r(sosm,0)+'</td><td>calculated</td></tr>';
+  h+='<tr><td>Urine osmolality</td><td class="n">'+r(uosm,0)+'</td><td>';
+  if(uosm===null) h+='—';
+  else if(uosm<sosm && uosm<300) h+='<b>Below plasma (&lt;300)</b> — urinary concentrating defect: central or nephrogenic diabetes insipidus. Follow the DI protocol.';
+  else if(uosm<600) h+='<b>Intermediate (300–600)</b> — osmotic diuresis or partial diabetes insipidus.';
+  else h+='<b>&gt;600</b> — intact concentration; in a dehydrated patient this points to extrarenal water loss, though partial DI remains possible.';
+  h+='</td></tr>';
+  var solute=(uosm!==null&&uop!==null)?uosm*(uop/1000):null;
+  if(solute!==null) h+='<tr><td>Total solute excretion</td><td class="n">'+r(solute,0)+' mosm/day</td><td>'+
+    (solute>750?'<b>&gt;750–900 — osmotic diuresis.</b> This will not respond to exogenous ADH, because the endogenous effect is already maximal.':'Below the osmotic-diuresis threshold.')+'</td></tr>';
+  if(uur!==null) h+='<tr><td>Urine urea</td><td class="n">'+r(uur,0)+' mmol/L</td><td>'+(uur>250?'<b>&gt;250 — urea diuresis</b> (confirm urine glucose is negative)':'not in the urea-diuresis range')+'</td></tr>';
+  if(uglu!==null) h+='<tr><td>Urine glucose</td><td class="n">'+r(uglu,0)+' mg/dL</td><td>'+(uglu>250?'<b>&gt;250 mg/dL (13.8 mmol/L) — glucose diuresis</b>':'not in the glucose-diuresis range')+'</td></tr>';
+  var ins=insensible();
+  if(ins!==null) h+='<tr><td>Insensible loss</td><td class="n">'+r(ins,0)+' mL/day</td><td>14 mL/kg/day + 3.5 mL/kg/day per °C above 37</td></tr>';
+  h+='</table>';
+
+  var d=[];
+  if(uosm!==null&&uosm<300) d=['Central diabetes insipidus','Nephrogenic diabetes insipidus','Intrinsic renal disease with a concentrating defect'];
+  else if(uosm!==null&&uosm<600) d=['Osmotic diuresis (glucose, urea, mannitol)','Partial diabetes insipidus','Loop diuretic effect'];
+  else d=['Gastrointestinal losses','Increased insensible losses (fever, burns, phototherapy, prematurity)','Inadequate water intake or no access to water','Excess sodium intake (hypertonic feeds, bicarbonate, sodium-rich antimicrobials)','Lactation failure in a breastfed newborn'];
+  if(val('vol')==='over') d.unshift('<b>Sodium overload</b> — iatrogenic hypertonic fluid, bicarbonate or salt ingestion; the deficit equation understates the problem because the total body sodium is high.');
+  h+='<h4>Differential at these values</h4><ul><li>'+d.join('</li><li>')+'</li></ul>';
+  h+='<p class="mut">With intact hypothalamic and renal function, hypernatraemia should drive the urine osmolality above 600 mosm/kg. Anything less is a concentrating defect until proven otherwise.</p>';
+  $('dxOut').innerHTML=h;
+}
+
+/* ================= panel 3 ================= */
+function defPanel(){
+  var na=num('na'),wt=num('wt'),tgt=num('tgtNa'),und=val('under');
+  if(na===null||wt===null||tgt===null){$('defOut').innerHTML='Enter sodium, weight and a target.';return;}
+  if(tgt>=na){$('defOut').innerHTML='<div class="box bad">The target must be below the current sodium.</div>';return;}
+  var f=tbwFactor(),tbw=f*wt,fwd=tbw*(na/tgt-1);
+  var perMl=(na>=170)?3:4, simple=perMl*wt*(na-145);
+  var neo=0.6*wt*(na/tgt-1);
+  var frac=und==='half'?0.5:und==='two'?(2/3):1;
+  var h='<table>'+
+    '<tr><th>TBW factor</th><td class="n">'+f+' → '+r(tbw,2)+' L</td></tr>'+
+    '<tr><th>Deficit — standard equation</th><td class="n"><span class="big">'+r(fwd*1000,0)+' mL</span> <span class="mut">TBW × (Na/target − 1)</span></td></tr>'+
+    '<tr><th>Deficit — bedside rule</th><td class="n">'+r(simple,0)+' mL <span class="mut">'+perMl+' mL/kg per mEq above 145'+(na>=170?' (3 mL/kg used because Na ≥ 170)':'')+'</span></td></tr>'+
+    '<tr><th>Deficit — neonatal formula 2</th><td class="n">'+r(neo*1000,0)+' mL <span class="mut">0.6 × kg × (measured/target − 1)</span></td></tr>';
+  if(frac<1) h+='<tr><th>After '+(und==='half'?'half':'two-thirds')+' correction</th><td class="n"><b>'+r(fwd*1000*frac,0)+' mL</b> → interim Na ≈ '+r(na-(na-tgt)*frac,1)+' mEq/L</td></tr>';
+  h+='</table>';
+  var spread=Math.max(fwd*1000,simple,neo*1000)-Math.min(fwd*1000,simple,neo*1000);
+  if(spread>0.25*Math.min(fwd*1000,simple,neo*1000))
+    h+='<div class="box warn">The three methods differ by '+r(spread,0)+' mL. The neonatal formula deliberately uses 0.6 rather than the true newborn 0.70–0.75 to minimise the risk of an over-rapid fall — the smaller figure is the safer starting point.</div>';
+  h+='<div class="box info">Replace the deficit over at least 48 hours <b>in addition to</b> daily maintenance, and give the deficit plus urine output as 0.45 % saline, 5 % dextrose or free water according to the sodium band on the next tab.</div>';
+  $('defOut').innerHTML=h;
+}
+
+/* ================= panel 4 ================= */
+function fluidPanel(){
+  var na=num('na'),wt=num('wt'),tgt=num('tgtNa'),L=limits(),rule=fluidRule(na),
+      ent=num('enteral')||0,uop=num('uop'),infK=num('infK')||0,inf=infusateNa();
+  if(na===null||wt===null||tgt===null){$('fluidOut').innerHTML='Enter sodium, weight and a target.';return;}
+  var f=tbwFactor(),tbw=f*wt,fwd=tbw*(na/tgt-1)*1000,dNa=na-tgt;
+  var hrsByHr=dNa/L.hr, hrsByDay=dNa/L.day*24, hours=Math.max(48,hrsByHr,hrsByDay);
+  var maint=maintenance(wt),ins=insensible();
+  var deficitRate=fwd/hours, maintRate=(maint-ent)/24, ongoing=(uop||0)/24;
+  var total=deficitRate+Math.max(maintRate,0);
+  var h='<h4>Protocol fluid for this sodium band</h4><table>'+
+    '<tr><th>Recommended fluid</th><td>'+rule.f+'</td></tr>'+
+    '<tr><th>Expected time to normalise</th><td>'+rule.d+' day(s)</td></tr>'+
+    '<tr><th>Note</th><td>'+rule.note+'</td></tr></table>';
+  if(rule.c!==null&&na>175) h+='<div class="box warn">'+mixer(rule.c)+'</div>';
+  if(val('inf')==='custom'&&inf!==null) h+='<div class="box info">'+mixer(inf)+'</div>';
+
+  h+='<h4>Volume and rate</h4><table>'+
+    '<tr><th>Free water deficit</th><td class="n">'+r(fwd,0)+' mL</td></tr>'+
+    '<tr><th>Minimum safe duration</th><td class="n">'+r(hours,0)+' h <span class="mut">(≥48 h, and long enough for '+L.hr+' mEq/L/h and '+L.day+' mEq/L/day)</span></td></tr>'+
+    '<tr><th>Deficit replacement</th><td class="n">'+r(deficitRate,1)+' mL/h</td></tr>'+
+    '<tr><th>Maintenance (Holliday–Segar)</th><td class="n">'+r(maint,0)+' mL/day'+(ent?' minus '+ent+' mL enteral':'')+' = '+r(maintRate,1)+' mL/h</td></tr>'+
+    '<tr><th>Measured urine output</th><td class="n">'+(uop===null?'—':r(uop,0)+' mL/day = '+r(ongoing,1)+' mL/h')+'</td></tr>'+
+    '<tr><th>Insensible loss</th><td class="n">'+(ins===null?'—':r(ins,0)+' mL/day')+'</td></tr>'+
+    '<tr><th>Starting IV rate</th><td class="n"><span class="big">'+r(total,0)+' mL/h</span> ('+r(total/wt,2)+' mL/kg/h)</td></tr></table>'+
+    '<p class="mut">Total fluid = maintenance + deficit + ongoing losses. Holliday–Segar already contains normal insensible and urinary losses, so add the measured urine output and insensible figure only when replacing losses that exceed the normal range — otherwise you will double count.</p>';
+
+  if(inf!==null){
+    var perL=(inf+infK-na)/(tbw+1), litresDay=total*24/1000, predicted=perL*litresDay;
+    h+='<h4>Adrogué–Madias check</h4><table>'+
+      '<tr><th>Infusate</th><td class="n">Na '+r(inf,0)+' + K '+r(infK,0)+' mEq/L</td></tr>'+
+      '<tr><th>ΔNa per litre infused</th><td class="n">'+r(perL,2)+' mEq/L</td></tr>'+
+      '<tr><th>Predicted 24 h change at '+r(total,0)+' mL/h</th><td class="n">'+r(predicted,1)+' mEq/L</td></tr></table>';
+    if(perL>=0) h+='<div class="box bad">This infusate is not hypotonic relative to the patient — it cannot lower the sodium. Choose a fluid with a sodium below '+r(na,0)+' mEq/L.</div>';
+    else if(Math.abs(predicted)>L.day) h+='<div class="box bad"><b>Predicted fall of '+r(Math.abs(predicted),1)+' mEq/L exceeds the '+L.day+' mEq/L daily limit.</b> Slow the rate or choose a fluid with more sodium.</div>';
+    else if(Math.abs(predicted)<0.5*L.day) h+='<div class="box warn">Predicted fall of only '+r(Math.abs(predicted),1)+' mEq/L in 24 h — correction will be slow. Acceptable if ongoing losses are being replaced separately, but recheck at 4–6 h.</div>';
+    else h+='<div class="box ok">Predicted fall of '+r(Math.abs(predicted),1)+' mEq/L in 24 h sits within the '+L.day+' mEq/L limit.</div>';
+    h+='<p class="mut">The equation assumes a closed system and ignores ongoing urinary losses, so it under-predicts in diabetes insipidus and osmotic diuresis. Measure, do not trust it.</p>';
+  }
+  if(val('shock')==='yes') h+='<div class="box bad"><b>Restore circulation first:</b> 0.9 % NaCl '+r(10*wt,0)+'–'+r(20*wt,0)+' mL over 10–20 min. Free-water replacement begins only after perfusion is adequate.</div>';
+  if(val('vol')==='over'&&val('renal')==='imp') h+='<div class="box warn">Volume overload with impaired renal sodium and potassium excretion: a loop diuretic may be added, and the fluid lost during diuretic therapy must be replaced with a fluid hypotonic to the urine. Heart failure or pulmonary oedema with hypernatraemia may need dialysis.</div>';
+  $('fluidOut').innerHTML=h;
+}
+
+/* ================= panel 5 ================= */
+function monPanel(){
+  var b=num('mBase'),c=num('mCur'),hrs=num('mHrs'),L=limits(),tgt=num('tgtNa');
+  if(b===null||c===null||hrs===null||hrs<=0){$('monOut').innerHTML='Enter baseline, current sodium and elapsed hours.';return;}
+  var d=b-c, perHr=d/hrs, proj=perHr*24;
+  var h='<table><tr><th>Allowed</th><td>'+L.label+'</td></tr>'+
+    '<tr><th>Fall so far</th><td class="n">'+r(d,1)+' mEq/L in '+hrs+' h</td></tr>'+
+    '<tr><th>Rate</th><td class="n">'+r(perHr,2)+' mEq/L/h</td></tr>'+
+    '<tr><th>Projected 24 h fall</th><td class="n">'+r(proj,1)+' mEq/L</td></tr>'+
+    '<tr><th>Remaining to target</th><td class="n">'+(tgt===null?'—':r(c-tgt,1)+' mEq/L')+'</td></tr></table>';
+  if(perHr>L.hr||proj>L.day)
+    h+='<div class="box bad"><b>Falling too fast.</b> An over-rapid fall drives water into brain cells and causes cerebral oedema, seizures and, in infants, pontine and extrapontine myelinolysis. Reduce or stop the hypotonic fluid now, switch to a fluid with a higher sodium content, and recheck the sodium in 1–2 hours. If seizures or a deteriorating conscious level appear, treat as cerebral oedema and involve intensive care immediately.</div>';
+  else if(d<0)
+    h+='<div class="box warn">The sodium is still rising. Check for unreplaced ongoing losses, undiagnosed diabetes insipidus, an osmotic diuresis or a continuing sodium load before simply increasing the rate.</div>';
+  else if(proj<0.5*L.day&&d>=0)
+    h+='<div class="box warn">Correction is slower than planned. Reassess ongoing losses and the sodium content of the infusate rather than making a large single jump in rate.</div>';
+  else h+='<div class="box ok">Within the permitted rate. Continue as prescribed.</div>';
+  h+='<h4>Monitoring schedule</h4><ul>'+
+    '<li>Serum and urine electrolytes every 4–6 hours during active correction.</li>'+
+    '<li>Serial neurological examinations; slow the rate of correction as symptoms improve, continuing until the sodium reaches 145 mEq/L.</li>'+
+    '<li>Daily weight, strict fluid balance, and urine output hourly if a diuresis is running.</li>'+
+    '<li>Recalculate the deficit from each new measured sodium rather than trusting the original projection.</li></ul>';
+  $('monOut').innerHTML=h;
+}
+
+/* ================= panel 6 ================= */
+function neoPanel(){
+  var na=num('na'),wt=num('wt'),bwt=num('bwt');
+  if(na===null||wt===null){$('neoOut').innerHTML='Enter sodium and current weight.';return;}
+  var h='<div class="box '+(isNeo()?'info':'warn')+'">'+(isNeo()?
+    'Age group is set to a newborn — the figures below apply directly.':
+    'The age group is not set to a newborn; these figures are shown for reference only.')+'</div>';
+  h+='<div class="box '+(val('shock')==='yes'?'bad':'info')+'"><b>Step 1 — is the baby in shock?</b> If yes, 0.9 % NaCl 10–20 mL/kg = <b>'+r(10*wt,0)+'–'+r(20*wt,0)+' mL</b> over 10–20 minutes first. If not, calculate the total fluid loss as isotonic loss plus free-water loss.</div>';
+  var iso=null;
+  if(bwt!==null&&bwt>0){
+    var expected=bwt*0.95, lost=expected-wt;
+    iso=lost>0?lost*1000:0;
+    h+='<h4>Isotonic fluid loss</h4><table>'+
+      '<tr><th>Birth weight</th><td class="n">'+r(bwt,2)+' kg</td></tr>'+
+      '<tr><th>Allowing 5 % physiologic loss</th><td class="n">'+r(expected,2)+' kg</td></tr>'+
+      '<tr><th>Current weight</th><td class="n">'+r(wt,2)+' kg</td></tr>'+
+      '<tr><th>Isotonic loss to replace</th><td class="n"><b>'+r(iso,0)+' mL</b></td></tr></table>';
+    if(lost<=0) h+='<p class="mut">No weight deficit beyond the physiologic 5 % — the hypernatraemia is unlikely to be simple dehydration; look for a sodium load or a concentrating defect.</p>';
+  } else h+='<p class="mut">Enter a birth weight to calculate the isotonic component.</p>';
+
+  var perKg=(na>=170)?36:48, mlPerMeq=(na>=170)?3:4, fw1=perKg*wt;
+  var tgt=protocolTarget(), fw2=0.6*wt*(na/tgt-1)*1000;
+  h+='<h4>Free water loss — two formulae</h4><table>'+
+    '<tr><th>Formula 1 (rate-capped)</th><td class="n"><b>'+r(fw1,0)+' mL/day</b> <span class="mut">'+mlPerMeq+' mL/kg × 12 mEq = '+perKg+' mL/kg/day'+(na>=170?' (3 mL/kg because Na ≥ 170)':'')+'</span></td></tr>'+
+    '<tr><th>Formula 2 (deficit)</th><td class="n"><b>'+r(fw2,0)+' mL</b> <span class="mut">0.6 × '+r(wt,2)+' × (' +na+ '/' +tgt+ ' − 1); target '+tgt+' because Na is '+(na>=170?'≥':'<')+' 170</span></td></tr>';
+  if(iso!==null) h+='<tr><th>Total fluid loss</th><td class="n">'+r(iso+fw2,0)+' mL <span class="mut">isotonic + free water (formula 2)</span></td></tr>';
+  h+='</table>';
+  h+='<div class="box warn"><b>Rate.</b> Correction takes 24–96 hours depending on the starting sodium. In a genuinely acute event a rapid correction can be made; in long-standing hypernatraemia do not exceed 0.5 mEq/L/h or 12 mEq/L/day, and 10 mEq/L/day is safer. Rapid change in a hypernatraemic infant can cause central pontine and extrapontine myelinolysis.</div>';
+  h+='<div class="box info"><b>Deliberate under-correction</b> — often described but not always followed in practice: half correction in neonates and younger children, two-thirds correction in infants. Set this on the water-deficit tab to see the adjusted volume.</div>';
+  h+='<p class="mut">The 0.6 factor is used deliberately even though newborn body water is 70–75 %, because it produces a smaller calculated deficit and so a slower fall in sodium.</p>';
+  $('neoOut').innerHTML=h;
+}
+
+/* ================= panel 7 ================= */
+function specPanel(){
+  var na=num('na'),h='';
+  var ind=[];
+  if(na!==null&&na>180) ind.push('Serum sodium above 180 mEq/L (present: '+na+')');
+  if(val('vol')==='over') ind.push('Features of fluid overload — pulmonary oedema or heart failure');
+  if(val('renal')==='imp') ind.push('Renal insufficiency — requires early renal replacement therapy');
+  h+='<h4>Indications for dialysis</h4><ul>'+
+    '<li>Very high sodium, above 180 mEq/L</li>'+
+    '<li>Features of fluid overload (pulmonary oedema, heart failure)</li>'+
+    '<li>Renal insufficiency requiring early renal replacement therapy</li>'+
+    '<li>Concomitant severe metabolic acidosis</li>'+
+    '<li>Failure of conventional fluid management</li></ul>';
+  h+= ind.length
+    ? '<div class="box bad"><b>'+ind.length+' indication'+(ind.length>1?'s':'')+' present:</b><div style="margin-top:6px">• '+ind.join('<br>• ')+'</div></div>'
+    : '<div class="box ok">No dialysis indication is met at the values entered.</div>';
+  if(na!==null&&na>200) h+='<div class="box bad"><b>Sodium above 200 — peritoneal dialysis may be considered.</b> This can drop the serum sodium too fast, so close monitoring is essential and the sodium content of the peritoneal fluid should be increased.</div>';
+
+  h+='<h4>Mannitol — complications to anticipate</h4><table><tr><th>Problem</th><th>Mechanism and management</th></tr>'+
+    '<tr><td>Hypernatraemia</td><td>Osmotic diuresis increases urinary loss of both sodium and electrolyte-free water; failure to replace those losses produces volume depletion and severe hypernatraemia.</td></tr>'+
+    '<tr><td>Hyponatraemia, hyperkalaemia, metabolic acidosis</td><td>Occurs when mannitol is retained — high doses of hypertonic mannitol or pre-existing kidney failure. The rise in plasma osmolality pulls water and potassium out of cells and expands the extracellular volume. With normal kidney function the hyperkalaemia is only transient.</td></tr>'+
+    '<tr><td>Hypokalaemia</td><td>Increased flow in the aldosterone-responsive distal nephron during osmotic diuresis causes obligatory potassium loss.</td></tr>'+
+    '<tr><td>Acute kidney injury</td><td>Keep the plasma osmolal gap below 55 mosm/kg when treating cerebral oedema. Higher values cause renal vasoconstriction; lower values increase renal blood flow.</td></tr></table>';
+  h+='<div class="box info"><b>Hidden sodium load.</b> Check the sodium content of prescribed antimicrobials and of bicarbonate infusions — in small infants on multiple agents these contribute a clinically significant daily sodium intake.</div>';
+  $('specOut').innerHTML=h;
+}
+
+/* ================= panel 8 ================= */
+function formPanel(){
+  $('formOut').innerHTML=
+   '<h4>Formulae</h4><table><tr><th>Quantity</th><th>Expression</th></tr>'+
+   '<tr><td>Calculated plasma osmolality</td><td>2 × Na + glucose/18 + BUN/2.8</td></tr>'+
+   '<tr><td>Osmolal gap</td><td>measured − calculated osmolality; keep &lt; 55 with mannitol</td></tr>'+
+   '<tr><td>Total body water</td><td>weight (kg) × correction factor</td></tr>'+
+   '<tr><td>Free water deficit</td><td>TBW × (measured Na / target Na − 1)</td></tr>'+
+   '<tr><td>Bedside deficit rule</td><td>4 mL/kg per mEq above 145 (3 mL/kg when Na ≥ 170)</td></tr>'+
+   '<tr><td>Neonatal free water, formula 1</td><td>48 mL/kg/day if Na &lt; 170; 36 mL/kg/day if Na ≥ 170</td></tr>'+
+   '<tr><td>Neonatal free water, formula 2</td><td>0.6 × kg × (measured Na / target Na − 1)</td></tr>'+
+   '<tr><td>Adrogué–Madias</td><td>ΔNa per litre = ([infusate Na + infusate K] − serum Na) / (TBW + 1)</td></tr>'+
+   '<tr><td>Insensible loss</td><td>14 mL/kg/day + 3.5 mL/kg/day per °C above 37</td></tr>'+
+   '<tr><td>Total solute excretion</td><td>urine osmolality × urine volume (L/day); &gt; 750–900 = osmotic diuresis</td></tr>'+
+   '<tr><td>Maintenance</td><td>Holliday–Segar 100/50/20 mL/kg/day for the first 10, next 10 and remaining kg</td></tr>'+
+   '<tr><td>Total fluid requirement</td><td>maintenance + deficit + ongoing losses</td></tr></table>'+
+   '<div class="box warn">The source protocol also prints "Replacement volume = TBW × 1/(1 − A), where A is the Na of the fluid divided by 154". As written this contains no target sodium and returns an implausible volume, so it has not been implemented — the standard deficit equation above is used instead. Worth querying with whoever maintains the protocol document.</div>'+
+   '<h4>TBW correction factors</h4><table><tr><th>Group</th><th>Factor</th></tr>'+
+   '<tr><td>Preterm newborn</td><td class="n">0.8</td></tr><tr><td>Term newborn</td><td class="n">0.75</td></tr>'+
+   '<tr><td>Infant</td><td class="n">0.7</td></tr><tr><td>Child</td><td class="n">0.6</td></tr>'+
+   '<tr><td>Non-elderly man</td><td class="n">0.6</td></tr><tr><td>Non-elderly woman</td><td class="n">0.5</td></tr>'+
+   '<tr><td>Elderly man</td><td class="n">0.5</td></tr><tr><td>Elderly woman</td><td class="n">0.45</td></tr></table>'+
+   '<h4>Fluid sodium content</h4><table><tr><th>Fluid</th><th>Na (mEq/L)</th></tr>'+
+   '<tr><td>5 % dextrose / free water</td><td class="n">0</td></tr><tr><td>0.2 % saline</td><td class="n">34</td></tr>'+
+   '<tr><td>0.45 % saline</td><td class="n">77</td></tr><tr><td>0.9 % saline</td><td class="n">154</td></tr>'+
+   '<tr><td>3 % NaCl</td><td class="n">513</td></tr></table>'+
+   '<h4>Correction rate summary</h4><table><tr><th>Setting</th><th>Rate</th></tr>'+
+   '<tr><td>Acute or symptomatic</td><td>1 mEq/L/h initially, maximum 12 mEq/L/day, until Na 145</td></tr>'+
+   '<tr><td>Chronic, no or mild symptoms</td><td>≤ 0.5 mEq/L/h, total 8–10 mEq/day</td></tr>'+
+   '<tr><td>Chronic neonatal</td><td>≤ 0.5 mEq/L/h and ≤ 12 mEq/L/day; 10 mEq/L/day is safer</td></tr></table>';
+}
+
+/* ================= master ================= */
+function runAll(){
+  var fns=[banner,sevPanel,dxPanel,defPanel,fluidPanel,monPanel,neoPanel,specPanel,formPanel];
+  for(var i=0;i<fns.length;i++){try{fns[i]();}catch(e){console.error(fns[i].name+'():',e);}}
+}
+document.querySelectorAll('input,select').forEach(function(el){
+  el.addEventListener('input',runAll);el.addEventListener('change',runAll);
+});
+runAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thyroid Cancer Risk Assessment Tool - Clinical Version</title>
+    <style>
+        /* Enhanced CSS with improved organization and clinical focus */
+        :root {
+            --primary-blue: #2c5aa0;
+            --secondary-blue: #4a90e2;
+            --high-risk: #d32f2f;
+            --intermediate-high: #f57c00;
+            --low-intermediate: #fbc02d;
+            --low-risk: #388e3c;
+            --light-gray: #f5f7fa;
+            --medium-gray: #e1e8ed;
+            --dark-gray: #333;
+            --success-light: #e8f5e9;
+            --warning-light: #fff3e0;
+            --error-light: #ffebee;
+            --info-light: #e3f2fd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: var(--dark-gray);
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Header Section */
+        .tool-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .tool-header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .tool-header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .version-info {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        /* Progress Tracking */
+        .progress-section {
+            padding: 20px 30px;
+            background: var(--light-gray);
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .step-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .step-tracker::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--medium-gray);
+            z-index: 1;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--medium-gray);
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+        }
+
+        .step-item.active .step-circle {
+            background: var(--secondary-blue);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--low-risk);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 11px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--medium-gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 30px;
+        }
+
+        .assessment-section {
+            display: none;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .assessment-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .section-header.pathology { background: var(--info-light); color: var(--primary-blue); }
+        .section-header.high-risk { background: var(--error-light); color: var(--high-risk); }
+        .section-header.intermediate-high { background: var(--warning-light); color: var(--intermediate-high); }
+        .section-header.low-intermediate { background: #fffde7; color: #f57f17; }
+        .section-header.low-risk { background: var(--success-light); color: var(--low-risk); }
+
+        .risk-emoji {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        /* Form Elements */
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-section .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+
+        .pathology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .pathology-card {
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .pathology-card:hover {
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .pathology-card.selected {
+            border-color: var(--secondary-blue);
+            background: var(--info-light);
+            color: var(--primary-blue);
+        }
+
+        .pathology-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .pathology-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .feature-group {
+            background: #fafbfc;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feature-group .group-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .group-title .icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            border: 1px solid #e8eaed;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--secondary-blue);
+            background: #f8f9ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--secondary-blue);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--dark-gray);
+        }
+
+        .checkbox-item.checked {
+            border-color: var(--secondary-blue);
+            background: #f0f4ff;
+        }
+
+        /* Buttons */
+        .button-section {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--secondary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--medium-gray);
+            color: var(--dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d8e0;
+        }
+
+        .btn-reset {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #da190b;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .alert-warning {
+            background: var(--warning-light);
+            border-left: 4px solid var(--intermediate-high);
+            color: #bf360c;
+        }
+
+        .alert-info {
+            background: var(--info-light);
+            border-left: 4px solid var(--secondary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Result Modal */
+        .result-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 3% auto;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header.high { background: linear-gradient(135deg, var(--high-risk) 0%, #e53935 100%); color: white; }
+        .modal-header.intermediate-high { background: linear-gradient(135deg, var(--intermediate-high) 0%, #fb8c00 100%); color: white; }
+        .modal-header.low-intermediate { background: linear-gradient(135deg, var(--low-intermediate) 0%, #ffca28 100%); color: #333; }
+        .modal-header.low { background: linear-gradient(135deg, var(--low-risk) 0%, #66bb6a 100%); color: white; }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .close-btn {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .risk-summary {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .risk-badge.high { background: var(--error-light); color: var(--high-risk); }
+        .risk-badge.intermediate-high { background: var(--warning-light); color: var(--intermediate-high); }
+        .risk-badge.low-intermediate { background: #fffde7; color: #f57f17; }
+        .risk-badge.low { background: var(--success-light); color: var(--low-risk); }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .management-card {
+            background: #fafbfc;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .management-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .management-card p, .management-card ul {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .management-card ul {
+            margin-left: 15px;
+            margin-top: 8px;
+        }
+
+        .management-card li {
+            margin-bottom: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 5px;
+                border-radius: 8px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .pathology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-section {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .step-tracker {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .step-item {
+                min-width: 80px;
+            }
+
+            .modal-content {
+                margin: 5% 10px;
+                max-width: 95%;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .result-modal, .result-modal * {
+                visibility: visible;
+            }
+            
+            .result-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: auto;
+                background: white;
+            }
+            
+            .modal-content {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                max-height: none;
+            }
+            
+            .close-btn, .btn {
+                display: none;
+            }
+            
+            .modal-header {
+                background: white !important;
+                color: black !important;
+                border: 2px solid #333;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-small {
+            margin-bottom: 10px;
+        }
+
+        .mb-medium {
+            margin-bottom: 20px;
+        }
+
+        .font-bold {
+            font-weight: 600;
+        }
+
+        .text-small {
+            font-size: 13px;
+        }
+
+        .text-muted {
+            color: #666;
+        }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="tool-header">
+            <div class="version-info">v2.1 Clinical</div>
+            <h1>🏥 Thyroid Cancer Risk Assessment</h1>
+            <div class="subtitle">Systematic Structural Recurrence Risk Stratification Tool</div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="step-tracker">
+                <div class="step-item active" id="step-indicator-0">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Cancer Type</div>
+                </div>
+                <div class="step-item" id="step-indicator-1">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">High Risk</div>
+                </div>
+                <div class="step-item" id="step-indicator-2">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Inter-High</div>
+                </div>
+                <div class="step-item" id="step-indicator-3">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Low-Inter</div>
+                </div>
+                <div class="step-item" id="step-indicator-4">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Low Risk</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 20%"></div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Step 0: Pathology Selection -->
+            <div class="assessment-section active" id="section-0">
+                <div class="section-header pathology">
+                    <span class="risk-emoji">🔬</span>
+                    <span>Step 1: Select Histological Diagnosis</span>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>📋 Required Information:</strong> Ensure you have the complete pathology report including histological type, tumor size, staging (TNM), margin status, lymph node assessment, and invasion patterns before proceeding.
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Histological Diagnosis</div>
+                    <div class="pathology-grid">
+                        <div class="pathology-card" onclick="selectPathology('PTC')" id="card-ptc">
+                            <h3>PTC</h3>
+                            <p>Papillary Thyroid Carcinoma<br>
+                            <small>Including all variants: Classical, Follicular, Tall Cell, Columnar Cell, Hobnail, Solid, Diffuse Sclerosing</small></p>
+                        </div>
+                        <div class="pathology-card" onclick="selectPathology('FTC')" id="card-ftc">
+                            <h3>FTC/IEFVPTC</h3>
+                            <p>Follicular Thyroid Carcinoma<br>
+                            Invasive Encapsulated Follicular Variant PTC<br>
+                            <small>Focus on invasion patterns and vascular involvement</small></p>
+                        </div>
+                        <div class="pathology-card" onclick="selectPathology('OTC')" id="card-otc">
+                            <h3>OTC</h3>
+                            <p>Oncocytic Thyroid Carcinoma<br>
+                            Hürthle Cell Carcinoma<br>
+                            <small>Assess mitotic activity and invasion patterns</small></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-reset" onclick="resetAssessment()">
+                        🔄 Reset Tool
+                    </button>
+                    <button class="btn btn-primary" onclick="proceedToStep(1)" id="proceed-btn" disabled>
+                        Next: High Risk Screening →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 1: High Risk Screening -->
+            <div class="assessment-section" id="section-1">
+                <div class="section-header high-risk">
+                    <span class="risk-emoji">🔴</span>
+                    <span>Step 2: High Risk Screening (>30% Recurrence Risk)</span>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ STOP ASSESSMENT if ANY feature is present.</strong> High-risk features automatically classify the patient regardless of other findings.
+                </div>
+
+                <div class="form-section">
+                    <div class="feature-group">
+                        <div class="group-title">
+                            <span class="icon">🌐</span>
+                            Universal High-Risk Features (All Cancer Types)
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-m1" data-feature="Distant metastases (M1)">
+                                <label for="hr-m1">Distant metastases present (M1) - Any site including bone, lung, liver, brain</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-r2" data-feature="Gross incomplete resection (R2)">
+                                <label for="hr-r2">Gross incomplete resection (R2) with visible residual disease</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-ete" data-feature="Gross extrathyroidal extension">
+                                <label for="hr-ete">Gross extrathyroidal extension (T3b: strap muscle invasion / T4: beyond strap muscles)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-node" data-feature="Major nodal disease">
+                                <label for="hr-node">Any metastatic lymph node ≥3 cm in diameter</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-ene" data-feature="Extensive extranodal extension">
+                                <label for="hr-ene">Extensive extranodal extension (tumor significantly beyond node capsule)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-diff" data-feature="Poorly differentiated histology">
+                                <label for="hr-diff">Poorly differentiated or high-grade histology documented</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FTC/OTC Specific Features -->
+                    <div class="feature-group hidden" id="hr-ftc-features">
+                        <div class="group-title">
+                            <span class="icon">🔬</span>
+                            FTC/IEFVPTC & OTC Specific High-Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-invasive" data-feature="Widely invasive disease pattern">
+                                <label for="hr-invasive">Widely invasive disease pattern</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-vessels" data-feature="Extensive vascular invasion (≥4 vessels)">
+                                <label for="hr-vessels">Extensive vascular invasion (≥4 vessels involved)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTC Only Features -->
+                    <div class="feature-group hidden" id="hr-otc-features">
+                        <div class="group-title">
+                            <span class="icon">🧬</span>
+                            OTC Additional High-Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-mitoses" data-feature="High mitotic activity (>5/10HPF)">
+                                <label for="hr-mitoses">High mitotic activity (>5 mitoses per 10 high-power fields)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-necrosis" data-feature="Tumor necrosis">
+                                <label for="hr-necrosis">Tumor necrosis present</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hr-atypia" data-feature="Marked nuclear atypia">
+                                <label for="hr-atypia">Marked nuclear atypia</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-secondary" onclick="proceedToStep(0)">
+                        ← Back to Cancer Type
+                    </button>
+                    <button class="btn btn-primary" onclick="evaluateHighRisk()">
+                        Evaluate High Risk Features →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Intermediate-High Risk -->
+            <div class="assessment-section" id="section-2">
+                <div class="section-header intermediate-high">
+                    <span class="risk-emoji">🟠</span>
+                    <span>Step 3: Intermediate-High Risk (≥16-30% Recurrence Risk)</span>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Applies only to T1, T2, or T3a (microscopic ETE) tumors</strong> that passed high-risk screening.
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Tumor Stage Verification</div>
+                    <div class="feature-group">
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="radio" name="tumor-stage" id="stage-eligible" value="eligible">
+                                <label for="stage-eligible">T1, T2, or T3a (microscopic ETE) - Continue assessment</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" name="tumor-stage" id="stage-other" value="other">
+                                <label for="stage-other">T3b or T4 (should have been caught in high-risk screening)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" id="ih-features" style="display: none;">
+                    <div class="feature-group">
+                        <div class="group-title">
+                            <span class="icon">🌐</span>
+                            Universal Intermediate-High Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-lateral" data-feature="Lateral neck nodes (cN1b) <3cm">
+                                <label for="ih-lateral">Clinically evident lateral neck lymph node metastases (cN1b) <3 cm</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-multiple" data-feature="≥2 low-intermediate risk factors">
+                                <label for="ih-multiple">Two or more low-intermediate risk factors present simultaneously</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PTC Specific -->
+                    <div class="feature-group hidden" id="ih-ptc-features">
+                        <div class="group-title">
+                            <span class="icon">📊</span>
+                            PTC Specific Intermediate-High Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-tallcell" data-feature="Tall cell variant (≥30%)">
+                                <label for="ih-tallcell">Tall cell variant (≥30% tall cells)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-columnar" data-feature="Columnar cell variant">
+                                <label for="ih-columnar">Columnar cell variant</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-hobnail" data-feature="Hobnail variant (≥30%)">
+                                <label for="ih-hobnail">Hobnail variant (≥30% hobnail cells)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-solid" data-feature="Solid variant">
+                                <label for="ih-solid">Solid variant</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-diffuse" data-feature="Diffuse sclerosing variant">
+                                <label for="ih-diffuse">Diffuse sclerosing variant</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-bilateral" data-feature="Bilateral multifocal >1cm">
+                                <label for="ih-bilateral">Bilateral multifocal disease with any focus >1 cm</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-ptc-vi" data-feature="Vascular invasion (PTC)">
+                                <label for="ih-ptc-vi">Vascular invasion present (uncommon in PTC but significant)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FTC/OTC Specific -->
+                    <div class="feature-group hidden" id="ih-ftc-features">
+                        <div class="group-title">
+                            <span class="icon">🔬</span>
+                            FTC/IEFVPTC & OTC Specific Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-moderate" data-feature="Moderately invasive pattern">
+                                <label for="ih-moderate">Moderately invasive disease pattern</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-mod-vessels" data-feature="Moderate vascular invasion (2-3 vessels)">
+                                <label for="ih-mod-vessels">Moderate vascular invasion (2-3 vessels involved)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-capsular" data-feature="Extensive capsular invasion">
+                                <label for="ih-capsular">Extensive capsular invasion beyond simple penetration</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTC Additional -->
+                    <div class="feature-group hidden" id="ih-otc-features">
+                        <div class="group-title">
+                            <span class="icon">🧬</span>
+                            OTC Additional Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-int-mitoses" data-feature="Intermediate mitotic activity (2-5/10HPF)">
+                                <label for="ih-int-mitoses">Intermediate mitotic activity (2-5 per 10 HPF) without necrosis</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ih-mod-atypia" data-feature="Moderate nuclear atypia">
+                                <label for="ih-mod-atypia">Moderate nuclear atypia without other high-risk features</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-secondary" onclick="proceedToStep(1)">
+                        ← Back to High Risk
+                    </button>
+                    <button class="btn btn-primary" onclick="evaluateIntermediateHigh()">
+                        Evaluate Intermediate-High Risk →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Low-Intermediate Risk -->
+            <div class="assessment-section" id="section-3">
+                <div class="section-header low-intermediate">
+                    <span class="risk-emoji">🟡</span>
+                    <span>Step 4: Low-Intermediate Risk (10-15% Recurrence Risk)</span>
+                </div>
+
+                <div class="form-section">
+                    <div class="feature-group">
+                        <div class="group-title">
+                            <span class="icon">🌐</span>
+                            Universal Low-Intermediate Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-t3a" data-feature="Microscopic ETE (T3a) alone">
+                                <label for="li-t3a">Microscopic extrathyroidal extension (T3a) as single risk factor</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-nodes5" data-feature=">5 lymph nodes involved">
+                                <label for="li-nodes5">Limited nodal disease: >5 lymph nodes involved</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-node2mm" data-feature="Node >2mm but <3cm">
+                                <label for="li-node2mm">Limited nodal disease: Any lymph node >2 mm but <3 cm</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-ene" data-feature="Minimal extranodal extension">
+                                <label for="li-ene">Limited nodal disease: Minimal extranodal extension</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-r1" data-feature="R1 posterior margin">
+                                <label for="li-r1">Microscopic positive posterior margin (R1 posterior)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PTC Specific -->
+                    <div class="feature-group hidden" id="li-ptc-features">
+                        <div class="group-title">
+                            <span class="icon">📊</span>
+                            PTC Specific Low-Intermediate Risk Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-unilateral" data-feature="Unilateral multifocal disease">
+                                <label for="li-unilateral">Unilateral multifocal disease (without other significant risk factors)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FTC/OTC Specific -->
+                    <div class="feature-group hidden" id="li-ftc-features">
+                        <div class="group-title">
+                            <span class="icon">🔬</span>
+                            FTC/IEFVPTC & OTC Specific Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-lim-vessels" data-feature="Limited vascular invasion (1-3 vessels)">
+                                <label for="li-lim-vessels">Limited vascular invasion (<4 vessels but >0 vessels involved)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-lim-capsular" data-feature="Limited capsular invasion">
+                                <label for="li-lim-capsular">Capsular invasion beyond simple penetration (not moderately/widely invasive)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTC Additional -->
+                    <div class="feature-group hidden" id="li-otc-features">
+                        <div class="group-title">
+                            <span class="icon">🧬</span>
+                            OTC Additional Features
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="li-mild-mitoses" data-feature="Mild mitotic activity (2-5/10HPF)">
+                                <label for="li-mild-mitoses">Mild mitotic activity (2-5 per 10 HPF) without necrosis or other high-risk features</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-secondary" onclick="proceedToStep(2)">
+                        ← Back to Intermediate-High
+                    </button>
+                    <button class="btn btn-primary" onclick="evaluateLowIntermediate()">
+                        Evaluate Low-Intermediate Risk →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Low Risk Verification -->
+            <div class="assessment-section" id="section-4">
+                <div class="section-header low-risk">
+                    <span class="risk-emoji">🟢</span>
+                    <span>Step 5: Low Risk Verification (<10% Recurrence Risk)</span>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ ALL applicable criteria must be met</strong> for LOW RISK classification. If any criterion cannot be confirmed, the patient likely falls into a higher risk category.
+                </div>
+
+                <div class="form-section">
+                    <div class="feature-group">
+                        <div class="group-title">
+                            <span class="icon">✅</span>
+                            Universal Low-Risk Requirements (ALL must be present)
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-t1t2" data-feature="T1 or T2 staging (≤4cm)">
+                                <label for="lr-t1t2">T1 or T2 staging (tumor ≤4 cm)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-intrathyroidal" data-feature="Completely intrathyroidal">
+                                <label for="lr-intrathyroidal">Completely intrathyroidal (no extrathyroidal extension)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-nodes" data-feature="pN0 or minimal N1a">
+                                <label for="lr-nodes">pN0 OR cN0 with pN1a (≤5 nodes, all ≤2 mm, no extranodal extension)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-margins" data-feature="R0 or R1 anterior only">
+                                <label for="lr-margins">R0 OR R1 with only microscopic anterior margin involvement</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-diff" data-feature="Well-differentiated histology">
+                                <label for="lr-diff">Well-differentiated histology</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-m0" data-feature="No distant metastases (M0)">
+                                <label for="lr-m0">No distant metastases (M0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PTC Specific -->
+                    <div class="feature-group hidden" id="lr-ptc-features">
+                        <div class="group-title">
+                            <span class="icon">📊</span>
+                            PTC Specific Low-Risk Requirements (ALL must be present)
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-unifocal" data-feature="Unifocal disease">
+                                <label for="lr-unifocal">Unifocal disease (not multifocal)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-classical" data-feature="Classical or follicular variant">
+                                <label for="lr-classical">Classical or follicular variant (not aggressive subtypes)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-ptc-novi" data-feature="No vascular invasion">
+                                <label for="lr-ptc-novi">No vascular invasion</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FTC/OTC Specific -->
+                    <div class="feature-group hidden" id="lr-ftc-features">
+                        <div class="group-title">
+                            <span class="icon">🔬</span>
+                            FTC/IEFVPTC & OTC Specific Requirements (ALL must be present)
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-minimal" data-feature="Minimally invasive pattern">
+                                <label for="lr-minimal">Minimally invasive pattern</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-capsular-only" data-feature="Capsular invasion only">
+                                <label for="lr-capsular-only">Capsular invasion only (simple capsular penetration)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-ftc-novi" data-feature="No vascular invasion">
+                                <label for="lr-ftc-novi">No vascular invasion</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTC Additional -->
+                    <div class="feature-group hidden" id="lr-otc-features">
+                        <div class="group-title">
+                            <span class="icon">🧬</span>
+                            OTC Additional Requirements (ALL must be present)
+                        </div>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-low-mitoses" data-feature="Low mitotic activity (<2/10HPF)">
+                                <label for="lr-low-mitoses">Low mitotic activity (<2 mitoses per 10 HPF)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-no-necrosis" data-feature="No tumor necrosis">
+                                <label for="lr-no-necrosis">No tumor necrosis</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lr-minimal-atypia" data-feature="Minimal nuclear atypia">
+                                <label for="lr-minimal-atypia">Minimal nuclear atypia</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-secondary" onclick="proceedToStep(3)">
+                        ← Back to Low-Intermediate
+                    </button>
+                    <button class="btn btn-primary" onclick="evaluateLowRisk()">
+                        Calculate Final Risk Assessment →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="result-modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalHeader">
+                <div class="modal-title" id="modalTitle">Risk Assessment Result</div>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentStep = 0;
+        let selectedPathology = '';
+        let riskFactors = [];
+        let assessmentData = {};
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            updateProgressBar();
+        });
+
+        function initializeEventListeners() {
+            // Checkbox change listeners
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        this.closest('.checkbox-item').classList.add('checked');
+                    } else {
+                        this.closest('.checkbox-item').classList.remove('checked');
+                    }
+                });
+            });
+
+            // Radio button listeners for tumor stage
+            document.querySelectorAll('input[name="tumor-stage"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const featuresDiv = document.getElementById('ih-features');
+                    if (this.value === 'eligible') {
+                        featuresDiv.style.display = 'block';
+                    } else {
+                        featuresDiv.style.display = 'none';
+                        alert('⚠️ T3b/T4 tumors should have been classified as HIGH RISK in the previous step. Please review the assessment.');
+                    }
+                });
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('resultModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        function selectPathology(type) {
+            selectedPathology = type;
+            
+            // Update visual selection
+            document.querySelectorAll('.pathology-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`card-${type.toLowerCase()}`).classList.add('selected');
+
+            // Enable proceed button
+            document.getElementById('proceed-btn').disabled = false;
+
+            // Configure pathology-specific sections
+            updatePathologySpecificSections(type);
+
+            // Store selection
+            assessmentData.pathologyType = type;
+        }
+
+        function updatePathologySpecificSections(type) {
+            // Hide all pathology-specific sections
+            document.querySelectorAll('[id$="-ptc-features"], [id$="-ftc-features"], [id$="-otc-features"]').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show relevant sections based on pathology type
+            if (type === 'PTC') {
+                document.querySelectorAll('[id*="-ptc-features"]').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+            } else if (type === 'FTC') {
+                document.querySelectorAll('[id*="-ftc-features"]').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+            } else if (type === 'OTC') {
+                document.querySelectorAll('[id*="-ftc-features"], [id*="-otc-features"]').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+            }
+        }
+
+        function proceedToStep(stepNumber) {
+            if (stepNumber === 1 && !selectedPathology) {
+                alert('Please select a cancer type before proceeding.');
+                return;
+            }
+
+            // Hide current section
+            document.querySelector('.assessment-section.active').classList.remove('active');
+            
+            // Update step indicators
+            if (currentStep >= 0) {
+                document.getElementById(`step-indicator-${currentStep}`).classList.remove('active');
+                if (stepNumber > currentStep) {
+                    document.getElementById(`step-indicator-${currentStep}`).classList.add('completed');
+                }
+            }
+
+            // Show new section
+            currentStep = stepNumber;
+            document.getElementById(`section-${stepNumber}`).classList.add('active');
+            document.getElementById(`step-indicator-${stepNumber}`).classList.add('active');
+
+            updateProgressBar();
+            scrollToTop();
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentStep + 1) / 5) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function evaluateHighRisk() {
+            const checkedFeatures = getCheckedFeatures('section-1');
+            
+            if (checkedFeatures.length > 0) {
+                riskFactors = checkedFeatures;
+                assessmentData.riskLevel = 'HIGH';
+                assessmentData.riskPercentage = '>30%';
+                assessmentData.determiningSte = 'Step 2: High Risk Screening';
+                showResult();
+            } else {
+                proceedToStep(2);
+            }
+        }
+
+        function evaluateIntermediateHigh() {
+            const stageRadio = document.querySelector('input[name="tumor-stage"]:checked');
+            
+            if (!stageRadio) {
+                alert('Please verify tumor stage before proceeding.');
+                return;
+            }
+
+            if (stageRadio.value === 'other') {
+                alert('⚠️ This tumor should have been classified as HIGH RISK. Please review the previous step.');
+                return;
+            }
+
+            const checkedFeatures = getCheckedFeatures('section-2');
+            
+            if (checkedFeatures.length > 0) {
+                riskFactors = checkedFeatures;
+                assessmentData.riskLevel = 'INTERMEDIATE-HIGH';
+                assessmentData.riskPercentage = '≥16-30%';
+                assessmentData.determiningStep = 'Step 3: Intermediate-High Risk Screening';
+                showResult();
+            } else {
+                proceedToStep(3);
+            }
+        }
+
+        function evaluateLowIntermediate() {
+            const checkedFeatures = getCheckedFeatures('section-3');
+            
+            if (checkedFeatures.length > 0) {
+                riskFactors = checkedFeatures;
+                assessmentData.riskLevel = 'LOW-INTERMEDIATE';
+                assessmentData.riskPercentage = '10-15%';
+                assessmentData.determiningStep = 'Step 4: Low-Intermediate Risk Screening';
+                showResult();
+            } else {
+                proceedToStep(4);
+            }
+        }
+
+        function evaluateLowRisk() {
+            const allRequiredChecked = checkAllLowRiskCriteria();
+            
+            if (allRequiredChecked) {
+                riskFactors = ['All low-risk criteria met'];
+                assessmentData.riskLevel = 'LOW';
+                assessmentData.riskPercentage = '<10%';
+                assessmentData.determiningStep = 'Step 5: Low Risk Verification';
+                showResult();
+            } else {
+                alert('⚠️ Not all LOW RISK criteria are met. The patient likely has missed features from previous steps and falls into LOW-INTERMEDIATE or INTERMEDIATE-HIGH risk category. Please review the assessment.');
+            }
+        }
+
+        function getCheckedFeatures(sectionId) {
+            const features = [];
+            const checkboxes = document.querySelectorAll(`#${sectionId} input[type="checkbox"]:checked`);
+            
+            checkboxes.forEach(checkbox => {
+                // Only include checkboxes from visible sections
+                if (!checkbox.closest('.feature-group').classList.contains('hidden')) {
+                    features.push(checkbox.getAttribute('data-feature'));
+                }
+            });
+            
+            return features;
+        }
+
+        function checkAllLowRiskCriteria() {
+            // Check universal criteria
+            const universalBoxes = document.querySelectorAll('#section-4 .feature-group:first-child input[type="checkbox"]');
+            const allUniversalChecked = Array.from(universalBoxes).every(cb => cb.checked);
+
+            if (!allUniversalChecked) return false;
+
+            // Check pathology-specific criteria
+            let pathologySpecificChecked = true;
+            
+            if (selectedPathology === 'PTC') {
+                const ptcBoxes = document.querySelectorAll('#lr-ptc-features input[type="checkbox"]');
+                pathologySpecificChecked = Array.from(ptcBoxes).every(cb => cb.checked);
+            } else if (selectedPathology === 'FTC') {
+                const ftcBoxes = document.querySelectorAll('#lr-ftc-features input[type="checkbox"]');
+                pathologySpecificChecked = Array.from(ftcBoxes).every(cb => cb.checked);
+            } else if (selectedPathology === 'OTC') {
+                const ftcBoxes = document.querySelectorAll('#lr-ftc-features input[type="checkbox"]');
+                const otcBoxes = document.querySelectorAll('#lr-otc-features input[type="checkbox"]');
+                pathologySpecificChecked = Array.from(ftcBoxes).every(cb => cb.checked) && 
+                                         Array.from(otcBoxes).every(cb => cb.checked);
+            }
+
+            return pathologySpecificChecked;
+        }
+
+        function showResult() {
+            const modal = document.getElementById('resultModal');
+            const header = document.getElementById('modalHeader');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            // Configure modal appearance based on risk level
+            const riskConfig = getRiskConfiguration(assessmentData.riskLevel);
+            
+            header.className = `modal-header ${riskConfig.class}`;
+            title.innerHTML = `${riskConfig.emoji} ${assessmentData.riskLevel} RISK`;
+
+            // Generate comprehensive result content
+            body.innerHTML = generateResultContent();
+
+            // Show modal
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function getRiskConfiguration(riskLevel) {
+            const configs = {
+                'HIGH': { class: 'high', emoji: '🔴', color: '#d32f2f' },
+                'INTERMEDIATE-HIGH': { class: 'intermediate-high', emoji: '🟠', color: '#f57c00' },
+                'LOW-INTERMEDIATE': { class: 'low-intermediate', emoji: '🟡', color: '#fbc02d' },
+                'LOW': { class: 'low', emoji: '🟢', color: '#388e3c' }
+            };
+            return configs[riskLevel];
+        }
+
+        function generateResultContent() {
+            const riskConfig = getRiskConfiguration(assessmentData.riskLevel);
+            const managementData = getManagementRecommendations(assessmentData.riskLevel);
+            
+            return `
+                <div class="risk-summary">
+                    <div class="risk-badge ${riskConfig.class}">
+                        Estimated Structural Recurrence Risk: ${assessmentData.riskPercentage}
+                    </div>
+                    <p class="text-muted">Assessment completed on ${new Date().toLocaleDateString()}</p>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-card">
+                        <h4>📋 Assessment Summary</h4>
+                        <p><strong>Cancer Type:</strong> ${getPathologyName(selectedPathology)}</p>
+                        <p><strong>Risk Level:</strong> ${assessmentData.riskLevel} (${assessmentData.riskPercentage})</p>
+                        <p><strong>Determining Step:</strong> ${assessmentData.determiningStep || 'Step 5: Low Risk Verification'}</p>
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            ${riskFactors.map(factor => `<li>${factor}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="management-card">
+                        <h4>💊 TSH Management</h4>
+                        <p><strong>Target TSH Level:</strong> ${managementData.tsh}</p>
+                        <p>${managementData.tshRationale}</p>
+                    </div>
+
+                    <div class="management-card">
+                        <h4>🔍 Surveillance Strategy</h4>
+                        <p><strong>Frequency:</strong> ${managementData.surveillance}</p>
+                        <p><strong>Key Monitoring:</strong></p>
+                        <ul>
+                            <li>Serum thyroglobulin and anti-Tg antibodies</li>
+                            <li>Neck ultrasound</li>
+                            <li>Clinical examination</li>
+                            ${managementData.additionalImaging ? '<li>Cross-sectional imaging as indicated</li>' : ''}
+                        </ul>
+                    </div>
+
+                    <div class="management-card">
+                        <h4>☢️ Radioactive Iodine Therapy</h4>
+                        <p><strong>Recommendation:</strong> ${managementData.rai}</p>
+                        <p>${managementData.raiRationale}</p>
+                    </div>
+                </div>
+
+                <div class="management-card">
+                    <h4>📈 Clinical Considerations</h4>
+                    <ul>
+                        ${managementData.considerations.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🏥 Important:</strong> This risk stratification should be integrated with clinical judgment and discussed in a multidisciplinary team setting. Individual patient factors, comorbidities, and preferences should be considered in final management decisions.
+                </div>
+
+                <div class="button-section">
+                    <button class="btn btn-primary" onclick="window.print()">
+                        🖨️ Print Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal(); resetAssessment()">
+                        🔄 New Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal()">
+                        ✅ Close
+                    </button>
+                </div>
+            `;
+        }
+
+        function getPathologyName(type) {
+            const names = {
+                'PTC': 'Papillary Thyroid Carcinoma (PTC)',
+                'FTC': 'Follicular Thyroid Carcinoma / IEFVPTC',
+                'OTC': 'Oncocytic Thyroid Carcinoma (Hürthle Cell)'
+            };
+            return names[type] || type;
+        }
+
+        function getManagementRecommendations(riskLevel) {
+            const recommendations = {
+                'HIGH': {
+                    tsh: '<0.1 mIU/L',
+                    tshRationale: 'Aggressive TSH suppression to minimize thyroid hormone stimulation of potential residual disease.',
+                    surveillance: 'Every 3-6 months initially',
+                    rai: 'Strongly recommended',
+                    raiRationale: 'High-risk features warrant radioactive iodine therapy for remnant ablation and treatment of potential microscopic disease.',
+                    additionalImaging: true,
+                    considerations: [
+                        'Consider enrollment in clinical trials for advanced or refractory disease',
+                        'Multidisciplinary tumor board discussion recommended',
+                        'Patient education on signs and symptoms of recurrence',
+                        'Genetic counseling if familial syndrome suspected',
+                        'Monitor for treatment-related complications',
+                        'Consider palliative care consultation for advanced disease'
+                    ]
+                },
+                'INTERMEDIATE-HIGH': {
+                    tsh: '0.1-0.5 mIU/L',
+                    tshRationale: 'Moderate TSH suppression balances potential benefit with treatment-related risks.',
+                    surveillance: 'Every 6-12 months',
+                    rai: 'Consider selectively',
+                    raiRationale: 'Individualized decision based on specific risk features, patient age, comorbidities, and preferences.',
+                    additionalImaging: true,
+                    considerations: [
+                        'Regular thyroglobulin trend monitoring is crucial',
+                        'Ultrasound surveillance of central and lateral neck compartments',
+                        'May de-escalate surveillance frequency if excellent response achieved',
+                        'Patient counseling on lifestyle modifications and follow-up importance',
+                        'Monitor for cardiovascular and bone health impacts of TSH suppression'
+                    ]
+                },
+                'LOW-INTERMEDIATE': {
+                    tsh: '0.5-2.0 mIU/L',
+                    tshRationale: 'Mild TSH suppression or low-normal levels provide adequate control with minimal side effects.',
+                    surveillance: 'Annual initially, may extend intervals',
+                    rai: 'Individualized decision',
+                    raiRationale: 'Consider patient-specific factors including extent of surgery, thyroglobulin levels, patient age, and preferences.',
+                    additionalImaging: false,
+                    considerations: [
+                        'Focus on achieving and maintaining excellent response to therapy',
+                        'Monitor for biochemical or structural disease progression',
+                        'Consider de-escalation of TSH suppression over time if stable',
+                        'Emphasize importance of long-term follow-up compliance',
+                        'Regular assessment of quality of life and treatment burden'
+                    ]
+                },
+                'LOW': {
+                    tsh: 'Low-normal range (0.5-2.0 mIU/L)',
+                    tshRationale: 'Normal or low-normal TSH levels are appropriate; aggressive suppression not indicated.',
+                    surveillance: 'Annual, may extend to every 2-3 years after 5 years',
+                    rai: 'Not routinely indicated',
+                    raiRationale: 'Excellent prognosis without radioactive iodine therapy. Observation is appropriate for most low-risk patients.',
+                    additionalImaging: false,
+                    considerations: [
+                        'Excellent long-term prognosis with appropriate follow-up',
+                        'TSH suppression therapy not typically required long-term',
+                        'May extend surveillance intervals after 5 years of excellent response',
+                        'Focus on quality of life and minimizing treatment-related morbidity',
+                        'Patient reassurance regarding excellent prognosis',
+                        'Transition to routine primary care follow-up may be appropriate after 10 years'
+                    ]
+                }
+            };
+            
+            return recommendations[riskLevel];
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function resetAssessment() {
+            // Reset all variables
+            currentStep = 0;
+            selectedPathology = '';
+            riskFactors = [];
+            assessmentData = {};
+
+            // Reset all form inputs
+            document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+                input.checked = false;
+                input.closest('.checkbox-item').classList.remove('checked');
+            });
+            
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+
+            // Reset pathology selection
+            document.querySelectorAll('.pathology-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Reset step indicators
+            document.querySelectorAll('.step-item').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            document.getElementById('step-indicator-0').classList.add('active');
+
+            // Show first section only
+            document.querySelectorAll('.assessment-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('section-0').classList.add('active');
+
+            // Hide pathology-specific sections
+            document.querySelectorAll('[id$="-features"]').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Reset other elements
+            document.getElementById('proceed-btn').disabled = true;
+            document.getElementById('ih-features').style.display = 'none';
+
+            // Reset progress bar
+            updateProgressBar();
+            
+            // Scroll to top
+            scrollToTop();
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Biology of Mineral Metabolism</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --sidebar-bg: #1a1a2e;
+    --sidebar-text: #c8c8d8;
+    --sidebar-active: #e8e0ff;
+    --sidebar-hover: #2a2a45;
+    --accent: #6a4fcf;
+    --accent-light: #ede9ff;
+    --accent2: #2e9e8a;
+    --accent2-light: #e0f5f2;
+    --text: #1c1c2e;
+    --text-muted: #6b6b80;
+    --border: #dddde8;
+    --note-bg: #fffdf0;
+    --note-border: #e8c840;
+    --note-focus: #fff8cc;
+    --h2-color: #3a3060;
+    --h3-color: #2e6e60;
+    --h4-color: #5a3a9a;
+    --tag-bg: #ede9ff;
+    --tag-text: #4a2fa0;
+    --highlight: #fff176;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 24px;
+  }
+
+  #sidebar-header {
+    padding: 20px 18px 14px;
+    border-bottom: 1px solid #2a2a45;
+  }
+
+  #sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8888bb;
+    margin-bottom: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  #sidebar-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e0dcf8;
+    line-height: 1.4;
+  }
+
+  #sidebar-search {
+    padding: 12px 18px;
+    border-bottom: 1px solid #2a2a45;
+  }
+
+  #sidebar-search input {
+    width: 100%;
+    background: #2a2a45;
+    border: 1px solid #3a3a58;
+    border-radius: 6px;
+    color: #e0dcf8;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    outline: none;
+  }
+
+  #sidebar-search input::placeholder { color: #6666aa; }
+  #sidebar-search input:focus { border-color: var(--accent); }
+
+  #sidebar nav { padding: 8px 0; }
+
+  .nav-section { margin-bottom: 4px; }
+
+  .nav-section-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5555aa;
+    padding: 12px 18px 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+  }
+
+  .nav-item {
+    display: block;
+    padding: 7px 18px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 12.5px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+
+  .nav-item:hover { background: var(--sidebar-hover); color: #e0dcf8; }
+
+  .nav-item.active {
+    background: #1e1e3a;
+    color: var(--sidebar-active);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-sub-item {
+    padding-left: 30px;
+    font-size: 11.5px;
+    color: #8888bb;
+  }
+
+  .nav-sub-item:hover { color: var(--sidebar-text); }
+
+  /* MAIN */
+  #main {
+    margin-left: 260px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  #breadcrumb {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  #breadcrumb span { color: var(--text); font-weight: 500; }
+
+  #topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+  .btn-accent { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn-accent:hover { background: #5a3fbf; color: white; }
+
+  #content-area {
+    padding: 36px 40px 80px;
+    max-width: 900px;
+  }
+
+  /* PAGE */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .page-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--h2-color);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .page-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* CONTENT */
+  .section { margin-bottom: 32px; }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--h2-color);
+    margin: 28px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--h3-color);
+    margin: 20px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: var(--accent2);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--h4-color);
+    margin: 14px 0 6px;
+  }
+
+  p {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+
+  ul {
+    margin: 6px 0 10px 18px;
+    list-style: none;
+  }
+
+  ul li {
+    position: relative;
+    font-size: 13.5px;
+    padding-left: 14px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .value-chip {
+    display: inline-block;
+    background: var(--accent2-light);
+    color: #1e6e5c;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+
+  .key-box {
+    background: var(--accent-light);
+    border: 1px solid #c4b5f8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+
+  .key-box strong { color: var(--accent); font-weight: 600; }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 12.5px;
+  }
+
+  .info-table th {
+    background: var(--accent-light);
+    color: var(--h4-color);
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid #c4b5f8;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .info-table td {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .info-table tr:nth-child(even) td { background: var(--bg); }
+
+  .arrow { color: var(--accent); font-weight: bold; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .callout.clinical {
+    background: #e8f4fd;
+    border: 1px solid #90cce8;
+  }
+
+  .callout.warning {
+    background: #fef3e2;
+    border: 1px solid #f0c674;
+  }
+
+  .callout.mech {
+    background: var(--accent2-light);
+    border: 1px solid #a0d8cc;
+  }
+
+  /* NOTE FIELD */
+  .note-container {
+    margin: 16px 0;
+    border-radius: 8px;
+    border: 1.5px dashed var(--note-border);
+    background: var(--note-bg);
+    overflow: hidden;
+  }
+
+  .note-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: #fff8d8;
+    border-bottom: 1px solid var(--note-border);
+    font-size: 11px;
+    font-weight: 600;
+    color: #a07800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .note-label:hover { background: var(--note-focus); }
+
+  .note-textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 14px;
+    background: var(--note-bg);
+    border: none;
+    outline: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    resize: vertical;
+  }
+
+  .note-textarea::placeholder { color: #c8b860; font-style: italic; }
+  .note-textarea:focus { background: var(--note-focus); }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 260px;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 200;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.1s;
+  }
+
+  /* PAGE NAV */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .page-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .page-nav-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+  .page-nav-title {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .page-nav-name { font-weight: 500; color: var(--text); font-size: 13px; }
+
+  /* SAVED INDICATOR */
+  #save-status {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    transition: color 0.3s;
+  }
+
+  #save-status.saved { color: var(--accent2); }
+
+  /* PRINT STYLES */
+  @media print {
+    #sidebar, #topbar, #progress-bar { display: none; }
+    #main { margin-left: 0; }
+    #content-area { padding: 20px; }
+    .page { display: block !important; page-break-before: always; }
+    .page:first-child { page-break-before: auto; }
+    .note-container { border: 1px solid #aaa; }
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <div id="sidebar-title">DM Endocrinology</div>
+    <div id="sidebar-subtitle">Basic Biology of Mineral Metabolism</div>
+  </div>
+  <div id="sidebar-search">
+    <input type="text" id="search-input" placeholder="Search sections…" oninput="filterNav(this.value)">
+  </div>
+  <nav id="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Core Physiology</div>
+      <a class="nav-item active" onclick="showPage('p1')">01 · Overview &amp; Calcium</a>
+      <a class="nav-item" onclick="showPage('p2')">02 · Phosphate &amp; Magnesium</a>
+      <a class="nav-item" onclick="showPage('p3')">03 · Hormonal Regulation</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">PTH &amp; Related</div>
+      <a class="nav-item" onclick="showPage('p4')">04 · PTH Biology</a>
+      <a class="nav-item" onclick="showPage('p5')">05 · PTH Secretion &amp; Regulation</a>
+      <a class="nav-item" onclick="showPage('p6')">06 · PTH Actions — Kidney</a>
+      <a class="nav-item" onclick="showPage('p7')">07 · PTH Actions — Bone</a>
+      <a class="nav-item" onclick="showPage('p8')">08 · PTH Molecular Basis &amp; PTHrP</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Calcitonin &amp; Vitamin D</div>
+      <a class="nav-item" onclick="showPage('p9')">09 · Calcitonin</a>
+      <a class="nav-item" onclick="showPage('p10')">10 · Vitamin D Metabolism</a>
+      <a class="nav-item" onclick="showPage('p11')">11 · Vitamin D Actions &amp; Clinical</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Calcium Disorders</div>
+      <a class="nav-item" onclick="showPage('p12')">12 · Primary Hyperparathyroidism</a>
+      <a class="nav-item" onclick="showPage('p13')">13 · PHPT — Clinical Features</a>
+      <a class="nav-item" onclick="showPage('p14')">14 · PHPT — Management</a>
+      <a class="nav-item" onclick="showPage('p15')">15 · Parathyroid-Independent Hypercalcemia</a>
+      <a class="nav-item" onclick="showPage('p16')">16 · Severe Hypercalcemia</a>
+      <a class="nav-item" onclick="showPage('p17')">17 · Hypocalcemia &amp; Hypoparathyroidism</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Phosphate &amp; Magnesium</div>
+      <a class="nav-item" onclick="showPage('p18')">18 · Disorders of Phosphate</a>
+      <a class="nav-item" onclick="showPage('p19')">19 · Hypomagnesemia</a>
+      <a class="nav-item" onclick="showPage('p20')">20 · ECG Changes Summary</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div id="breadcrumb">Mineral Metabolism › <span id="current-section">Overview</span></div>
+    <div id="topbar-actions">
+      <span id="save-status">Notes auto-saved</span>
+      <button class="btn" onclick="window.print()">⎙ Print</button>
+      <button class="btn btn-accent" onclick="clearAllNotes()">↺ Clear Notes</button>
+    </div>
+  </div>
+
+  <div id="content-area">
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="p1" data-title="Overview & Calcium">
+      <div class="page-header">
+        <div class="page-tag">Core Physiology · 01</div>
+        <div class="page-title">Calcium &amp; Phosphorus — Overview</div>
+        <div class="page-meta">Mineral distribution · Serum levels · Functional fractions</div>
+      </div>
+
+      <h2>Major Constituents of Bone</h2>
+      <ul>
+        <li>Ca + P comprise <span class="value-chip">~65%</span> of bone weight</li>
+        <li>Nearly all Ca and P in the body are in bone; &gt;50% of Mg also in bone</li>
+        <li>Small quantities outside bone (<span class="value-chip">1–2 mmol/L</span>) critical for bone mineralization, neuromuscular function, mineral ion homeostasis</li>
+      </ul>
+
+      <h2>Calcium Metabolism</h2>
+      <h3>Systemic Balance</h3>
+      <table class="info-table">
+        <tr><th>Flux</th><th>Amount</th></tr>
+        <tr><td>Daily intake</td><td>1000 mg/day</td></tr>
+        <tr><td>Absorbed</td><td>~200 mg</td></tr>
+        <tr><td>Bone turnover (release + accretion)</td><td>~500 mg/day</td></tr>
+        <tr><td>Filtered by kidney daily</td><td>~10 g</td></tr>
+        <tr><td>Excreted in urine</td><td>~200 mg/day</td></tr>
+        <tr><td>Dietary recommendation</td><td>1000–1200 mg/day</td></tr>
+      </table>
+
+      <h3>Serum Calcium Fractions</h3>
+      <table class="info-table">
+        <tr><th>Fraction</th><th>Value</th><th>Significance</th></tr>
+        <tr><td><strong>Total</strong></td><td>8.5–10.5 mg/dL (2.12–2.62 mM)</td><td>Lab reference</td></tr>
+        <tr><td><strong>Ionized (free)</strong></td><td>4.65–5.25 mg/dL (1.16–1.31 mM)</td><td>Biologically active</td></tr>
+        <tr><td>Protein-bound (albumin)</td><td>45%</td><td>Inactive</td></tr>
+        <tr><td>Complexed (PO₄, citrate)</td><td>10%</td><td>Inactive</td></tr>
+        <tr><td>Free/ionized</td><td>45%</td><td>Active</td></tr>
+      </table>
+
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div><strong>Clinical pearl:</strong> Alkaline pH ↑ albumin affinity for Ca → ↓ ionized Ca. Acidosis ↓ binding → ↑ ionized Ca. Systemic acidosis can increase urinary calcium loss and activate osteoclastic bone resorption.</div>
+      </div>
+
+      <h3>Extracellular Calcium Functions</h3>
+      <ul>
+        <li>Cell division, cell adhesion, protein secretion</li>
+        <li>Muscle contraction, neuronal excitability</li>
+        <li>Glycogen metabolism, coagulation</li>
+        <li>Maintained in a narrow range due to importance in numerous cellular functions</li>
+      </ul>
+
+      <h3>Intracellular Calcium</h3>
+      <ul>
+        <li>Maintained at <span class="value-chip">~100 nM</span></li>
+        <li>Involved in: neuron activation, hormone secretion, muscle contraction</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Calcium Overview</div>
+        <textarea class="note-textarea" placeholder="Add your clinical notes, mnemonics, exam tips…" oninput="saveNote('p1-ca', this.value)" id="note-p1-ca"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <div></div>
+        <a class="page-nav-btn" onclick="showPage('p2')">
+          <div>
+            <div class="page-nav-title">Next →</div>
+            <div class="page-nav-name">Phosphate &amp; Magnesium</div>
+          </div>
+          ›
+        </a>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="p2" data-title="Phosphate & Magnesium">
+      <div class="page-header">
+        <div class="page-tag">Core Physiology · 02</div>
+        <div class="page-title">Phosphate &amp; Magnesium</div>
+        <div class="page-meta">Distribution · Functions · Regulation</div>
+      </div>
+
+      <h2>Phosphate</h2>
+      <h3>Distribution &amp; Serum Levels</h3>
+      <ul>
+        <li><span class="value-chip">85%</span> of body's 600 g phosphorus in bone mineral</li>
+        <li>Serum inorganic phosphate: <span class="value-chip">~1 mmol/L</span></li>
+        <li>Normal range: <span class="value-chip">0.75–1.45 mmol/L</span> (2.5–4.5 mg/dL)</li>
+        <li>Exists almost entirely in ionized form: H₂PO₄⁻ or HPO₄²⁻</li>
+        <li>~12% protein-bound; ~3% complexed with Ca, Mg and other cations</li>
+      </ul>
+
+      <h3>Intracellular Phosphate</h3>
+      <ul>
+        <li>Concentration similar to ECF (<span class="value-chip">1–2 mmol/L</span>)</li>
+        <li>Translocation requires energy due to negative intracellular electrical potential</li>
+        <li>Transported via Na–phosphate cotransport driven by transmembrane Na gradient</li>
+      </ul>
+
+      <h3>Functions of Phosphate</h3>
+      <ul>
+        <li>Acts with Ca to regulate bone mineralization</li>
+        <li>Component of nucleic acids, phospholipids, glycolytic intermediates</li>
+        <li>High-energy bonds: ATP, diphosphoglycerate, creatine phosphate</li>
+        <li>Key substrate in kinase/phosphatase regulatory cascades</li>
+        <li>Regulates glucose transport, lactate production, ATP synthesis</li>
+        <li>Regulated by IGF-1 and FGF23</li>
+      </ul>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Key point:</strong> Disorders of phosphate homeostasis leading to severe intracellular depletion result in profound, widespread impairment of organ function.</div>
+      </div>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Phosphate</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p2-po4', this.value)" id="note-p2-po4"></textarea>
+      </div>
+
+      <h2>Magnesium</h2>
+      <h3>Distribution</h3>
+      <ul>
+        <li>4th most abundant cation in the body</li>
+        <li><span class="value-chip">~50%</span> in bone; 50% in muscle and soft tissues</li>
+        <li>Half of bone Mg is freely exchangeable with ECF (not in mineral phase)</li>
+        <li>&lt;1% in ECF; serum concentration <span class="value-chip">0.7–1 mmol/L</span></li>
+        <li>~1/3 protein-bound; 15% complexed; 55% free ion</li>
+      </ul>
+
+      <h3>Intracellular Magnesium</h3>
+      <ul>
+        <li>&gt;95% bound to other molecules, notably ATP</li>
+        <li>Free cytosolic Mg <span class="value-chip">~0.5 mmol/L</span>, maintained by Na–Mg antiporter</li>
+      </ul>
+
+      <h3>Functions of Magnesium</h3>
+      <ul>
+        <li>Essential cofactor in glycolytic, kinase, and phosphatase reactions</li>
+        <li>Stabilizes DNA, RNA, and ribosome structures</li>
+        <li>Key activator of ATPase-coupled ion transporters</li>
+        <li>Critical role in mitochondrial oxidative metabolism</li>
+        <li>Extracellular Mg crucial for neuromuscular excitability and nerve conduction</li>
+      </ul>
+
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div><strong>Clinical:</strong> Many consequences of Mg deficiency/excess reflect abnormalities in neuromuscular excitability and nerve conduction.</div>
+      </div>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Magnesium</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p2-mg', this.value)" id="note-p2-mg"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p1')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Overview &amp; Calcium</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p3')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Hormonal Regulation</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="p3" data-title="Hormonal Regulation">
+      <div class="page-header">
+        <div class="page-tag">Core Physiology · 03</div>
+        <div class="page-title">Hormonal Regulation of Ca &amp; Phosphate</div>
+        <div class="page-meta">PTH · Calcitriol · FGF23 · CaSR</div>
+      </div>
+
+      <h2>Key Regulators</h2>
+      <ul>
+        <li><strong>PTH</strong> — principal minute-to-minute regulator of ionized Ca</li>
+        <li><strong>1α,25(OH)₂D (Calcitriol)</strong> — enhances intestinal Ca absorption</li>
+        <li><strong>FGF23</strong> — phosphaturic; inhibits 1α,25(OH)₂D production</li>
+        <li><strong>Calcitonin</strong> — role uncertain in humans; inhibits osteoclasts</li>
+        <li><strong>CaSR</strong> — calcium-sensing GPCR in parathyroid, kidney, C cells</li>
+      </ul>
+
+      <h2>Response to Declining ECF Calcium</h2>
+      <div class="callout mech">
+        <span class="callout-icon">⚙️</span>
+        <div>
+          <strong>Mechanism cascade:</strong><br>
+          ↓ ECF Ca → CaSR (parathyroid) → ↓ suppression → ↑ PTH synthesis &amp; secretion<br>
+          → <strong>Bone:</strong> PTH binds PTHR1 on osteoblasts → ↑ cAMP → ↑ RANKL, ↓ OPG → ↑ osteoclast activity → ↑ Ca &amp; P release<br>
+          → <strong>Kidney:</strong> ↑ Ca reabsorption (TAL/DCT) + ↑ CYP27B1 → ↑ 1α,25(OH)₂D<br>
+          → <strong>Gut:</strong> 1α,25(OH)₂D → ↑ Ca absorption via TRPV6, calbindin-D9k, NCX, PMCA1b
+        </div>
+      </div>
+
+      <h3>Intestinal Calcium Reabsorption (Molecular)</h3>
+      <ul>
+        <li>Active: TRPV6 entry → intracellular transport by calbindin-D9k → basolateral extrusion via NCX and PMCA1b</li>
+        <li>Paracellular: claudin-2 and claudin-12 (induced by 1α,25(OH)₂D)</li>
+        <li>Renal: calbindin-D28K in distal tubules enhanced by 1α,25(OH)₂D</li>
+      </ul>
+
+      <h2>FGF23 and Phosphate Regulation</h2>
+      <ul>
+        <li>Released by osteoblasts/osteocytes in response to elevated 1α,25(OH)₂D</li>
+        <li>Inhibits NaPT2a and NaPT2c → renal phosphate wasting</li>
+        <li>Inhibits renal 1α,25(OH)₂D synthesis and PTH release</li>
+        <li>Creates negative feedback loop</li>
+        <li>Elevated circulating phosphate stimulates FGF23 release</li>
+      </ul>
+
+      <h2>Other Hormonal Influences</h2>
+      <ul>
+        <li>Sex steroids, glucocorticoids, growth hormone, thyroid hormones all affect Ca balance</li>
+        <li>↑ Anion concentrations (PO₄, HCO₃, citrate) chelate Ca → ↓ ionized Ca</li>
+        <li>Alkaline pH → ↑ albumin-Ca binding → ↓ ionized Ca</li>
+        <li>Acidosis → ↓ Ca-albumin binding → ↑ ionized Ca, ↑ urinary Ca, ↑ osteoclastic resorption</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Hormonal Regulation</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p3', this.value)" id="note-p3"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p2')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Phosphate &amp; Magnesium</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p4')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PTH Biology</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="p4" data-title="PTH Biology">
+      <div class="page-header">
+        <div class="page-tag">PTH · 04</div>
+        <div class="page-title">Parathyroid Hormone — Biology</div>
+        <div class="page-meta">Biosynthesis · Parathyroid gland · Gene regulation · Cell proliferation</div>
+      </div>
+
+      <h2>PTH Function</h2>
+      <ul>
+        <li>Controls minute-to-minute ionized Ca in blood/ECF</li>
+        <li>Binds cell surface receptors in bone and kidney</li>
+        <li>Key organs: parathyroid glands, bones, kidneys, GI tract</li>
+        <li>Feedback: ↑ blood Ca + ↑ 1,25(OH)₂D₃ → ↓ PTH secretion</li>
+      </ul>
+
+      <h2>Parathyroid Gland</h2>
+      <ul>
+        <li>Appeared evolutionarily with amphibians' transition from sea to land</li>
+        <li>Develop from epithelial specializations of pharyngeal pouches (endodermal)</li>
+        <li><strong>Chief cells:</strong> rapidly secrete PTH; can synthesize, process, store large amounts; replicate when chronically stimulated</li>
+      </ul>
+
+      <h2>PTH Biosynthesis</h2>
+      <ul>
+        <li>Structure: <span class="value-chip">84 amino acids</span> (mammals)</li>
+        <li>Synthesized as pre-pro-PTH: <span class="value-chip">115 aa</span></li>
+        <li>Pre-sequence (25 residues) → directs into secretory pathway</li>
+        <li>Pro-sequence (6 residues) → cleaved during ER transit</li>
+        <li>Mature PTH(1-84) stored in secretory vesicles with cathepsin B &amp; H</li>
+        <li>Under hypercalcemia: inactive carboxy-terminal PTH fragments secreted</li>
+      </ul>
+
+      <h2>Regulation of PTH Gene</h2>
+      <ul>
+        <li><strong>1,25(OH)₂D₃</strong>: suppresses PTH gene transcription (not in chronically hypocalcemic animals)</li>
+        <li><strong>Hypocalcemia</strong>: ↑ PTH mRNA within 1 hour</li>
+        <li><strong>Phosphate</strong>: ↑ PTH secretion indirectly (↓ Ca, ↓ 1,25(OH)₂D₃) and directly (binds CaSR, stabilizes inactive form)</li>
+        <li><strong>FGF23</strong>: suppresses PTH synthesis via FGF receptor 1 + Klotho on parathyroid cells</li>
+      </ul>
+
+      <h2>Parathyroid Cell Proliferation</h2>
+      <h4>Stimuli</h4>
+      <ul>
+        <li>Hypocalcemia, low 1,25(OH)₂D₃, hyperphosphatemia, uremia, neoplastic growth</li>
+      </ul>
+      <h4>Inhibition</h4>
+      <ul>
+        <li>Ca (via CaSR) restrains proliferation</li>
+        <li>1,25(OH)₂D₃ suppresses cell number (indirectly via ↑ serum Ca)</li>
+        <li>Calcimimetics prevent proliferation in experimental uremia</li>
+        <li>Hypocalcemia + renal failure → activate mTORC1 → necessary for proliferation</li>
+      </ul>
+
+      <h2>Parathyroid Gland Development — Key Genes</h2>
+      <table class="info-table">
+        <tr><th>Gene</th><th>Role / Consequence of Mutation</th></tr>
+        <tr><td>Hoxa3, Pax1, Pax9, Eya1</td><td>Essential for forming parathyroid glands</td></tr>
+        <tr><td>Tbx1</td><td>Parathyroid cell development; haploinsufficiency → hypoparathyroidism in 22q11.2 deletion</td></tr>
+        <tr><td>GCM2</td><td>Parathyroid cell survival; loss → hypoparathyroidism, no glands</td></tr>
+        <tr><td>MafB</td><td>Deletion → ectopic parathyroid glands; suppression of 2° hyperPTH in renal failure models</td></tr>
+        <tr><td>SOX3</td><td>Mutations → X-linked hypoparathyroidism</td></tr>
+        <tr><td>GATA3</td><td>Mutations → HDR syndrome (hypoparathyroidism, deafness, renal anomalies)</td></tr>
+      </table>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PTH Biology</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p4', this.value)" id="note-p4"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p3')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Hormonal Regulation</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p5')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PTH Secretion &amp; Regulation</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page" id="p5" data-title="PTH Secretion & Regulation">
+      <div class="page-header">
+        <div class="page-tag">PTH · 05</div>
+        <div class="page-title">PTH Secretion, Metabolism &amp; CaSR</div>
+        <div class="page-meta">Inverse sigmoidal curve · CaSR mutations · PTH metabolism · Fragments</div>
+      </div>
+
+      <h2>PTH Secretion</h2>
+      <ul>
+        <li>Major regulator: ionized Ca concentration in blood</li>
+        <li>Inverse sigmoidal curve: ECF Ca vs PTH secretion</li>
+        <li>Minimal secretory rate low but not zero; maximal rate = reserve for hypocalcemia response</li>
+        <li>Severe intracellular Mg deficiency impairs PTH secretion</li>
+      </ul>
+
+      <h3>Calcium-Sensing Receptor (CaSR)</h3>
+      <ul>
+        <li>Class C GPCR on parathyroid cells; senses extracellular Ca</li>
+        <li>Also expressed in C cells of thyroid, cTAL of kidney</li>
+        <li><strong>Inactivating mutations:</strong> Familial Hypocalciuric Hypercalcemia (FHH), severe neonatal hyperPTH</li>
+        <li><strong>Activating mutations:</strong> Autosomal-dominant hypocalcemia type 1 (ADH1)</li>
+        <li><strong>Calcimimetics:</strong> activate CaSR → inhibit PTH secretion; treat hyperparathyroid states</li>
+      </ul>
+
+      <h2>PTH Metabolism</h2>
+      <ul>
+        <li>PTH(1-84) and carboxy-terminal fragments both secreted by parathyroid</li>
+        <li>Inactive PTH secretion ratio increases with ↑ blood Ca</li>
+        <li>Liver: <span class="value-chip">70%</span> metabolism; Kidney: <span class="value-chip">20%</span></li>
+        <li>Intact PTH half-life: <span class="value-chip">~2 minutes</span></li>
+        <li>Carboxy-terminal fragments: cleared by glomerular filtration; accumulate in renal failure</li>
+        <li>C-terminal fragment concentration in circulation: <span class="value-chip">~80%</span> in normocalcemic subjects with intact renal function</li>
+      </ul>
+
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div><strong>PTH fragments &amp; measurements:</strong> Two-site immunoradiometric assays (require amino-terminal + carboxy-terminal sequences on same molecule) effectively distinguish primary hyperPTH from non-parathyroid hypercalcemia. C-terminal fragments accumulate in renal failure — some assays use antibodies specific for PTH(1-4) to avoid false elevation.</div>
+      </div>
+
+      <h3>Biologic Activity of PTH Fragments</h3>
+      <ul>
+        <li>PTH(7-84): extended carboxy-terminal fragments may oppose effects of intact PTH — area of active investigation</li>
+        <li>Fragments missing a few N-terminal aa → unable to stimulate PTH1R</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PTH Secretion &amp; CaSR</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p5', this.value)" id="note-p5"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p4')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PTH Biology</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p6')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PTH Actions — Kidney</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="page" id="p6" data-title="PTH Actions — Kidney">
+      <div class="page-header">
+        <div class="page-tag">PTH · 06</div>
+        <div class="page-title">PTH Actions on the Kidney</div>
+        <div class="page-meta">Ca reabsorption · Phosphate transport · Other effects</div>
+      </div>
+
+      <h2>Calcium Reabsorption Along the Nephron</h2>
+      <table class="info-table">
+        <tr><th>Segment</th><th>% Reabsorbed</th><th>Mechanism</th><th>PTH Effect</th></tr>
+        <tr><td>Proximal convoluted/straight</td><td>65%+</td><td>Passive, paracellular; driven by Na reabsorption</td><td>Minimal effect</td></tr>
+        <tr><td>cTAL of loop of Henle</td><td>20%</td><td>Passive, paracellular; requires claudin-16 (paracellin-1)</td><td>Indirect via CaSR; loop diuretics block</td></tr>
+        <tr><td>Distal nephron</td><td>~10% (remaining)</td><td>Transcellular active: TRPV5 entry → calbindin-D28K → NCX1 + PMCA extrusion</td><td>↑ TRPV5, calbindin-D28K, NCX1; acute PKA phosphorylation of TRPV5</td></tr>
+      </table>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Loop diuretics (furosemide):</strong> Inhibit Ca reabsorption in cTAL by disrupting lumen-positive transepithelial voltage gradient.</div>
+      </div>
+
+      <h2>Inhibition of Phosphate Transport</h2>
+      <ul>
+        <li>~80% filtered phosphate reabsorbed in proximal tubule; 8-10% in distal tubule</li>
+        <li>PTH strongly inhibits phosphate reabsorption in proximal tubule</li>
+        <li>Mediates via NaPi-IIa and NaPi-IIc cotransporters (removes from apical membrane)</li>
+        <li>cAMP/PKA → rapid ↓ phosphate transport; PLC required for prolonged suppression</li>
+        <li>NHERFs interact with PTH1R and NaPi-II transporters, controlling signaling</li>
+        <li>In hypoparathyroidism: NaPi upregulated → hyperphosphatemia</li>
+      </ul>
+
+      <h3>Dietary Phosphate and Tubular Transport</h3>
+      <ul>
+        <li>Phosphate deprivation stimulates reabsorption, overriding PTH effects</li>
+        <li>Likely mediated by FGF23</li>
+      </ul>
+
+      <h2>Other Renal Effects of PTH</h2>
+      <ul>
+        <li><strong>1,25(OH)₂D synthesis:</strong> PTH induces CYP27B1 (1α-hydroxylase), inhibits CYP24A1 (24-hydroxylase) via SIK inhibition</li>
+        <li><strong>Inhibits:</strong> proximal tubular Na⁺/H⁺ exchanger (NHE3) and Na⁺/K⁺-ATPase</li>
+        <li><strong>Stimulates:</strong> proximal tubular gluconeogenesis</li>
+        <li><strong>Glomerular:</strong> decreases single-nephron and whole-kidney GFR</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PTH Kidney</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p6', this.value)" id="note-p6"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p5')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PTH Secretion</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p7')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PTH Actions — Bone</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div class="page" id="p7" data-title="PTH Actions — Bone">
+      <div class="page-header">
+        <div class="page-tag">PTH · 07</div>
+        <div class="page-title">PTH Actions on Bone</div>
+        <div class="page-meta">Osteoblast lineage · Bone formation vs resorption · RANKL/OPG</div>
+      </div>
+
+      <h2>PTH and Bone: Key Concepts</h2>
+      <ul>
+        <li>PTH acts on osteoblasts and osteocytes (express PTH1R)</li>
+        <li>Stimulates osteoclasts indirectly via RANKL/RANK/OPG system</li>
+        <li><strong>Continuous administration:</strong> dominates bone resorption → ↑ blood Ca, ↓ bone mass</li>
+        <li><strong>Intermittent administration:</strong> net ↑ bone mass (used in osteoporosis therapy)</li>
+      </ul>
+
+      <h2>Osteoblast Lineage</h2>
+      <ul>
+        <li>Pluripotent mesenchymal stem cells → osteoprogenitors → preosteoblasts → osteoblasts → osteocytes or bone lining cells</li>
+        <li>PTH can convert bone lining cells to active osteoblasts</li>
+        <li>PTH effects: ↑ osteoblast number (↑ precursor differentiation, ↓ apoptosis, lining cell conversion)</li>
+        <li>Releases IGF1, FGF2, amphiregulin from osteoblasts</li>
+        <li>↓ Dickkopf-1 and sclerostin → promotes Wnt signaling → ↑ bone formation</li>
+        <li>Intermittent PTH → enhances bone formation via Wnt signaling + ↓ sclerostin</li>
+      </ul>
+
+      <h2>RANKL/OPG Pathway</h2>
+      <div class="callout mech">
+        <span class="callout-icon">⚙️</span>
+        <div>
+          PTH → PTHR1 on osteoblasts → ↑ RANKL + M-CSF; ↓ OPG<br>
+          RANKL binds RANK on osteoclast precursors → ↑ osteoclastogenesis + activity → ↑ bone resorption<br>
+          OPG (osteoprotegerin) blocks RANKL-RANK → inhibits osteoclast activation<br><br>
+          <em>Osteocytic osteolysis:</em> osteocytes express carbonic anhydrase 2, cathepsin K, TRAP → mineral release from surrounding matrix
+        </div>
+      </div>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PTH Bone</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p7', this.value)" id="note-p7"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p6')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PTH Kidney</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p8')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PTH Molecular &amp; PTHrP</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 8 -->
+    <div class="page" id="p8" data-title="PTH Molecular Basis & PTHrP">
+      <div class="page-header">
+        <div class="page-tag">PTH · 08</div>
+        <div class="page-title">PTH Molecular Basis &amp; PTHrP</div>
+        <div class="page-meta">PTH1R · PTH2R · Receptor conformations · PTHrP biology</div>
+      </div>
+
+      <h2>PTH Receptors</h2>
+      <table class="info-table">
+        <tr><th>Receptor</th><th>Agonists</th><th>Location</th><th>Notes</th></tr>
+        <tr><td>PTH1R</td><td>PTH and PTHrP (equal affinity)</td><td>Kidney, osteoblasts, smooth muscle, brain, fetal tissues</td><td>Class B GPCR; unique two-agonist receptor</td></tr>
+        <tr><td>PTH2R</td><td>PTH only; activated by TIP39</td><td>Brain, vascular endothelium/smooth muscle, GI, sperm</td><td>Not in osteoblasts/renal tubules</td></tr>
+      </table>
+
+      <h2>PTH1R Signaling</h2>
+      <ul>
+        <li>Two-step binding: C-terminal → extracellular domain; N-terminal → transmembrane domain (TMD)</li>
+        <li><strong>R0 conformation</strong> (G protein-independent): prolonged intracellular signaling; PTH binds here</li>
+        <li><strong>RG conformation</strong> (G protein-dependent): transient responses; PTHrP and abaloparatide bind here</li>
+        <li>Major pathways: Gαs → cAMP/PKA; Gαq/11 → PLC/Ca²⁺/PKC</li>
+        <li>PTH1R internalization → β-arrestin + Gαs + adenylate cyclase in vesicles → PTH signals longer than PTHrP</li>
+      </ul>
+
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div><strong>Therapeutic implications:</strong> PTHrP/abaloparatide (RG binders, transient) → anabolic therapy for osteoporosis. PTH/LA-PTH (R0 binders, prolonged) → treat hypoparathyroidism. PTH(1-34) intermittent → preferential RG binding → osteoporosis treatment.</div>
+      </div>
+
+      <h2>PTHrP (Parathyroid Hormone-Related Protein)</h2>
+      <ul>
+        <li>Discovered from tumors causing humoral hypercalcemia of malignancy (HHM)</li>
+        <li>3 isoforms (139, 141, 173 residues) from alternative RNA splicing</li>
+        <li>First 13 residues share high identity with PTH → activates PTH1R</li>
+        <li>Cleaved fragments: PTHrP(1-36), PTHrP(38-94)amide, PTHrP(38-95/101), PTHrP(107-139/111)</li>
+      </ul>
+
+      <h3>Functions of PTHrP</h3>
+      <ul>
+        <li><strong>HHM:</strong> secreted by tumors → ↑ Ca via bone + kidney actions</li>
+        <li><strong>Fetal life:</strong> facilitates placental Ca transport (fetal mice lacking PTHrP → inefficient Ca-45 transport)</li>
+        <li><strong>Lactation:</strong> secreted from breast → ↑ bone resorption → reversible bone loss; osteocytic osteolysis contributes</li>
+        <li><strong>Paracrine/autocrine:</strong> broad roles in chondrocyte proliferation, muscle relaxation, skin, breast, neurons</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PTH Molecular &amp; PTHrP</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p8', this.value)" id="note-p8"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p7')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PTH Bone</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p9')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Calcitonin</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 9 -->
+    <div class="page" id="p9" data-title="Calcitonin">
+      <div class="page-header">
+        <div class="page-tag">Calcitonin · 09</div>
+        <div class="page-title">Calcitonin</div>
+        <div class="page-meta">Synthesis · Secretion · Actions · Clinical uses</div>
+      </div>
+
+      <h2>Discovery &amp; Source</h2>
+      <ul>
+        <li>Important in fish/rodents; role in human Ca homeostasis uncertain</li>
+        <li>Synthesized in <strong>C cells (parafollicular cells)</strong> of thyroid, derived from neural crest</li>
+        <li>In fish: from ultimobranchial bodies</li>
+      </ul>
+
+      <h2>Structure &amp; Gene</h2>
+      <ul>
+        <li><span class="value-chip">32 amino acid</span> polypeptide; intrachain disulfide bond (Cys1–Cys7); carboxy-terminal proline amide</li>
+        <li>Derived from middle of 136 aa precursor</li>
+        <li>Gene on chromosome 11 (6 exons): alternatively spliced → calcitonin or CGRP</li>
+        <li>Calcitonin: first 4 exons; C cell mRNA &gt;95%</li>
+        <li>αCGRP: exons 1-3 + 5-6 → 37 aa; expressed in neural tissue (and αCGRP) </li>
+        <li>βCGRP gene also on chr 11, similar tissue distribution to αCGRP</li>
+      </ul>
+
+      <h2>Secretion Regulation</h2>
+      <ul>
+        <li>Linear relationship: calcitonin secretion vs Ca levels</li>
+        <li>CaSR expressed in C cells (same as parathyroid) contributes to regulation</li>
+        <li>Other secretagogues: glucagon, CGRP, glucocorticoids, β-adrenergic agents, GI hormones (gastrin, pentagastrin)</li>
+        <li>1,25(OH)₂D₃ decreases calcitonin mRNA via transcriptional regulation</li>
+      </ul>
+
+      <h2>Mechanism of Action</h2>
+      <ul>
+        <li>G protein-coupled receptor in PTH/secretin receptor family</li>
+        <li>Expressed in kidney, brain, osteoclasts</li>
+        <li>Activates adenylate cyclase or PLC</li>
+        <li>↓ Tubular Ca reabsorption; directly suppresses osteoclasts → ↓ bone resorption</li>
+        <li><strong>Salmon calcitonin</strong> more potent in humans → used therapeutically</li>
+      </ul>
+
+      <h2>Clinical Applications</h2>
+      <h3>As Tumor Marker</h3>
+      <ul>
+        <li>Medullary thyroid carcinoma (MTC) — basal and pentagastrin-stimulated calcitonin levels</li>
+        <li>Ectopic secretion: insulinomas, VIPomas, lung cancers</li>
+        <li>Elevated in: burn inhalation injury, toxic shock syndrome, pancreatitis, chronic hemodialysis</li>
+      </ul>
+
+      <h3>Therapeutic Uses</h3>
+      <ul>
+        <li>Inhibits osteoclastic bone resorption → used in hypercalcemia, Paget disease</li>
+        <li>Analgesic effects: vertebral crush fractures, osteolytic metastases, phantom limb pain</li>
+        <li><strong>No longer recommended for osteoporosis</strong> (marginal efficacy, potential ↑ malignancy risk)</li>
+        <li>Still used acutely for hypercalcemic emergencies (rapid onset; develops tachyphylaxis)</li>
+        <li>Bisphosphonates and denosumab preferred for long-term use</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Calcitonin</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p9', this.value)" id="note-p9"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p8')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PTH Molecular</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p10')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Vitamin D Metabolism</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 10 -->
+    <div class="page" id="p10" data-title="Vitamin D Metabolism">
+      <div class="page-header">
+        <div class="page-tag">Vitamin D · 10</div>
+        <div class="page-title">Vitamin D Metabolism</div>
+        <div class="page-meta">Synthesis · Hydroxylation · Transport · Inactivation</div>
+      </div>
+
+      <h2>Cutaneous Synthesis</h2>
+      <ul>
+        <li>UVB (<span class="value-chip">280–315 nm</span>) cleaves 7-dehydrocholesterol → previtamin D3</li>
+        <li>Thermal conversion over ~48h → vitamin D3 (cholecalciferol)</li>
+        <li>Prolonged UVB → lumisterol3 + tachysterol3 (prevents excess D3)</li>
+        <li>↑ Melanin → ↓ UVB penetration → ↓ D3 synthesis</li>
+      </ul>
+
+      <h2>Dietary Sources</h2>
+      <ul>
+        <li>D3: animal sources (fish oils, egg yolks, fortified dairy)</li>
+        <li>D2 (ergocalciferol): plant/fungi sources</li>
+        <li>D3 superior to D2 in raising circulating 25(OH)D levels</li>
+        <li>~80% of oral vitamin D absorbed; via chylomicrons through lymphatics</li>
+      </ul>
+
+      <h2>Metabolic Pathway</h2>
+      <div class="callout mech">
+        <span class="callout-icon">⚙️</span>
+        <div>
+          <strong>D3 → 25(OH)D → 1,25(OH)₂D₃</strong><br>
+          Liver: CYP2R1 → 25-hydroxylation → 25(OH)D; t½ <span class="value-chip">2–3 weeks</span>; reflects body stores<br>
+          Kidney: CYP27B1 → 1α-hydroxylation → active 1,25(OH)₂D₃; t½ <span class="value-chip">5–10 hours</span>
+        </div>
+      </div>
+
+      <h3>Regulation of Renal 1α-Hydroxylation</h3>
+      <table class="info-table">
+        <tr><th>Inducers</th><th>Repressors</th></tr>
+        <tr><td>PTH, hypophosphatemia, estrogen, calcitonin, GH, prolactin</td><td>Calcium, 1,25(OH)₂D, FGF23</td></tr>
+      </table>
+
+      <h2>Transport</h2>
+      <ul>
+        <li>Vitamin D–binding protein (VDBP): major carrier — <span class="value-chip">88%</span> of 25(OH)D bound; synthesized in liver</li>
+        <li>Albumin: binds remainder</li>
+        <li>Free 25(OH)D: <span class="value-chip">0.03%</span></li>
+      </ul>
+
+      <h2>Extra-renal 1α-Hydroxylase Expression</h2>
+      <ul>
+        <li>Keratinocytes, placenta, granulomas</li>
+        <li>In granulomatous diseases: macrophages produce 1,25(OH)₂D₃ independent of regulatory mechanisms → hypercalcemia</li>
+      </ul>
+
+      <h2>Inactivation</h2>
+      <ul>
+        <li><strong>CYP24A1</strong> (24-hydroxylase): hydroxylates 25(OH)D and 1,25(OH)₂D₃ → inactive metabolites</li>
+        <li>1,25(OH)₂D₃ induces its own catabolism via ↑ 24-hydroxylase</li>
+        <li><strong>Loss of CYP24A1:</strong> vitamin D toxicity → hypercalcemia, hypercalciuria, nephrocalcinosis; homozygous loss → idiopathic infantile hypercalcemia</li>
+        <li>Other pathways: 23-hydroxylation, 26-hydroxylation, side-chain cleavage → calcitroic acid</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Vitamin D Metabolism</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p10', this.value)" id="note-p10"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p9')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Calcitonin</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p11')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Vit D Actions &amp; Clinical</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 11 -->
+    <div class="page" id="p11" data-title="Vitamin D Actions & Clinical">
+      <div class="page-header">
+        <div class="page-tag">Vitamin D · 11</div>
+        <div class="page-title">Vitamin D — Actions &amp; Clinical Assessment</div>
+        <div class="page-meta">VDR · Bone actions · Muscle · Supplementation · Key trials</div>
+      </div>
+
+      <h2>Vitamin D Receptor (VDR)</h2>
+      <ul>
+        <li>Nuclear receptor → regulates DNA transcription to RNA</li>
+        <li>Resembles retinoic acid, T3, and RXR receptors</li>
+        <li>Expressed in most tissues</li>
+        <li>Mutations → hereditary vitamin D-resistant rickets (HVDRR) — severe bone mineralization issues reversible by addressing intestinal Ca absorption</li>
+      </ul>
+
+      <h2>Actions on Bone</h2>
+      <ul>
+        <li>Represses Type I collagen synthesis; induces osteocalcin</li>
+        <li>↑ Osteoclast differentiation (from monocyte-macrophage precursors)</li>
+        <li>High doses: ↑ osteoclastic bone resorption via ↑ osteoblast RANKL</li>
+        <li>VDR knockout in osteoblasts: ↑ bone mass, ↓ resorption (↓ RANKL)</li>
+        <li>Parenteral Ca infusions can heal osteomalacic lesions in VDR mutation patients</li>
+      </ul>
+
+      <h2>Intestinal Calcium Absorption</h2>
+      <ul>
+        <li>Normal intake <span class="value-chip">700–900 mg/day</span>; 30–35% absorbed; net ~200 mg/day</li>
+        <li><strong>Transcellular (1,25(OH)₂D₃-dependent):</strong> TRPV6 entry → calbindin-D9k transport → PMCA1b + NCX extrusion</li>
+        <li><strong>Paracellular:</strong> claudin-2 and claudin-12 (induced by 1,25(OH)₂D₃)</li>
+        <li>Impaired by: bile salt deficiency, unabsorbed fatty acids, high fiber, phytate, achlorhydria</li>
+      </ul>
+
+      <h2>Other Actions</h2>
+      <ul>
+        <li><strong>Muscle:</strong> Profound deficiency → myopathy with weakness; repletion improves strength (↑ mitochondrial function)</li>
+        <li><strong>Phosphate:</strong> Promotes intestinal phosphate absorption; induces FGF23</li>
+      </ul>
+
+      <h2>Assessing Vitamin D Status</h2>
+      <ul>
+        <li>Best measure: serum total 25(OH)D (25[OH]D2 + 25[OH]D3)</li>
+        <li>LC-MS/MS emerging as gold standard; variability across assays persists</li>
+        <li>Acute illness/inflammation rapidly lowers measured 25(OH)D</li>
+        <li>IOM sufficiency: <span class="value-chip">&gt;50 nmol/L (&gt;20 ng/mL)</span></li>
+        <li>Endocrine Society target: <span class="value-chip">≥30 ng/mL</span></li>
+      </ul>
+
+      <h2>Supplementation</h2>
+      <ul>
+        <li>1000 IU/day → ↑ 25(OH)D by ~7 ng/mL; steady state in ~3 months</li>
+        <li>Daily dosing preferred over high-dose intermittent</li>
+        <li>High-dose ergocalciferol (D2) not recommended</li>
+      </ul>
+
+      <h3>Key Clinical Trials Summary</h3>
+      <table class="info-table">
+        <tr><th>Trial</th><th>N</th><th>Dose</th><th>Duration</th><th>Outcome</th></tr>
+        <tr><td>VITAL</td><td>25,871</td><td>2000 IU D3 daily</td><td>5.3y</td><td>No effect on cancer, CVD, fractures</td></tr>
+        <tr><td>ViDA</td><td>5110</td><td>100,000 IU/month</td><td>3.3y</td><td>No effect on cancer, fracture, CVD, falls</td></tr>
+        <tr><td>D2d</td><td>2423</td><td>4000 IU D3 daily</td><td>2.5y</td><td>No effect on diabetes risk</td></tr>
+        <tr><td>DO-HEALTH</td><td>2157 (≥70y)</td><td>2000 IU + Ω3 + exercise</td><td>—</td><td>No effect on BP, cognition, fracture</td></tr>
+        <tr><td>BMD study</td><td>311</td><td>400/4000/10,000 IU</td><td>3y</td><td>↓ radius vBMD with 4000 + 10,000 IU doses</td></tr>
+      </table>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Vitamin D Actions</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p11', this.value)" id="note-p11"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p10')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Vit D Metabolism</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p12')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Primary Hyperparathyroidism</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 12 -->
+    <div class="page" id="p12" data-title="Primary Hyperparathyroidism">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 12</div>
+        <div class="page-title">Primary Hyperparathyroidism (PHPT)</div>
+        <div class="page-meta">Types · Pathophysiology · Inherited syndromes · NPHPT</div>
+      </div>
+
+      <h2>Overview</h2>
+      <ul>
+        <li>Overactivity of ≥1 parathyroid glands → excessive PTH</li>
+        <li>Classic features: hypercalcemia, hypophosphatemia, ↓ cortical bone density, hypercalciuria, nephrolithiasis/nephrocalcinosis</li>
+      </ul>
+
+      <h2>Types by Pathology</h2>
+      <table class="info-table">
+        <tr><th>Type</th><th>Frequency</th><th>Notes</th></tr>
+        <tr><td>Single adenoma</td><td>75–80%</td><td>—</td></tr>
+        <tr><td>Four-gland hyperplasia</td><td>~20%</td><td>Younger patients; familial (MEN1, MEN2)</td></tr>
+        <tr><td>Parathyroid carcinoma</td><td>&lt;1%</td><td>Severe hypercalcemia, very high PTH</td></tr>
+      </table>
+
+      <h2>Inherited PHPT Syndromes</h2>
+      <table class="info-table">
+        <tr><th>Syndrome</th><th>Gene</th><th>Features</th></tr>
+        <tr><td>MEN1</td><td>MEN1 (menin, tumor suppressor)</td><td>Parathyroid + anterior pituitary + pancreatic islet tumors; HPT in 95%; 2nd-3rd decade onset; all 4 glands (asymmetric)</td></tr>
+        <tr><td>MEN2a</td><td>RET</td><td>MTC + pheochromocytoma + HPT; HPT 5–20%, mild; hyperplasia or adenoma</td></tr>
+        <tr><td>HPT-JT</td><td>CDC73/HRPT2 (parafibromin)</td><td>Multiple cystic adenomas; ↑ malignant parathyroid tumors; fibrous jaw tumors, Wilms tumor, polycystic renal disease</td></tr>
+        <tr><td>MEN4</td><td>CDKN1B (CDK inhibitor)</td><td>Parathyroid + pituitary tumors</td></tr>
+      </table>
+
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div><strong>Surgical management in MEN1:</strong> Subtotal parathyroidectomy or total parathyroidectomy with forearm autotransplantation. Recurrence common if &lt;3 glands removed. Screen CDC73 germline mutations in all parathyroid cancer.</div>
+      </div>
+
+      <h2>Normocalcemic PHPT (NPHPT)</h2>
+      <ul>
+        <li>Normal albumin-adjusted total Ca and normal ionized Ca + elevated PTH on ≥2 measurements over 3–6 months</li>
+        <li>Must exclude: vitamin D insufficiency (25[OH]D &lt;75 nmol/L), CKD (eGFR &lt;60), hypercalciuria, GI malabsorption, drugs (lithium, anticonvulsants, bisphosphonates, denosumab)</li>
+        <li>Prevalence: 0.1–8.9% in general population</li>
+        <li>Some progress to hypercalcemic PHPT</li>
+        <li>Can have skeletal and renal complications similar to PHPT</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PHPT Types</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p12', this.value)" id="note-p12"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p11')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Vit D Actions</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p13')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PHPT Clinical Features</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 13 -->
+    <div class="page" id="p13" data-title="PHPT — Clinical Features">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 13</div>
+        <div class="page-title">PHPT — Clinical Features &amp; Management</div>
+        <div class="page-meta">Classic PHPT · Modern asymptomatic PHPT · Surgery indications</div>
+      </div>
+
+      <h2>Classic PHPT Features (Osteitis Fibrosa Cystica)</h2>
+      <h3>Skeletal</h3>
+      <ul>
+        <li>Generalized demineralization, subperiosteal resorption, bone cysts, osteoclastomas, pathologic fractures</li>
+        <li>"Salt-and-pepper" skull, dental erosion, disappearance of distal phalanges</li>
+        <li>"Pigeon breast" deformity</li>
+      </ul>
+
+      <h3>Renal</h3>
+      <ul>
+        <li>Nephrolithiasis (10–25% of patients): often calcium phosphate</li>
+        <li>Nephrocalcinosis; renal dysfunction (impaired concentrating ability to renal failure)</li>
+        <li>Polyuria, polydipsia, flank pain</li>
+      </ul>
+
+      <h3>Other</h3>
+      <ul>
+        <li><strong>Eye:</strong> conjunctival calcifications, band keratopathy</li>
+        <li><strong>GI:</strong> anorexia, nausea, vomiting, constipation, peptic ulcers, pancreatitis</li>
+        <li><strong>Neuropsychiatric:</strong> weakness, apathy, depression, altered mental status</li>
+        <li><strong>Neuromuscular:</strong> symmetric proximal weakness, gait disturbances, muscle atrophy, hyperreflexia, tongue fasciculations</li>
+      </ul>
+
+      <h2>Modern Asymptomatic PHPT</h2>
+      <ul>
+        <li>DXA: relative preservation of vertebral bone mass vs cortical sites</li>
+        <li>HRpQCT and TBS: deteriorated trabecular indices despite preserved DXA</li>
+        <li>Neuropsychiatric: fatigue, forgetfulness, depression, somatization — controversial causality</li>
+        <li>Cardiovascular: HTN, ↑ vascular stiffness, LVH, vascular calcifications, glucose intolerance</li>
+      </ul>
+
+      <h2>Management: Surgery Indications (2021 Guidelines)</h2>
+      <div class="key-box">
+        <strong>Surgery recommended if ANY of:</strong>
+        <ul style="margin-top:8px">
+          <li>Serum Ca &gt;1.0 mg/dL above upper normal limit</li>
+          <li>DXA T-score &lt;–2.5 at spine, hip, or distal 1/3 radius</li>
+          <li>Vertebral fracture on imaging</li>
+          <li>Creatinine clearance &lt;60 cc/min</li>
+          <li>24-hour urine Ca &gt;250 mg/day (women) or &gt;300 mg/day (men)</li>
+          <li>↑ Stone risk by biochemical stone risk analysis</li>
+          <li>Nephrolithiasis or nephrocalcinosis on imaging</li>
+          <li>Age &lt;50 years</li>
+        </ul>
+      </div>
+
+      <h2>Evaluation of PHPT</h2>
+      <ul>
+        <li><strong>Biochemical:</strong> adjusted total Ca (ionized if NPHPT), intact PTH, 25(OH)D, phosphorus, creatinine</li>
+        <li><strong>Skeletal:</strong> 3-site DXA (lumbar spine, hip, distal 1/3 radius); VFA or vertebral X-rays; TBS if available</li>
+        <li><strong>Renal:</strong> eGFR, 24h urinary Ca, abdominal imaging, stone risk profile</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PHPT Features &amp; Management</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p13', this.value)" id="note-p13"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p12')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PHPT Types</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p14')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">PHPT — Surgical Treatment</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 14 -->
+    <div class="page" id="p14" data-title="PHPT — Management">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 14</div>
+        <div class="page-title">PHPT — Surgical &amp; Non-Surgical Management</div>
+        <div class="page-meta">Parathyroidectomy · Imaging · Cinacalcet · FHH · Lithium</div>
+      </div>
+
+      <h2>Surgical Treatment</h2>
+      <ul>
+        <li>Parathyroidectomy: cure rate <span class="value-chip">≥95%</span> in experienced hands</li>
+        <li>Vocal cord paralysis: <span class="value-chip">&lt;1%</span>; permanent hypoparathyroidism: <span class="value-chip">&lt;4%</span></li>
+        <li>~70% suitable for unilateral (minimally invasive) approach if imaging concordant</li>
+        <li>Bilateral neck exploration recommended: MEN1, MEN2a, &lt;30 years old</li>
+      </ul>
+
+      <h3>Preoperative Imaging</h3>
+      <ul>
+        <li>⁹⁹mTc-Sestamibi: identifies <span class="value-chip">80–90%</span> of single adenomas; less effective for multiglandular disease</li>
+        <li>Combine with ¹²³I or SPECT for better accuracy</li>
+        <li>4D-CT: superior for localizing in persistent/recurrent disease</li>
+        <li>Limitations: sensitivity &lt;50% for multiglandular disease</li>
+      </ul>
+
+      <h3>Intraoperative PTH (IOPTH)</h3>
+      <ul>
+        <li>PTH half-life: <span class="value-chip">&lt;2 minutes</span></li>
+        <li>≥50% decline from baseline within 10 minutes → successful excision</li>
+      </ul>
+
+      <h3>Postoperative Management</h3>
+      <ul>
+        <li>"Hungry bone" syndrome: now rare; hypocalcemia + hypophosphatemia + ↓ urinary Ca</li>
+        <li>Routine Ca supplements; 1,25(OH)₂D 0.5–1 μg/day for severe HPT or high preop ALP</li>
+        <li>Bone mass improves significantly (trabecular sites 12–15% over 10 years)</li>
+      </ul>
+
+      <h2>Non-Surgical Management</h2>
+      <ul>
+        <li>Maintain hydration; avoid diuretics and prolonged immobilization</li>
+        <li>Annual serum Ca, creatinine clearance; BMD every 1–2 years</li>
+        <li>Alendronate → ↑ BMD but does not alter serum Ca</li>
+        <li><strong>Cinacalcet:</strong> FDA-approved 2011 for severe hypercalcemia in PHPT unable to have surgery; not for mild/moderate (no BMD benefit, no ↓ stones)</li>
+      </ul>
+
+      <h2>FHH (Familial Hypocalciuric Hypercalcemia)</h2>
+      <ul>
+        <li>Autosomal dominant; inactivating CaSR mutations (also G11/AP2S1 mutations)</li>
+        <li>Hypercalcemia from birth; usually asymptomatic; Ca/creatinine clearance ratio <span class="value-chip">&lt;0.01</span></li>
+        <li>Mild hypercalcemia (&lt;12 mg/dL); Mg high-normal; PTH normal/modestly elevated</li>
+        <li><strong>Surgery generally contraindicated</strong> (hypercalcemia recurs unless hypoparathyroid)</li>
+        <li>Cinacalcet for symptomatic cases</li>
+      </ul>
+
+      <h2>Lithium-Induced Hypercalcemia</h2>
+      <ul>
+        <li>Shifts CaSR set-point → ↑ Ca needed to suppress PTH → chronic mild hypercalcemia</li>
+        <li>More multiglandular disease than sporadic PHPT</li>
+        <li>Manage like asymptomatic PHPT; consider cessation; surgery if persistent after withdrawal</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — PHPT Surgery &amp; FHH</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p14', this.value)" id="note-p14"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p13')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PHPT Features</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p15')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Non-Parathyroid Hypercalcemia</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 15 -->
+    <div class="page" id="p15" data-title="Parathyroid-Independent Hypercalcemia">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 15</div>
+        <div class="page-title">Parathyroid-Independent Hypercalcemia</div>
+        <div class="page-meta">Malignancy · Vitamin D toxicity · Granulomatous · Other causes</div>
+      </div>
+
+      <h2>Definition</h2>
+      <p>PTH levels <strong>suppressed</strong> (usually &lt;25 pg/mL) — hypercalcemia not driven by PTH.</p>
+
+      <h2>Hypercalcemia of Malignancy</h2>
+      <h3>Humoral Hypercalcemia of Malignancy (HHM)</h3>
+      <ul>
+        <li>PTHrP secreted by tumor → mimics PTH on PTH1R → ↑ bone resorption, ↑ renal Ca reabsorption</li>
+        <li>Despite PTH-like actions: low 1,25(OH)₂D₃ (↓ renal 1α-hydroxylase stimulation by PTHrP vs PTH)</li>
+        <li>Common: squamous cell carcinomas, breast, renal, bladder cancers</li>
+        <li>Treatment: bisphosphonates or denosumab IV</li>
+      </ul>
+
+      <h3>Local Osteolytic Hypercalcemia</h3>
+      <ul>
+        <li>Multiple myeloma, breast cancer</li>
+        <li>Cytokines (MIP-1α, lymphotoxin, IL-1β, IL-3, IL-6) → ↑ RANKL on marrow stromal cells → ↑ osteoclast activity</li>
+        <li>Dickkopf-1 in myeloma → inhibits bone formation</li>
+        <li>Treatment: bisphosphonates or denosumab</li>
+      </ul>
+
+      <h3>Vitamin D Dysregulation in Lymphoma</h3>
+      <ul>
+        <li>Malignant cells → macrophages convert 25(OH)D → 1,25(OH)₂D₃ bypassing regulation</li>
+        <li>Hodgkin and non-Hodgkin lymphoma</li>
+        <li>Treatment: glucocorticoids</li>
+      </ul>
+
+      <h2>Other Causes</h2>
+      <table class="info-table">
+        <tr><th>Cause</th><th>Mechanism</th><th>Treatment</th></tr>
+        <tr><td>Vitamin D intoxication</td><td>↑ 25(OH)D → displaces 1,25(OH)₂D₃ from VDBP; suppressed PTH</td><td>Hydration, dietary Ca restriction, bisphosphonates, glucocorticoids</td></tr>
+        <tr><td>Sarcoidosis / granulomatous disease</td><td>Macrophage-produced 1,25(OH)₂D₃; ↑ intestinal Ca absorption</td><td>Glucocorticoids</td></tr>
+        <tr><td>Hyperthyroidism</td><td>Direct ↑ bone resorption by thyroid hormones; low PTH, ↓ 1,25(OH)₂D₃</td><td>β-blockers can reverse</td></tr>
+        <tr><td>Vitamin A intoxication</td><td>Retinoids stimulate bone resorption</td><td>Hydration, glucocorticoids, bisphosphonates</td></tr>
+        <tr><td>Milk-alkali syndrome</td><td>↑ Ca + absorbable alkali → ↓ renal Ca clearance</td><td>Hydration, dialysis</td></tr>
+        <tr><td>Thiazide diuretics</td><td>↑ proximal tubular Ca reabsorption; exacerbates HPT</td><td>Stop thiazide</td></tr>
+        <tr><td>Immobilization</td><td>↑ bone resorption post-trauma/surgery</td><td>Bisphosphonates, denosumab</td></tr>
+        <tr><td>Adrenal insufficiency</td><td>Hemoconcentration + ↑ albumin + ↓ renal clearance</td><td>Treat adrenal insufficiency</td></tr>
+        <tr><td>Williams syndrome</td><td>↑ 1,25(OH)₂D₃; elastin gene deletion</td><td>Dietary management, bisphosphonates</td></tr>
+        <tr><td>CYP24A1 loss of function</td><td>Inability to inactivate 1,25(OH)₂D₃</td><td>—</td></tr>
+      </table>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Non-Parathyroid Hypercalcemia</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p15', this.value)" id="note-p15"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p14')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">PHPT Management</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p16')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Severe Hypercalcemia</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 16 -->
+    <div class="page" id="p16" data-title="Severe Hypercalcemia">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 16</div>
+        <div class="page-title">Severe Hypercalcemia — Management</div>
+        <div class="page-meta">Definition · Clinical features · Treatment ladder</div>
+      </div>
+
+      <h2>Definition</h2>
+      <p>Serum Ca <span class="value-chip">&gt;14 mg/dL (&gt;3.5 mmol/L)</span>. Treat if symptomatic or Ca &gt;14 mg/dL. Also treat at &gt;12 mg/dL if symptomatic.</p>
+
+      <h2>Clinical Features</h2>
+      <ul>
+        <li><strong>Neurological:</strong> fatigue, weakness, lethargy, confusion, coma (rare)</li>
+        <li><strong>GI:</strong> anorexia, nausea, constipation, abdominal pain, pancreatitis</li>
+        <li><strong>Renal:</strong> polyuria, nocturia, polydipsia</li>
+        <li><strong>Cardiac:</strong> bradyarrhythmias, heart block, ↑ digitalis toxicity, ST-segment elevation</li>
+        <li><strong>Fatal:</strong> coma, hypotension, acute pancreatitis, ARF, soft tissue calcification, heart failure, renal vein thrombosis</li>
+      </ul>
+
+      <h2>Treatment Ladder</h2>
+      <div class="callout mech">
+        <span class="callout-icon">⚙️</span>
+        <div>
+          <strong>Step 1: Rehydration</strong> — Isotonic saline 2–4 L/day; adjust for cardiac status<br>
+          <strong>Step 2: Bisphosphonates IV</strong> (first choice) — rapidly inhibit bone resorption; monitor renal function<br>
+          <strong>Step 3: Calcitonin</strong> — quick onset; adjunct; tachyphylaxis develops rapidly<br>
+          <strong>Step 4: Denosumab</strong> — alternative in renal failure; monitor for hypocalcemia<br>
+          <strong>Step 5: Glucocorticoids</strong> — for vitamin D-dependent causes (lymphoma, granulomatous)<br>
+          <strong>Step 6: Dialysis</strong> — low/zero calcium dialysate for significant renal impairment<br>
+          <strong>Urgent parathyroidectomy</strong> — for parathyroid storm; after medical stabilization
+        </div>
+      </div>
+
+      <h3>Alternatives (Now Largely Abandoned)</h3>
+      <ul>
+        <li>Gallium nitrate, plicamycin (mithramycin), IV phosphate — potential toxicity</li>
+        <li>Phosphate repletion: indicated if significant hypophosphatemia (&lt;2.5 mg/dL) — oral preferred</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Severe Hypercalcemia</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p16', this.value)" id="note-p16"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p15')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Non-Parathyroid Hypercalcemia</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p17')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Hypocalcemia &amp; Hypoparathyroidism</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 17 -->
+    <div class="page" id="p17" data-title="Hypocalcemia & Hypoparathyroidism">
+      <div class="page-header">
+        <div class="page-tag">Ca Disorders · 17</div>
+        <div class="page-title">Hypocalcemia &amp; Hypoparathyroidism</div>
+        <div class="page-meta">Clinical features · Causes · Genetic disorders · PHP · Management</div>
+      </div>
+
+      <h2>Clinical Features of Hypocalcemia</h2>
+      <ul>
+        <li><strong>Neuromuscular:</strong> perioral paresthesias, tingling in fingers/toes, tetany</li>
+        <li><strong>Chvostek sign:</strong> facial muscle contraction on tapping facial nerve (up to 10% normal individuals)</li>
+        <li><strong>Trousseau sign:</strong> carpal spasm on BP cuff inflation above systolic for 3 minutes — more specific</li>
+        <li><strong>ECG:</strong> prolonged QT interval (most specific ECG sign); ST segment prolongation; possible T wave changes</li>
+        <li><strong>Severe/acute:</strong> grand mal seizures, laryngospasm, ventricular arrhythmias, reversible congestive heart failure</li>
+        <li><strong>Chronic with hyperphosphatemia (PTH deficiency):</strong> basal ganglia calcification, cataracts, ectopic soft tissue calcification</li>
+        <li><strong>Chronic with hypophosphatemia (vit D deficiency):</strong> rickets (children), osteomalacia (adults)</li>
+      </ul>
+
+      <h2>Etiologies of Hypoparathyroidism</h2>
+      <h3>Acquired</h3>
+      <ul>
+        <li><strong>Postsurgical:</strong> most common — total thyroidectomy, radical neck dissection, parathyroid surgery; permanent if lasting &gt;12 months</li>
+        <li><strong>Radiation:</strong> rare — radioactive iodine ablation or external neck irradiation</li>
+        <li><strong>Infiltrative:</strong> iron overload (thalassemia major, hemochromatosis), Wilson disease (Cu), metastatic malignancy (very rare)</li>
+        <li><strong>Autoimmune (APCED/APS1):</strong> AIRE gene mutations; mucocutaneous candidiasis + Addison disease + hypoparathyroidism; NALP5 as parathyroid-specific antigen</li>
+      </ul>
+
+      <h3>Genetic — Parathyroid Development Disorders</h3>
+      <table class="info-table">
+        <tr><th>Condition</th><th>Gene</th><th>Features</th></tr>
+        <tr><td>22q11.2 deletion (DiGeorge I)</td><td>TBX1</td><td>Absent parathyroid glands, thymic hypoplasia, immune deficiency, cardiac defects</td></tr>
+        <tr><td>CHARGE syndrome</td><td>SEMAE3/CHD7</td><td>Overlap with DiGeorge</td></tr>
+        <tr><td>Familial hypoparathyroidism</td><td>GCM2</td><td>Affects PTH-secreting cells</td></tr>
+        <tr><td>HDR syndrome</td><td>GATA3</td><td>Hypoparathyroidism, sensorineural deafness, renal anomalies</td></tr>
+        <tr><td>ADH1</td><td>CaSR (activating)</td><td>Inappropriately normal PTH; hypercalciuria exacerbated by activated CaSR</td></tr>
+        <tr><td>ADH2</td><td>GNA11 (gain-of-function)</td><td>Variable: hypocalcemia + seizures to asymptomatic</td></tr>
+        <tr><td>Kenny-Caffey Type 1</td><td>TBCE</td><td>Short stature, hypoparathyroidism</td></tr>
+        <tr><td>Kenny-Caffey Type 2</td><td>FAM111A</td><td>Short stature, hypoparathyroidism, osteocraniostenosis</td></tr>
+        <tr><td>X-linked hypoparathyroidism</td><td>SOX3</td><td>—</td></tr>
+      </table>
+
+      <h2>Pseudohypoparathyroidism (PHP)</h2>
+      <ul>
+        <li>PTH resistance → hypocalcemia + hyperphosphatemia; PTH elevated (sometimes 1000s pg/mL)</li>
+        <li>Molecular defect: Gsα (GNAS locus, chr 20); imprinted in tissue-specific manner</li>
+      </ul>
+
+      <table class="info-table">
+        <tr><th>Type</th><th>Mechanism</th><th>Features</th></tr>
+        <tr><td>PHP1a</td><td>Heterozygous GNAS exon 1-13 loss (maternal inheritance)</td><td>PTH resistance + AHO: short stature, round face, obesity, subcutaneous calcifications, brachydactyly; TSH/GHRH resistance</td></tr>
+        <tr><td>PPHP</td><td>Same mutation but paternal inheritance</td><td>AHO features only, no hormone resistance</td></tr>
+        <tr><td>PHP1b</td><td>DMR hypomethylation on maternal allele (STX16 deletion, etc.)</td><td>PTH resistance (sometimes TSH); no GNAS exon mutation; no AHO</td></tr>
+        <tr><td>PHP2</td><td>Normal cAMP response to PTH</td><td>Some cases: vitamin D deficiency</td></tr>
+      </table>
+
+      <h2>Complications of Hypoparathyroidism</h2>
+      <ul>
+        <li><strong>Renal:</strong> ~50% develop CKD (eGFR &lt;60), nephrocalcinosis, or nephrolithiasis; 25% hypercalciuria (&gt;300 mg/day)</li>
+        <li><strong>Cataracts:</strong> 11–66%; 2–4× ↑ risk vs general population; nonsurgical HPT highest risk</li>
+        <li><strong>Basal ganglia calcification:</strong> 79–92% in hypoparathyroidism vs 1–2% general population</li>
+        <li><strong>Cardiovascular:</strong> ~2× ↑ risk ischemic heart disease, arrhythmias, stroke</li>
+        <li><strong>Neuropsychiatric:</strong> ~2× ↑ depression and bipolar; ↓ quality of life not fully restored by conventional therapy</li>
+      </ul>
+
+      <h2>Treatment</h2>
+      <ul>
+        <li><strong>Acute:</strong> IV Ca 100 mg elemental over 10–20 min; continue 100 mg/hour; correct Mg if deficient</li>
+        <li><strong>Chronic:</strong> 1–3 g elemental Ca daily; 1α-hydroxylated metabolites (calcitriol 0.25–1 μg/day) due to impaired renal 1α-hydroxylation</li>
+        <li>Monitor serum Ca, urinary Ca (within 2–4 weeks of starting)</li>
+        <li>PTH replacement therapy in refractory or special situations</li>
+        <li><strong>HVDRR:</strong> high-dose vitamin D metabolites; Ca infusions for osteomalacia</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Hypocalcemia &amp; Hypoparathyroidism</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p17', this.value)" id="note-p17"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p16')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Severe Hypercalcemia</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p18')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Disorders of Phosphate</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 18 -->
+    <div class="page" id="p18" data-title="Disorders of Phosphate">
+      <div class="page-header">
+        <div class="page-tag">Phosphate · 18</div>
+        <div class="page-title">Disorders of Phosphate Metabolism</div>
+        <div class="page-meta">Hyperphosphatemia · Hypophosphatemia · Clinical features · Treatment</div>
+      </div>
+
+      <h2>Hyperphosphatemia</h2>
+      <h3>Causes</h3>
+      <ul>
+        <li><strong>Impaired renal excretion:</strong> CKD (most common), familial tumoral calcinosis (FGF23/GalNAc-T3/Klotho mutations), acromegaly, hypoparathyroidism, heparin therapy</li>
+        <li><strong>Increased phosphate load:</strong> IV/oral/rectal phosphate, fosphenytoin, liposomal amphotericin B, tumor lysis syndrome, rhabdomyolysis, hemolytic anemia, crush injuries</li>
+        <li><strong>Transcellular shift:</strong> metabolic/respiratory acidosis</li>
+      </ul>
+      <h3>Management</h3>
+      <ul>
+        <li>Volume expansion, remove exogenous sources, phosphate-binding agents</li>
+        <li>Hemodialysis: most effective, especially for tumor lysis syndrome</li>
+      </ul>
+
+      <h2>Hypophosphatemia</h2>
+      <h3>Classification by Severity</h3>
+      <table class="info-table">
+        <tr><th>Grade</th><th>Serum Phosphate</th></tr>
+        <tr><td>Severe</td><td>&lt;1–1.5 mg/dL (&lt;0.3–0.5 mmol/L)</td></tr>
+        <tr><td>Moderate</td><td>1.5–2.2 mg/dL (0.5–0.7 mmol/L)</td></tr>
+        <tr><td>Mild</td><td>2.2–3 mg/dL (0.75–1 mmol/L)</td></tr>
+      </table>
+
+      <h3>Causes</h3>
+      <ul>
+        <li><strong>Increased urinary losses:</strong> ↑ PTH/PTHrP, hypomagnesemia, ↑ FGF23 (XLH, TIO, ADHR), PHEX/DMP1/FAM20C mutations, Fanconi syndrome, drugs/toxins</li>
+        <li><strong>Phosphate shift into cells:</strong> IV glucose, insulin, catecholamines, respiratory alkalosis, refeeding syndrome, leukemic blast crisis</li>
+        <li><strong>Dietary deprivation:</strong> aluminum-containing antacids (chronic)</li>
+      </ul>
+
+      <h3>Key Genetic Disorders with Elevated FGF23</h3>
+      <table class="info-table">
+        <tr><th>Condition</th><th>Mutation</th><th>Notes</th></tr>
+        <tr><td>XLH (X-linked hypophosphatemia)</td><td>PHEX gene</td><td>Most common inherited phosphate wasting</td></tr>
+        <tr><td>ADHR</td><td>FGF23 gene (cleavage-resistant)</td><td>Autosomal dominant</td></tr>
+        <tr><td>TIO</td><td>Benign tumor secretes FGF23</td><td>Normalizes after tumor removal</td></tr>
+        <tr><td>ARHP</td><td>DMP1 / FAM20C</td><td>Autosomal recessive</td></tr>
+        <tr><td>HHRD</td><td>NaPi-IIc (SLC34A3)</td><td>Hereditary hypophosphatemic rickets with hypercalciuria</td></tr>
+      </table>
+
+      <h3>Clinical Features of Severe Hypophosphatemia</h3>
+      <ul>
+        <li>Neuromuscular: lethargy, muscle weakness, paresthesias → paralysis, coma, death</li>
+        <li>Major sequelae (serum PO₄ &lt;0.8–1 mg/dL): confusion, profound weakness, seizures</li>
+        <li>Biochemical muscle injury: within 1–2 days in &gt;1/3 with PO₄ &lt;2 mg/dL</li>
+        <li>Respiratory failure from muscle weakness; LV dysfunction, heart failure, arrhythmias if &lt;1.5 mg/dL</li>
+        <li>Hematologic: hemolysis, platelet dysfunction, ↓ leukocyte function, ↓ ATP/2,3-DPG in RBCs</li>
+        <li>↓ 2,3-DPG: impairs O₂ delivery; + hemolysis → ↑ cardiac output</li>
+      </ul>
+
+      <h3>Treatment</h3>
+      <ul>
+        <li>IV: 2–8 mmol/hour elemental P over 4–8 hours (no severe renal insufficiency)</li>
+        <li>Monitor serum Ca and PO₄ every 6–12 hours during and after therapy</li>
+        <li>Oral/enteral: 1–2 g/day elemental phosphate in divided doses (3–4×/day); GI symptoms limit use</li>
+        <li>If due to TIO or ↓ 1,25(OH)₂D from FGF23: add calcitriol</li>
+      </ul>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Phosphate Disorders</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p18', this.value)" id="note-p18"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p17')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Hypocalcemia</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p19')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">Hypomagnesemia</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 19 -->
+    <div class="page" id="p19" data-title="Hypomagnesemia">
+      <div class="page-header">
+        <div class="page-tag">Magnesium · 19</div>
+        <div class="page-title">Disorders of Magnesium</div>
+        <div class="page-meta">Hypomagnesemia — Causes · Features · Treatment</div>
+      </div>
+
+      <h2>Hypomagnesemia</h2>
+
+      <h3>Causes</h3>
+      <ul>
+        <li><strong>GI losses:</strong> diarrhea, malabsorption, short bowel syndrome, fistulae</li>
+        <li><strong>Renal losses:</strong> diuretics (loop, thiazide), aminoglycosides, cisplatin, amphotericin B, cyclosporin, alcohol, hyperaldosteronism</li>
+        <li><strong>Genetic tubular disorders:</strong> Gitelman syndrome (SLC12A3), Bartter syndrome, CLDN16/CLDN19 mutations</li>
+        <li><strong>Other:</strong> hungry bone syndrome post-parathyroidectomy, acute pancreatitis, DKA treatment</li>
+      </ul>
+
+      <h3>Clinical Features</h3>
+      <ul>
+        <li>Resembles hypocalcemia: tremor, muscle cramps, tetany, seizures</li>
+        <li>Neuromuscular irritability: Chvostek, Trousseau signs</li>
+        <li>Cardiac: QT prolongation, Torsades de Pointes, ventricular arrhythmias</li>
+        <li><strong>Functional hypoparathyroidism:</strong> Mg deficiency impairs PTH secretion and end-organ PTH responsiveness → hypocalcemia refractory to Ca supplementation alone</li>
+        <li>Refractory hypokalemia (impairs renal K⁺ conservation)</li>
+      </ul>
+
+      <h3>Treatment</h3>
+      <ul>
+        <li><strong>Acute IV:</strong> 100 mEq MgSO₄ over 24 hours (reduce dose in renal failure)</li>
+        <li><strong>Oral maintenance:</strong> magnesium oxide or glycinate</li>
+        <li>Correct underlying cause</li>
+        <li>Check and correct co-existing hypocalcemia and hypokalemia</li>
+      </ul>
+
+      <h2>Hypomagnesemia-Induced Hypoparathyroidism</h2>
+      <div class="callout clinical">
+        <span class="callout-icon">🩺</span>
+        <div>Functional hypoparathyroidism is reversible with Mg repletion. Always check Mg in refractory hypocalcemia — hypocalcemia will not correct until Mg is replenished first.</div>
+      </div>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — Magnesium Disorders</div>
+        <textarea class="note-textarea" placeholder="Add your notes…" oninput="saveNote('p19', this.value)" id="note-p19"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p18')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Phosphate Disorders</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p20')"><div><div class="page-nav-title">Next →</div><div class="page-nav-name">ECG Changes Summary</div></div> ›</a>
+      </div>
+    </div>
+
+    <!-- PAGE 20 -->
+    <div class="page" id="p20" data-title="ECG Changes Summary">
+      <div class="page-header">
+        <div class="page-tag">Summary · 20</div>
+        <div class="page-title">ECG Changes in Electrolyte Disorders</div>
+        <div class="page-meta">Calcium · Phosphorus · Magnesium — excess &amp; deficiency</div>
+      </div>
+
+      <h2>ECG Summary Table</h2>
+      <table class="info-table">
+        <tr><th>Electrolyte</th><th>State</th><th>ECG Change</th></tr>
+        <tr><td rowspan="2"><strong>Calcium</strong></td><td>Hypercalcemia</td><td>Shortened QT interval; shortened ST segment; J waves (Osborn waves) in severe cases</td></tr>
+        <tr><td>Hypocalcemia</td><td>Prolonged QT interval; prolonged ST segment; T wave flattening/inversion</td></tr>
+        <tr><td rowspan="2"><strong>Phosphorus</strong></td><td>Hyperphosphatemia</td><td>Indirect via secondary hypocalcemia: prolonged QT, Torsades de Pointes</td></tr>
+        <tr><td>Hypophosphatemia</td><td>No specific direct ECG changes; may have associated electrolyte effects</td></tr>
+        <tr><td rowspan="2"><strong>Magnesium</strong></td><td>Hypermagnesemia</td><td>Prolonged PR interval; widened QRS; prolonged QT; complete heart block; asystole</td></tr>
+        <tr><td>Hypomagnesemia</td><td>Prolonged QT; prolonged PR; flattened/inverted T waves; Torsades de Pointes; ventricular arrhythmias</td></tr>
+      </table>
+
+      <h2>Quick Reference — Normal Values</h2>
+      <table class="info-table">
+        <tr><th>Parameter</th><th>Normal Range</th></tr>
+        <tr><td>Total serum Ca</td><td>8.5–10.5 mg/dL (2.12–2.62 mM)</td></tr>
+        <tr><td>Ionized Ca</td><td>4.65–5.25 mg/dL (1.16–1.31 mM)</td></tr>
+        <tr><td>Serum phosphate</td><td>0.75–1.45 mmol/L (2.5–4.5 mg/dL)</td></tr>
+        <tr><td>Serum Mg</td><td>0.7–1 mmol/L</td></tr>
+        <tr><td>Serum Mg (ECF)</td><td>~0.5 mmol/L</td></tr>
+        <tr><td>25(OH)D sufficiency (IOM)</td><td>&gt;20 ng/mL (&gt;50 nmol/L)</td></tr>
+        <tr><td>25(OH)D (Endocrine Society)</td><td>≥30 ng/mL</td></tr>
+        <tr><td>Intact PTH</td><td>Varies by lab; typically 15–65 pg/mL</td></tr>
+        <tr><td>PTH half-life</td><td>~2 minutes</td></tr>
+        <tr><td>25(OH)D half-life</td><td>2–3 weeks</td></tr>
+        <tr><td>1,25(OH)₂D₃ half-life</td><td>5–10 hours</td></tr>
+      </table>
+
+      <div class="note-container">
+        <div class="note-label" onclick="toggleNote(this)">📝 My Notes — ECG &amp; Summary</div>
+        <textarea class="note-textarea" placeholder="Add your notes, exam summaries, key clinical points…" oninput="saveNote('p20', this.value)" id="note-p20"></textarea>
+      </div>
+
+      <div class="page-nav">
+        <a class="page-nav-btn" onclick="showPage('p19')">‹ <div><div class="page-nav-title">← Prev</div><div class="page-nav-name">Hypomagnesemia</div></div></a>
+        <a class="page-nav-btn" onclick="showPage('p1')"><div><div class="page-nav-title">Back to Start</div><div class="page-nav-name">Overview &amp; Calcium</div></div> ›</a>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main -->
+
+<script>
+  // PAGE NAVIGATION
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const page = document.getElementById(id);
+    if (page) {
+      page.classList.add('active');
+      document.getElementById('current-section').textContent = page.dataset.title || id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-item').forEach(item => {
+      if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(id)) {
+        item.classList.add('active');
+      }
+    });
+    loadAllNotes();
+  }
+
+  // NOTE PERSISTENCE
+  function saveNote(key, value) {
+    try {
+      localStorage.setItem('mm_note_' + key, value);
+      const status = document.getElementById('save-status');
+      status.textContent = 'Saved ✓';
+      status.classList.add('saved');
+      setTimeout(() => {
+        status.textContent = 'Notes auto-saved';
+        status.classList.remove('saved');
+      }, 1500);
+    } catch(e) {}
+  }
+
+  function loadAllNotes() {
+    document.querySelectorAll('.note-textarea').forEach(ta => {
+      const key = ta.id.replace('note-', '');
+      try {
+        const saved = localStorage.getItem('mm_note_' + key);
+        if (saved !== null) ta.value = saved;
+      } catch(e) {}
+    });
+  }
+
+  function clearAllNotes() {
+    if (!confirm('Clear all notes? This cannot be undone.')) return;
+    document.querySelectorAll('.note-textarea').forEach(ta => {
+      const key = ta.id.replace('note-', '');
+      try { localStorage.removeItem('mm_note_' + key); } catch(e) {}
+      ta.value = '';
+    });
+  }
+
+  // TOGGLE NOTE AREA
+  function toggleNote(label) {
+    const ta = label.parentElement.querySelector('.note-textarea');
+    if (ta.style.display === 'none') {
+      ta.style.display = '';
+      label.innerHTML = label.innerHTML.replace('▶', '▼');
+    } else {
+      ta.style.display = 'none';
+      label.innerHTML = label.innerHTML.replace('▼', '▶');
+    }
+  }
+
+  // SEARCH NAV
+  function filterNav(query) {
+    const q = query.toLowerCase();
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-section-label').forEach(label => {
+      label.style.display = '';
+    });
+  }
+
+  // SCROLL PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('progress-bar');
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    el.style.transform = `scaleX(${total > 0 ? scrolled / total : 0})`;
+  });
+
+  // INIT
+  window.addEventListener('DOMContentLoaded', () => {
+    loadAllNotes();
+  });
+</script>
+</body>
+</html>

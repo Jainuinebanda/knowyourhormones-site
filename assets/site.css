@@ -1,0 +1,78 @@
+/* Know Your Hormones: one stylesheet for every page */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1622);--soft:light-dark(#eef4f8,#122233);--line:light-dark(#d6e1ea,#23384c);
+--ink:light-dark(#10233a,#e6eef5);--mute:light-dark(#4a5d70,#a9bccd);
+--brand:light-dark(#0c4a6e,#0a3550);--brand2:light-dark(#0f8b8d,#3cc4c4);--acc:light-dark(#7b3fa0,#c79bea);
+--on:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);padding:8px 12px;z-index:10}.skip:focus{left:8px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark svg{width:36px;height:36px}
+.mark b{font:700 21px/1 "Playfair Display",Georgia,serif}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{color:var(--brand2);background:var(--soft);font-weight:600}
+#menu{display:none;margin-left:auto;font:600 15px Inter,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(16px,4vw) 16px}nav.open{display:flex}nav a{padding:12px}}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.band{background:var(--brand);color:var(--on);padding-block:clamp(28px,5vw,56px)}
+.crumb{font-size:14px;opacity:.85;margin-bottom:10px}
+.crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.band h1{font:700 clamp(32px,5vw,50px)/1.05 "Playfair Display",Georgia,serif}
+.band p{margin:12px 0 0;max-width:62ch;font-size:17px;opacity:.92}
+.band .tools a{color:#fff;font-weight:600;font-size:15px}
+main{padding-block:clamp(28px,4vw,56px)}
+section+section{margin-top:clamp(32px,5vw,56px)}
+h2{font:700 clamp(24px,3vw,30px)/1.15 "Playfair Display",Georgia,serif;margin-bottom:14px}
+h2 a{text-decoration:none;border-bottom:2px solid var(--brand2)}
+h3{font-size:17px;font-weight:700;margin:20px 0 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;max-width:40ch;margin:14px 0 0;opacity:.92}
+.hero .tags{margin-top:10px;font-size:15px;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600;background:#fff;color:#0c4a6e}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn.solid{background:var(--brand);color:#fff}
+.map{width:100%;max-width:400px;justify-self:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.map{max-width:300px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+a.card:hover{border-color:var(--brand2)}
+.card b{display:block;font-size:17px}
+.card span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.card span a{color:var(--brand2);font-weight:600}
+.card i{font-style:normal;font-size:13px;font-weight:600;color:var(--brand2);display:block;margin-top:10px}
+.big{font:700 clamp(36px,5vw,48px)/1 "Playfair Display",Georgia,serif;color:var(--brand2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;border-block:1px solid var(--line);padding-block:20px}
+.stats div span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+.cta{padding:20px 0}
+/* embedded tools and notes: full height, no inner scrolling */
+.embed-main{padding-block:clamp(16px,3vw,32px)}
+iframe.tool{display:block;width:100%;height:900px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.frame16{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.frame16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* infographics gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.shot{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot a{display:block;background:#fff;aspect-ratio:3/4;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot a:hover img{opacity:.92}
+.shot figcaption{padding:12px 14px;font-weight:600;font-size:15px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.video{margin:0}.video figcaption{font-size:15px;font-weight:600;margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.strip{display:flex;gap:14px;flex-wrap:wrap}.strip img{width:clamp(140px,28%,260px);border-radius:12px;border:1px solid var(--line)}
+footer{background:var(--soft);border-top:1px solid var(--line);padding-block:32px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:var(--ink);font-weight:600}
+@media print{header,footer{display:none}}

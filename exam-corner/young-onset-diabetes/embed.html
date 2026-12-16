@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young-Onset Diabetes Workbook</title>
+<meta name="description" content="Complete young-onset diabetes workbook — approach, history, examination, classification, biochemistry, investigations, management, devices and viva — by Dr. Rohil Jain (@thesugardoc).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1220; --panel:#111f35; --panel2:#152742; --ink:#e6eef7; --muted:#93a6bd;
+  --line:#22395a; --accent:#2dd4bf; --accentInk:#04201c;
+  --why:#60a5fa; --whybg:rgba(96,165,250,.10);
+  --dd:#c084fc; --ddbg:rgba(192,132,252,.10);
+  --pearl:#34d399; --pearlbg:rgba(52,211,153,.10);
+  --flag:#fb923c; --flagbg:rgba(251,146,60,.11);
+  --viva:#fbbf24; --vivabg:rgba(251,191,36,.10);
+  --sci:#f472b6; --scibg:rgba(244,114,182,.10);
+  --th:#173257; --rowalt:rgba(255,255,255,.025);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fa; --panel:#ffffff; --panel2:#f6f9fc; --ink:#14212f; --muted:#56687c;
+  --line:#d7e1ec; --accent:#0d8a7b; --accentInk:#ffffff;
+  --why:#1d4ed8; --whybg:#eef4ff; --dd:#7e22ce; --ddbg:#f6efff; --pearl:#047857; --pearlbg:#ecfdf5;
+  --flag:#c2410c; --flagbg:#fff4ec; --viva:#a16207; --vivabg:#fffbeb; --sci:#be185d; --scibg:#fdf2f8;
+  --th:#e3f1ef; --rowalt:#f8fbfd; --shadow:0 6px 20px rgba(20,40,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.62;font-size:15.5px}
+a{color:var(--accent)} b,strong{font-weight:650}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;line-height:1.1}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.hide-sm{display:inline-block}
+.hero{max-width:1320px;margin:0 auto;padding:44px 16px 26px}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;background:var(--pearlbg);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:14px 0 10px;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:860px;margin:0;font-size:1.02rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.legend span{font-size:.76rem;padding:4px 10px;border-radius:8px;font-weight:600}
+.l-why{background:var(--whybg);color:var(--why)} .l-dd{background:var(--ddbg);color:var(--dd)} .l-sci{background:var(--scibg);color:var(--sci)}
+.l-pearl{background:var(--pearlbg);color:var(--pearl)} .l-flag{background:var(--flagbg);color:var(--flag)} .l-viva{background:var(--vivabg);color:var(--viva)}
+.layout{max-width:1320px;margin:0 auto;padding:0 16px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px}
+nav.toc h2{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:4px 0 8px}
+nav.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.85rem;border-left:2px solid transparent}
+nav.toc a:hover{background:var(--panel);color:var(--ink)}
+nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--panel)}
+nav.toc .grp{margin:14px 0 4px;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;padding-left:10px}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;box-shadow:var(--shadow);overflow:hidden}
+section.card>header{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;background:linear-gradient(90deg,var(--panel2),var(--panel));user-select:none}
+section.card>header .num{min-width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+section.card>header h2{margin:0;font-size:1.12rem;flex:1;letter-spacing:-.2px}
+section.card>header .chev{transition:transform .2s;color:var(--muted)}
+section.card.collapsed>header .chev{transform:rotate(-90deg)}
+section.card.collapsed>.body{display:none}
+.body{padding:6px 22px 22px}
+h3{font-size:1.02rem;color:var(--accent);margin:22px 0 8px;padding-left:10px;border-left:3px solid var(--accent)}
+h4{font-size:.95rem;margin:16px 0 6px}
+p{margin:8px 0} ul,ol{margin:6px 0;padding-left:22px} li{margin:4px 0}
+.tw{overflow-x:auto;margin:12px 0;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:540px}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--th);font-weight:650;font-size:.82rem}
+tr:nth-child(even) td{background:var(--rowalt)} tr:last-child td{border-bottom:0}
+td.why{color:var(--muted);font-size:.84rem}
+.co{border-radius:12px;padding:12px 14px 12px 16px;margin:12px 0;font-size:.9rem;border-left:4px solid}
+.co .t{font-weight:700;font-size:.74rem;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:3px}
+.co ul{margin:4px 0}
+.co.why{background:var(--whybg);border-color:var(--why)} .co.why .t{color:var(--why)}
+.co.dd{background:var(--ddbg);border-color:var(--dd)} .co.dd .t{color:var(--dd)}
+.co.pearl{background:var(--pearlbg);border-color:var(--pearl)} .co.pearl .t{color:var(--pearl)}
+.co.flag{background:var(--flagbg);border-color:var(--flag)} .co.flag .t{color:var(--flag)}
+.co.viva{background:var(--vivabg);border-color:var(--viva)} .co.viva .t{color:var(--viva)}
+.co.sci{background:var(--scibg);border-color:var(--sci)} .co.sci .t{color:var(--sci)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.mini h4{margin:0 0 6px;color:var(--accent)}
+.chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);padding:2px 9px;border-radius:999px;font-size:.76rem;margin:2px 3px 2px 0}
+.formula{font-family:'JetBrains Mono',monospace;font-size:.84rem;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.template{background:var(--panel2);border:1px dashed var(--accent);border-radius:12px;padding:14px 16px;font-size:.92rem}
+.flow{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.step{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.step b.k{color:var(--accent)}
+.arrow{text-align:center;color:var(--muted);font-size:1rem;line-height:1}
+.branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+details.qa{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";background:var(--viva);color:#1a1300;border-radius:6px;font-size:.72rem;font-weight:800;padding:1px 7px;height:fit-content;margin-top:2px}
+details.qa .a{padding:0 14px 12px 44px;font-size:.9rem}
+details.qa[open]{border-color:var(--viva)}
+.hidden-by-search{display:none!important}
+mark{background:var(--viva);color:#111;border-radius:3px;padding:0 2px}
+footer.site{border-top:1px solid var(--line);padding:30px 16px 40px;text-align:center;color:var(--muted);font-size:.84rem}
+footer.site b{color:var(--ink)}
+.disclaimer{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:14px}
+#toTop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--accentInk);border:0;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  nav.toc .links{display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc a{border:1px solid var(--line);font-size:.8rem;padding:5px 9px}
+  nav.toc .grp{width:100%;padding-left:0}
+}
+@media (max-width:640px){body{font-size:15px}.hide-sm{display:none}.brand small{display:none}.body{padding:4px 14px 18px}section.card>header{padding:14px}}
+@media print{.topbar,nav.toc,#toTop,.legend{display:none!important}.layout{display:block}section.card.collapsed>.body{display:block!important}section.card{box-shadow:none}body{background:#fff;color:#000}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="brand" href="#top"><div class="logo">SD</div><div>@thesugardoc<small>Dr. Rohil Jain · Endocrinology</small></div></a>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search e.g. MODY, C-peptide, CGM, HOMA…" aria-label="Search">
+  </div>
+  <button class="btn hide-sm" id="expandAll">Expand all</button>
+  <button class="btn hide-sm" id="collapseAll">Collapse all</button>
+  <button class="btn" id="theme" aria-label="Toggle theme">☀︎</button>
+</div></div>
+
+<div class="hero" id="top">
+  <span class="tag">DM Endocrinology · Viva Workbook</span>
+  <h1>Young-Onset Diabetes — <span>The Complete Workbook</span></h1>
+  <p>From the beta-cell to the bedside: definitions, diagnostic criteria and the lab science behind them, classification, history and examination with reasons, what to rule out, how to investigate and interpret, management by subtype, monitoring devices and how they work, guidelines, and a viva bank.</p>
+  <div class="legend">
+    <span class="l-why">Why</span><span class="l-sci">Science</span><span class="l-dd">Rule out / DD</span><span class="l-pearl">Pearl</span><span class="l-flag">Red flag</span><span class="l-viva">Viva</span>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc">
+  <h2>Contents</h2>
+  <div class="links">
+  <div class="grp">Foundations</div>
+  <a href="#s1">1 · Definition &amp; why it matters</a>
+  <a href="#s2">2 · Beta-cell &amp; insulin science</a>
+  <a href="#s3">3 · Diagnostic criteria</a>
+  <a href="#s4">4 · Lab methods behind the numbers</a>
+  <a href="#s5">5 · Classification</a>
+  <div class="grp">Clinical</div>
+  <a href="#s6">6 · Approach algorithm</a>
+  <a href="#s7">7 · History</a>
+  <a href="#s8">8 · Examination</a>
+  <div class="grp">Subtypes &amp; rule-outs</div>
+  <a href="#s9">9 · Type 1 &amp; staging</a>
+  <a href="#s10">10 · Youth-onset type 2</a>
+  <a href="#s11">11 · Monogenic: MODY &amp; neonatal</a>
+  <a href="#s12">12 · LADA, KPD, FCPD</a>
+  <a href="#s13">13 · Syndromic, secondary &amp; drugs</a>
+  <div class="grp">Work-up</div>
+  <a href="#s14">14 · Investigations &amp; interpretation</a>
+  <a href="#s15">15 · Autoantibodies</a>
+  <a href="#s16">16 · C-peptide &amp; beta-cell tests</a>
+  <a href="#s17">17 · Insulin resistance indices</a>
+  <a href="#s18">18 · Genetic testing</a>
+  <div class="grp">Management</div>
+  <a href="#s19">19 · Targets &amp; glycaemic metrics</a>
+  <a href="#s20">20 · Insulin — types &amp; regimens</a>
+  <a href="#s21">21 · Non-insulin drugs &amp; MOA</a>
+  <a href="#s22">22 · Management by subtype</a>
+  <a href="#s23">23 · Acute: DKA, HHS, hypoglycaemia</a>
+  <a href="#s24">24 · Lifestyle, psychosocial, special situations</a>
+  <div class="grp">Monitoring</div>
+  <a href="#s25">25 · Glucose &amp; ketone meters</a>
+  <a href="#s26">26 · CGM — how it works</a>
+  <a href="#s27">27 · Pumps &amp; automated insulin delivery</a>
+  <a href="#s28">28 · Complication &amp; comorbidity screening</a>
+  <div class="grp">Exam</div>
+  <a href="#s29">29 · Guidelines map</a>
+  <a href="#s30">30 · Case presentation</a>
+  <a href="#s31">31 · Viva bank</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section class="card" id="s1"><header><span class="num">1</span><h2>Definition &amp; why young-onset diabetes matters</h2><span class="chev">▾</span></header><div class="body">
+<p><b>Young-onset diabetes</b> is usually taken to mean diabetes diagnosed <b>before 40 years</b>. In the literature it most often refers to <b>young-onset type 2 diabetes</b>. <b>Youth-onset</b> means diagnosis before 18–20 years. In a viva, define your cut-off first, then show that you know the spectrum is broad.</p>
+<div class="grid2">
+<div class="mini"><h4>Why it is different</h4>Longer lifetime exposure means complications appear in the most productive years. Young-onset T2D shows faster beta-cell decline, poorer response to metformin and a higher complication burden than later-onset T2D. In some cohorts its complication burden exceeds that of T1D of similar duration.</div>
+<div class="mini"><h4>Why classification matters</h4>Misclassification is common. MODY gets labelled T1D and put on insulin unnecessarily. LADA gets labelled T2D and given sulfonylureas that fail. FCPD is missed. The correct label changes treatment, prognosis, family screening and pregnancy care.</div>
+<div class="mini"><h4>Indian context</h4>Diabetes appears about a decade earlier in South Asians, at lower BMI. The "thin-fat" (Y–Y) phenotype carries more visceral fat and less muscle at the same BMI. Low birth weight, maternal undernutrition and later overnutrition fit the DOHaD (developmental origins) model. Monogenic forms and FCPD are relevant differentials.</div>
+<div class="mini"><h4>The overlap problem</h4>Rising childhood obesity means obese children with T1D, and some autoantibody-positive adolescents look like T2D. Hence phenotype alone is unreliable. Use <b>autoantibodies + C-peptide + clinical features + genetics</b>.</div>
+</div>
+<div class="co viva"><span class="t">Viva opener</span>"Young-onset diabetes is a heterogeneous group. My first task is to classify correctly because treatment differs fundamentally. I use clinical features, family history, islet autoantibodies, C-peptide, and where indicated, genetic testing."</div>
+</div></section>
+
+<!-- 2 -->
+<section class="card" id="s2"><header><span class="num">2</span><h2>The science — beta-cell physiology &amp; insulin action</h2><span class="chev">▾</span></header><div class="body">
+<h3>Insulin biosynthesis</h3>
+<p>The <b>preproinsulin</b> signal peptide is cleaved in the endoplasmic reticulum, giving <b>proinsulin</b>. In secretory granules, prohormone convertases (PC1/3, PC2) and carboxypeptidase E remove the connecting peptide. The result is <b>insulin + C-peptide in equimolar amounts</b>.</p>
+<h3>Glucose-stimulated insulin secretion (triggering pathway)</h3>
+<div class="flow">
+<div class="step">Glucose enters the beta-cell through GLUT transporters (mainly GLUT1 in humans, GLUT2 in rodents).</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Glucokinase (GCK)</b> phosphorylates glucose. It is the <b>glucose sensor</b>: high Km (~8 mmol/L), no product inhibition, and rate-limiting within the physiological range.</div><div class="arrow">↓</div>
+<div class="step">Glycolysis and mitochondrial oxidation raise the <b>ATP/ADP ratio</b>.</div><div class="arrow">↓</div>
+<div class="step">This closes the <b>K<sub>ATP</sub> channel</b> (Kir6.2 pore = <i>KCNJ11</i>; SUR1 regulatory subunit = <i>ABCC8</i>).</div><div class="arrow">↓</div>
+<div class="step">Membrane <b>depolarisation</b> opens voltage-gated Ca²⁺ channels. Ca²⁺ influx triggers <b>exocytosis</b> of insulin granules.</div>
+</div>
+<p><b>Amplifying pathway</b>: metabolic signals (glutamate, NADPH, cAMP) enhance secretion without further K<sub>ATP</sub> closure. <b>Incretins</b> (GLP-1, GIP) act on G-protein-coupled receptors → cAMP → PKA/Epac2 → potentiate exocytosis only at raised glucose. That is why GLP-1 RAs rarely cause hypoglycaemia on their own.</p>
+<p><b>Biphasic secretion</b>: a first phase (readily releasable pool, 5–10 min) and a sustained second phase. <b>Loss of first-phase secretion is an early defect in both T1D and T2D.</b></p>
+<div class="co sci"><span class="t">Science → disease (link each gene to this pathway)</span>
+<ul>
+<li><b>GCK loss-of-function</b> resets the sensor upward, so fasting glucose is regulated at ~5.5–8 mmol/L. The result is mild, stable, non-progressive hyperglycaemia (GCK-MODY).</li>
+<li><b>Activating KCNJ11/ABCC8</b> keeps the K<sub>ATP</sub> channel open, so the cell cannot depolarise → neonatal diabetes. Sulfonylureas close the channel through SUR1 independently of ATP, which is why high-dose glibenclamide works.</li>
+<li><b>Inactivating KCNJ11/ABCC8</b> causes congenital hyperinsulinism.</li>
+<li><b>HNF1A/HNF4A</b> are transcription factors for beta-cell genes (GLUT2, insulin, glycolytic enzymes). Their loss gives progressive secretory failure. The intact K<sub>ATP</sub> pathway explains the marked sulfonylurea sensitivity.</li>
+<li><b>HNF1A</b> also drives renal SGLT2 expression. Low SGLT2 means a low renal threshold, so glycosuria appears at normal glucose.</li>
+<li><b>Mitochondrial m.3243A&gt;G</b> impairs ATP generation, which reduces the triggering signal.</li>
+</ul></div>
+<h3>Insulin action</h3>
+<p>Insulin binds the <b>insulin receptor</b> (a tyrosine kinase; α subunits bind, β subunits autophosphorylate). Downstream signalling runs through two arms:</p>
+<ul>
+<li><b>IRS-1/2 → PI3K → Akt</b>: drives GLUT4 translocation in muscle and fat, glycogen synthesis, lipogenesis, and suppression of hepatic gluconeogenesis via FOXO1.</li>
+<li><b>Ras–MAPK</b>: drives growth and mitogenic effects.</li>
+</ul>
+<p>In insulin resistance the PI3K arm is selectively impaired while the MAPK arm is preserved. The resulting hyperinsulinaemia then drives the mitogenic effects: acanthosis via IGF-1 receptor cross-activation, and ovarian hyperandrogenism.</p>
+<h3>Natural history of T2D (DeFronzo "ominous octet")</h3>
+<p>Eight contributors: beta-cell failure, muscle insulin resistance, hepatic glucose output, adipocyte lipolysis, reduced incretin effect, alpha-cell hyperglucagonaemia, increased renal glucose reabsorption, and brain insulin resistance. In youth T2D, beta-cell function declines about <b>20–35% per year</b> (TODAY), much faster than in adults.</p>
+<h3>Insulin clearance</h3>
+<p>The liver extracts about 50–60% of portal insulin on first pass; C-peptide is not extracted and is cleared by the kidney. Half-lives: insulin about 4–6 min, C-peptide about 30 min. This is why C-peptide is the better marker of endogenous secretion.</p>
+</div></section>
+
+<!-- 3 -->
+<section class="card" id="s3"><header><span class="num">3</span><h2>Diagnostic criteria &amp; biochemical definitions</h2><span class="chev">▾</span></header><div class="body">
+<h3>Diabetes (ADA / WHO; same criteria in children per ISPAD)</h3>
+<div class="tw"><table>
+<tr><th>Test</th><th>Diabetes</th><th>Prediabetes (ADA)</th><th>Notes</th></tr>
+<tr><td>Fasting plasma glucose (≥8 h fast)</td><td>≥126 mg/dL (7.0 mmol/L)</td><td>100–125 (IFG). WHO IFG: 110–125</td><td class="why">Venous plasma, laboratory method</td></tr>
+<tr><td>2-h plasma glucose on 75 g OGTT</td><td>≥200 mg/dL (11.1)</td><td>140–199 (IGT)</td><td class="why">Most sensitive; detects isolated post-load hyperglycaemia</td></tr>
+<tr><td>HbA1c</td><td>≥6.5% (48 mmol/mol)</td><td>5.7–6.4% (39–47)</td><td class="why">NGSP-certified, DCCT-standardised lab method only — not POC for diagnosis unless certified</td></tr>
+<tr><td>Random plasma glucose</td><td>≥200 mg/dL <b>with</b> classic symptoms or hyperglycaemic crisis</td><td>—</td><td class="why">Single test is enough with symptoms</td></tr>
+</table></div>
+<p>Without unequivocal hyperglycaemia, diagnosis needs <b>two abnormal results</b>: either from the same sample (e.g. FPG + HbA1c) or the same test on two occasions.</p>
+<div class="co flag"><span class="t">Don't use HbA1c to diagnose when</span>Suspected T1D in a symptomatic child (rapid onset; HbA1c lags), pregnancy (2nd/3rd trimester), haemoglobinopathies, recent blood loss/transfusion, haemolysis, iron/B12/folate deficiency, CKD/dialysis, HIV on certain regimens, erythropoietin therapy, and post-pancreatitis/transplant states. Use plasma glucose.</div>
+<h3>OGTT — standard procedure</h3>
+<ul>
+<li>≥150 g carbohydrate per day for 3 days beforehand (carbohydrate restriction falsely impairs tolerance).</li>
+<li>Fast 8–14 h; test in the morning, seated, no smoking or exercise during the test.</li>
+<li>75 g anhydrous glucose (= 82.5 g monohydrate) in 250–300 mL water over 5 min. Children: <b>1.75 g/kg up to 75 g</b>.</li>
+<li>Sample at 0 and 120 min (add 30/60/90 for research, MODY phenotyping, and T1D staging).</li>
+<li>Avoid during acute illness, and pause drugs affecting glucose (steroids, thiazides) where possible.</li>
+</ul>
+<h3>Other definitions you must know</h3>
+<div class="tw"><table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Hypoglycaemia</td><td>Level 1: &lt;70 and ≥54 mg/dL · Level 2: &lt;54 mg/dL · Level 3: severe event needing external assistance (any glucose)</td></tr>
+<tr><td>DKA (ADA/international consensus 2024)</td><td>Glucose ≥200 mg/dL (or known diabetes) + ketonaemia β-OHB ≥3.0 mmol/L (or urine ketones ≥2+) + pH &lt;7.3 and/or HCO₃⁻ &lt;18 mmol/L</td></tr>
+<tr><td>DKA (ISPAD, children)</td><td>Glucose &gt;200 mg/dL + pH &lt;7.3 or HCO₃⁻ &lt;18 + β-OHB ≥3 mmol/L. Severity: mild pH &lt;7.3/HCO₃ &lt;18; moderate pH &lt;7.2/HCO₃ &lt;10; severe pH &lt;7.1/HCO₃ &lt;5</td></tr>
+<tr><td>HHS</td><td>Glucose ≥600 mg/dL, effective osmolality &gt;300 (total &gt;320) mOsm/kg, no significant ketonaemia, pH ≥7.3, HCO₃⁻ ≥15</td></tr>
+<tr><td>Euglycaemic DKA</td><td>DKA with glucose &lt;250 mg/dL — SGLT2i, pregnancy, starvation, alcohol</td></tr>
+<tr><td>Partial remission ("honeymoon") in T1D</td><td>Insulin-dose-adjusted A1c (IDAA1c = HbA1c% + 4 × insulin dose U/kg/day) ≤9; or insulin &lt;0.5 U/kg/day with HbA1c &lt;7%</td></tr>
+<tr><td>T2D remission (2021 consensus)</td><td>HbA1c &lt;6.5% at least 3 months after stopping glucose-lowering therapy</td></tr>
+<tr><td>Stress hyperglycaemia</td><td>Transient hyperglycaemia in acute illness; recheck after recovery — a predictor of future diabetes</td></tr>
+</table></div>
+<h3>Screening youth for type 2 (ADA)</h3>
+<p>Screen after puberty onset or from age 10 (whichever is earlier) if <b>BMI ≥85th percentile</b> plus <b>≥1 risk factor</b>: maternal diabetes/GDM during the child's gestation, family history in a 1st/2nd-degree relative, high-risk ethnicity (South Asian), or signs/conditions of insulin resistance (acanthosis, hypertension, dyslipidaemia, PCOS, small for gestational age). Repeat at least every 3 years, or annually if BMI is increasing. Adults: screen everyone from 35 years, and earlier if overweight (BMI ≥23 in Asian individuals) with risk factors.</p>
+<h3>Units</h3>
+<div class="formula">Glucose: mg/dL ÷ 18 = mmol/L &nbsp;|&nbsp; IFCC HbA1c (mmol/mol) = 10.929 × (NGSP% − 2.15) &nbsp;|&nbsp; eAG (mg/dL) = 28.7 × A1c − 46.7 &nbsp;|&nbsp; C-peptide 1 ng/mL = 0.331 nmol/L = 331 pmol/L</div>
+</div></section>
+
+<!-- 4 -->
+<section class="card" id="s4"><header><span class="num">4</span><h2>Lab methods — the science behind the numbers</h2><span class="chev">▾</span></header><div class="body">
+<h3>Plasma glucose assays</h3>
+<div class="tw"><table>
+<tr><th>Method</th><th>Chemistry</th><th>Strengths / interferences</th></tr>
+<tr><td><b>Hexokinase</b> (reference method)</td><td>Glucose + ATP → G6P (hexokinase); G6P + NADP⁺ → 6-PG + NADPH (G6PD); NADPH read at 340 nm</td><td class="why">Most specific; little interference. Used in most auto-analysers.</td></tr>
+<tr><td><b>Glucose oxidase</b> (GOD-POD, Trinder)</td><td>Glucose + O₂ → gluconolactone + H₂O₂; H₂O₂ + chromogen (peroxidase) → coloured dye</td><td class="why">Specific for β-D-glucose. Reducing agents (ascorbate, uric acid, bilirubin) compete in the peroxidase step → falsely low. O₂-dependent.</td></tr>
+<tr><td><b>Glucose dehydrogenase</b></td><td>GDH with PQQ, FAD or NAD cofactor</td><td class="why">O₂-independent. GDH-PQQ also reacts with maltose, galactose, xylose (icodextrin dialysate, IVIG) → falsely high.</td></tr>
+</table></div>
+<div class="co sci"><span class="t">Pre-analytical science</span>
+<ul>
+<li><b>Glycolysis</b> in whole blood lowers glucose ~5–7% per hour at room temperature, more with leucocytosis/polycythaemia.</li>
+<li>Sodium fluoride inhibits enolase but acts only after 1–4 h. Hence the recommendation: <b>citrate-buffered tubes</b>, or place on ice slurry and centrifuge within 30 min.</li>
+<li>Plasma glucose reads ~11–15% higher than whole blood (more water per unit volume).</li>
+<li>Capillary is higher than venous post-prandially (arterialised blood); they are similar when fasting.</li>
+</ul></div>
+<h3>HbA1c — what it is</h3>
+<p>HbA1c is haemoglobin glycated non-enzymatically at the <b>N-terminal valine of the β-chain</b>. Glucose first forms a reversible Schiff base (aldimine, "labile A1c"), which undergoes an <b>Amadori rearrangement</b> to a stable ketoamine. It reflects mean glucose over the RBC lifespan (~120 days), weighted so that <b>~50% comes from the last 30 days</b>.</p>
+<div class="tw"><table>
+<tr><th>Method</th><th>Principle</th><th>Notes</th></tr>
+<tr><td>Ion-exchange HPLC</td><td>Separates Hb fractions by charge</td><td class="why">Can flag variants (HbS, HbE, HbD) and HbF — useful in India; HbE common in the north-east</td></tr>
+<tr><td>Immunoassay</td><td>Antibody to glycated N-terminal β-chain</td><td class="why">Common on analysers; may not detect variants</td></tr>
+<tr><td>Boronate affinity</td><td>Boronic acid binds cis-diols of glycated Hb (all glycated sites)</td><td class="why">Least affected by variants; used in many POC devices</td></tr>
+<tr><td>Capillary electrophoresis</td><td>Charge/size separation</td><td class="why">Good variant detection</td></tr>
+<tr><td>Enzymatic</td><td>Protease releases glycated valine → fructosyl-valine oxidase</td><td class="why">Automated</td></tr>
+</table></div>
+<p>Standardisation: <b>IFCC</b> is the reference method (mmol/mol, specific for the βN-glycated hexapeptide). <b>NGSP</b> aligns results to the DCCT (%).</p>
+<h3>HbA1c fallacies</h3>
+<div class="tw"><table>
+<tr><th>Falsely high</th><th>Falsely low</th><th>Variable</th></tr>
+<tr><td>Iron deficiency anaemia, B12/folate deficiency (older RBCs), asplenia, alcohol, uraemia (carbamylated Hb with some methods), hypertriglyceridaemia, hyperbilirubinaemia, opioids</td><td>Haemolysis, blood loss, transfusion, erythropoietin, iron/B12 replacement (young RBCs), pregnancy, CKD with ESA, liver cirrhosis, dapsone, ribavirin, hypersplenism</td><td>Haemoglobinopathies (method-dependent), HbF (thalassaemia, HPFH), ethnicity, genetic glycation differences</td></tr>
+</table></div>
+<h3>Alternative glycaemic markers</h3>
+<div class="tw"><table>
+<tr><th>Marker</th><th>Window</th><th>Science / use</th></tr>
+<tr><td>Fructosamine</td><td>2–3 weeks</td><td class="why">Glycated serum proteins (mostly albumin); affected by albumin turnover (nephrotic syndrome, cirrhosis, thyroid disease)</td></tr>
+<tr><td>Glycated albumin</td><td>2–3 weeks</td><td class="why">Better in CKD/dialysis and when HbA1c is unreliable; reported as % of total albumin</td></tr>
+<tr><td>1,5-Anhydroglucitol</td><td>1–2 weeks</td><td class="why">Competes with glucose for renal tubular reabsorption; falls when glucose exceeds the renal threshold (~180 mg/dL) — reflects post-prandial excursions</td></tr>
+<tr><td>CGM-derived GMI</td><td>14+ days</td><td class="why">GMI (%) = 3.31 + 0.02392 × mean glucose (mg/dL). Discordance with HbA1c points to glycation or RBC differences</td></tr>
+</table></div>
+<h3>Ketone chemistry</h3>
+<p>The three ketone bodies are acetoacetate (AcAc), β-hydroxybutyrate (β-OHB) and acetone. In DKA the high NADH:NAD⁺ ratio shifts β-OHB:AcAc from ~1:1 to as much as 10:1.</p>
+<ul>
+<li><b>Nitroprusside</b> (urine strips, serum tablets) detects AcAc and, weakly, acetone — <b>not β-OHB</b>. It therefore underestimates severity, and may "rise" during treatment as β-OHB is oxidised back to AcAc.</li>
+<li><b>Blood ketone meters</b> use β-OHB dehydrogenase → NADH → electrochemical signal. These are preferred for diagnosis and monitoring.</li>
+</ul>
+<p>False-positive nitroprusside: drugs with sulfhydryl groups (captopril, MESNA, N-acetylcysteine). Dehydrated urine concentrates ketones.</p>
+</div></section>
+
+<!-- 5 -->
+<section class="card" id="s5"><header><span class="num">5</span><h2>Classification — every framework</h2><span class="chev">▾</span></header><div class="body">
+<h3>ADA classification</h3>
+<div class="tw"><table>
+<tr><th>Category</th><th>Includes</th></tr>
+<tr><td>1. Type 1 diabetes</td><td>Autoimmune beta-cell destruction (1A); idiopathic (1B — antibody-negative, insulinopenic, ketosis-prone, more common in Asian/African ancestry). Includes LADA under the ADA umbrella.</td></tr>
+<tr><td>2. Type 2 diabetes</td><td>Progressive loss of adequate insulin secretion on a background of insulin resistance</td></tr>
+<tr><td>3. Specific types due to other causes</td><td>Monogenic (neonatal, MODY); diseases of exocrine pancreas (pancreatitis, FCPD, CF, haemochromatosis, pancreatectomy, neoplasia); endocrinopathies; drug/chemical-induced; post-transplant; infections (congenital rubella, CMV); uncommon immune-mediated (stiff-person, anti-insulin receptor antibodies); genetic syndromes</td></tr>
+<tr><td>4. Gestational diabetes</td><td>Diagnosed in 2nd/3rd trimester, not clearly overt diabetes before pregnancy</td></tr>
+</table></div>
+<h3>WHO 2019 classification (adds "hybrid" forms)</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>Subtypes</th></tr>
+<tr><td>Type 1</td><td>—</td></tr>
+<tr><td>Type 2</td><td>—</td></tr>
+<tr><td><b>Hybrid forms</b></td><td>Slowly evolving immune-mediated diabetes of adults (LADA); ketosis-prone type 2 diabetes</td></tr>
+<tr><td>Other specific types</td><td>Monogenic (beta-cell function, insulin action), exocrine pancreas, endocrine, drug-induced, infection, immune, syndromic</td></tr>
+<tr><td>Unclassified</td><td>Temporary label when the type is unclear at diagnosis</td></tr>
+<tr><td>Hyperglycaemia first detected in pregnancy</td><td>Diabetes in pregnancy; GDM</td></tr>
+</table></div>
+<h3>Ketosis-prone diabetes — Aβ classification</h3>
+<div class="tw"><table>
+<tr><th>Class</th><th>Autoantibody (A)</th><th>Beta-cell reserve (β)</th><th>Behaviour</th></tr>
+<tr><td>A+β−</td><td>Positive</td><td>Absent</td><td class="why">Classic autoimmune T1D</td></tr>
+<tr><td>A−β−</td><td>Negative</td><td>Absent</td><td class="why">Idiopathic type 1B; insulin-dependent</td></tr>
+<tr><td>A+β+</td><td>Positive</td><td>Preserved</td><td class="why">LADA-like; progressive loss</td></tr>
+<tr><td><b>A−β+</b></td><td>Negative</td><td>Preserved</td><td class="why">Commonest; male, obese, unprovoked DKA, often comes off insulin ("Flatbush")</td></tr>
+</table></div>
+<p>β+ is defined as fasting C-peptide ≥1.0 ng/mL or glucagon-stimulated C-peptide ≥1.5 ng/mL.</p>
+<h3>Data-driven subgroups (precision diabetes)</h3>
+<p><b>Ahlqvist (Swedish ANDIS, 2018)</b> used GADA, age, BMI, HbA1c, HOMA-B and HOMA-IR to define five clusters:</p>
+<ul>
+<li><b>SAID</b> — severe autoimmune.</li>
+<li><b>SIDD</b> — severe insulin-deficient; higher retinopathy risk.</li>
+<li><b>SIRD</b> — severe insulin-resistant; highest CKD and MASLD risk.</li>
+<li><b>MOD</b> — mild obesity-related.</li>
+<li><b>MARD</b> — mild age-related.</li>
+</ul>
+<p><b>Indian clusters (Anjana et al., 2020)</b> found four groups — SIDD, SIRD, <b>CIRDD</b> (combined insulin-resistant and deficient) and MARD. SIDD and CIRDD are more frequent in Indians, which reflects early beta-cell failure.</p>
+<h3>Indian-specific</h3>
+<ul>
+<li><b>FCPD</b> (fibrocalculous pancreatic diabetes): a form of tropical calcific pancreatitis.</li>
+<li><b>"MRDM"</b> (malnutrition-related diabetes) was dropped from WHO in 1999 but has historical viva value. It had two forms: FCPD, and protein-deficient pancreatic diabetes (PDPD).</li>
+<li><b>Lean T2D</b> (BMI &lt;18.5–19).</li>
+</ul>
+<h3>Type 3c (pancreatogenic) — Ewald criteria</h3>
+<p><b>Major</b>: exocrine insufficiency (faecal elastase or direct function test), pathological pancreatic imaging, absence of T1D autoimmunity. <b>Minor</b>: absent pancreatic polypeptide response, impaired incretin secretion, no excessive insulin resistance, impaired beta-cell function, low fat-soluble vitamins.</p>
+</div></section>
+
+<!-- 6 -->
+<section class="card" id="s6"><header><span class="num">6</span><h2>Approach algorithm — classifying young-onset diabetes</h2><span class="chev">▾</span></header><div class="body">
+<div class="flow">
+<div class="step"><b class="k">Step 0 — Confirm diabetes</b> by standard criteria. Exclude stress hyperglycaemia and drug effects.</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 1 — Is this an emergency?</b> DKA/HHS: treat first and classify later. Draw autoantibodies and C-peptide before or soon after insulin (insulin autoantibodies are invalid once insulin has been given for &gt;~10–14 days).</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 2 — Diagnosed &lt;6 months of age?</b> → <b>Neonatal diabetes — genetic testing for all</b>, regardless of antibodies.</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 3 — Clinical phenotype</b>: age, BMI, acanthosis, ketosis, weight loss, family history pattern, syndromic features, pancreatic symptoms, drugs.</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 4 — Islet autoantibodies</b> (GADA first, then IA-2A, ZnT8A; IAA if insulin-naïve).</div><div class="arrow">↓</div>
+<div class="branch">
+<div class="step"><b class="k">Positive</b> → autoimmune: T1D (children/insulinopenic) or LADA (adult, insulin-independent ≥6 months). Screen for other autoimmunity.</div>
+<div class="step"><b class="k">Negative</b> → C-peptide (random/stimulated; after 3 years for insulin-treated) ± UCPCR.</div>
+</div><div class="arrow">↓</div>
+<div class="branch">
+<div class="step"><b class="k">Antibody − / C-peptide low</b> → idiopathic T1D (1B), FCPD/type 3c, mitochondrial, Wolfram, late-diagnosed monogenic (HNF1B, INS). Image pancreas; test for exocrine insufficiency.</div>
+<div class="step"><b class="k">Antibody − / C-peptide preserved, obese with insulin resistance</b> → youth/young-onset T2D or KPD (A−β+). Check for lipodystrophy and syndromes.</div>
+<div class="step"><b class="k">Antibody − / C-peptide preserved, not insulin resistant, strong family history</b> → <b>MODY</b>: Exeter probability, hsCRP, OGTT pattern, then targeted NGS.</div>
+</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 5 — Always rule out</b> secondary causes (Cushing's, acromegaly, thyrotoxicosis, phaeochromocytoma, drugs, pancreatic disease, haemochromatosis, CF), syndromic causes, and severe insulin-resistance syndromes.</div><div class="arrow">↓</div>
+<div class="step"><b class="k">Step 6 — Re-classify over time.</b> Classification is a hypothesis, not a verdict. Revisit if the course doesn't fit: no insulin need years after a "T1D" diagnosis, or rapid failure on oral drugs.</div>
+</div>
+<div class="co pearl"><span class="t">Features suggesting T1D in a young adult</span>BMI &lt;25, age &lt;35, weight loss, ketosis/DKA, glucose &gt;360 mg/dL at presentation, personal or family autoimmunity. NICE/ADA/EASD 2021: if T1D is suspected, start insulin and confirm later.</div>
+<div class="co dd"><span class="t">Clues to "not T1D" in a child labelled T1D</span>Persistently low insulin requirement (&lt;0.5 U/kg/day) beyond honeymoon (~3–5 years), detectable C-peptide &gt;3–5 years after diagnosis, negative antibodies, autosomal dominant family history, no DKA when insulin is missed, sibling with "T2D" without obesity.</div>
+</div></section>
+
+<!-- 7 -->
+<section class="card" id="s7"><header><span class="num">7</span><h2>History — what to ask and why</h2><span class="chev">▾</span></header><div class="body">
+<h3>Presentation</h3>
+<div class="tw"><table>
+<tr><th>Ask</th><th>Why</th></tr>
+<tr><td>Age at diagnosis; how diagnosed (symptoms, screening, DKA, incidental, pregnancy)</td><td class="why">&lt;6 months → neonatal. Incidental mild fasting hyperglycaemia → GCK. DKA → T1D/KPD. Pregnancy → GCK/HNF1A/T2D.</td></tr>
+<tr><td>Osmotic symptoms, duration; weight loss</td><td class="why">Short history + weight loss = insulinopenia (T1D). Long, asymptomatic course = T2D/MODY.</td></tr>
+<tr><td>DKA at diagnosis or later</td><td class="why">Suggests insulin deficiency, but DKA occurs in youth T2D (~6–10%) and KPD.</td></tr>
+<tr><td>Initial treatment and course — time to insulin; insulin dose/kg; ever stopped insulin without DKA?</td><td class="why">Insulin-free for &gt;3 years after diagnosis, or no ketosis off insulin → retained beta-cell function (MODY/T2D/LADA).</td></tr>
+<tr><td>Hypoglycaemia frequency, awareness, severe episodes</td><td class="why">Safety; HNF1A patients are very sensitive to sulfonylureas.</td></tr>
+<tr><td>Current glycaemic data — SMBG/CGM, HbA1c trend</td><td class="why">Control and pattern.</td></tr>
+</table></div>
+<h3>Family history — draw a 3-generation pedigree</h3>
+<ul>
+<li>Affected relatives, age at diagnosis, treatment, BMI, complications.</li>
+<li><b>Autosomal dominant</b> (vertical transmission, both sexes, ~50% of offspring) → MODY.</li>
+<li><b>Maternal transmission</b> plus deafness → mitochondrial (MIDD).</li>
+<li>Consanguinity (common in some communities) → recessive (Wolfram, Wolcott–Rallison, congenital lipodystrophy).</li>
+<li>Autoimmune disease in the family → T1D/LADA.</li>
+<li>Obesity, PCOS, early CVD → T2D/insulin resistance.</li>
+</ul>
+<div class="co why"><span class="t">Why the pedigree matters</span>A parent with "T2D" diagnosed at 25 who is lean and on low-dose sulfonylurea for 20 years is MODY until proven otherwise. A fasting glucose of ~110 mg/dL in an unaffected-looking parent may be GCK.</div>
+<h3>Perinatal &amp; childhood</h3>
+<ul>
+<li><b>Birth weight</b>: high (&gt;4 kg) with neonatal hypoglycaemia → HNF4A. Low birth weight → insulin resistance and later T2D (thrifty phenotype); also KCNJ11/INS/6q24 neonatal diabetes (fetal insulin is a growth factor).</li>
+<li>Maternal diabetes/GDM in pregnancy (intrauterine exposure → youth T2D).</li>
+<li>Prematurity, SGA, rapid catch-up growth.</li>
+<li>Developmental delay, epilepsy (DEND in KCNJ11), muscle weakness.</li>
+</ul>
+<h3>Systemic clues to rule out</h3>
+<div class="tw"><table>
+<tr><th>Ask about</th><th>Points to</th></tr>
+<tr><td>Recurrent abdominal pain, steatorrhoea, alcohol, gallstones</td><td class="why">FCPD, chronic pancreatitis (type 3c)</td></tr>
+<tr><td>Hearing loss</td><td class="why">MIDD (m.3243A&gt;G), Wolfram, Alström, Rogers (thiamine-responsive anaemia)</td></tr>
+<tr><td>Visual loss, polyuria despite good control</td><td class="why">Wolfram — optic atrophy, diabetes insipidus</td></tr>
+<tr><td>Renal disease from childhood, genital tract anomaly, gout</td><td class="why">HNF1B (RCAD)</td></tr>
+<tr><td>Muscle weakness, short stature, cardiomyopathy, stroke-like episodes</td><td class="why">Mitochondrial disease</td></tr>
+<tr><td>Weight gain, purple striae, bruising, proximal weakness</td><td class="why">Cushing's syndrome</td></tr>
+<tr><td>Change in ring/shoe size, headache, sweating</td><td class="why">Acromegaly</td></tr>
+<tr><td>Palpitations, episodic headaches, sweating, hypertension</td><td class="why">Phaeochromocytoma</td></tr>
+<tr><td>Heat intolerance, weight loss, tremor</td><td class="why">Thyrotoxicosis</td></tr>
+<tr><td>Loss of fat in limbs/buttocks, muscular look, severe hypertriglyceridaemia, pancreatitis</td><td class="why">Lipodystrophy</td></tr>
+<tr><td>Hirsutism, menstrual irregularity, acne</td><td class="why">PCOS, severe insulin resistance (type A)</td></tr>
+<tr><td>Recurrent chest infections, failure to thrive</td><td class="why">Cystic fibrosis-related diabetes</td></tr>
+<tr><td>Bronzing, arthropathy, liver disease, hypogonadism</td><td class="why">Haemochromatosis</td></tr>
+<tr><td>Other autoimmunity: hypothyroidism, coeliac symptoms, vitiligo, Addison's symptoms, alopecia</td><td class="why">Autoimmune T1D/LADA; autoimmune polyglandular syndromes (APS-2, APS-1, IPEX)</td></tr>
+<tr><td>Anaemia, rash, diarrhoea in infancy</td><td class="why">IPEX (FOXP3), thiamine-responsive megaloblastic anaemia</td></tr>
+</table></div>
+<h3>Drug history</h3>
+<p>Glucocorticoids, atypical antipsychotics (olanzapine, clozapine), calcineurin inhibitors (tacrolimus > cyclosporine), mTOR inhibitors, thiazides, β-blockers, statins (small risk), protease inhibitors, pentamidine, L-asparaginase, <b>immune checkpoint inhibitors</b> (abrupt autoimmune DKA with low C-peptide), growth hormone, oral contraceptives, niacin, isotretinoin, anabolic steroids.</p>
+<h3>Lifestyle, psychosocial, reproductive</h3>
+<ul>
+<li>Diet (sugary drinks, fast food, carbohydrate pattern), physical activity, screen time, sleep (OSA symptoms).</li>
+<li>Smoking, alcohol, substance use.</li>
+<li>Mood, diabetes distress, eating behaviour and insulin omission, school/work performance, family support, cost of therapy.</li>
+<li>Menarche, cycles, contraception, pregnancy plans (teratogenic drugs, preconception care).</li>
+<li>Driving, occupation (shift work, hypoglycaemia safety).</li>
+</ul>
+<h3>Complication history</h3>
+<p>Vision, foamy urine/oedema, numbness/burning feet, autonomic symptoms, erectile dysfunction, chest pain, claudication, foot ulcers, infections, skin changes.</p>
+</div></section>
+
+<!-- 8 -->
+<section class="card" id="s8"><header><span class="num">8</span><h2>Examination — head to toe with meaning</h2><span class="chev">▾</span></header><div class="body">
+<h3>Anthropometry</h3>
+<div class="tw"><table>
+<tr><th>Measure</th><th>Cut-offs</th><th>Why</th></tr>
+<tr><td>Height, weight, BMI (centiles in children)</td><td>Asian Indian adults: overweight ≥23, obese ≥25 kg/m². Children: IAP adult-equivalent 23 and 27 cut-offs; WHO/CDC ≥85th, ≥95th percentile</td><td class="why">Obesity favours T2D but does not exclude T1D/MODY. Short stature → mitochondrial, Turner's, Mauriac, coeliac, poor control.</td></tr>
+<tr><td>Waist circumference</td><td>Indian: ≥90 cm men, ≥80 cm women</td><td class="why">Visceral adiposity, metabolic syndrome</td></tr>
+<tr><td>Waist-height ratio</td><td>&gt;0.5</td><td class="why">Simple central obesity marker in children</td></tr>
+<tr><td>Growth velocity, Tanner stage</td><td>—</td><td class="why">Puberty raises insulin resistance (GH); delayed puberty with poor control</td></tr>
+<tr><td>Blood pressure (centile in children), postural BP</td><td>Elevated ≥90th centile or ≥120/80 (≥13 y); HTN ≥95th or ≥130/80</td><td class="why">Comorbidity; autonomic neuropathy</td></tr>
+</table></div>
+<h3>General</h3>
+<div class="grid2">
+<div class="mini"><h4>Insulin resistance signs</h4><b>Acanthosis nigricans</b> (neck, axillae, knuckles — Burke neck score 0–4), skin tags (acrochordons), hirsutism (modified Ferriman–Gallwey), acne, striae (pink in obesity vs purple wide in Cushing's), hepatomegaly (MASLD).</div>
+<div class="mini"><h4>Autoimmunity</h4>Vitiligo, goitre, alopecia areata, pigmentation (Addison's), pallor (pernicious anaemia), short stature/abdominal distension (coeliac).</div>
+<div class="mini"><h4>Lipodystrophy</h4>Loss of subcutaneous fat (limbs, buttocks), prominent muscles and veins (phlebomegaly), acromegaloid face, eruptive xanthomas, hepatosplenomegaly, "Cushingoid" fat in face/neck with thin limbs (FPLD/Dunnigan).</div>
+<div class="mini"><h4>Endocrinopathies</h4>Cushingoid habitus, proximal myopathy; acromegalic features; tremor, tachycardia, eye signs (Graves'); hypertension with pallor and sweating (phaeochromocytoma).</div>
+<div class="mini"><h4>Syndromic / dysmorphic</h4>Down's, Turner's (short, webbed neck), Klinefelter's, Prader–Willi (hypotonia, hyperphagia), Bardet–Biedl (polydactyly, retinitis pigmentosa, hypogonadism), Alström, myotonic dystrophy (frontal balding, cataract, myotonia), Friedreich's ataxia.</div>
+<div class="mini"><h4>Pancreatic</h4>Malnutrition, parotid enlargement, epigastric tenderness, steatorrhoea features (FCPD).</div>
+<div class="mini"><h4>Injection sites</h4><b>Lipohypertrophy</b> (erratic absorption, unexplained hypos/variability), lipoatrophy, bruising, infection, CGM/pump sites.</div>
+<div class="mini"><h4>Mauriac syndrome</h4>Poorly controlled T1D: growth failure, delayed puberty, hepatomegaly (glycogen), cushingoid face — now rare.</div>
+<div class="mini"><h4>Long-standing diabetes</h4><b>Limited joint mobility</b> (prayer sign, table-top sign), Dupuytren's, necrobiosis lipoidica, diabetic dermopathy, xanthelasma, eruptive xanthomata.</div>
+</div>
+<h3>Systemic</h3>
+<ul>
+<li><b>Eyes</b>: visual acuity, cataract (snowflake cataract in poorly controlled youth), <b>dilated fundus</b> — retinopathy, <b>optic atrophy</b> (Wolfram), retinitis pigmentosa (BBS), macular pattern dystrophy (MIDD).</li>
+<li><b>Hearing</b>: whisper/Rinne/Weber → audiometry.</li>
+<li><b>CVS</b>: resting tachycardia (CAN), murmurs (cardiomyopathy in mitochondrial disease).</li>
+<li><b>Abdomen</b>: hepatomegaly, splenomegaly, renal mass (polycystic, HNF1B cysts).</li>
+<li><b>CNS</b>: neuropathy screen (monofilament, vibration, reflexes), ataxia, myopathy, cognition.</li>
+<li><b>Feet</b>: deformity, callus, pulses, monofilament.</li>
+<li><b>Genitalia</b> (with consent, chaperone): Tanner staging, hypogonadism, genital tract anomalies (HNF1B), balanitis/candidiasis.</li>
+<li><b>Thyroid</b>, oral cavity (periodontitis).</li>
+</ul>
+<div class="co viva"><span class="t">Viva line</span>"I would like to complete my examination with a dilated fundus examination, a foot examination, injection site inspection, Tanner staging and a hearing assessment."</div>
+</div></section>
+
+<!-- 9 -->
+<section class="card" id="s9"><header><span class="num">9</span><h2>Type 1 diabetes — immunology, genetics &amp; staging</h2><span class="chev">▾</span></header><div class="body">
+<h3>Pathogenesis</h3>
+<p>T1D is T-cell-mediated (CD8⁺ cytotoxic, CD4⁺ Th1) destruction of beta-cells. Insulitis follows a loss of regulatory T-cell tolerance. Islet autoantibodies are <b>markers</b>, not effectors. Triggers proposed include enteroviruses (coxsackie B), early diet, the microbiome and the hygiene hypothesis.</p>
+<h3>Genetics</h3>
+<ul>
+<li><b>HLA class II</b> explains ~50% of genetic risk. High-risk haplotypes: <b>DR3-DQ2</b> (DQA1*05:01–DQB1*02:01) and <b>DR4-DQ8</b> (DQA1*03–DQB1*03:02). The DR3/DR4 heterozygote carries the highest risk.</li>
+<li>Protective: <b>DQB1*06:02</b> (DR15).</li>
+<li>Non-HLA loci: INS VNTR (thymic insulin expression), PTPN22, CTLA4, IL2RA, IFIH1.</li>
+<li><b>T1D genetic risk score (GRS)</b> helps discriminate T1D from T2D/MODY.</li>
+<li>Familial risk: general population ~0.4%; sibling ~6–7%; offspring of affected father ~6–8% vs mother ~2–4%; identical twin ~30–50%.</li>
+</ul>
+<h3>Staging (JDRF / ADA / Endocrine Society; Insel 2015)</h3>
+<div class="tw"><table>
+<tr><th>Stage</th><th>Autoimmunity</th><th>Glycaemia</th><th>Symptoms</th><th>Risk of stage 3</th></tr>
+<tr><td>1</td><td>≥2 islet autoantibodies</td><td>Normoglycaemia</td><td>None</td><td>~44% at 5 years; ~100% lifetime</td></tr>
+<tr><td>2</td><td>≥2 autoantibodies</td><td>Dysglycaemia: FPG 100–125, 2-h 140–199, HbA1c 5.7–6.4% or ≥10% rise, or OGTT 30/60/90-min ≥200</td><td>None</td><td>~75% at 5 years</td></tr>
+<tr><td>3</td><td>± autoantibodies</td><td>Meets diabetes criteria</td><td>Clinical</td><td>—</td></tr>
+<tr><td>4 (proposed)</td><td>—</td><td>Long-standing T1D</td><td>—</td><td>—</td></tr>
+</table></div>
+<div class="co pearl"><span class="t">Disease-modifying therapy</span><b>Teplizumab</b> (anti-CD3 monoclonal) delayed progression from stage 2 to stage 3 by a median of ~2–3 years (TN-10). FDA-approved in 2022 for age ≥8 with stage 2 T1D. It is the first therapy to modify T1D. This drives the case for screening relatives (TrialNet) and for general population screening programmes.</div>
+<h3>Phases after diagnosis</h3>
+<ol>
+<li>Pre-clinical (stages 1–2).</li>
+<li>Diagnosis.</li>
+<li><b>Partial remission/honeymoon</b> — weeks to ~1 year; insulin need &lt;0.5 U/kg; more common in older children, without DKA.</li>
+<li>Chronic total insulin dependence — though residual C-peptide persists in many for years (Joslin Medalist study).</li>
+</ol>
+<div class="co why"><span class="t">Why preserve C-peptide</span>Even small residual C-peptide (&gt;0.2 nmol/L stimulated, DCCT) reduces severe hypoglycaemia, retinopathy and nephropathy. Intensive early control helps preserve it.</div>
+</div></section>
+
+<!-- 10 -->
+<section class="card" id="s10"><header><span class="num">10</span><h2>Youth-onset &amp; young adult type 2 diabetes</h2><span class="chev">▾</span></header><div class="body">
+<div class="grid2">
+<div class="mini"><h4>Risk factors</h4>Obesity (especially visceral), South Asian ethnicity, family history (often both parents), intrauterine exposure to maternal diabetes, LBW/SGA with catch-up growth, puberty (transient ~30% fall in insulin sensitivity), female sex, PCOS, sedentary lifestyle, low socioeconomic status, antipsychotics.</div>
+<div class="mini"><h4>Pathophysiology</h4>Insulin resistance is ~50% worse than in adult T2D. Beta-cell function declines 20–35% per year. The response to metformin is weaker. Hyperfiltration and early albuminuria are common.</div>
+<div class="mini"><h4>Presentation</h4>Asymptomatic screening finding, osmotic symptoms, vulvovaginal candidiasis, DKA (~6–10%), HHS (higher mortality in youth), acanthosis.</div>
+<div class="mini"><h4>Key trials</h4><b>TODAY</b>: metformin monotherapy failed in ~52% over a median of ~4 years; metformin + rosiglitazone was superior. <b>TODAY2</b>: ~60% had ≥1 microvascular complication ~13 years after diagnosis; serious CV events and pregnancy losses were also reported. <b>RISE</b>: beta-cell function in youth deteriorated despite treatment, unlike in adults.</div>
+</div>
+<div class="co flag"><span class="t">Red flag</span>Youth-onset T2D is not "mild diabetes". It carries a heavier early complication burden than T1D of the same duration (SEARCH: more nephropathy, retinopathy, neuropathy, hypertension). Treat it aggressively and screen for complications <b>at diagnosis</b>.</div>
+<h3>Comorbidities to look for at diagnosis</h3>
+<p><span class="chip">Hypertension</span><span class="chip">Dyslipidaemia</span><span class="chip">MASLD</span><span class="chip">Albuminuria</span><span class="chip">PCOS</span><span class="chip">OSA</span><span class="chip">Depression</span><span class="chip">Disordered eating</span><span class="chip">Orthopaedic (SCFE, Blount)</span><span class="chip">Idiopathic intracranial hypertension</span></p>
+</div></section>
+
+<!-- 11 -->
+<section class="card" id="s11"><header><span class="num">11</span><h2>Monogenic diabetes — MODY &amp; neonatal diabetes</h2><span class="chev">▾</span></header><div class="body">
+<p>Monogenic diabetes accounts for ~1–5% of diabetes in youth and is mostly misdiagnosed. <b>Classic MODY criteria (Tattersall)</b>:</p>
+<ul>
+<li>Diagnosis &lt;25 years in at least one family member.</li>
+<li>Autosomal dominant inheritance.</li>
+<li>Non-insulin dependence: no insulin need ≥2–5 years after diagnosis, or detectable C-peptide.</li>
+<li>Absence of islet autoimmunity and of features of insulin resistance.</li>
+</ul>
+<p>Many mutation carriers don't meet all four, so the criteria are a guide, not a rule.</p>
+<h3>MODY subtypes</h3>
+<div class="tw"><table>
+<tr><th>Gene (old name)</th><th>Mechanism</th><th>Phenotype</th><th>Treatment</th></tr>
+<tr><td><b>GCK</b> (MODY2)</td><td>Glucose sensor reset</td><td>Lifelong mild stable fasting hyperglycaemia 99–144 mg/dL (5.5–8 mmol/L), HbA1c ~5.6–7.6%; small OGTT increment (&lt;54 mg/dL/3 mmol/L in ~70%); minimal microvascular complications; often found incidentally or in pregnancy</td><td><b>No treatment</b> (drugs barely change HbA1c). In pregnancy: management depends on fetal genotype</td></tr>
+<tr><td><b>HNF1A</b> (MODY3) — commonest in most series</td><td>Transcription factor; progressive secretory defect</td><td>Normal at birth, diabetes in adolescence/early adulthood; large OGTT 2-h increment (&gt;90 mg/dL); <b>glycosuria at low glucose</b> (low renal threshold); <b>low hsCRP</b>; high HDL; microvascular and CV complications</td><td><b>Low-dose sulfonylurea</b> (gliclazide 20–40 mg) — very sensitive; GLP-1 RA/DPP-4i alternatives; insulin later</td></tr>
+<tr><td><b>HNF4A</b> (MODY1)</td><td>Transcription factor upstream of HNF1A</td><td>As HNF1A, plus <b>macrosomia</b> (~+800 g) and <b>neonatal hyperinsulinaemic hypoglycaemia</b> (~15%); low triglycerides and apolipoproteins; Fanconi-like renal tubulopathy (R76W)</td><td>Low-dose sulfonylurea</td></tr>
+<tr><td><b>HNF1B</b> (MODY5)</td><td>Transcription factor (kidney, pancreas, genital tract); ~50% whole-gene deletion (17q12)</td><td><b>RCAD</b>: renal cysts/dysplasia, genital tract malformations (bicornuate uterus, vas deferens), pancreatic hypoplasia, exocrine insufficiency, <b>hypomagnesaemia</b>, hyperuricaemia/early gout, raised LFTs; 17q12 deletion → neurodevelopmental issues; diabetes often not SU-responsive</td><td><b>Insulin</b> usually; renal care; enzyme replacement if needed</td></tr>
+<tr><td>PDX1/IPF1 (MODY4)</td><td>Pancreatic development</td><td>Heterozygous: mild MODY; homozygous: pancreatic agenesis</td><td>OHA/insulin</td></tr>
+<tr><td>NEUROD1 (MODY6)</td><td>Beta-cell differentiation</td><td>Rare; obese-ish; neurological features with recessive forms</td><td>OHA/insulin</td></tr>
+<tr><td>CEL (MODY8)</td><td>Carboxyl ester lipase VNTR</td><td>Diabetes + exocrine insufficiency, pancreatic cysts/lipomatosis</td><td>Insulin + enzymes</td></tr>
+<tr><td>INS (MODY10)</td><td>Misfolded proinsulin → ER stress</td><td>Neonatal diabetes or MODY</td><td>Insulin</td></tr>
+<tr><td>ABCC8 / KCNJ11 (MODY12/13)</td><td>K<sub>ATP</sub> activating</td><td>MODY or neonatal</td><td>Sulfonylurea</td></tr>
+<tr><td>APPL1, RFX6 and others</td><td>Various</td><td>Rare</td><td>—</td></tr>
+</table></div>
+<p class="disclaimer" style="font-style:normal">Note: expert curation (ClinGen) now disputes or refutes the MODY association for some historically listed genes (e.g. BLK, KLF11, PAX4). Do not anchor on the MODY1–14 numbering; examiners increasingly ask for gene names.</p>
+<h3>How to suspect and test</h3>
+<ul>
+<li><b>Exeter MODY probability calculator</b> (diagnosis &lt;35 years; uses age at diagnosis, sex, treatment, BMI, HbA1c, parental history, current age). A post-test probability of ~&gt;20–25% justifies genetic testing.</li>
+<li>Negative islet antibodies and preserved C-peptide (UCPCR ≥0.2 nmol/mmol) increase the pre-test probability.</li>
+<li><b>hsCRP &lt;0.75 mg/L</b> points to HNF1A over T2D (lower in HNF1A because HNF1A regulates the CRP gene).</li>
+<li>Glycosuria with near-normal glucose → HNF1A.</li>
+<li>Fasting glucose 99–144 mg/dL with small OGTT increment and similar parent → GCK.</li>
+</ul>
+<h3>MODY in pregnancy</h3>
+<div class="tw"><table>
+<tr><th>Scenario</th><th>Effect</th><th>Management</th></tr>
+<tr><td>GCK mother, fetus <b>unaffected</b></td><td>Fetus senses high maternal glucose with a normal set point → excess insulin → macrosomia</td><td>Insulin if fetal abdominal circumference &gt;75th centile on serial scans</td></tr>
+<tr><td>GCK mother, fetus <b>affected</b></td><td>Fetus shares the high set point → normal growth</td><td>No treatment (insulin may cause fetal growth restriction)</td></tr>
+<tr><td>HNF1A/HNF4A mother</td><td>HNF4A fetus: macrosomia, neonatal hypoglycaemia</td><td>Switch SU to insulin (or glibenclamide in some protocols); delivery ~35–38 weeks for HNF4A; neonatal glucose monitoring</td></tr>
+</table></div>
+<p>Cell-free fetal DNA testing can determine fetal GCK status.</p>
+<h3>Neonatal diabetes (onset &lt;6 months)</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>Genes</th><th>Features</th><th>Treatment</th></tr>
+<tr><td>Transient (TNDM) ~50%</td><td><b>6q24</b> imprinting (paternal UPD6, duplication, maternal hypomethylation), ABCC8</td><td>IUGR, resolves by ~12 weeks, relapses in adolescence (~50%); macroglossia, umbilical hernia</td><td>Insulin initially; later SU/insulin</td></tr>
+<tr><td>Permanent (PNDM)</td><td><b>KCNJ11</b> (commonest), ABCC8, INS, GCK homozygous, PDX1, PTF1A, EIF2AK3 (Wolcott–Rallison: epiphyseal dysplasia, liver failure), FOXP3 (IPEX: enteropathy, eczema), GATA6, GLIS3</td><td>KCNJ11: <b>DEND</b> (developmental delay, epilepsy, neonatal diabetes) in ~20%</td><td><b>High-dose glibenclamide</b> (often 0.5–1 mg/kg/day, sometimes higher) for KCNJ11/ABCC8 — ~90% can stop insulin; improves neurology</td></tr>
+</table></div>
+<div class="co flag"><span class="t">Rule</span>Every child diagnosed with diabetes before 6 months of age needs urgent genetic testing. The result changes treatment within days.</div>
+</div></section>
+
+<!-- 12 -->
+<section class="card" id="s12"><header><span class="num">12</span><h2>LADA, ketosis-prone diabetes &amp; FCPD</h2><span class="chev">▾</span></header><div class="body">
+<h3>LADA (latent autoimmune diabetes in adults)</h3>
+<p><b>Immunology of Diabetes Society criteria</b>:</p>
+<ol>
+<li>Age ≥30 years at diagnosis.</li>
+<li>Positive for at least one islet autoantibody (usually GADA).</li>
+<li>Insulin-independent for ≥6 months after diagnosis.</li>
+</ol>
+<ul>
+<li>Accounts for ~5–10% of adults labelled "T2D". Lower BMI, more personal/family autoimmunity, earlier sulfonylurea failure.</li>
+<li><b>High GADA titre</b>, multiple antibodies and low C-peptide predict faster progression to insulin.</li>
+<li>Intermediate HLA risk; part genetically T1D-like and part T2D-like (TCF7L2).</li>
+</ul>
+<div class="co pearl"><span class="t">Management by C-peptide (international expert consensus, 2020)</span>
+<ul>
+<li><b>&lt;0.3 nmol/L</b>: multiple daily insulin, as for T1D.</li>
+<li><b>0.3–0.7 nmol/L (grey zone)</b>: modified ADA/EASD T2D algorithm plus insulin; avoid sulfonylureas; consider DPP-4i, GLP-1 RA, SGLT2i (watch ketosis); recheck C-peptide.</li>
+<li><b>&gt;0.7 nmol/L</b>: as T2D but avoid sulfonylureas; recheck C-peptide periodically.</li>
+</ul></div>
+<p>LADY (latent autoimmune diabetes in youth) is the paediatric term for antibody-positive children with a T2D phenotype. They progress to insulin faster.</p>
+<h3>Ketosis-prone diabetes (KPD)</h3>
+<ul>
+<li>Presents with DKA but behaves like T2D afterwards. Common in African, Hispanic and Asian populations.</li>
+<li><b>A−β+</b> (most common): often obese males; possibly glucotoxicity-induced reversible beta-cell dysfunction; HLA and G6PD associations reported.</li>
+<li>Management: insulin at presentation; reassess C-peptide and antibodies after recovery; taper insulin with close glucose monitoring; metformin/DPP-4i help maintain remission. Relapse can recur.</li>
+</ul>
+<h3>Fibrocalculous pancreatic diabetes (FCPD)</h3>
+<p><b>Mohan's diagnostic criteria</b>:</p>
+<ol>
+<li>Occurrence in a tropical country.</li>
+<li>Diabetes by WHO criteria.</li>
+<li>Evidence of chronic pancreatitis: pancreatic calculi on X-ray, USG or CT, or ≥3 of: abnormal pancreatic morphology, chronic abdominal pain since childhood, steatorrhoea, abnormal pancreatic function.</li>
+<li>Absence of other causes: alcoholism, hepatobiliary disease, primary hyperparathyroidism.</li>
+</ol>
+<div class="grid2">
+<div class="mini"><h4>Features</h4>Young (&lt;30), lean, often lower socioeconomic status, recurrent abdominal pain in childhood, steatorrhoea, large ductal calculi (in the head of the pancreas, right of L1–L2 on X-ray), dilated duct. Ketosis-resistant despite needing insulin.</div>
+<div class="mini"><h4>Why ketosis-resistant?</h4>Proposed reasons: partially preserved C-peptide, reduced glucagon (alpha-cells destroyed too), reduced fat stores (less substrate for ketogenesis), and carnitine deficiency. The glucagon deficiency also explains <b>brittle diabetes and hypoglycaemia</b>.</div>
+<div class="mini"><h4>Genetics &amp; aetiology</h4>Previously linked to cassava (cyanogens) and malnutrition. Now associated with <b>SPINK1</b> (N34S), CTSB, CFTR and CTRC variants. Part of the tropical chronic pancreatitis spectrum.</div>
+<div class="mini"><h4>Management</h4>Insulin (most); <b>pancreatic enzyme replacement</b> (~25,000–50,000 lipase units per main meal); analgesia; ESWL/endotherapy/surgery for pain; fat-soluble vitamins; nutrition. <b>Pancreatic cancer surveillance</b> — risk is markedly increased.</div>
+</div>
+<p><b>Faecal elastase-1</b>: &lt;200 µg/g insufficiency; &lt;100 µg/g severe. Invalid in watery stool (dilution).</p>
+</div></section>
+
+<!-- 13 -->
+<section class="card" id="s13"><header><span class="num">13</span><h2>Syndromic, insulin-resistance, secondary &amp; drug-induced — what to rule out</h2><span class="chev">▾</span></header><div class="body">
+<h3>Syndromic &amp; mitochondrial</h3>
+<div class="tw"><table>
+<tr><th>Condition</th><th>Genetics</th><th>Key features</th><th>Management point</th></tr>
+<tr><td><b>MIDD</b> (maternally inherited diabetes &amp; deafness)</td><td>mtDNA m.3243A&gt;G (also causes MELAS)</td><td>Sensorineural deafness (precedes diabetes), short stature, <b>macular pattern dystrophy</b>, cardiomyopathy, FSGS, myopathy; heteroplasmy varies</td><td><b>Avoid metformin</b> (lactic acidosis); early insulin; cardiac and renal screening. Test urine/buccal cells (blood heteroplasmy falls with age)</td></tr>
+<tr><td><b>Wolfram (DIDMOAD)</b></td><td>WFS1 (AR); CISD2</td><td>Diabetes (~6 years) → optic atrophy (~11 years) → DI, deafness, neurological and urinary tract problems, psychiatric features</td><td>Insulin; neurodegenerative — poor prognosis; genetic counselling</td></tr>
+<tr><td>Thiamine-responsive megaloblastic anaemia (Rogers)</td><td>SLC19A2</td><td>Diabetes, megaloblastic anaemia, deafness</td><td>Thiamine</td></tr>
+<tr><td>Alström</td><td>ALMS1</td><td>Cone-rod dystrophy, deafness, obesity, cardiomyopathy, severe insulin resistance</td><td>—</td></tr>
+<tr><td>Bardet–Biedl</td><td>BBS genes (ciliopathy)</td><td>Rod-cone dystrophy, polydactyly, obesity, hypogonadism, renal anomalies, learning disability</td><td>Setmelanotide for obesity</td></tr>
+<tr><td>Prader–Willi</td><td>15q11–13 paternal loss</td><td>Hypotonia, hyperphagia, obesity, hypogonadism</td><td>—</td></tr>
+<tr><td>Down, Turner, Klinefelter</td><td>Chromosomal</td><td>Higher T1D (Down) and T2D (Turner, Klinefelter) risk</td><td>Screen</td></tr>
+<tr><td>Friedreich ataxia, myotonic dystrophy</td><td>FXN, DMPK</td><td>Neurological features; insulin resistance</td><td>—</td></tr>
+<tr><td>Cystic fibrosis-related diabetes</td><td>CFTR</td><td>Insulin deficiency ± resistance; screen with annual OGTT from age 10</td><td>Insulin; do not restrict calories</td></tr>
+</table></div>
+<h3>Severe insulin-resistance syndromes</h3>
+<div class="tw"><table>
+<tr><th>Syndrome</th><th>Clues</th></tr>
+<tr><td>Congenital generalised lipodystrophy (AGPAT2, BSCL2 — Berardinelli–Seip)</td><td>Near-total fat absence from birth, muscular, acromegaloid, hepatomegaly, severe hypertriglyceridaemia, very low leptin</td></tr>
+<tr><td>Familial partial lipodystrophy (LMNA — Dunnigan; PPARG)</td><td>Limb/buttock fat loss at puberty, fat accumulation in face/neck, muscular calves, hypertriglyceridaemia → pancreatitis, MASLD, PCOS</td></tr>
+<tr><td>Acquired lipodystrophy</td><td>Generalised (Lawrence — autoimmune) or partial (Barraquer–Simons — cephalocaudal loss, C3 nephritis); HIV drugs</td></tr>
+<tr><td>Type A insulin resistance (INSR heterozygous)</td><td>Lean adolescent girl with severe acanthosis, hyperandrogenism, very high insulin, <b>normal or high adiponectin and lipids</b> (receptor defect — unlike lipodystrophy)</td></tr>
+<tr><td>Rabson–Mendenhall / Donohue (leprechaunism)</td><td>Biallelic INSR; growth failure, dysmorphism; severe</td></tr>
+<tr><td>Type B insulin resistance</td><td>Anti-insulin receptor antibodies; autoimmune (SLE); extreme insulin resistance, may alternate with hypoglycaemia; immunosuppression</td></tr>
+</table></div>
+<div class="co sci"><span class="t">Science pearl</span>Adiponectin is high in insulin-receptor defects because adiponectin secretion is normally suppressed by insulin signalling. It is low in lipodystrophy and obesity-related insulin resistance. Leptin is very low in lipodystrophy, which is why <b>metreleptin</b> works there.</div>
+<h3>Secondary / endocrinopathy-related diabetes</h3>
+<div class="tw"><table>
+<tr><th>Cause</th><th>Mechanism</th><th>Screen</th></tr>
+<tr><td>Cushing's syndrome</td><td>Gluconeogenesis↑, insulin resistance, beta-cell suppression</td><td>1 mg overnight DST, late-night salivary cortisol, 24-h UFC</td></tr>
+<tr><td>Acromegaly</td><td>GH-induced insulin resistance, lipolysis</td><td>IGF-1; OGTT GH suppression</td></tr>
+<tr><td>Thyrotoxicosis</td><td>Increased gut absorption, hepatic output, insulin clearance</td><td>TSH, FT4</td></tr>
+<tr><td>Phaeochromocytoma</td><td>α2 inhibition of insulin secretion, glycogenolysis</td><td>Plasma free / urinary fractionated metanephrines</td></tr>
+<tr><td>Glucagonoma</td><td>Glucagon excess; necrolytic migratory erythema, weight loss, DVT</td><td>Fasting glucagon</td></tr>
+<tr><td>Somatostatinoma</td><td>Inhibits insulin; gallstones, steatorrhoea</td><td>Somatostatin</td></tr>
+<tr><td>Primary aldosteronism</td><td>Hypokalaemia impairs insulin secretion</td><td>Aldosterone:renin ratio</td></tr>
+<tr><td>Haemochromatosis</td><td>Iron in beta-cells; liver insulin resistance</td><td>Ferritin, transferrin saturation, HFE genotype</td></tr>
+<tr><td>Thalassaemia (transfusion iron overload)</td><td>As above — relevant in India</td><td>Ferritin, cardiac/liver MRI T2*; OGTT (HbA1c unreliable)</td></tr>
+</table></div>
+<h3>Drug-induced — mechanisms</h3>
+<div class="tw"><table>
+<tr><th>Drug</th><th>Mechanism</th></tr>
+<tr><td>Glucocorticoids</td><td>Insulin resistance, gluconeogenesis; afternoon/evening hyperglycaemia with morning steroid dosing</td></tr>
+<tr><td>Calcineurin inhibitors (tacrolimus)</td><td>Reduced insulin transcription; beta-cell toxicity (PTDM)</td></tr>
+<tr><td>Atypical antipsychotics</td><td>Weight gain; also direct insulin resistance; DKA reported with clozapine/olanzapine</td></tr>
+<tr><td>Immune checkpoint inhibitors (anti-PD-1/PD-L1)</td><td>Acute autoimmune beta-cell destruction → abrupt DKA, very low C-peptide, ~half GADA positive</td></tr>
+<tr><td>Thiazides, β-blockers</td><td>Hypokalaemia-mediated reduced secretion; insulin resistance</td></tr>
+<tr><td>L-asparaginase, pentamidine</td><td>Pancreatitis/beta-cell toxicity (pentamidine: initial hypoglycaemia then diabetes)</td></tr>
+<tr><td>Protease inhibitors (older), statins, niacin</td><td>Insulin resistance</td></tr>
+</table></div>
+</div></section>
+
+<!-- 14 -->
+<section class="card" id="s14"><header><span class="num">14</span><h2>Investigations — tiered plan &amp; interpretation</h2><span class="chev">▾</span></header><div class="body">
+<h3>Tier 1 — every young patient</h3>
+<div class="tw"><table>
+<tr><th>Test</th><th>Why</th></tr>
+<tr><td>FPG, PPG/OGTT, HbA1c (with HPLC chromatogram if variant suspected)</td><td class="why">Diagnose, baseline, detect haemoglobinopathy</td></tr>
+<tr><td>Blood β-OHB, VBG/ABG, electrolytes, anion gap (if unwell)</td><td class="why">DKA/HHS</td></tr>
+<tr><td>Urine routine — glucose, ketones, protein</td><td class="why">Glycosuria at normal glucose → HNF1A/renal glycosuria</td></tr>
+<tr><td>Urea, creatinine, eGFR, UACR</td><td class="why">Nephropathy baseline; HNF1B</td></tr>
+<tr><td>Lipid profile</td><td class="why">Dyslipidaemia; severe hypertriglyceridaemia → lipodystrophy</td></tr>
+<tr><td>LFT (ALT), ± USG abdomen / FibroScan</td><td class="why">MASLD; raised LFT in HNF1B</td></tr>
+<tr><td>TSH (± TPO antibodies)</td><td class="why">Autoimmune thyroid disease; thyrotoxicosis</td></tr>
+<tr><td>CBC, ferritin</td><td class="why">HbA1c interpretation; haemochromatosis</td></tr>
+<tr><td>ECG; fundus; foot screen</td><td class="why">Baseline complications (T2D at diagnosis)</td></tr>
+</table></div>
+<h3>Tier 2 — classification</h3>
+<ul>
+<li>Islet autoantibodies (Section 15).</li>
+<li>C-peptide: random with paired glucose, UCPCR, or stimulated (Section 16).</li>
+<li>Fasting insulin, HOMA-IR, adiponectin, leptin (if insulin resistance syndrome suspected).</li>
+<li>hsCRP (HNF1A vs T2D).</li>
+<li>Coeliac (tTG-IgA + total IgA) in T1D/LADA; 9 am cortisol if Addison's suspected; B12.</li>
+</ul>
+<h3>Tier 3 — targeted rule-outs</h3>
+<div class="tw"><table>
+<tr><th>Suspicion</th><th>Test</th></tr>
+<tr><td>FCPD / type 3c</td><td>Plain X-ray abdomen (calculi), USG/CECT/MRCP, faecal elastase-1, serum lipase/trypsinogen, fat-soluble vitamins, SPINK1 genotyping</td></tr>
+<tr><td>HNF1B</td><td>Renal USG, Mg, uric acid, LFT, pelvic imaging (uterine anomaly), faecal elastase</td></tr>
+<tr><td>Mitochondrial</td><td>Audiometry, retinal photography, echo, lactate, mtDNA m.3243A&gt;G in urine/buccal</td></tr>
+<tr><td>Wolfram</td><td>Visual fields, optic disc, OCT, urine osmolality/water deprivation, audiometry, WFS1</td></tr>
+<tr><td>Endocrinopathy</td><td>DST, IGF-1, metanephrines, TSH, aldosterone:renin ratio</td></tr>
+<tr><td>Lipodystrophy</td><td>Leptin, adiponectin, TG, DEXA fat distribution, LMNA/PPARG</td></tr>
+<tr><td>Syndromic</td><td>Karyotype, chromosomal microarray (17q12 deletion), specific panels</td></tr>
+<tr><td>Monogenic</td><td>Targeted NGS panel ± MLPA (Section 18)</td></tr>
+</table></div>
+</div></section>
+
+<!-- 15 -->
+<section class="card" id="s15"><header><span class="num">15</span><h2>Islet autoantibodies — science, methods, interpretation</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Antibody</th><th>Antigen</th><th>Notes</th></tr>
+<tr><td><b>GADA</b> (GAD65)</td><td>Glutamic acid decarboxylase 65 kDa — synthesises GABA</td><td class="why">Most sensitive in adults/LADA; persists for years. Also in stiff-person syndrome (very high titres), APS. Test first.</td></tr>
+<tr><td><b>IA-2A</b></td><td>Insulinoma antigen-2 (tyrosine-phosphatase-like protein)</td><td class="why">More common in children; predicts faster progression</td></tr>
+<tr><td><b>ZnT8A</b></td><td>Zinc transporter 8 (SLC30A8) — granule zinc for insulin crystallisation</td><td class="why">Adds diagnostic yield in GADA/IA-2A-negative cases</td></tr>
+<tr><td><b>IAA</b></td><td>Insulin</td><td class="why">First antibody in young children (often appears first &lt;2 years). <b>Uninterpretable after ~10–14 days of insulin therapy</b> (antibodies to exogenous insulin)</td></tr>
+<tr><td>ICA</td><td>Islet cell cytoplasm (indirect immunofluorescence on pancreas)</td><td class="why">Older, labour-intensive; largely replaced</td></tr>
+<tr><td>Tetraspanin-7</td><td>Newer</td><td class="why">Research</td></tr>
+</table></div>
+<h3>Methods</h3>
+<ul>
+<li><b>Radiobinding assay (RBA)</b> — reference standard for sensitivity/specificity.</li>
+<li><b>ELISA</b> (bridging formats) — widely available.</li>
+<li><b>Electrochemiluminescence (ECL)</b> — detects high-affinity antibodies, better predicts progression.</li>
+<li>Laboratories should take part in <b>IASP</b> (Islet Autoantibody Standardization Program).</li>
+<li>Results are reported in units relative to a WHO standard. Use the lab's 97.5th–99th centile cut-off.</li>
+</ul>
+<h3>Interpretation</h3>
+<ul>
+<li>~85–90% of new-onset T1D in Europeans are positive for ≥1 antibody. Positivity is lower in many Indian/Asian cohorts, so negative antibodies do <b>not</b> exclude T1D.</li>
+<li>~1–2% of healthy people and ~1–4% of T2D carry a single antibody (usually low-titre GADA). Single low-titre positivity has low predictive value.</li>
+<li>Positivity declines with disease duration (IA-2A and ZnT8A fall faster than GADA).</li>
+<li>Number of antibodies ≈ risk: ≥2 antibodies = stage 1 T1D.</li>
+<li>Antibody positivity makes MODY very unlikely (&lt;1% of MODY carriers).</li>
+</ul>
+</div></section>
+
+<!-- 16 -->
+<section class="card" id="s16"><header><span class="num">16</span><h2>C-peptide &amp; beta-cell function tests</h2><span class="chev">▾</span></header><div class="body">
+<div class="co sci"><span class="t">Why C-peptide, not insulin</span>
+<ul>
+<li>Equimolar co-secretion with insulin.</li>
+<li>No hepatic first-pass extraction.</li>
+<li>Longer half-life (~30 min) → steadier levels.</li>
+<li>Not present in exogenous insulin → measures endogenous secretion in insulin-treated patients.</li>
+<li><b>Caveat</b>: renally cleared, so falsely high in CKD.</li>
+</ul></div>
+<h3>Random / non-fasting C-peptide (with paired glucose)</h3>
+<div class="tw"><table>
+<tr><th>Result</th><th>pmol/L (ng/mL)</th><th>Interpretation</th></tr>
+<tr><td>Severe deficiency</td><td>&lt;200 (&lt;0.6)</td><td class="why">Consistent with T1D; insulin essential</td></tr>
+<tr><td>Intermediate</td><td>200–600 (0.6–1.8)</td><td class="why">LADA, long-duration T2D, early T1D; interpret with antibodies</td></tr>
+<tr><td>Preserved</td><td>&gt;600 (&gt;1.8)</td><td class="why">T2D or MODY likely; consider stopping/simplifying insulin</td></tr>
+</table></div>
+<p>Rules:</p>
+<ul>
+<li>Measure ideally within 5 h of a meal, with glucose &gt;144 mg/dL (8 mmol/L). If glucose is &lt;72 mg/dL (4 mmol/L), a low C-peptide is uninterpretable; repeat.</li>
+<li>In insulin-treated patients, test <b>&gt;3 years after diagnosis</b> to avoid the honeymoon period.</li>
+<li>Glucotoxicity at diagnosis can suppress C-peptide transiently.</li>
+</ul>
+<h3>Urinary C-peptide:creatinine ratio (UCPCR)</h3>
+<p>Measured on a 2-h post-meal urine sample (void before the meal). It is stable at room temperature in boric acid for ~72 h, which makes it practical for outpatients.</p>
+<ul>
+<li><b>&lt;0.2 nmol/mmol</b> → severe deficiency (T1D).</li>
+<li><b>≥0.2 nmol/mmol</b> in insulin-treated patients with diabetes &gt;3–5 years → favours MODY/T2D. Good discrimination of HNF1A/HNF4A-MODY from T1D.</li>
+</ul>
+<h3>Stimulated tests</h3>
+<div class="tw"><table>
+<tr><th>Test</th><th>Protocol</th><th>Use</th></tr>
+<tr><td><b>Mixed-meal tolerance test (MMTT)</b> — gold standard in T1D trials</td><td>Liquid meal (e.g. Boost 6 mL/kg, max 360 mL); C-peptide at 0, 15, 30, 60, 90, 120 min; peak or AUC</td><td class="why">Peak stimulated C-peptide &gt;0.2 nmol/L defines "responders" (DCCT); trial outcome measure</td></tr>
+<tr><td><b>Glucagon stimulation test</b></td><td>1 mg IV glucagon; C-peptide at 0 and 6 min</td><td class="why">Quicker; nausea; KPD β-classification (≥1.5 ng/mL = β+)</td></tr>
+<tr><td>IVGTT</td><td>0.3 g/kg glucose IV; insulin at 1, 3, 5, 10 min</td><td class="why"><b>First-phase insulin response (FPIR)</b>: early defect in pre-T1D; low FPIR predicts progression</td></tr>
+<tr><td>Hyperglycaemic clamp</td><td>Glucose clamped ~180 mg/dL above basal</td><td class="why">Gold standard for secretion (research)</td></tr>
+<tr><td>OGTT-derived indices</td><td>Insulinogenic index = ΔInsulin₃₀ / ΔGlucose₃₀; C-peptide index</td><td class="why">Early-phase secretion</td></tr>
+</table></div>
+<h3>Disposition index</h3>
+<p>Disposition index = insulin secretion × insulin sensitivity. It captures the hyperbolic relationship: a normal beta-cell compensates for insulin resistance. A fall in disposition index predicts diabetes better than either component alone.</p>
+<div class="co pearl"><span class="t">Sample handling</span>Separate serum promptly or use EDTA plasma (more stable). Report units clearly. Different immunoassays (ECLIA, chemiluminescence) have been harmonised but still vary.</div>
+</div></section>
+
+<!-- 17 -->
+<section class="card" id="s17"><header><span class="num">17</span><h2>Insulin resistance — indices &amp; techniques</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Method</th><th>Formula / principle</th><th>Comments</th></tr>
+<tr><td><b>Hyperinsulinaemic–euglycaemic clamp</b> (DeFronzo) — gold standard</td><td>Constant insulin infusion (e.g. 40–80 mU/m²/min); variable glucose infusion keeps glucose at ~90 mg/dL; steady-state glucose infusion rate = <b>M value</b> (mg/kg/min) = whole-body glucose disposal</td><td class="why">Research only; labour-intensive. Add tracers for hepatic vs peripheral components</td></tr>
+<tr><td><b>HOMA-IR</b></td><td>Fasting insulin (µU/mL) × fasting glucose (mmol/L) / 22.5 &nbsp;[or glucose mg/dL / 405]</td><td class="why">Reflects mainly hepatic insulin resistance; population cut-offs vary (~2.5 in many Indian studies). Invalid on insulin therapy</td></tr>
+<tr><td><b>HOMA-B (%)</b></td><td>20 × fasting insulin (µU/mL) / (glucose mmol/L − 3.5)</td><td class="why">Basal beta-cell function; interpret with HOMA-IR</td></tr>
+<tr><td><b>QUICKI</b></td><td>1 / [log(fasting insulin µU/mL) + log(fasting glucose mg/dL)]</td><td class="why">Correlates well with clamp</td></tr>
+<tr><td><b>Matsuda index</b></td><td>10,000 / √[(G₀ × I₀) × (G<sub>mean</sub> × I<sub>mean</sub>)] from OGTT</td><td class="why">Whole-body (hepatic + muscle) sensitivity</td></tr>
+<tr><td><b>TyG index</b></td><td>ln[fasting TG (mg/dL) × fasting glucose (mg/dL) / 2]</td><td class="why">No insulin assay needed; cheap; good for epidemiology</td></tr>
+<tr><td>Frequently sampled IVGTT (Bergman minimal model)</td><td>S<sub>I</sub>, S<sub>G</sub>, AIRg</td><td class="why">Research</td></tr>
+<tr><td>Insulin tolerance test (KITT)</td><td>Rate of glucose fall after IV insulin</td><td class="why">Hypoglycaemia risk</td></tr>
+<tr><td>Clinical surrogates</td><td>Acanthosis, waist, TG/HDL ratio, SHBG low, fasting insulin very high (&gt;~150 pmol/L lean or &gt;~25 µU/mL)</td><td class="why">Bedside; extreme values → genetic IR syndromes</td></tr>
+</table></div>
+<div class="co flag"><span class="t">Assay pitfall</span>Insulin immunoassays cross-react variably with proinsulin and analogues. Anti-insulin antibodies (insulin autoimmune syndrome, prior insulin) interfere. Haemolysis degrades insulin (insulin-degrading enzyme in RBCs).</div>
+</div></section>
+
+<!-- 18 -->
+<section class="card" id="s18"><header><span class="num">18</span><h2>Genetic testing — when, what, how</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Indication</th><th>Test</th></tr>
+<tr><td>Diabetes &lt;6 months of age</td><td>Urgent neonatal diabetes panel (KCNJ11, ABCC8, INS, 6q24 methylation, EIF2AK3, FOXP3, etc.)</td></tr>
+<tr><td>MODY suspicion (Exeter probability above threshold; antibody −; C-peptide +)</td><td>Targeted NGS MODY panel (GCK, HNF1A, HNF4A, HNF1B, ABCC8, KCNJ11, INS, others); MLPA or copy-number analysis for HNF1B whole-gene deletion</td></tr>
+<tr><td>Known familial variant</td><td>Sanger sequencing (cascade testing) of relatives</td></tr>
+<tr><td>Syndromic features</td><td>Chromosomal microarray, mtDNA (m.3243A&gt;G — urine sediment/buccal), WFS1, lipodystrophy panel, exome</td></tr>
+<tr><td>Severe insulin resistance</td><td>INSR, LMNA, PPARG, AGPAT2, BSCL2, AKT2, PIK3R1</td></tr>
+</table></div>
+<h3>How the technologies work</h3>
+<ul>
+<li><b>Sanger sequencing</b>: dideoxy chain termination; gold standard for single-gene variants; misses large deletions.</li>
+<li><b>Next-generation sequencing (NGS)</b>: massively parallel short reads; panels/exomes; copy number calling is variable.</li>
+<li><b>MLPA</b> (multiplex ligation-dependent probe amplification): detects exon/whole-gene deletions and duplications (HNF1B).</li>
+<li><b>Methylation-specific MLPA</b>: 6q24 imprinting.</li>
+<li><b>mtDNA testing</b>: quantifies heteroplasmy level.</li>
+</ul>
+<h3>Interpreting variants (ACMG/AMP)</h3>
+<p>Variants are graded pathogenic, likely pathogenic, VUS, likely benign or benign. <b>Never change management on a VUS alone</b>. Use segregation in the family, phenotype fit and functional data.</p>
+<div class="co why"><span class="t">Why test (viva)</span>Testing changes treatment: stop insulin (GCK, HNF1A/4A, KCNJ11), switch to sulfonylurea, stop treatment altogether (GCK). It also changes pregnancy management, enables cascade testing of relatives, and prompts screening for extra-pancreatic features (HNF1B renal, mitochondrial cardiac/hearing).</div>
+</div></section>
+
+<!-- 19 -->
+<section class="card" id="s19"><header><span class="num">19</span><h2>Targets &amp; glycaemic metrics</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Metric</th><th>Target (most adults &amp; youth)</th><th>Notes</th></tr>
+<tr><td>HbA1c</td><td>&lt;7% (ADA); ISPAD &lt;6.5% for children/adolescents where safely achievable; youth T2D &lt;7% (&lt;6.5% if possible)</td><td class="why">Individualise; tighter early in course ("legacy effect")</td></tr>
+<tr><td>Pre-meal glucose</td><td>80–130 mg/dL (ADA adults); 70–144 (ISPAD)</td><td class="why"></td></tr>
+<tr><td>Peak post-prandial</td><td>&lt;180 mg/dL</td><td class="why"></td></tr>
+<tr><td>Bedtime</td><td>~90–150 mg/dL (children)</td><td class="why"></td></tr>
+</table></div>
+<h3>CGM metrics — International Consensus on Time in Range (2019)</h3>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Range</th><th>Target (T1D/T2D)</th><th>Older/high-risk</th></tr>
+<tr><td>TIR</td><td>70–180 mg/dL</td><td><b>&gt;70%</b> (~17 h/day)</td><td>&gt;50%</td></tr>
+<tr><td>TBR level 1</td><td>&lt;70 mg/dL</td><td>&lt;4% (&lt;1 h/day)</td><td>&lt;1%</td></tr>
+<tr><td>TBR level 2</td><td>&lt;54 mg/dL</td><td>&lt;1% (&lt;15 min/day)</td><td>—</td></tr>
+<tr><td>TAR level 1</td><td>&gt;180 mg/dL</td><td>&lt;25%</td><td>&lt;50%</td></tr>
+<tr><td>TAR level 2</td><td>&gt;250 mg/dL</td><td>&lt;5%</td><td>&lt;10%</td></tr>
+<tr><td>Glycaemic variability (CV)</td><td>SD/mean × 100</td><td>≤36%</td><td></td></tr>
+<tr><td>Data sufficiency</td><td>—</td><td>≥14 days, ≥70% wear</td><td></td></tr>
+</table></div>
+<p>Pregnancy (T1D): TIR 63–140 mg/dL &gt;70%, TBR &lt;63 &lt;4%, &lt;54 &lt;1%, TAR &lt;25%. Each 10% rise in TIR ≈ 0.5–0.8% fall in HbA1c. TIR 70% ≈ HbA1c ~7%.</p>
+<p>The <b>Ambulatory Glucose Profile (AGP)</b> report is the standard one-page view: median, IQR, 5th–95th percentiles over a modal day, plus daily profiles. Read it in this order: data sufficiency → TBR → TIR → patterns → variability.</p>
+</div></section>
+
+<!-- 20 -->
+<section class="card" id="s20"><header><span class="num">20</span><h2>Insulin — pharmacology, analogues &amp; regimens</h2><span class="chev">▾</span></header><div class="body">
+<h3>Insulin types</h3>
+<div class="tw"><table>
+<tr><th>Insulin</th><th>Molecular change (how it works)</th><th>Onset</th><th>Peak</th><th>Duration</th></tr>
+<tr><td>Ultra-rapid: faster aspart, ultra-rapid lispro</td><td>Aspart + niacinamide; lispro + treprostinil &amp; citrate (local vasodilation, permeability)</td><td>~2–5 min faster than RAA</td><td>~1–2 h</td><td>3–5 h</td></tr>
+<tr><td>Rapid-acting: lispro, aspart, glulisine</td><td>Lispro: B28 Pro↔B29 Lys swap; aspart: B28 Pro→Asp; glulisine: B3 Asn→Lys, B29 Lys→Glu. These <b>reduce self-association</b> into hexamers → faster monomer absorption</td><td>10–15 min</td><td>1–2 h</td><td>3–5 h</td></tr>
+<tr><td>Regular (soluble human)</td><td>Hexamers must dissociate</td><td>30 min</td><td>2–4 h</td><td>5–8 h</td></tr>
+<tr><td>NPH (isophane)</td><td>Protamine + zinc → crystalline suspension</td><td>1–2 h</td><td>4–10 h</td><td>10–16 h</td></tr>
+<tr><td>Glargine U100 / U300</td><td>A21 Asn→Gly + two Arg on B-chain → isoelectric point shifted to 6.7 → <b>precipitates at neutral subcutaneous pH</b>; U300 forms a smaller, more compact depot → flatter profile</td><td>1–2 h</td><td>Flat</td><td>~24 h / &gt;24–36 h</td></tr>
+<tr><td>Detemir</td><td>Myristic acid on B29; B30 removed → <b>albumin binding</b> + dihexamerisation</td><td>1–2 h</td><td>Relatively flat</td><td>12–24 h (often twice daily)</td></tr>
+<tr><td>Degludec</td><td>Hexadecanedioic acid on B29 → <b>multihexamer chains</b> in depot, slow monomer release + albumin binding</td><td>1 h</td><td>Flat</td><td>&gt;42 h; flexible timing</td></tr>
+<tr><td>Icodec (weekly)</td><td>C20 fatty diacid; strong reversible albumin binding; reduced receptor affinity &amp; clearance</td><td>—</td><td>—</td><td>Half-life ~1 week (approved in several regions; verify local status)</td></tr>
+<tr><td>Inhaled human insulin (Technosphere)</td><td>Pulmonary absorption</td><td>~12 min</td><td>~35–55 min</td><td>1.5–3 h</td></tr>
+</table></div>
+<div class="co sci"><span class="t">Why regular insulin is slow</span>At pharmaceutical concentrations, insulin forms <b>zinc-stabilised hexamers</b>. Only dimers and monomers cross capillary walls. Rapid analogues have weakened dimer/hexamer interfaces (mutations at B28–B29, the region that forms the dimer contact).</div>
+<h3>T1D regimens</h3>
+<ul>
+<li><b>Basal–bolus MDI</b> or <b>CSII/AID</b> (preferred where available).</li>
+<li><b>Total daily dose (TDD)</b>: ~0.5–1 U/kg/day; puberty up to 1–1.5 U/kg; honeymoon &lt;0.5 U/kg. Basal ~40–50% of TDD (lower in young children).</li>
+<li><b>Insulin-to-carbohydrate ratio (ICR)</b> ≈ 500 / TDD (g per unit).</li>
+<li><b>Insulin sensitivity factor (ISF)</b> ≈ 1800 / TDD (mg/dL per unit) for rapid analogues; 1500 rule for regular; 100 / TDD in mmol/L.</li>
+<li>Dose = carbohydrate grams / ICR + (current − target glucose) / ISF − insulin on board.</li>
+<li>Inject 10–15 min pre-meal (0–5 min for ultra-rapid). Rotate sites to avoid lipohypertrophy.</li>
+</ul>
+<h3>Insulin in T2D</h3>
+<p>Start basal 10 U or 0.1–0.2 U/kg and titrate (e.g. +2 U every 3 days to fasting target). Consider a GLP-1 RA before prandial insulin, or a fixed-ratio combination (iGlarLixi, IDegLira). In youth T2D with HbA1c ≥8.5% or ketosis: basal insulin up to ~0.5 U/kg plus metformin, then wean.</p>
+<h3>Technique pearls</h3>
+<p>Use 4 mm pen needles (no pinch needed in most adults; pinch in thin children). Hold 10 s after injection. Store unopened insulin at 2–8 °C; in-use insulin at room temperature for ~28 days (product-specific). In Indian summer heat, use a cooling pouch or clay pot.</p>
+</div></section>
+
+<!-- 21 -->
+<section class="card" id="s21"><header><span class="num">21</span><h2>Non-insulin drugs — mechanism, use in youth, cautions</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Class</th><th>Mechanism</th><th>Youth status</th><th>Key cautions</th></tr>
+<tr><td><b>Metformin</b></td><td>Reduces hepatic gluconeogenesis: inhibits mitochondrial glycerophosphate dehydrogenase/complex I → raised AMP → AMPK activation, lower cAMP/glucagon signalling; gut effects (GLP-1↑, microbiome)</td><td>First-line for youth T2D (≥10 years)</td><td>GI upset (use XR), B12 deficiency, lactic acidosis risk in eGFR &lt;30, hypoxia, sepsis, contrast; avoid in MIDD</td></tr>
+<tr><td><b>Sulfonylureas</b></td><td>Bind SUR1 → close K<sub>ATP</sub> → depolarisation → insulin secretion (glucose-independent)</td><td>Treatment of choice for HNF1A/4A MODY and KCNJ11/ABCC8 neonatal diabetes; not first-line youth T2D</td><td>Hypoglycaemia, weight gain; avoid in LADA (beta-cell exhaustion)</td></tr>
+<tr><td><b>GLP-1 RA</b> (liraglutide, exenatide weekly, dulaglutide, semaglutide)</td><td>GLP-1 receptor → glucose-dependent insulin secretion, glucagon suppression, slowed gastric emptying, central satiety; DPP-4 resistant (amino acid substitution, fatty acid albumin binding, Fc/albumin fusion)</td><td>Liraglutide, exenatide ER and dulaglutide approved for youth T2D ≥10 years; semaglutide for adolescent obesity ≥12</td><td>GI effects, gallbladder disease, pancreatitis caution, MTC/MEN2 contraindication, aspiration risk with anaesthesia</td></tr>
+<tr><td><b>GIP/GLP-1 co-agonist</b> (tirzepatide)</td><td>Dual incretin receptor agonism; GIP improves insulin sensitivity/adipose function</td><td>Adults (youth trials ongoing)</td><td>As GLP-1 RA</td></tr>
+<tr><td><b>SGLT2 inhibitors</b></td><td>Block proximal tubular SGLT2 (~90% of filtered glucose) → glycosuria (~60–80 g/day), natriuresis, tubuloglomerular feedback restored → lower intraglomerular pressure; ketogenic shift</td><td>Empagliflozin and dapagliflozin approved for youth T2D ≥10 years in several regions</td><td>Genital mycotic infections, volume depletion, <b>euglycaemic DKA</b> (insulinopenia, sick days, surgery); not for T1D in most regions</td></tr>
+<tr><td><b>DPP-4 inhibitors</b></td><td>Prevent incretin degradation → modest GLP-1/GIP rise</td><td>Youth trials showed limited efficacy; not approved for youth</td><td>Pancreatitis, bullous pemphigoid, joint pain; saxagliptin/alogliptin HF signal</td></tr>
+<tr><td><b>Pioglitazone</b></td><td>PPAR-γ agonist → adipocyte differentiation, fat redistribution, insulin sensitisation; adiponectin↑</td><td>Not approved in youth (rosiglitazone used in TODAY)</td><td>Weight gain, oedema/HF, fractures, bladder cancer concern; useful in MASH, FPLD</td></tr>
+<tr><td>α-glucosidase inhibitors</td><td>Delay carbohydrate digestion at brush border</td><td>—</td><td>Flatulence; treat hypo with glucose, not sucrose</td></tr>
+<tr><td>Pramlintide</td><td>Amylin analogue: slows gastric emptying, suppresses glucagon, satiety</td><td>Adjunct in T1D adults (US)</td><td>Hypoglycaemia — reduce prandial insulin</td></tr>
+<tr><td>Metreleptin</td><td>Leptin replacement</td><td>Generalised lipodystrophy</td><td>Neutralising antibodies, lymphoma reports</td></tr>
+<tr><td>Teplizumab</td><td>Anti-CD3 → partial T-cell exhaustion/regulatory phenotype</td><td>Stage 2 T1D, ≥8 years</td><td>Lymphopenia, cytokine release, rash, EBV/CMV reactivation</td></tr>
+</table></div>
+</div></section>
+
+<!-- 22 -->
+<section class="card" id="s22"><header><span class="num">22</span><h2>Management by subtype — summary grid</h2><span class="chev">▾</span></header><div class="body">
+<div class="grid2">
+<div class="mini"><h4>Type 1</h4>Intensive insulin (MDI/AID), CGM for all, carbohydrate counting, structured education, hypoglycaemia plan and glucagon, sick-day rules, ketone testing, screen associated autoimmunity, psychosocial support, transition clinic. Islet/pancreas transplant for selected patients with severe hypoglycaemia; cell therapies are emerging.</div>
+<div class="mini"><h4>Youth T2D (ADA/ISPAD)</h4>Lifestyle for all. HbA1c &lt;8.5% and no ketosis → metformin. HbA1c ≥8.5% or ketosis/DKA → insulin + metformin, wean insulin as able. Not at target in 3 months → add GLP-1 RA or SGLT2i (approved agents). Metabolic surgery if BMI ≥35 with T2D (Teen-LABS: better remission than medical therapy). Treat BP, lipids, MASLD, OSA, PCOS.</div>
+<div class="mini"><h4>Young-onset T2D adults</h4>ADA/EASD 2022 consensus: weight-centric approach (GLP-1 RA/tirzepatide), SGLT2i/GLP-1 RA for cardiorenal protection regardless of HbA1c, early combination (VERIFY: metformin + vildagliptin more durable than sequential), statin, ACEi/ARB for albuminuria, contraception counselling.</div>
+<div class="mini"><h4>GCK</h4>Stop treatment; reassure; no complication screening beyond general population; pregnancy-specific plan; test relatives.</div>
+<div class="mini"><h4>HNF1A / HNF4A</h4>Low-dose SU (gliclazide 20–40 mg; titrate slowly); GLP-1 RA/DPP-4i alternatives; insulin with progression; full complication and CV risk screening; insulin in pregnancy.</div>
+<div class="mini"><h4>HNF1B</h4>Insulin; nephrology; magnesium/urate management; pancreatic enzymes if needed; neurodevelopmental assessment in 17q12 deletion.</div>
+<div class="mini"><h4>Neonatal KCNJ11/ABCC8</h4>Inpatient/outpatient transfer to high-dose glibenclamide (crushed/suspension); stop insulin gradually; monitor neurodevelopment.</div>
+<div class="mini"><h4>LADA</h4>C-peptide-guided (see Section 12); avoid SU; early insulin; screen thyroid/coeliac.</div>
+<div class="mini"><h4>KPD</h4>Insulin at presentation; classify (Aβ); attempt insulin withdrawal in A−β+; metformin/DPP-4i; educate on early ketone testing.</div>
+<div class="mini"><h4>FCPD / type 3c</h4>Insulin (beware hypos — glucagon deficiency), PERT, vitamins, analgesia, cancer surveillance, nutrition; avoid alcohol and smoking.</div>
+<div class="mini"><h4>Mitochondrial</h4>Avoid metformin; early insulin; cardiology, audiology (cochlear implant), renal; avoid valproate; genetic counselling (maternal line).</div>
+<div class="mini"><h4>Lipodystrophy / severe IR</h4>Diet (low fat if severe hypertriglyceridaemia), metformin, pioglitazone (partial), high-dose/U-500 insulin, fibrates/omega-3, metreleptin (generalised), GLP-1 RA.</div>
+</div>
+</div></section>
+
+<!-- 23 -->
+<section class="card" id="s23"><header><span class="num">23</span><h2>Acute complications — DKA, HHS, hypoglycaemia, sick days</h2><span class="chev">▾</span></header><div class="body">
+<h3>DKA — pathophysiology</h3>
+<p>Absolute or relative insulin deficiency combined with counter-regulatory excess (glucagon, cortisol, catecholamines, GH) drives the cascade:</p>
+<ul>
+<li>Lipolysis → free fatty acids → hepatic β-oxidation (CPT-1 disinhibited because malonyl-CoA falls).</li>
+<li>Ketogenesis → ketoacids → high anion gap metabolic acidosis.</li>
+<li>Gluconeogenesis and glycogenolysis → hyperglycaemia → osmotic diuresis → dehydration and electrolyte loss.</li>
+<li>Total body K⁺ is depleted even when serum K⁺ is normal or high (acidosis and insulin lack shift K⁺ out of cells).</li>
+</ul>
+<h3>DKA management — principles</h3>
+<ol>
+<li><b>Fluids</b>: adults 0.9% saline or balanced crystalloid ~1 L in the first hour, then guided by haemodynamics. Children (ISPAD, PECARN FLUID trial): 10–20 mL/kg bolus if shocked/dehydrated, then deficit (assume 5–10%) replaced over 24–48 h.</li>
+<li><b>Potassium</b>: if K⁺ &lt;3.3 (adults; &lt;3.5 in some protocols), hold insulin and replace first. Add 40 mmol/L to fluids when K⁺ is 3.3–5.3.</li>
+<li><b>Insulin</b>: fixed-rate IV 0.1 U/kg/h (children 0.05–0.1 U/kg/h, started 1 h after fluids; no bolus). Add dextrose when glucose is &lt;250 mg/dL and continue insulin until ketones clear. Continue basal analogue subcutaneously throughout (adults).</li>
+<li><b>Bicarbonate</b>: only if pH &lt;7.0 (adults) or life-threatening hyperkalaemia; not routinely in children.</li>
+<li><b>Resolution</b>: β-OHB &lt;0.6 mmol/L, pH ≥7.3, HCO₃⁻ ≥18 (ADA 2024: glucose &lt;250 is not a resolution criterion). Overlap SC insulin 1–2 h before stopping IV.</li>
+<li>Monitor: hourly glucose, 2–4-hourly electrolytes/ketones, neurological observations (children).</li>
+</ol>
+<div class="co flag"><span class="t">Cerebral oedema (children)</span>Occurs in ~0.5–1%. Risk factors: young age, new onset, severe acidosis, low pCO₂, high urea, bicarbonate use, rapid fall in osmolality, failure of sodium to rise as glucose falls. Signs: headache, falling GCS, bradycardia + hypertension, irritability. Treat immediately with mannitol 0.5–1 g/kg or hypertonic saline 3% 2.5–5 mL/kg; do not wait for imaging.</div>
+<p><b>Corrected sodium</b> = measured Na + 1.6 × (glucose − 100)/100 (some use 2.4). <b>Effective osmolality</b> = 2 × Na + glucose/18. <b>Anion gap</b> = Na − (Cl + HCO₃).</p>
+<h3>HHS</h3>
+<p>More common in young-onset T2D than generally assumed, and mortality is higher in youth. Priorities:</p>
+<ul>
+<li>Fluid replacement first. Aim for a slow fall in osmolality (3–8 mOsm/kg/h).</li>
+<li>Start insulin at a low dose (0.05 U/kg/h) only when glucose stops falling with fluids alone, unless ketosis is present.</li>
+<li>Thromboprophylaxis.</li>
+<li>Watch for rhabdomyolysis.</li>
+</ul>
+<h3>Hypoglycaemia</h3>
+<ul>
+<li><b>Physiology</b>: counter-regulation is triggered in sequence:
+  <ul>
+  <li>~80 mg/dL: insulin secretion falls.</li>
+  <li>~65–70 mg/dL: glucagon and adrenaline rise.</li>
+  <li>~55 mg/dL: autonomic symptoms.</li>
+  <li>~50 mg/dL: neuroglycopenia.</li>
+  </ul>
+  In T1D, the glucagon response is lost early (alpha-cell dysregulation). Recurrent hypos shift thresholds lower → <b>hypoglycaemia-associated autonomic failure (HAAF)</b> → impaired awareness.</li>
+<li><b>Treat</b>: rule of 15 — 15 g fast carbohydrate (children ~0.3 g/kg), recheck in 15 min, repeat, then a snack if the next meal is &gt;1 h away.</li>
+<li>Severe hypoglycaemia:
+  <ul>
+  <li>Glucagon IM/SC 1 mg (0.5 mg if &lt;25 kg or under 6–8 years).</li>
+  <li>Nasal glucagon 3 mg (age ≥4).</li>
+  <li>Dasiglucagon (ready-to-use analogue).</li>
+  <li>IV dextrose 10% (2–5 mL/kg in children; avoid 50% in children).</li>
+  </ul></li>
+<li><b>Assess awareness</b>: Gold score (1–7; ≥4 = impaired) and Clarke questionnaire. Restore awareness by strict hypo avoidance for 2–3 weeks, CGM with alarms, and AID.</li>
+</ul>
+<h3>Sick-day rules (T1D)</h3>
+<ul>
+<li>Never stop basal insulin.</li>
+<li>Check glucose and ketones every 2–4 h.</li>
+<li>Extra rapid insulin: 10% of TDD if β-OHB 0.6–1.5, 20% if 1.5–3.0 (ISPAD guidance).</li>
+<li>Fluids, carbohydrate if glucose is low ("mini-dose glucagon" for gastroenteritis).</li>
+<li>Hospital if β-OHB &gt;3, vomiting, or altered sensorium.</li>
+</ul>
+<p>In T2D: hold SGLT2i, metformin, diuretics and ACEi/ARB during dehydrating illness ("SADMANS").</p>
+</div></section>
+
+<!-- 24 -->
+<section class="card" id="s24"><header><span class="num">24</span><h2>Lifestyle, psychosocial &amp; special situations</h2><span class="chev">▾</span></header><div class="body">
+<div class="grid2">
+<div class="mini"><h4>Medical nutrition therapy</h4>Individualised; carbohydrate counting (T1D); reduce sugar-sweetened beverages and refined carbs; high fibre; Indian diets are carbohydrate-heavy, so adjust portion and quality (millets, pulses, plate method). Weight loss of 7–10% in T2D; ≥10–15% can induce remission (DiRECT, DIADEM-I in South Asians).</div>
+<div class="mini"><h4>Physical activity</h4>Children: ≥60 min/day moderate-to-vigorous + muscle/bone strengthening 3×/week. Adults: ≥150 min/week + resistance 2–3×/week. Limit sedentary time (break sitting every 30 min).</div>
+<div class="mini"><h4>Exercise in T1D</h4>Aerobic exercise lowers glucose; anaerobic/high-intensity can raise it. Pre-exercise target ~126–180 mg/dL; reduce prandial bolus 25–75% if exercising within 2 h; carbs 10–15 g if 90–124 mg/dL; delay if &gt;270 with ketones ≥1.5. Watch for nocturnal hypos after exercise (reduce basal ~20%).</div>
+<div class="mini"><h4>Psychosocial</h4>Screen for diabetes distress (PAID, DDS), depression (PHQ-9), anxiety, fear of hypoglycaemia, <b>disordered eating including insulin omission</b>, cognitive issues, family conflict. Adolescents: HEADSSS assessment. Refer to mental health professionals.</div>
+<div class="mini"><h4>Transition care</h4>From ~12–14 years prepare for adult care; joint clinics; self-management skills; addressing the risk peak in late adolescence (deteriorating HbA1c, missed follow-up).</div>
+<div class="mini"><h4>Preconception &amp; pregnancy</h4>Plan pregnancy; HbA1c &lt;6.5% preconception if safe; folic acid (higher dose in diabetes is commonly advised); stop statins, ACEi/ARB, SGLT2i, GLP-1 RA before conception; retinal exam; insulin is the mainstay; metformin in selected T2D. Effective contraception otherwise.</div>
+<div class="mini"><h4>School &amp; work</h4>Care plan, trained staff, hypo kit, insulin at school, exam provisions, sports participation. Driving: check glucose before driving (&gt;90 mg/dL), carry fast carbs.</div>
+<div class="mini"><h4>Fasting (Ramadan, religious fasts)</h4>IDF-DAR risk stratification; T1D on MDI is high risk; adjust basal (reduce ~20–40%), switch SU to safer options, avoid fasting with recurrent hypos/DKA.</div>
+<div class="mini"><h4>Vaccination</h4>Influenza yearly, pneumococcal, hepatitis B, COVID-19 per schedule; HPV per national programme.</div>
+<div class="mini"><h4>Smoking, alcohol</h4>Alcohol inhibits gluconeogenesis → delayed hypoglycaemia (overnight), especially in T1D; eat carbohydrates, check overnight. Smoking accelerates micro- and macrovascular disease.</div>
+</div>
+</div></section>
+
+<!-- 25 -->
+<section class="card" id="s25"><header><span class="num">25</span><h2>Glucose &amp; ketone meters — how they work</h2><span class="chev">▾</span></header><div class="body">
+<h3>Capillary glucose meters (SMBG)</h3>
+<p>Most are <b>electrochemical (amperometric) biosensors</b>. The strip has an enzyme (GOx or GDH), a mediator, and working/reference electrodes. Glucose is oxidised; electrons pass to the mediator (e.g. ferricyanide) and then to the electrode. The current is proportional to glucose. Results are reported as <b>plasma-equivalent</b>.</p>
+<div class="formula">GOx: β-D-glucose + O₂ → gluconolactone + H₂O₂ &nbsp;|&nbsp; Mediated: Glucose + Med(ox) → gluconolactone + Med(red) → Med(red) – e⁻ at electrode → current</div>
+<div class="tw"><table>
+<tr><th>Enzyme</th><th>Interference</th></tr>
+<tr><td>Glucose oxidase</td><td>O₂-sensitive: falsely low in high pO₂ (oxygen therapy), falsely high in hypoxia/high altitude; ascorbate, paracetamol, uric acid (reducing agents)</td></tr>
+<tr><td>GDH-PQQ</td><td>Maltose, xylose, galactose → falsely high (icodextrin dialysis, IVIG, xylose test) — has caused fatal missed hypoglycaemia</td></tr>
+<tr><td>GDH-FAD / GDH-NAD</td><td>More specific; less maltose interference</td></tr>
+<tr><td>All meters</td><td>Haematocrit (high Hct → low reading; low Hct → high), shock/poor perfusion, dehydration, contaminated fingers, extreme temperature, expired strips</td></tr>
+</table></div>
+<p><b>Accuracy standard ISO 15197:2013</b>:</p>
+<ul>
+<li>95% of readings within ±15 mg/dL of reference when glucose is &lt;100 mg/dL, and within ±15% when ≥100.</li>
+<li>99% within zones A+B of the consensus (Parkes) error grid.</li>
+</ul>
+<p>Technique: wash and dry hands (fruit residue gives false highs), use the side of the fingertip, don't squeeze excessively, and use the first drop if hands are clean.</p>
+<h3>Ketone meters</h3>
+<p>Ketone meters use <b>β-hydroxybutyrate dehydrogenase</b>: β-OHB + NAD⁺ → acetoacetate + NADH, with NADH re-oxidised by a mediator → current.</p>
+<ul>
+<li>&lt;0.6 mmol/L: normal.</li>
+<li>0.6–1.5: elevated — give extra insulin and fluids.</li>
+<li>1.5–3.0: high risk of DKA.</li>
+<li>&gt;3.0: DKA likely — urgent care.</li>
+</ul>
+<p>Urine strips (nitroprusside) are semi-quantitative, measure acetoacetate, and lag behind the blood.</p>
+<h3>Point-of-care HbA1c</h3>
+<p>Mostly boronate affinity or immunoassay. Use for monitoring; for diagnosis only if NGSP-certified and run under quality control.</p>
+</div></section>
+
+<!-- 26 -->
+<section class="card" id="s26"><header><span class="num">26</span><h2>Continuous glucose monitoring — the science</h2><span class="chev">▾</span></header><div class="body">
+<h3>What it measures</h3>
+<p>CGM measures <b>interstitial fluid (ISF) glucose</b> every 1–5 min through a subcutaneous filament (~5 mm). ISF glucose equilibrates with plasma by diffusion across the capillary wall, with a <b>physiological lag of ~5–10 min</b> (longer during rapid change). An algorithm converts the sensor current into an estimated plasma glucose.</p>
+<h3>Sensor generations (electrochemistry)</h3>
+<div class="tw"><table>
+<tr><th>Generation</th><th>Principle</th><th>Example</th></tr>
+<tr><td>1st</td><td>GOx; detects H₂O₂ at a platinum electrode (~+0.6 V); O₂-dependent; prone to oxidisable interferents</td><td>Dexcom, Medtronic Guardian sensors (with membranes to limit interference)</td></tr>
+<tr><td>2nd</td><td>Mediator ("wired enzyme" — osmium-based redox polymer) shuttles electrons at a low potential → less O₂ dependence and interference</td><td>FreeStyle Libre family</td></tr>
+<tr><td>3rd</td><td>Direct electron transfer from enzyme to electrode</td><td>Mostly research</td></tr>
+<tr><td>Optical / fluorescence</td><td>Boronic-acid-based fluorescent hydrogel binds glucose reversibly → light signal read by an on-skin transmitter</td><td>Eversense implantable (6-month; 1-year version); needs fingerstick calibration</td></tr>
+</table></div>
+<h3>Types of CGM</h3>
+<ul>
+<li><b>Real-time CGM (rtCGM)</b>: continuous display with alerts and trend arrows.</li>
+<li><b>Intermittently scanned CGM (isCGM/"flash")</b>: the user scans to see data. Newer versions stream real-time with optional alarms.</li>
+<li><b>Professional/blinded CGM</b>: worn for ~1–2 weeks, data reviewed by the clinician (useful for pattern detection and T2D/MODY phenotyping).</li>
+<li><b>Implantable</b> (long-term).</li>
+<li>Over-the-counter biosensors for non-insulin users (newer).</li>
+</ul>
+<h3>Accuracy</h3>
+<p><b>MARD</b> (mean absolute relative difference vs reference) is ~8–10% for current factory-calibrated sensors. <b>iCGM</b> is an FDA designation for sensors interoperable with pumps and AID. Accuracy is lowest on day 1 and in the hypoglycaemic range.</p>
+<h3>Interferences &amp; pitfalls</h3>
+<div class="tw"><table>
+<tr><th>Issue</th><th>Detail</th></tr>
+<tr><td>Paracetamol (acetaminophen)</td><td>Falsely high on older H₂O₂-based sensors; current Dexcom sensors tolerate up to 1 g every 6 h, higher doses may still interfere</td></tr>
+<tr><td>Ascorbic acid (high dose)</td><td>Falsely high on Libre sensors</td></tr>
+<tr><td>Hydroxyurea</td><td>Falsely high on Dexcom</td></tr>
+<tr><td>Salicylates</td><td>Can lower readings on some sensors</td></tr>
+<tr><td>Compression lows</td><td>Lying on the sensor → reduced local perfusion → false nocturnal lows</td></tr>
+<tr><td>Physiological lag</td><td>During rapid change, CGM trails plasma — confirm hypoglycaemia symptoms with fingerstick</td></tr>
+<tr><td>Imaging &amp; procedures</td><td>Remove for MRI, CT, diathermy (manufacturer guidance)</td></tr>
+<tr><td>Hospital use</td><td>Less validated in critical illness (oedema, vasopressors, hypoperfusion)</td></tr>
+</table></div>
+<h3>Evidence &amp; indications</h3>
+<ul>
+<li>ADA/ISPAD recommend CGM for <b>all people with T1D</b> and T2D on insulin, and offer it to those on non-insulin therapy where helpful.</li>
+<li>Trials (DIAMOND, GOLD, IMPACT, FLASH-UK) show HbA1c reduction and less hypoglycaemia.</li>
+<li>Start CGM soon after T1D diagnosis.</li>
+</ul>
+<h3>Trend arrows</h3>
+<ul>
+<li>Single arrow ≈ change of 1–2 mg/dL/min; double arrow ≈ &gt;2–3 mg/dL/min.</li>
+<li>Adjust the bolus for the trend (e.g. JDRF/Endocrine Society trend-arrow tables).</li>
+</ul>
+</div></section>
+
+<!-- 27 -->
+<section class="card" id="s27"><header><span class="num">27</span><h2>Insulin pumps &amp; automated insulin delivery (AID)</h2><span class="chev">▾</span></header><div class="body">
+<h3>CSII — how it works</h3>
+<p>The pump delivers <b>rapid-acting analogue only</b>:</p>
+<ul>
+<li><b>Basal</b>: programmable hourly rates (e.g. higher in early morning for the dawn phenomenon); temporary basal rates for exercise or illness.</li>
+<li><b>Bolus</b>: bolus calculator using ICR, ISF, target and insulin-on-board. Bolus types: normal, extended/square, dual-wave (fat/protein-rich meals).</li>
+</ul>
+<p>Pump formats: tethered with infusion set, or patch pump. Infusion sets are changed every 2–3 days (some extended-wear up to 7 days).</p>
+<div class="co flag"><span class="t">Key risk</span>There is <b>no subcutaneous depot of long-acting insulin</b>. Occlusion or dislodgement causes rapid hyperglycaemia and DKA within hours. Rule: unexplained glucose &gt;250–300 mg/dL → check ketones, give a correction by pen, change the set.</div>
+<h3>Sensor-augmented pump features</h3>
+<ul>
+<li><b>Low-glucose suspend (LGS)</b>: stops insulin at a threshold.</li>
+<li><b>Predictive low-glucose suspend (PLGS)</b>: stops insulin when a low is predicted (~30 min ahead).</li>
+</ul>
+<h3>Automated insulin delivery (hybrid closed loop)</h3>
+<p>Three components: <b>CGM + pump + control algorithm</b>. The algorithm modulates basal delivery every ~5 min (and, in advanced systems, gives auto-correction boluses). The user still announces meals — hence "hybrid".</p>
+<div class="tw"><table>
+<tr><th>Algorithm type</th><th>Principle</th><th>Examples</th></tr>
+<tr><td>PID (proportional–integral–derivative)</td><td>Responds to deviation from target, its accumulated history, and its rate of change</td><td>Medtronic 670G/780G (with model-based safety; 780G adds auto-corrections, targets down to 100 mg/dL)</td></tr>
+<tr><td>MPC (model predictive control)</td><td>A mathematical model predicts future glucose and optimises insulin over a time horizon</td><td>Tandem Control-IQ, Omnipod 5, CamAPS FX (adaptive; licensed in pregnancy and young children)</td></tr>
+<tr><td>Fuzzy logic</td><td>Rule-based, mimics clinician reasoning</td><td>DreaMed (decision support)</td></tr>
+<tr><td>Weight-initialised, adaptive</td><td>Only body weight needed to start; meal announcement qualitative</td><td>iLet Bionic Pancreas (insulin-only)</td></tr>
+<tr><td>Open-source (DIY)</td><td>OpenAPS/AndroidAPS/Loop</td><td>Not regulated; increasingly reported</td></tr>
+</table></div>
+<p><b>Outcomes</b>: TIR improves by ~10–15 percentage points (≈2.5–3.5 h/day), especially overnight, with less hypoglycaemia. Benefit is seen across ages (CLOuD study in new-onset T1D youth; AIDE-T2D and trials in insulin-treated T2D). ADA recommends AID for all people with T1D who can use it safely.</p>
+<h3>Smart pens</h3>
+<p>Smart pens record dose and time, calculate boluses, show insulin on board, and integrate with CGM. They are useful in MDI and when pumps are unaffordable.</p>
+<h3>Future</h3>
+<p>Fully closed-loop systems (no meal announcement), bihormonal (insulin + glucagon), faster insulins, and stem-cell-derived islets: encapsulated, or with immunosuppression; donislecel cadaveric islet product approved in 2023.</p>
+</div></section>
+
+<!-- 28 -->
+<section class="card" id="s28"><header><span class="num">28</span><h2>Complication &amp; comorbidity screening schedule</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Screen</th><th>Type 1 (ISPAD/ADA)</th><th>Youth / young-onset T2D</th></tr>
+<tr><td>HbA1c</td><td>Every 3 months</td><td>Every 3 months</td></tr>
+<tr><td>Height, weight, BMI, BP</td><td>Every visit</td><td>Every visit</td></tr>
+<tr><td>Thyroid (TSH ± TPO)</td><td>At diagnosis, then every 1–2 years</td><td>As indicated</td></tr>
+<tr><td>Coeliac (tTG-IgA + total IgA)</td><td>At diagnosis, then at ~2 and 5 years, or if symptomatic</td><td>—</td></tr>
+<tr><td>Retinopathy (dilated fundus/photo)</td><td>From age 11 or puberty with 2–5 years' duration; then every 1–2 years (ISPAD 2–3 years if low risk)</td><td><b>At diagnosis</b>, then annually</td></tr>
+<tr><td>Albuminuria (UACR) + eGFR</td><td>From puberty or age 11 with 2–5 years' duration; annually</td><td><b>At diagnosis</b>, then annually</td></tr>
+<tr><td>Neuropathy, foot exam</td><td>From puberty or age 11 with 2–5 years' duration; annually</td><td>At diagnosis, then annually</td></tr>
+<tr><td>Lipids</td><td>After glycaemia stabilises, from age 11 (or 2 if family history); every 3 years if normal</td><td>At diagnosis (after control), then annually</td></tr>
+<tr><td>MASLD (ALT, USG/FIB-4 in adults)</td><td>—</td><td>At diagnosis, then annually</td></tr>
+<tr><td>OSA, PCOS, depression, disordered eating</td><td>Psychosocial at each visit</td><td>At diagnosis and each visit</td></tr>
+<tr><td>Injection sites</td><td>Every visit</td><td>If on insulin</td></tr>
+</table></div>
+<h3>Treatment thresholds in youth</h3>
+<ul>
+<li><b>BP</b>: lifestyle for elevated BP. ACEi/ARB if ≥95th centile/≥130/80 persists, or for albuminuria (UACR &gt;30 mg/g on 2 of 3 samples). Counsel on teratogenicity.</li>
+<li><b>Lipids</b>: if LDL &gt;130 mg/dL after 6 months of lifestyle and glycaemic optimisation → statin (age ≥10). Goal LDL &lt;100. TG &gt;400 fasting (or &gt;1000) → evaluate secondary causes, consider fibrate.</li>
+<li><b>Albuminuria</b>: confirm 2 of 3 samples over 3–6 months; exclude exercise, menstruation, infection, orthostatic proteinuria (first-morning sample).</li>
+</ul>
+</div></section>
+
+<!-- 29 -->
+<section class="card" id="s29"><header><span class="num">29</span><h2>Guidelines map — what to quote</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Guideline</th><th>What it covers</th></tr>
+<tr><td>ADA Standards of Care in Diabetes (updated annually)</td><td>Diagnosis, classification, children &amp; adolescents chapter, technology, targets, pharmacology</td></tr>
+<tr><td>ISPAD Clinical Practice Consensus Guidelines (2022, with later updates)</td><td>Paediatric T1D, youth T2D, monogenic diabetes, DKA, hypoglycaemia, technology, exercise, sick days</td></tr>
+<tr><td>ADA/EASD consensus — management of T1D in adults (2021)</td><td>Adult T1D: diagnosis algorithm, C-peptide, technology, education</td></tr>
+<tr><td>ADA/EASD consensus — management of hyperglycaemia in T2D (2022)</td><td>Holistic, weight-centric, cardiorenal approach</td></tr>
+<tr><td>International consensus on hyperglycaemic crises in adults (ADA/EASD/JBDS/AACE/DTS, 2024)</td><td>New DKA/HHS definitions and resolution criteria</td></tr>
+<tr><td>International Consensus on Time in Range (2019)</td><td>CGM targets</td></tr>
+<tr><td>Consensus on T1D screening and monitoring of early-stage T1D (Breakthrough T1D/ADA, 2024)</td><td>Antibody screening, staging, monitoring</td></tr>
+<tr><td>LADA expert consensus (Buzzetti et al., 2020)</td><td>C-peptide-guided management</td></tr>
+<tr><td>Monogenic diabetes — ISPAD chapter; EMQN/ACGS best practice for genetic testing</td><td>Testing, interpretation</td></tr>
+<tr><td>RSSDI Clinical Practice Recommendations (India)</td><td>Indian practice for T2D and T1D</td></tr>
+<tr><td>ICMR guidelines for management of T1D (2022) and T2D</td><td>Indian national guidance</td></tr>
+<tr><td>NICE NG17 (T1D adults), NG18 (children), NG28 (T2D adults)</td><td>UK; useful comparison</td></tr>
+<tr><td>KDIGO 2022 Diabetes in CKD</td><td>Renal management</td></tr>
+<tr><td>IWGDF 2023</td><td>Diabetic foot</td></tr>
+<tr><td>Diabetes remission definition (ADA/EASD/Endocrine Society/Diabetes UK, 2021)</td><td>Remission criteria</td></tr>
+</table></div>
+<p class="disclaimer" style="font-style:normal">Guidelines are revised regularly — check the latest version (especially ADA's annual update) before quoting numbers in the exam.</p>
+</div></section>
+
+<!-- 30 -->
+<section class="card" id="s30"><header><span class="num">30</span><h2>How to present the case</h2><span class="chev">▾</span></header><div class="body">
+<h3>Summary template</h3>
+<div class="template">
+"<b>[Name]</b>, a <b>[age]</b>-year-old <b>[sex/occupation]</b>, diagnosed with diabetes at <b>[age]</b> years after presenting with <b>[symptoms/DKA/incidental]</b>, currently on <b>[therapy, dose U/kg]</b> with HbA1c <b>[x]</b>%. Notable features: <b>[BMI, acanthosis, family history pattern over 3 generations, birth weight, extra-pancreatic features]</b>. <b>[No]</b> DKA off insulin; insulin requirement <b>[x]</b> U/kg at <b>[y]</b> years from diagnosis. On examination: <b>[anthropometry, BP, skin signs, fundus, hearing, Tanner stage, injection sites]</b>.<br><br>
+My provisional diagnosis is <b>[e.g. HNF1A-MODY]</b>, differentials are <b>[T1D, young-onset T2D, LADA]</b>, because <b>[features for and against]</b>. I would confirm with <b>[islet antibodies, C-peptide/UCPCR, hsCRP, genetic testing]</b> and screen for complications and associated conditions."
+</div>
+<h3>Structured diagnosis statement</h3>
+<div class="template">
+<b>Young-onset diabetes, likely HNF1A-MODY</b> (antibody-negative, UCPCR 0.9 nmol/mmol, hsCRP 0.3 mg/L, glycosuria at normoglycaemia, 3-generation autosomal dominant history) — currently on basal–bolus insulin 0.4 U/kg, HbA1c 8.1% — <b>no retinopathy</b>, UACR A1 — plan: genetic confirmation → trial of low-dose gliclazide with insulin taper → cascade testing of relatives.
+</div>
+<div class="co viva"><span class="t">Examiner's favourite follow-ups</span>"Why not just start insulin?" · "What will you tell the siblings?" · "How will you manage her pregnancy?" · "What if genetic testing is negative?" (→ VUS, other genes, re-evaluate phenotype, MODY-X).</div>
+</div></section>
+
+<!-- 31 -->
+<section class="card" id="s31"><header><span class="num">31</span><h2>Viva bank — model answers</h2><span class="chev">▾</span></header><div class="body">
+<details class="qa"><summary>Why is glucokinase called the glucose sensor?</summary><div class="a">Its high Km (~8 mmol/L) lies in the physiological range; it has sigmoidal kinetics and is not inhibited by its product G6P. So its activity changes proportionally with glucose and sets the threshold for insulin secretion (~5 mmol/L). Heterozygous loss shifts the set point upward (GCK-MODY); homozygous loss causes permanent neonatal diabetes; activating mutations cause hyperinsulinism.</div></details>
+<details class="qa"><summary>Why do HNF1A-MODY patients respond so well to sulfonylureas?</summary><div class="a">The defect is upstream in glucose metabolism/transcription; the K<sub>ATP</sub> channel and exocytosis machinery are intact. Sulfonylureas bypass the metabolic defect by closing K<sub>ATP</sub> directly. Patients can be ~4× more sensitive than T2D, so start low (gliclazide 20–40 mg) to avoid hypoglycaemia.</div></details>
+<details class="qa"><summary>Why don't GCK-MODY patients need treatment?</summary><div class="a">Hyperglycaemia is mild, stable and regulated (just at a higher set point). Microvascular complication rates are similar to the general population, and drugs barely change HbA1c because the regulated set point is defended. The exception is pregnancy, where management depends on fetal genotype.</div></details>
+<details class="qa"><summary>Why does HNF1A-MODY cause glycosuria at normal glucose?</summary><div class="a">HNF1A regulates SGLT2 expression in the proximal tubule. Reduced SGLT2 lowers the renal threshold for glucose reabsorption, so glucose spills at lower plasma levels — like a natural SGLT2 inhibitor.</div></details>
+<details class="qa"><summary>Why is C-peptide preferred over insulin to assess beta-cell function?</summary><div class="a">Equimolar secretion, no hepatic extraction, longer half-life and absence from exogenous insulin preparations. Insulin assays also cross-react with analogues and are affected by antibodies. Limitation: renal clearance raises C-peptide in CKD.</div></details>
+<details class="qa"><summary>When is a C-peptide result misleading?</summary><div class="a">Within 3 years of diagnosis (honeymoon), during concurrent hypoglycaemia (suppressed), with glucotoxicity at diagnosis (transiently low), in CKD (falsely high), with sample mishandling (degradation), and if fasting in mild cases (stimulated more reliable).</div></details>
+<details class="qa"><summary>Why are insulin autoantibodies not measured after insulin therapy?</summary><div class="a">Exogenous insulin induces antibodies within days to weeks, indistinguishable from autoimmune IAA. Measure IAA only before or within ~10–14 days of starting insulin.</div></details>
+<details class="qa"><summary>Antibody-negative young person with DKA — differential?</summary><div class="a">Antibody-negative T1D (Indian/Asian cohorts have lower positivity; test all antibodies, not just GADA), idiopathic type 1B, ketosis-prone T2D (A−β+), late-diagnosed monogenic (INS, HNF1B), FCPD, checkpoint-inhibitor diabetes (antibodies often negative), fulminant T1D (Japanese/East Asian; near-normal HbA1c with very high glucose, raised pancreatic enzymes).</div></details>
+<details class="qa"><summary>What is fulminant type 1 diabetes?</summary><div class="a">Described mostly in East Asia: abrupt onset (&lt;1 week) of ketoacidosis, HbA1c &lt;8.7% despite marked hyperglycaemia, near-absent C-peptide, raised pancreatic exocrine enzymes, usually antibody-negative, often after a flu-like illness, sometimes linked to pregnancy and HLA DR4-DQ4.</div></details>
+<details class="qa"><summary>Why are FCPD patients ketosis-resistant?</summary><div class="a">Proposed mechanisms: residual endogenous insulin, reduced glucagon (alpha-cells lost with exocrine destruction), reduced adipose stores limiting free fatty acid supply, and possible carnitine deficiency. The glucagon deficiency also makes them prone to hypoglycaemia on insulin.</div></details>
+<details class="qa"><summary>How does HbA1c reflect average glucose, and why is it weighted to recent weeks?</summary><div class="a">Glycation is continuous and irreversible over the RBC's 120-day life. Older RBCs are removed continuously, so at any time the population is skewed toward younger cells. About 50% of HbA1c reflects the preceding 30 days, ~25% the 30–60 days before, and ~25% the 60–120 days before.</div></details>
+<details class="qa"><summary>Why does iron deficiency raise HbA1c?</summary><div class="a">Reduced erythropoiesis increases the average age of circulating RBCs, giving longer glucose exposure. Iron deficiency may also alter Hb glycation structurally. HbA1c falls when iron replacement produces a reticulocyte wave.</div></details>
+<details class="qa"><summary>Why do urine ketone strips underestimate DKA?</summary><div class="a">Nitroprusside reacts with acetoacetate and acetone, not β-OHB. In DKA the redox shift (high NADH) makes β-OHB predominant (up to 10:1). During treatment, β-OHB converts back to acetoacetate, so urine ketones may paradoxically rise despite improvement.</div></details>
+<details class="qa"><summary>What is the lag in CGM and why does it matter?</summary><div class="a">Glucose diffuses from capillaries to interstitial fluid; lag ~5–10 min, more when glucose is changing rapidly (post-meal, exercise, hypoglycaemia recovery). CGM can show a "normal" value while plasma is already low — confirm symptomatic hypos by fingerstick, and use trend arrows.</div></details>
+<details class="qa"><summary>Explain the 1st-gen vs 2nd-gen CGM chemistry.</summary><div class="a">1st gen: glucose oxidase generates H₂O₂, which is oxidised at a platinum electrode at a high potential — O₂-dependent and vulnerable to electroactive interferents (paracetamol). 2nd gen: a redox mediator ("wired" osmium polymer) carries electrons at low potential — less O₂ dependence and interference.</div></details>
+<details class="qa"><summary>What does MARD mean and what are its limits?</summary><div class="a">Mean absolute relative difference between sensor and reference glucose — lower is better (~8–10% now). It is an average: it hides poorer accuracy in hypoglycaemia, on day 1, and during rapid change, and depends on study design.</div></details>
+<details class="qa"><summary>How does a hybrid closed-loop system work?</summary><div class="a">CGM sends glucose every 5 min to an algorithm (PID or MPC) that predicts glucose and adjusts basal insulin (and gives automatic corrections in advanced systems) delivered by the pump. Users bolus for meals. It improves TIR by ~10–15 percentage points, mainly overnight, and reduces hypoglycaemia.</div></details>
+<details class="qa"><summary>Why do pump users go into DKA quickly?</summary><div class="a">Only rapid-acting insulin is used — no long-acting depot. Interrupted delivery (occlusion, kinked cannula, dislodgement) leaves no insulin on board within ~4 h, so ketosis develops fast. Hence: unexplained hyperglycaemia → ketones → injection by pen → change the set.</div></details>
+<details class="qa"><summary>What did the TODAY study show?</summary><div class="a">In 699 youth with T2D, ~half lost glycaemic control on metformin alone over a median ~4 years. Metformin + rosiglitazone was superior; lifestyle added no benefit over metformin. Follow-up (TODAY2) showed a very high burden of complications by the mid-20s — hypertension, dyslipidaemia, nephropathy, neuropathy, retinopathy — and adverse pregnancy outcomes.</div></details>
+<details class="qa"><summary>Why is youth T2D more aggressive than adult T2D?</summary><div class="a">More severe insulin resistance (puberty plus obesity), more rapid beta-cell decline (RISE showed youth beta-cells hyperresponsive initially but deteriorating), poorer metformin response, longer exposure, and psychosocial barriers to adherence.</div></details>
+<details class="qa"><summary>What is teplizumab and who gets it?</summary><div class="a">An anti-CD3 monoclonal antibody that modulates autoreactive CD8⁺ T-cells (partial exhaustion). A single 14-day IV course delays onset of stage 3 T1D by a median ~2–3 years in people ≥8 years with stage 2 T1D. This is the rationale for screening relatives.</div></details>
+<details class="qa"><summary>How do you define LADA and why avoid sulfonylureas?</summary><div class="a">IDS: age ≥30, positive islet autoantibody, insulin-independent for ≥6 months. Sulfonylureas increase beta-cell stress and antigen exposure and are associated with faster progression to insulin dependence. Prefer DPP-4i, GLP-1 RA, insulin, guided by C-peptide.</div></details>
+<details class="qa"><summary>A child has fasting glucose 120 mg/dL found on a routine test; father similar. Approach?</summary><div class="a">Suspect GCK-MODY. Check HbA1c (typically 5.6–7.6%), OGTT (2-h increment &lt;54 mg/dL), antibodies (negative), and fasting glucose in parents. Genetic test GCK. If confirmed, no treatment, no need for frequent monitoring, and reassurance. Plan for pregnancy.</div></details>
+<details class="qa"><summary>Signs suggesting lipodystrophy in a "T2D" adolescent?</summary><div class="a">Severe insulin resistance with high insulin requirements, severe hypertriglyceridaemia ± pancreatitis, MASLD, muscular appearance with prominent veins, loss of limb/gluteal fat, fat accumulation in face/neck, acanthosis, PCOS, low leptin. Confirm with DEXA/MRI fat distribution and genetics (LMNA, PPARG).</div></details>
+<details class="qa"><summary>What is HbA1c discordance and how do you investigate it?</summary><div class="a">HbA1c that doesn't match SMBG/CGM (compare with GMI). Consider haemoglobin variants (check HPLC chromatogram), altered RBC lifespan (anaemia, haemolysis, CKD, pregnancy), assay interference, or the patient's glycation phenotype. Use CGM, fructosamine or glycated albumin.</div></details>
+<details class="qa"><summary>Why does metformin cause B12 deficiency and why does it matter?</summary><div class="a">It interferes with calcium-dependent uptake of the B12–intrinsic factor complex in the terminal ileum. Deficiency can cause or worsen neuropathy, mimicking diabetic neuropathy. Check B12 periodically, especially with neuropathy or anaemia.</div></details>
+<details class="qa"><summary>Explain the dawn phenomenon vs the Somogyi effect.</summary><div class="a">Dawn: early-morning hyperglycaemia from nocturnal GH/cortisol surges raising insulin requirement (fix: adjust basal timing, pump basal profile). Somogyi: rebound hyperglycaemia after nocturnal hypoglycaemia — largely disproven by CGM studies; nocturnal hypos usually lead to lower, not higher, morning glucose. Distinguish with CGM or a 3 am check.</div></details>
+<details class="qa"><summary>How do you calculate correction and meal boluses?</summary><div class="a">Meal dose = carbohydrate (g) / ICR (≈500/TDD). Correction = (current − target) / ISF (≈1800/TDD mg/dL). Subtract insulin on board. Example: TDD 50 U → ICR 10 g/U, ISF 36 mg/dL/U; for 60 g carbs at glucose 222 (target 150): 6 + 2 = 8 U.</div></details>
+<details class="qa"><summary>Which drugs are safe in young women planning pregnancy?</summary><div class="a">Insulin (all human and analogues commonly used; detemir and aspart/lispro have strongest data). Metformin in selected T2D. Stop statins, ACEi/ARB, SGLT2i, GLP-1 RA (washout ~2 months for semaglutide), sulfonylureas generally switched to insulin (except glibenclamide in some MODY protocols).</div></details>
+<details class="qa"><summary>What is the "thin-fat Indian" phenotype?</summary><div class="a">Yajnik's Y–Y paradox: Indian babies and adults have lower lean mass but relatively higher body fat, especially visceral and hepatic, at a given BMI. This drives insulin resistance and diabetes at lower BMI and younger age — hence lower BMI and waist cut-offs for South Asians.</div></details>
+<details class="qa"><summary>How would you differentiate T1D from MODY in an antibody-negative 16-year-old?</summary><div class="a">Pedigree (autosomal dominant), insulin dose (&lt;0.5 U/kg beyond honeymoon), C-peptide/UCPCR after 3 years (preserved favours MODY), glycosuria at normal glucose and low hsCRP (HNF1A), no DKA history, T1D GRS (low favours MODY), Exeter probability → targeted NGS.</div></details>
+</div></section>
+
+<p class="disclaimer">Educational revision workbook for endocrinology residents. Thresholds, drug approvals and device specifications change; verify against the latest ADA, ISPAD, IWGDF, RSSDI/ICMR guidance and local regulatory status (CDSCO) before clinical use.</p>
+</main>
+</div>
+
+<footer class="site">
+  <b>Young-Onset Diabetes — The Complete Workbook</b><br>
+  Dr. Rohil Jain · <b>@thesugardoc</b> · DM Endocrinology, AIMS Kochi · <a href="../../">knowyourhormones.in</a><br>
+  Making endocrinology simple &amp; approachable.
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='sd-theme';
+  function setTheme(t){root.setAttribute('data-theme',t);document.getElementById('theme').textContent=t==='light'?'☾':'☀︎';try{localStorage.setItem(KEY,t)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  setTheme(saved||'dark');
+  document.getElementById('theme').onclick=function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light')};
+  var cards=[].slice.call(document.querySelectorAll('section.card'));
+  cards.forEach(function(c){c.querySelector('header').addEventListener('click',function(){c.classList.toggle('collapsed')})});
+  document.getElementById('expandAll').onclick=function(){cards.forEach(function(c){c.classList.remove('collapsed')})};
+  document.getElementById('collapseAll').onclick=function(){cards.forEach(function(c){c.classList.add('collapsed')})};
+  document.querySelectorAll('nav.toc a').forEach(function(a){a.addEventListener('click',function(){var s=document.querySelector(a.getAttribute('href'));if(s)s.classList.remove('collapsed')})});
+  var links={};document.querySelectorAll('nav.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove('active')});var l=links[e.target.id];if(l)l.classList.add('active')}})},{rootMargin:'-80px 0px -70% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+  }
+  var q=document.getElementById('q'), originals=new Map();
+  cards.forEach(function(c){originals.set(c,c.querySelector('.body').innerHTML)});
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  q.addEventListener('input',function(){
+    var term=q.value.trim();
+    cards.forEach(function(c){
+      var body=c.querySelector('.body');body.innerHTML=originals.get(c);
+      if(!term){c.classList.remove('hidden-by-search');return}
+      var txt=(c.querySelector('header').textContent+' '+body.textContent).toLowerCase();
+      if(txt.indexOf(term.toLowerCase())===-1){c.classList.add('hidden-by-search');return}
+      c.classList.remove('hidden-by-search','collapsed');
+      var re=new RegExp('('+esc(term)+')','gi');
+      var walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+      while(n=walker.nextNode()){if(re.test(n.nodeValue))nodes.push(n);re.lastIndex=0}
+      nodes.forEach(function(node){var span=document.createElement('span');span.innerHTML=node.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,'<mark>$1</mark>');node.parentNode.replaceChild(span,node)});
+      body.querySelectorAll('details.qa').forEach(function(d){if(d.textContent.toLowerCase().indexOf(term.toLowerCase())>-1)d.open=true});
+    });
+  });
+  var tt=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600)});
+  tt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+</body>
+</html>

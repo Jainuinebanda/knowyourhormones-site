@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graves' Orbitopathy (GO) — EUGOGO 2021 Notes with Decision Tools</title>
+<style>
+  :root{
+    --bg:#f4f7fa; --card:#ffffff; --ink:#1f2d3d; --muted:#5a6b7b;
+    --brand:#6741d9; --brand2:#5028b8; --accent:#e8590c; --line:#dfe3ee;
+    --green:#2b8a3e; --amber:#e8590c; --red:#c92a2a; --blue:#1971c2;
+    --chip:#efeafc; --shadow:0 2px 10px rgba(40,20,90,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    padding:26px 20px;box-shadow:var(--shadow)}
+  header.top h1{margin:0 0 4px;font-size:1.5rem}
+  header.top p{margin:0;opacity:.9;font-size:.9rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+
+  nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
+    padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:var(--shadow)}
+  nav.toc a{font-size:.8rem;color:var(--brand);text-decoration:none;padding:5px 10px;
+    border-radius:20px;background:var(--chip);white-space:nowrap}
+  nav.toc a:hover{background:var(--brand);color:#fff}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
+  h2{color:var(--brand2);margin-top:0;border-bottom:2px solid var(--chip);padding-bottom:8px;font-size:1.3rem}
+  h3{color:var(--accent);margin:20px 0 8px;font-size:1.08rem}
+  h4{margin:14px 0 6px;color:var(--ink);font-size:.98rem}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#eef3f6;padding:1px 6px;border-radius:5px;font-size:.9em}
+  .muted{color:var(--muted);font-size:.9rem}
+
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--chip);color:var(--brand2)}
+  tr:nth-child(even) td{background:#fbfaff}
+
+  .callout{border-left:5px solid var(--brand);background:#f6f3ff;padding:12px 14px;
+    border-radius:0 10px 10px 0;margin:14px 0}
+  .callout.warn{border-color:var(--red);background:#fff5f5}
+  .callout.tip{border-color:var(--green);background:#f4fbf5}
+  .callout.dose{border-color:var(--accent);background:#fff8f0}
+
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;
+    background:var(--brand);color:#fff;vertical-align:middle;margin-left:6px}
+  .pill.red{background:var(--red)} .pill.amber{background:var(--amber)} .pill.green{background:var(--green)}
+
+  .tool{border:2px solid var(--brand);border-radius:14px;padding:18px;margin:16px 0;
+    background:linear-gradient(180deg,#faf8ff,#ffffff)}
+  .tool h3{color:var(--brand2);margin-top:0}
+  .field{margin:10px 0}
+  .field label{display:block;font-weight:600;margin-bottom:4px;font-size:.92rem}
+  select,input[type=number]{width:100%;max-width:460px;padding:9px 10px;border:1px solid var(--line);
+    border-radius:8px;font-size:.95rem;background:#fff}
+  .btn{background:var(--brand);color:#fff;border:none;padding:11px 20px;border-radius:9px;
+    font-size:.95rem;font-weight:700;cursor:pointer;margin:12px 8px 4px 0}
+  .btn:hover{background:var(--brand2)}
+  .btn.sec{background:#e9eef2;color:var(--ink)}
+  .result{margin-top:14px;padding:14px;border-radius:10px;font-size:.95rem;display:none}
+  .result.show{display:block}
+  .scorebig{font-size:2rem;font-weight:800;display:block}
+  .r-green{background:#eafbef;border:1px solid var(--green);color:#1b5e2a}
+  .r-amber{background:#fff6ec;border:1px solid var(--amber);color:#8a3d00}
+  .r-red{background:#fdecec;border:1px solid var(--red);color:#8a1616}
+  .r-blue{background:#eef6fd;border:1px solid var(--blue);color:#0d4a8a}
+
+  .checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:640px}
+  @media(max-width:600px){.checkgrid{grid-template-columns:1fr}}
+  .checkgrid label{font-weight:400;font-size:.92rem}
+
+  .flow{display:grid;gap:10px;margin:12px 0}
+  .node{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .node.q{border-left:5px solid var(--blue);background:#f2f8fe}
+  .node.a{border-left:5px solid var(--green);background:#f4fbf5}
+  .flowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .flowbtns button{border:1px solid var(--brand);background:#fff;color:var(--brand);
+    padding:7px 14px;border-radius:20px;cursor:pointer;font-size:.88rem}
+  .flowbtns button:hover{background:var(--brand);color:#fff}
+
+  details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--brand2)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .body{padding:12px 14px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px}
+  .ref{font-size:.8rem;color:var(--muted)}
+  mark{background:#fff3bf;padding:0 3px}
+  .badge{display:inline-block;background:var(--chip);color:var(--brand2);border-radius:6px;
+    padding:1px 7px;font-size:.78rem;font-weight:700;margin-right:4px}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <h1>👁️ Graves' Orbitopathy (GO / Thyroid Eye Disease)</h1>
+  <p>Clinical study notes with interactive decision tools · EUGOGO 2021 (Bartalena et al.) · Activity · Severity · Treatment pathways</p>
+</header>
+
+<nav class="toc">
+  <a href="#tools">⚡ Decision Tools</a>
+  <a href="#overview">Core Principles</a>
+  <a href="#activity">Activity (CAS)</a>
+  <a href="#severity">Severity</a>
+  <a href="#nospecs">NOSPECS</a>
+  <a href="#visa">VISA Index</a>
+  <a href="#mild">Mild GO</a>
+  <a href="#modsev">Mod-to-Severe</a>
+  <a href="#sight">Sight-Threatening</a>
+  <a href="#rai">RAI Prophylaxis</a>
+  <a href="#response">Response to Rx</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= DECISION TOOLS ================= -->
+<section id="tools">
+  <h2>⚡ Interactive Decision-Making Tools</h2>
+  <p class="muted">Educational aids only — always combine with full ophthalmic assessment and specialist (thyroid-eye clinic) input. GO management depends on <strong>activity</strong> (is inflammation ongoing?) and <strong>severity</strong> (how much impact/threat?).</p>
+
+  <!-- TOOL 1: CAS -->
+  <div class="tool">
+    <h3>1 · Clinical Activity Score (CAS) <span class="pill">EUGOGO 7-item</span></h3>
+    <p class="muted">Tick each feature present <strong>at the first visit</strong> (7 items). <strong>CAS ≥ 3/7 = active GO.</strong></p>
+    <div class="checkgrid">
+      <label><input type="checkbox" class="cas"> 1. Spontaneous retrobulbar pain</label>
+      <label><input type="checkbox" class="cas"> 2. Pain on attempted up/down gaze</label>
+      <label><input type="checkbox" class="cas"> 3. Redness of eyelids</label>
+      <label><input type="checkbox" class="cas"> 4. Redness of conjunctiva</label>
+      <label><input type="checkbox" class="cas"> 5. Swelling of caruncle / plica</label>
+      <label><input type="checkbox" class="cas"> 6. Swelling of eyelids</label>
+      <label><input type="checkbox" class="cas"> 7. Swelling of conjunctiva (chemosis)</label>
+    </div>
+    <button class="btn" onclick="calcCAS()">Calculate CAS</button>
+    <button class="btn sec" onclick="resetCls('cas','cas_result')">Reset</button>
+    <div id="cas_result" class="result"></div>
+    <p class="muted" style="margin-top:10px">On <strong>follow-up visits</strong>, a 10-item CAS is used — add: increase in exophthalmos ≥2 mm, decrease in eye motility ≥8°, and decrease in visual acuity over the last 1–3 months.</p>
+  </div>
+
+  <!-- TOOL 2: Severity classifier -->
+  <div class="tool">
+    <h3>2 · Severity Classifier <span class="pill amber">EUGOGO</span></h3>
+    <p class="muted">Tick all that apply. Any sight-threatening feature overrides everything.</p>
+    <h4 style="margin-top:6px">🚨 Sight-threatening features</h4>
+    <div class="checkgrid">
+      <label><input type="checkbox" id="sv_don"> Dysthyroid optic neuropathy (DON)</label>
+      <label><input type="checkbox" id="sv_cornea"> Corneal breakdown</label>
+    </div>
+    <h4>Other features</h4>
+    <div class="checkgrid">
+      <label><input type="checkbox" class="sv_ms"> Lid retraction ≥2 mm</label>
+      <label><input type="checkbox" class="sv_ms"> Moderate/severe soft-tissue involvement</label>
+      <label><input type="checkbox" class="sv_ms"> Exophthalmos ≥3 mm above normal</label>
+      <label><input type="checkbox" class="sv_ms"> Inconstant or constant diplopia</label>
+    </div>
+    <button class="btn" onclick="calcSeverity()">Classify severity</button>
+    <button class="btn sec" onclick="resetSeverity()">Reset</button>
+    <div id="sv_result" class="result"></div>
+  </div>
+
+  <!-- TOOL 3: VISA Inflammatory Index -->
+  <div class="tool">
+    <h3>3 · VISA Inflammatory Index (I) <span class="pill">Dolman & Rootman, /10</span></h3>
+    <p class="muted">Score of 10. <strong>≤4</strong> → manage conservatively; <strong>≥5</strong> (or progression) → more aggressive therapy.</p>
+    <div class="field"><label>Caruncular oedema</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <div class="field"><label>Chemosis</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – behind grey line of lid</option><option value="2">2 – anterior to grey line</option></select></div>
+    <div class="field"><label>Conjunctival redness</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <div class="field"><label>Lid redness</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <div class="field"><label>Lid oedema</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – no redundant tissue</option><option value="2">2 – bulging / lower-lid festoon</option></select></div>
+    <div class="field"><label>Retrobulbar ache — at rest</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <div class="field"><label>Retrobulbar ache — with gaze</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <div class="field"><label>Diurnal variation</label>
+      <select class="visa"><option value="0">0 – absent</option><option value="1">1 – present</option></select></div>
+    <button class="btn" onclick="calcVISA()">Calculate VISA-I</button>
+    <button class="btn sec" onclick="resetVISA()">Reset</button>
+    <div id="visa_result" class="result"></div>
+  </div>
+
+  <!-- TOOL 4: Treatment pathway -->
+  <div class="tool">
+    <h3>4 · GO Treatment Pathway Navigator <span class="pill green">EUGOGO 2021</span></h3>
+    <p class="muted">Walk the algorithm. (All patients first: restore euthyroidism, stop smoking, local measures, refer to specialists except mildest cases.)</p>
+    <div id="go_flow" class="flow"></div>
+    <button class="btn sec" onclick="startGO()">↺ Restart pathway</button>
+  </div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <h2>Core Principles — All Patients with GO</h2>
+  <ul>
+    <li><strong>Restore and maintain euthyroidism</strong> (avoid both hyper- and iatrogenic hypothyroidism).</li>
+    <li><strong>Urge smoking cessation</strong> — the single most important modifiable risk factor.</li>
+    <li><strong>Local measures</strong> at all times (artificial tears; gels/ointment at night; higher protection if corneal exposure).</li>
+    <li><strong>Refer to specialists / thyroid-eye clinic</strong> except for the mildest cases.</li>
+  </ul>
+  <div class="callout tip"><strong>Two axes drive every decision:</strong> <span class="badge">ACTIVITY</span> (CAS — is inflammation ongoing and modifiable by immunosuppression?) and <span class="badge">SEVERITY</span> (mild / moderate-to-severe / sight-threatening — how much impact or threat?). Immunosuppression helps <em>active</em> disease; <em>inactive</em> disease is addressed by rehabilitative surgery.</div>
+  <p class="ref">Source: Bartalena L et al. The 2021 EUGOGO clinical practice guidelines. Eur J Endocrinol 2021.</p>
+</section>
+
+<!-- ================= ACTIVITY ================= -->
+<section id="activity">
+  <h2>Assessment of Activity — Clinical Activity Score (CAS)</h2>
+  <p><strong>CAS &lt; 3 = inactive GO · CAS ≥ 3 = active GO.</strong> The CAS is the best-validated activity score (limitation: binary yes/no items).</p>
+  <h3>7-item CAS (first visit)</h3>
+  <ol>
+    <li>Spontaneous retrobulbar pain</li>
+    <li>Pain on attempted upward or downward gaze</li>
+    <li>Redness of eyelids</li>
+    <li>Redness of conjunctiva</li>
+    <li>Swelling of caruncle or plica</li>
+    <li>Swelling of eyelids</li>
+    <li>Swelling of conjunctiva (chemosis)</li>
+  </ol>
+  <div class="callout"><strong>10-item CAS (follow-up):</strong> the 7 items above <em>plus</em> — increase in exophthalmos ≥2 mm, decrease in eye motility ≥8°, decrease in visual acuity over the last 1–3 months. Useful to assess <strong>progression</strong> after the first visit.</div>
+</section>
+
+<!-- ================= SEVERITY ================= -->
+<section id="severity">
+  <h2>Classification of Severity</h2>
+  <table>
+    <tr><th>Category</th><th>Impact</th><th>Typical features</th></tr>
+    <tr>
+      <td><strong>Mild GO</strong></td>
+      <td>Minor impact on daily life — insufficient to justify immunomodulation/surgery</td>
+      <td>Usually ≥1 of: minor lid retraction (&lt;2 mm) · mild soft-tissue involvement · exophthalmos &lt;3 mm above normal (race/gender) · no or intermittent diplopia · corneal exposure responsive to lubricants</td>
+    </tr>
+    <tr>
+      <td><strong>Moderate-to-severe GO</strong></td>
+      <td>Not sight-threatening, but enough impact to justify risks of immunosuppression (if active) or surgery (if inactive)</td>
+      <td>Usually ≥2 of: lid retraction ≥2 mm · moderate/severe soft-tissue involvement · exophthalmos ≥3 mm above normal · inconstant or constant diplopia</td>
+    </tr>
+    <tr>
+      <td><strong>Sight-threatening (very severe) GO</strong></td>
+      <td>Emergency</td>
+      <td>Dysthyroid optic neuropathy (DON) and/or corneal breakdown</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ================= NOSPECS ================= -->
+<section id="nospecs">
+  <h2>NOSPECS Modified Classification</h2>
+  <table>
+    <tr><th>Class</th><th>Feature</th><th>Grades (a / b / c)</th></tr>
+    <tr><td>0</td><td>No physical signs or symptoms</td><td>—</td></tr>
+    <tr><td>I</td><td>Only signs (e.g. lid retraction/lag)</td><td>—</td></tr>
+    <tr><td>II</td><td>Soft-tissue involvement</td><td>a minimal · b moderate · c marked (0 absent)</td></tr>
+    <tr><td>III</td><td>Proptosis (≥3 mm over upper normal)</td><td>a 3–4 mm · b 5–7 mm · c ≥8 mm</td></tr>
+    <tr><td>IV</td><td>Extraocular muscle involvement (often diplopia)</td><td>a limit at extremes of gaze · b evident restriction · c globe fixation</td></tr>
+    <tr><td>V</td><td>Corneal involvement (lagophthalmos)</td><td>a stippling · b ulceration · c clouding/necrosis/perforation</td></tr>
+    <tr><td>VI</td><td>Sight loss (optic nerve)</td><td>a disc pallor/field defect, 20/20–20/60 · b 20/70–20/200 · c blindness &lt;20/200</td></tr>
+  </table>
+  <p class="muted">Mnemonic: <strong>N</strong>o signs · <strong>O</strong>nly signs · <strong>S</strong>oft tissue · <strong>P</strong>roptosis · <strong>E</strong>xtraocular muscle · <strong>C</strong>ornea · <strong>S</strong>ight loss.</p>
+</section>
+
+<!-- ================= VISA ================= -->
+<section id="visa">
+  <h2>VISA Inflammatory Index (I)</h2>
+  <p>Dolman & Rootman 2006 (ITEDS modified). The inflammatory component scores out of 10. <strong>&lt;4/10 → conservative management; &gt;5/10 (or progression) → more aggressive therapy.</strong></p>
+  <table>
+    <tr><th>Sign / symptom</th><th>Scoring</th></tr>
+    <tr><td>Caruncular oedema</td><td>0 absent · 1 present</td></tr>
+    <tr><td>Chemosis</td><td>0 absent · 1 behind grey line · 2 anterior to grey line</td></tr>
+    <tr><td>Conjunctival redness</td><td>0 absent · 1 present</td></tr>
+    <tr><td>Lid redness</td><td>0 absent · 1 present</td></tr>
+    <tr><td>Lid oedema</td><td>0 absent · 1 no redundant tissue · 2 bulging / lower-lid festoon</td></tr>
+    <tr><td>Retrobulbar ache at rest</td><td>0 absent · 1 present</td></tr>
+    <tr><td>Retrobulbar ache with gaze</td><td>0 absent · 1 present</td></tr>
+    <tr><td>Diurnal variation</td><td>0 absent · 1 present</td></tr>
+  </table>
+  <p class="muted">VISA = <strong>V</strong>ision, <strong>I</strong>nflammation, <strong>S</strong>trabismus, <strong>A</strong>ppearance. EUGOGO notes VISA may be useful but lacks full validation.</p>
+</section>
+
+<!-- ================= MILD GO ================= -->
+<section id="mild">
+  <h2>Mild GO — Management</h2>
+  <div class="grid2">
+    <div class="callout"><h4>Local treatment</h4>
+      <ul>
+        <li>Artificial tears (especially with dry eye).</li>
+        <li>Ophthalmic gels/ointment for corneal protection overnight.</li>
+        <li>Search for and treat dry eye syndrome.</li>
+      </ul>
+    </div>
+    <div class="callout dose"><h4>Systemic adjunct (active mild GO)</h4>
+      <ul>
+        <li><strong>Selenium</strong> supplementation for <strong>6 months</strong> (fasting intake).</li>
+        <li>Sodium selenite <strong>100 µg twice daily</strong> (= 93.6 µg elemental Se/day).</li>
+        <li>Best for mild + active + recent-onset GO: improves eye signs & QoL and usually prevents progression.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>General recommendations</h3>
+  <ul>
+    <li>Refrain from smoking.</li>
+    <li>Treat thyroid dysfunction (preferably ATD if risk factors for GO deterioration/progression present); avoid iatrogenic hypothyroidism.</li>
+    <li>Refer to thyroid-eye clinic if risk factors present: active GO, smoker, high TSHR-Ab, unstable/severe hyperthyroidism.</li>
+  </ul>
+  <div class="callout warn"><strong>If quality of life is markedly impaired:</strong> after extensive counselling and shared decision-making, discuss <strong>low-dose immunomodulation</strong> (if active) or <strong>rehabilitative surgery</strong> (if inactive).</div>
+</section>
+
+<!-- ================= MODERATE-TO-SEVERE ================= -->
+<section id="modsev">
+  <h2>Moderate-to-Severe & Active GO</h2>
+
+  <h3>First-line treatment</h3>
+  <div class="callout dose">
+    <h4>Preferred (EUGOGO first-line): combination therapy</h4>
+    <p><strong>IV methylprednisolone 0.5 g/week × 6 weeks, then 0.25 g/week × 6 weeks</strong> (cumulative 4.5 g)<br>
+    <strong>+ oral enteric-coated mycophenolate sodium 0.72 g/day</strong> — for 6 wk then continued to 18 wk in responders.</p>
+    <p class="muted">If mycophenolate sodium unavailable → mycophenolate mofetil (0.72 g sodium ≈ 1 g mofetil). Responders → stop therapy; non-response/deterioration → second-line.</p>
+  </div>
+  <div class="callout">
+    <h4>Alternative first-line: high single-dose iv steroid</h4>
+    <p><strong>IV methylprednisolone 0.75 g/week × 6 weeks</strong>, then <strong>0.5 g/week × 6 weeks</strong> in responders. Recommended for constant/inconstant <strong>diplopia, severe proptosis, severe inflammatory soft-tissue changes</strong>.</p>
+  </div>
+  <div class="callout warn"><strong>Cumulative iv glucocorticoid dose must not exceed 8.0 g per cycle.</strong> Screen first: avoid iv GC with recent viral hepatitis, significant hepatic dysfunction, severe cardiovascular morbidity, uncontrolled hypertension; ensure diabetes well-controlled before starting.</div>
+
+  <h3>Second-line treatment — the "six pathways" (persistent active mod-severe GO)</h3>
+  <ol>
+    <li><strong>Second cycle iv methylprednisolone</strong> — start 0.75 g/infusion/week (max cumulative 8 g/cycle), after careful ophthalmic + liver-enzyme evaluation.</li>
+    <li><strong>Oral glucocorticoids + ciclosporin or azathioprine.</strong></li>
+    <li><strong>Orbital radiotherapy</strong> + oral or iv glucocorticoids.</li>
+    <li><strong>Teprotumumab</strong> (availability/affordability pending; FDA-cleared Jan 2020 — the only non–off-label agent here).</li>
+    <li><strong>Rituximab</strong> (NOT in patients at risk for optic neuropathy).</li>
+    <li><strong>Tocilizumab</strong> (consider in glucocorticoid-resistant patients).</li>
+  </ol>
+  <div class="callout tip"><strong>Which agent for which target?</strong> iv glucocorticoids, mycophenolate, tocilizumab, rituximab & ciclosporin → mainly ↓ inflammatory signs. Orbital radiotherapy (best with GC) → improves muscle motility/diplopia. <strong>Teprotumumab → strongest effect on exophthalmos.</strong></div>
+  <p>Once disease becomes <strong>inactive</strong> → rehabilitative surgery (orbital decompression, squint/lid surgery) as needed.</p>
+</section>
+
+<!-- ================= SIGHT-THREATENING ================= -->
+<section id="sight">
+  <h2>Sight-Threatening GO (Dysthyroid Optic Neuropathy) <span class="pill red">Emergency</span></h2>
+  <div class="grid2">
+    <div class="callout warn"><h4>General recommendations</h4>
+      <ul>
+        <li>Immediate referral to thyroid-eye clinic.</li>
+        <li>Stop smoking.</li>
+        <li><strong>Avoid radioactive iodine.</strong></li>
+        <li>Stabilise thyroid dysfunction with antithyroid drugs.</li>
+        <li>Avoid iatrogenic hypothyroidism.</li>
+      </ul>
+    </div>
+    <div class="callout dose"><h4>Specific management</h4>
+      <ul>
+        <li><strong>IV methylprednisolone 0.5–1 g</strong> (single dose) on <strong>3 consecutive or alternate days</strong> (alternate-day preferred for safety).</li>
+        <li>Daily monitoring of ophthalmic parameters.</li>
+        <li>Reassess after 1 week whether therapy can continue → if yes, repeat the week-one regimen.</li>
+        <li>Responder → 0.5 g iv methylprednisolone 1×/week (keep cumulative &lt;8 g/cycle).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn"><strong>No response and/or deterioration of ophthalmic signs → urgent orbital decompression surgery is mandatory</strong> (imaging recommended).</div>
+</section>
+
+<!-- ================= RAI PROPHYLAXIS ================= -->
+<section id="rai">
+  <h2>Glucocorticoid Prophylaxis Before Radioiodine (RAI)</h2>
+  <p>Oral prednisone/prednisolone prophylaxis for RAI-treated patients at risk of progression or de novo GO: <strong>smokers, severe/unstable hyperthyroidism, high serum TSHR-Ab</strong>.</p>
+  <table>
+    <tr><th>Risk level</th><th>Regimen</th></tr>
+    <tr><td><strong>High risk</strong></td><td>0.3–0.5 mg/kg/day starting dose, tapered and withdrawn after <strong>3 months</strong></td></tr>
+    <tr><td><strong>Low risk</strong></td><td>0.1–0.2 mg/kg/day, tapered and withdrawn after <strong>6 weeks</strong></td></tr>
+  </table>
+  <ul>
+    <li>Long-standing, stably <strong>inactive</strong> GO can receive RAI <strong>without</strong> steroid cover if no risk factors (esp. smoking, high TSHR-Ab).</li>
+    <li><strong>Avoid uncontrolled post-RAI hypothyroidism.</strong></li>
+    <li>In <strong>active</strong> moderate-severe or sight-threatening GO → avoid RAI; prefer ATD.</li>
+  </ul>
+</section>
+
+<!-- ================= RESPONSE ================= -->
+<section id="response">
+  <h2>Response to Treatment — Composite Index</h2>
+  <p>A response is <strong>positive if ≥2 of the features below improve in 1 eye, without deterioration in the other eye</strong>.</p>
+  <table>
+    <tr><th>Item</th><th>Original composite index</th><th>Revised composite index</th></tr>
+    <tr><td>Reduction of lid aperture</td><td>≥3 mm</td><td>≥2 mm</td></tr>
+    <tr><td>Soft-tissue changes</td><td>↓ NOSPECS class-2 by ≥2 grades</td><td>Omit (overlaps "objective" CAS)</td></tr>
+    <tr><td>Reduction of exophthalmos</td><td>≥2 mm</td><td>≥2 mm</td></tr>
+    <tr><td>Eye motility</td><td>↑ ≥8° or improved Bahn-Gorman diplopia score</td><td>↑ ≥8° (omit subjective Bahn-Gorman score)</td></tr>
+    <tr><td>CAS</td><td>↓ 7-item CAS by ≥2 points</td><td>↓ 5-item CAS (no spontaneous/gaze-evoked pain) by ≥1 point</td></tr>
+  </table>
+  <p class="muted">EUGOGO also tracks the <strong>GO-QoL questionnaire</strong> (visual functioning + appearance subscales) and screens for <strong>depression</strong>, given the substantial psychological burden of GO.</p>
+</section>
+
+<footer>
+  <p>Educational study notes compiled from the 2021 EUGOGO guideline (Bartalena L et al., Eur J Endocrinol 2021), NOSPECS modified classification, and the VISA inflammatory index (Dolman & Rootman 2006).</p>
+  <p><strong>For learning & reference only — not a substitute for full guidelines, local protocols or specialist ophthalmology/endocrine advice.</strong></p>
+</footer>
+
+</div>
+
+<script>
+/* -------- helpers -------- */
+function resetCls(cls,resId){
+  document.querySelectorAll('.'+cls).forEach(c=>c.checked=false);
+  document.getElementById(resId).className='result';
+}
+
+/* -------- CAS -------- */
+function calcCAS(){
+  const n = document.querySelectorAll('.cas:checked').length;
+  const el = document.getElementById('cas_result');
+  let cls, verdict, advice;
+  if(n >= 3){
+    cls='r-red'; verdict='ACTIVE GO (CAS ≥ 3/7)';
+    advice='Inflammation is ongoing → immunosuppression (e.g. iv glucocorticoids ± mycophenolate for moderate-to-severe) can be effective. Combine with the severity classifier to select therapy.';
+  } else {
+    cls='r-green'; verdict='INACTIVE GO (CAS < 3/7)';
+    advice='Little ongoing inflammation → immunosuppression is unlikely to help. If disfiguring/functional impact remains, consider rehabilitative surgery once stable.';
+  }
+  el.className='result show '+cls;
+  el.innerHTML='<span class="scorebig">CAS: '+n+' / 7</span><strong>'+verdict+'</strong><br>'+advice;
+}
+
+/* -------- Severity -------- */
+function calcSeverity(){
+  const sight = document.getElementById('sv_don').checked || document.getElementById('sv_cornea').checked;
+  const feat = document.querySelectorAll('.sv_ms:checked').length;
+  const el = document.getElementById('sv_result');
+  let cls, verdict, advice;
+  if(sight){
+    cls='r-red'; verdict='SIGHT-THREATENING (very severe) GO';
+    advice='EMERGENCY. First-line: high-dose iv methylprednisolone 0.5–1 g on alternate days × first week; reassess at ~2 weeks. Poor response/deterioration → urgent orbital decompression. Avoid RAI.';
+  } else if(feat >= 2){
+    cls='r-amber'; verdict='MODERATE-TO-SEVERE GO';
+    advice='Impact justifies immunosuppression if ACTIVE (first-line: iv methylprednisolone + mycophenolate) or surgery if INACTIVE. Check CAS to determine activity.';
+  } else {
+    cls='r-green'; verdict='MILD GO';
+    advice='Local measures + risk-factor control. Add 6-month selenium if mild + active + recent-onset. Consider low-dose immunomodulation / rehabilitative surgery only if QoL markedly impaired.';
+  }
+  el.className='result show '+cls;
+  el.innerHTML='<strong>'+verdict+'</strong><br>'+advice;
+}
+function resetSeverity(){
+  document.getElementById('sv_don').checked=false;
+  document.getElementById('sv_cornea').checked=false;
+  document.querySelectorAll('.sv_ms').forEach(c=>c.checked=false);
+  document.getElementById('sv_result').className='result';
+}
+
+/* -------- VISA -------- */
+function calcVISA(){
+  let s=0;
+  document.querySelectorAll('.visa').forEach(v=> s+=parseInt(v.value)||0);
+  const el=document.getElementById('visa_result');
+  let cls,verdict,advice;
+  if(s>=5){
+    cls='r-red'; verdict='High inflammatory index (≥5/10)';
+    advice='Offer more aggressive (anti-inflammatory / immunosuppressive) therapy — also indicated if there is evidence of progression at any score.';
+  } else if(s>=1){
+    cls='r-amber'; verdict='Moderate inflammatory index (<4/10)';
+    advice='Manage conservatively; monitor for progression, which would prompt escalation regardless of the absolute score.';
+  } else {
+    cls='r-green'; verdict='No inflammatory activity (0/10)';
+    advice='Conservative management; reassess if new inflammatory signs develop.';
+  }
+  el.className='result show '+cls;
+  el.innerHTML='<span class="scorebig">VISA-I: '+s+' / 10</span><strong>'+verdict+'</strong><br>'+advice;
+}
+function resetVISA(){
+  document.querySelectorAll('.visa').forEach(v=>v.selectedIndex=0);
+  document.getElementById('visa_result').className='result';
+}
+
+/* -------- GO pathway navigator -------- */
+const GO = {
+  start:{
+    q:"Step 1 — Severity? (All patients: restore euthyroidism, stop smoking, local measures, refer except mildest cases.)",
+    opts:[
+      {t:"Sight-threatening (DON / corneal breakdown)", go:"sight"},
+      {t:"Moderate-to-severe", go:"modsev_act"},
+      {t:"Mild", go:"mild_act"}
+    ]
+  },
+  /* SIGHT */
+  sight:{
+    a:"🚨 EMERGENCY — high-dose iv methylprednisolone 0.5–1 g single dose on 3 consecutive or (preferred) alternate days in week 1; monitor daily; may repeat week 2. Avoid RAI; stabilise thyroid with ATD. ➡️ Poor response/deterioration at ~2 weeks → URGENT orbital decompression (imaging recommended). Cumulative iv GC <8 g/cycle."
+  },
+  /* MODERATE-SEVERE */
+  modsev_act:{
+    q:"Step 2 — Is it ACTIVE (CAS ≥3)?",
+    opts:[
+      {t:"Active (CAS ≥3)", go:"ms_first"},
+      {t:"Inactive (CAS <3)", go:"rehab"}
+    ]
+  },
+  ms_first:{
+    q:"First-line choice — dominant feature?",
+    opts:[
+      {t:"Standard active mod-severe (± diplopia)", go:"ms_combo"},
+      {t:"Constant diplopia / severe proptosis / severe soft-tissue inflammation", go:"ms_high"}
+    ]
+  },
+  ms_combo:{
+    a:"➡️ First-line (preferred combination): iv methylprednisolone 0.5 g/wk ×6 wk → 0.25 g/wk ×6 wk PLUS oral mycophenolate sodium 0.72 g/day (to 18 wk in responders). Responder → stop. No response/deterioration → SECOND-LINE (six pathways)."
+  },
+  ms_high:{
+    a:"➡️ Alternative first-line (high single-dose): iv methylprednisolone 0.75 g/wk ×6 wk → 0.5 g/wk ×6 wk in responders. Responder → stop. No response/deterioration → SECOND-LINE. Keep cumulative iv GC <8 g/cycle."
+  },
+  rehab:{
+    a:"✅ Inactive disease → immunosuppression won't help. Offer rehabilitative surgery (orbital decompression, then squint, then lid surgery) as needed / desired by the patient."
+  },
+  /* Second-line reachable via explicit choice */
+  /* MILD */
+  mild_act:{
+    q:"Step 2 — Active or inactive, and QoL impact?",
+    opts:[
+      {t:"Mild + active + recent onset", go:"mild_se"},
+      {t:"Mild, stable/inactive, tolerable", go:"mild_local"},
+      {t:"QoL markedly impaired", go:"mild_qol"}
+    ]
+  },
+  mild_se:{
+    a:"➡️ Local measures + risk-factor control PLUS 6-month selenium (sodium selenite 100 µg BD = 93.6 µg elemental Se/day, fasting). Improves eye signs/QoL and usually prevents progression."
+  },
+  mild_local:{
+    a:"➡️ 'Wait and see' with local treatment (artificial tears, night gels) + general measures (stop smoking, treat thyroid dysfunction, avoid hypothyroidism). Monitor for progression."
+  },
+  mild_qol:{
+    a:"➡️ After extensive counselling & shared decision: low-dose immunomodulation (if active) OR rehabilitative surgery (if inactive)."
+  }
+};
+function startGO(){ renderGO('start'); }
+function renderGO(key){
+  const node=GO[key], box=document.getElementById('go_flow');
+  if(node.a){ box.innerHTML='<div class="node a"><strong>Recommendation</strong><br>'+node.a+'</div>'; return; }
+  let html='<div class="node q"><strong>'+node.q+'</strong><div class="flowbtns">';
+  node.opts.forEach(o=> html+='<button onclick="renderGO(\''+o.go+'\')">'+o.t+'</button>');
+  html+='</div></div>';
+  box.innerHTML=html;
+}
+startGO();
+</script>
+</body>
+</html>
+

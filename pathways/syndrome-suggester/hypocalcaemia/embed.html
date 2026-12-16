@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetic Causes of Hypocalcemia — Interactive Comparison & Syndrome Suggester</title>
+<style>
+  :root{
+    --bg:#0e1220;--panel:#161c2c;--panel2:#1e2638;--line:#2a3550;
+    --text:#e7edf6;--muted:#95a4bd;--accent:#4a9eff;--accent2:#38c172;
+    --warn:#f6ad55;--danger:#f56565;--violet:#a78bfa;--radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:14.5px}
+  a{color:var(--accent)}
+  header{background:linear-gradient(135deg,#12203a,#1a2f52);padding:26px 20px;border-bottom:3px solid var(--accent)}
+  header .in{max-width:1120px;margin:0 auto}
+  header h1{margin:0;font-size:1.45rem}
+  header p{color:var(--muted);margin:6px 0 0;font-size:.86rem;max-width:860px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px}
+  .disc{background:#2a2214;border:1px solid var(--warn);color:#ffd8a8;padding:11px 15px;border-radius:10px;font-size:.8rem;margin-bottom:18px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tab{padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--muted);user-select:none;transition:.15s}
+  .tab:hover{background:var(--panel2);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{display:none;animation:fade .2s}.panel.active{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  h2.sec{font-size:1.2rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:7px}
+  h3{color:var(--accent2);font-size:1.02rem;margin:20px 0 8px}
+  .tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:760px}
+  caption{caption-side:top;text-align:left;font-weight:600;color:var(--warn);padding:9px 12px;background:var(--panel2)}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#22304a;font-weight:600;position:sticky;top:0}
+  tbody tr:nth-child(even){background:#141a29}
+  tbody tr:hover{background:#1c2740}
+  td.c,th.c{text-align:center}
+  .gene{color:var(--violet);font-style:italic;font-weight:600}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:4px solid var(--accent);background:var(--panel)}
+  .box.key{border-color:var(--accent2);background:#12261b}
+  .box.warn{border-color:var(--warn);background:#2a2214}
+  .box.tip{border-color:var(--violet);background:#20193a}
+  /* suggester */
+  .fs{border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:14px;background:var(--panel)}
+  .fs legend{color:var(--accent2);font-size:.86rem;font-weight:600;padding:0 8px}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}
+  .chk{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;cursor:pointer;padding:4px 6px;border-radius:6px}
+  .chk:hover{background:var(--panel2)}
+  .chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.78rem;color:var(--muted)}
+  .field input,.field select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font-size:.9rem}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .btnrow{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;border:none;padding:11px 24px;border-radius:9px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{background:#3a8ae0}
+  .btn.sec{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  .results{margin-top:20px;display:none}.results.show{display:block}
+  .rank{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:10px 0;border-left:5px solid var(--muted)}
+  .rank.top{border-left-color:var(--accent2);background:#12261b}
+  .rank.second{border-left-color:var(--accent)}
+  .rank h4{margin:0 0 4px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .rank .gtag{font-size:.78rem;color:var(--violet);font-style:italic}
+  .scorebar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;margin:6px 0}
+  .scorebar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .rank .why{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .rank .why b{color:var(--accent2)}
+  .rank .against{color:var(--warn)}
+  .badge{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:12px;background:#22304a;margin-left:6px}
+  footer{color:var(--muted);font-size:.76rem;border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+  .backtop{position:fixed;bottom:20px;right:20px;background:var(--accent);color:#fff;padding:9px 13px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 10px #0008}
+  @media print{.backtop,.tabs,.btn{display:none}.panel{display:block!important}body{background:#fff;color:#000}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Genetic Causes of Hypocalcemia — Comparison &amp; Syndrome Suggester</h1>
+  <p>Compiled comparative tables (hypoparathyroidism &amp; PTH-resistance disorders) plus a feature/lab-driven algorithm that ranks likely genetic causes. Data: Gordon &amp; Levine 2018; Endotext (Bastepe 2024); Mannstadt JBMR 2020; Roszko Front Physiol 2016.</p>
+</div></header>
+
+<div class="wrap">
+<div class="disc"><b>⚠ Educational decision-support only.</b> The suggester ranks differentials from entered features — it is a teaching aid, not a diagnosis. Genetic/biochemical confirmation is essential. Verify against current references and involve genetics/endocrinology.</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="sugg">🧬 Syndrome Suggester</div>
+  <div class="tab" data-tab="iso">Isolated HypoPTH</div>
+  <div class="tab" data-tab="synd">Syndromic</div>
+  <div class="tab" data-tab="meta">Metabolic / Autoimmune</div>
+  <div class="tab" data-tab="res">PTH Resistance (PHP)</div>
+  <div class="tab" data-tab="disc">Discriminators</div>
+</div>
+
+<!-- ============ SUGGESTER ============ -->
+<div class="panel active" id="sugg">
+  <h2 class="sec">🧬 Syndrome Suggester — mark features &amp; enter labs</h2>
+
+  <fieldset class="fs"><legend>Core biochemistry</legend>
+    <div class="grid">
+      <div class="field"><label>Serum PTH</label><select id="q_pth">
+        <option value="unk">Unknown</option>
+        <option value="low">Low / inappropriately normal</option>
+        <option value="high">High / elevated</option>
+      </select></div>
+      <div class="field"><label>Urine calcium</label><select id="q_uca">
+        <option value="unk">Unknown</option>
+        <option value="high">High (hypercalciuria)</option>
+        <option value="normal">Normal / low</option>
+      </select></div>
+      <div class="field"><label>Serum magnesium</label><select id="q_mg">
+        <option value="unk">Unknown</option>
+        <option value="low">Low</option>
+        <option value="normal">Normal</option>
+      </select></div>
+      <div class="field"><label>Gsα activity (RBC)</label><select id="q_gsa">
+        <option value="unk">Unknown / not done</option>
+        <option value="low">Reduced</option>
+        <option value="normal">Normal</option>
+      </select></div>
+      <div class="field"><label>Age of onset</label><select id="q_age">
+        <option value="unk">Unknown</option>
+        <option value="neonate">Neonate / infant</option>
+        <option value="child">Childhood</option>
+        <option value="adult">Adolescent / adult</option>
+      </select></div>
+      <div class="field"><label>Sex</label><select id="q_sex">
+        <option value="unk">Unknown</option><option value="m">Male</option><option value="f">Female</option>
+      </select></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Endocrine / metabolic clues</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_multihormone"> Multi-hormone resistance (↑TSH, hypogonadism)</label>
+      <label class="chk"><input type="checkbox" id="f_hypokalemic"> Hypokalemic metabolic alkalosis (Bartter-like)</label>
+      <label class="chk"><input type="checkbox" id="f_candidiasis"> Mucocutaneous candidiasis</label>
+      <label class="chk"><input type="checkbox" id="f_addison"> Adrenal insufficiency (Addison's)</label>
+      <label class="chk"><input type="checkbox" id="f_lacticacid"> Lactic acidosis / metabolic decompensation</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Growth / skeletal / dysmorphism</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_shortstature"> Short stature</label>
+      <label class="chk"><input type="checkbox" id="f_growthret"> Severe pre/post-natal growth retardation</label>
+      <label class="chk"><input type="checkbox" id="f_devdelay"> Developmental delay / intellectual disability</label>
+      <label class="chk"><input type="checkbox" id="f_dysmorphic"> Dysmorphic facies (beaked nose, thin lip, microcephaly)</label>
+      <label class="chk"><input type="checkbox" id="f_brachydactyly"> Brachydactyly / round face / obesity (AHO)</label>
+      <label class="chk"><input type="checkbox" id="f_ossification"> Subcutaneous ossifications</label>
+      <label class="chk"><input type="checkbox" id="f_medstenosis"> Medullary stenosis / cortical thickening of long bones</label>
+      <label class="chk"><input type="checkbox" id="f_chondro"> Lethal chondrodysplasia / tooth-eruption failure</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Organ-specific features</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_cardiac"> Conotruncal cardiac defect</label>
+      <label class="chk"><input type="checkbox" id="f_immune"> Thymic hypoplasia / T-cell immunodeficiency</label>
+      <label class="chk"><input type="checkbox" id="f_cleft"> Cleft palate</label>
+      <label class="chk"><input type="checkbox" id="f_deafness"> Sensorineural deafness</label>
+      <label class="chk"><input type="checkbox" id="f_renal"> Renal dysplasia / anomaly</label>
+      <label class="chk"><input type="checkbox" id="f_coloboma"> Coloboma / choanal atresia (CHARGE)</label>
+      <label class="chk"><input type="checkbox" id="f_ophthalmo"> Ophthalmoplegia / retinitis pigmentosa</label>
+      <label class="chk"><input type="checkbox" id="f_marrow"> Sideroblastic anemia / cytopenias</label>
+      <label class="chk"><input type="checkbox" id="f_seizure"> Presented with hypocalcemic seizures</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Genetics / inheritance</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_ad"> AD family history</label>
+      <label class="chk"><input type="checkbox" id="f_ar"> AR / consanguinity</label>
+      <label class="chk"><input type="checkbox" id="f_xlinked"> X-linked pattern (affected males)</label>
+      <label class="chk"><input type="checkbox" id="f_maternal"> Maternal transmission</label>
+      <label class="chk"><input type="checkbox" id="f_paternal"> Paternal transmission</label>
+      <label class="chk"><input type="checkbox" id="f_arab"> Arab / Middle-Eastern descent</label>
+    </div>
+  </fieldset>
+
+  <div class="btnrow">
+    <button class="btn" onclick="generate()">Generate ranked suggestions</button>
+    <button class="btn sec" onclick="resetForm()">Reset</button>
+  </div>
+  <div class="results" id="results"></div>
+</div>
+
+<!-- ============ ISOLATED ============ -->
+<div class="panel" id="iso">
+  <h2 class="sec">Group 1 — Isolated Hypoparathyroidism (low PTH, no syndromic features)</h2>
+  <div class="tblwrap"><table>
+    <caption>Isolated hypoPTH &amp; autosomal dominant hypocalcemia</caption>
+    <thead><tr><th>Disorder</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Mechanism</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>Familial isolated hypoPTH (PTH-gene)</td><td class="gene">PTH</td><td>11p15.3–15.1</td><td>*168450</td><td>AD or AR</td><td>Defective preproPTH signal peptide → ER trapping/apoptosis (AD) or non-secreted/truncated PTH (AR)</td><td>Pure isolated hypoPTH; PTH low; no syndromic features</td></tr>
+      <tr><td>Isolated parathyroid aplasia</td><td class="gene">GCM2 (GCMB)</td><td>6p24.2</td><td>*603716</td><td>AR (LOF) or AD (dominant-neg)</td><td>Master parathyroid-development TF; loss → gland aplasia</td><td>Commonest isolated hypoPTH. Note: <b>gain-of-function → familial hyperparathyroidism</b></td></tr>
+      <tr><td>X-linked isolated hypoPTH</td><td class="gene">SOX3 region</td><td>Xq26–27</td><td>*307700</td><td>X-linked recessive</td><td>Del-insertion with positional effect → parathyroid agenesis</td><td>Boys, infantile hypocalcemic <b>seizures</b>; carrier females unaffected</td></tr>
+      <tr><td>ADH type 1 (ADH1)</td><td class="gene">CASR (activating)</td><td>3q13.3–21.1</td><td>#601198</td><td>AD / de novo</td><td>Gain-of-function CaSR → PTH suppressed at normal Ca; renal Ca wasting</td><td><b>Hypercalciuria (hallmark)</b>, hypomagnesemia, low PTH. Severe → <b>Bartter type V</b>. Ca/vit D treatment worsens hypercalciuria</td></tr>
+      <tr><td>ADH type 2 (ADH2)</td><td class="gene">GNA11 (activating)</td><td>19p13.3</td><td>#615361</td><td>AD / de novo</td><td>Gain-of-function Gα11 (CaSR→PLC coupling)</td><td>Like ADH1 <b>but no marked hypercalciuria</b>; <b>short stature</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="box warn"><b>CASR duality:</b> <span class="gene">activating</span> → ADH1 (hypocalcemia); <span class="gene">inactivating</span> → FHH1 (hypercalcemia). Same for <span class="gene">GNA11</span> (activating→ADH2; inactivating→FHH2) and <span class="gene">GCM2</span> (LOF→hypoPTH; GOF→hyperPTH).</div>
+  <div class="box key"><b>Treatment trap:</b> in ADH1, always check urine calcium before starting calcium/vitamin D — over-treatment risks nephrocalcinosis. Consider thiazide caution and future calcilytic therapy. Test <span class="gene">CASR</span> in any idiopathic hypoPTH with hypercalciuria.</div>
+</div>
+
+<!-- ============ SYNDROMIC ============ -->
+<div class="panel" id="synd">
+  <h2 class="sec">Group 2 — Syndromic Hypoparathyroidism (defective gland formation + extra features)</h2>
+  <div class="tblwrap"><table>
+    <caption>Congenital multi-system syndromes</caption>
+    <thead><tr><th>Disorder</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>DiGeorge 1 (22q11.2DS)</td><td class="gene">TBX1</td><td>22q11.21–23</td><td>#188400</td><td>Sporadic (~90%)/AD</td><td>Thymic hypoplasia + <b>T-cell immunodeficiency</b>, conotruncal <b>cardiac defects</b>, cleft palate, dysmorphic facies. HypoPTH ~50% infants; waxes/wanes</td></tr>
+      <tr><td>DiGeorge 2</td><td class="gene">NEBL (10p del)</td><td>10p13</td><td>%601362</td><td>Sporadic/AD</td><td>DGS-like; distinct from HDR (more distal 10p)</td></tr>
+      <tr><td>CHARGE syndrome</td><td class="gene">CHD7, SEMA3E</td><td>8q12.2 / 7q21</td><td>#214800</td><td>Sporadic/AD</td><td><b>C</b>oloboma, <b>H</b>eart, choanal <b>A</b>tresia, <b>R</b>etarded growth, <b>G</b>enital hypoplasia, <b>E</b>ar/deafness. Hypocalcemia in <b>72%</b> newborns</td></tr>
+      <tr><td>HDR / Barakat</td><td class="gene">GATA3</td><td>10p14–15</td><td>#146255</td><td>AD</td><td><b>H</b>ypoPTH + sensorineural <b>D</b>eafness (>95%) + <b>R</b>enal dysplasia (~60%). No cardiac/immune/palatal defects</td></tr>
+      <tr><td>HRD / Sanjad-Sakati</td><td class="gene">TBCE</td><td>1q42–43</td><td>#241410</td><td>AR</td><td>Permanent hypoPTH + severe <b>growth retardation</b>, dev delay, microcephaly, beaked nose, thin lip. Mainly <b>Arab descent</b></td></tr>
+      <tr><td>Kenny-Caffey type 1</td><td class="gene">TBCE</td><td>1q42–43</td><td>#244460</td><td>AR</td><td>Short stature, <b>medullary stenosis</b>/cortical thickening, dysmorphism, dev delay</td></tr>
+      <tr><td>Kenny-Caffey type 2</td><td class="gene">FAM111A</td><td>11q12.1</td><td>#127000</td><td>AD</td><td>Like KCS-1 but <b>normal intellect</b>; frontal bossing, small eyes/hypermetropia</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Pattern recognition:</b> immunodeficiency+cardiac→DiGeorge · deafness+renal→HDR/Barakat · growth retardation+dysmorphism→Sanjad-Sakati · medullary bone stenosis→Kenny-Caffey (type 2 = normal intellect).</div>
+</div>
+
+<!-- ============ METABOLIC / AUTOIMMUNE ============ -->
+<div class="panel" id="meta">
+  <h2 class="sec">Groups 3–4 — Mitochondrial / Metabolic &amp; Autoimmune</h2>
+  <div class="tblwrap"><table>
+    <caption>Mitochondrial &amp; metabolic disease with hypoPTH</caption>
+    <thead><tr><th>Disorder</th><th>Gene/defect</th><th>OMIM</th><th>Inheritance</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>Kearns-Sayre</td><td class="gene">mtDNA deletion</td><td>#530000</td><td>Maternal/sporadic</td><td>Encephalomyopathy, ophthalmoplegia, retinitis pigmentosa, heart block</td></tr>
+      <tr><td>Pearson marrow-pancreas</td><td class="gene">mtDNA</td><td>#557000</td><td>Maternal/sporadic</td><td>Sideroblastic anemia, neutropenia, thrombocytopenia, pancreatic dysfunction; infantile → may evolve to KSS</td></tr>
+      <tr><td>MELAS</td><td class="gene">mt tRNA</td><td>#540000</td><td>Maternal</td><td>Myopathy, encephalopathy, lactic acidosis, stroke-like episodes</td></tr>
+      <tr><td>LCHAD / MTP deficiency</td><td class="gene">MTP/HADHB</td><td>#609016</td><td>AR</td><td>Fatty-acid oxidation defect; hypoPTH + polyneuropathy</td></tr>
+      <tr><td>MCADD</td><td class="gene">ACADM</td><td>#201450</td><td>AR</td><td>Medium-chain acyl-CoA dehydrogenase deficiency</td></tr>
+      <tr><td>Heavy-metal storage</td><td>thalassemia/Wilson</td><td>—</td><td>varies</td><td>Iron/copper deposition; mild hypoPTH + other endocrine failure</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tblwrap"><table>
+    <caption>Autoimmune destruction</caption>
+    <thead><tr><th>Disorder</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>APECED / APS-1</td><td class="gene">AIRE</td><td>21q22.3</td><td>#240300</td><td>AR (rarely AD)</td><td>Triad: mucocutaneous <b>candidiasis</b> → <b>hypoPTH</b> → <b>Addison's</b>. Anti-NALP5/anti-CaSR antibodies. Founders: Finns, Sardinians, Iranian Jews</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ============ RESISTANCE ============ -->
+<div class="panel" id="res">
+  <h2 class="sec">Group 5 — PTH Resistance (Pseudohypoparathyroidism) — PTH is HIGH</h2>
+  <div class="tblwrap"><table>
+    <caption>PTH-resistance &amp; receptor defects</caption>
+    <thead><tr><th>Disorder</th><th>Gene/defect</th><th>Inheritance</th><th>Gsα activity</th><th>AHO</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>PHP type 1A</td><td class="gene">GNAS (maternal LOF)</td><td>AD, maternal</td><td class="c">↓</td><td class="c">Yes</td><td>AHO (short stature, round face, brachydactyly, s.c. ossifications, obesity) + multi-hormone resistance (PTH, TSH, gonadotropins)</td></tr>
+      <tr><td>PHP type 1B</td><td class="gene">GNAS methylation (STX16 del)</td><td>AD, maternal (imprinting)</td><td class="c">Normal</td><td class="c">No</td><td>Isolated renal PTH resistance ± mild TSH resistance; usually no AHO</td></tr>
+      <tr><td>PHP type 1C</td><td class="gene">GNAS (distinct)</td><td>AD, maternal</td><td class="c">Normal</td><td class="c">Yes</td><td>Multi-hormone resistance with AHO but normal Gsα assay — variant of 1A</td></tr>
+      <tr><td>PHP type 2</td><td>post-receptor (cAMP normal)</td><td>variable</td><td class="c">Normal</td><td class="c">No</td><td>Normal urinary cAMP response to PTH but blunted phosphaturia</td></tr>
+      <tr><td>Pseudo-pseudohypoPTH</td><td class="gene">GNAS (paternal)</td><td>AD, paternal</td><td class="c">↓</td><td class="c">Yes</td><td><b>AHO WITHOUT hormone resistance</b> (normocalcemic)</td></tr>
+      <tr><td>Blomstrand / Eiken</td><td class="gene">PTH1R (inactivating)</td><td>AR</td><td class="c">—</td><td class="c">No</td><td>PTH/PTHrP receptor resistance → lethal chondrodysplasia; endochondromatosis; primary tooth-eruption failure</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>PHP discriminators:</b> AHO present (1A,1C, pseudoPHP) vs absent (1B, type 2) · parent-of-origin (maternal→resistance; paternal→pseudoPHP with normal Ca) · Gsα assay (↓ in 1A; normal in 1B/1C).</div>
+</div>
+
+<!-- ============ DISCRIMINATORS ============ -->
+<div class="panel" id="disc">
+  <h2 class="sec">Key Discriminators</h2>
+  <div class="box key"><b>Step 1 — Serum PTH.</b> Low/inappropriately normal → true hypoparathyroidism (Groups 1–4). High → PTH resistance (Group 5).</div>
+  <div class="box"><b>Step 2 (low PTH) — Urine calcium.</b> Hypercalciuria → ADH1 (CASR) or ADH2 (GNA11). ADH1 vs ADH2: hypercalciuria present in ADH1, absent in ADH2; short stature in ADH2. Severe ADH1 → Bartter type V (hypokalemic alkalosis).</div>
+  <div class="box"><b>Step 3 (low PTH) — Associated organ pattern.</b> Immunodeficiency+cardiac→DiGeorge · deafness+renal→HDR · growth retardation+dysmorphism→Sanjad-Sakati · medullary bone stenosis→Kenny-Caffey · candidiasis+Addison's→APECED · ophthalmoplegia/cytopenias→mitochondrial.</div>
+  <div class="box"><b>Step 4 (high PTH) — PHP typing.</b> AHO ± Gsα activity ± parent-of-origin (see PHP tab).</div>
+  <div class="box warn"><b>Gene duality reminder:</b> CASR, GNA11, GCM2 each cause opposite calcium phenotypes depending on whether the mutation activates or inactivates the gene.</div>
+</div>
+
+<footer>
+  <p><b>References:</b> Gordon RJ, Levine MA. "Genetic disorders of parathyroid development and function." Endocrinol Metab Clin North Am 2018;47(4):809–823. · Bastepe M et al. "Hypoparathyroidism and Pseudohypoparathyroidism." Endotext/NCBI 2024. · Mannstadt M. "Hypoparathyroidism: Genetics and Diagnosis." JBMR 2020;37(12):2615. · Roszko KL et al. "Autosomal Dominant Hypocalcemia." Front Physiol 2016;7:458. Educational tool — confirm with genetic/biochemical testing.</p>
+</footer>
+</div>
+
+<div class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+}));
+const c=id=>document.getElementById(id).checked;
+const v=id=>document.getElementById(id).value;
+
+/* Each condition: scoring rules. score += weight when condition met.
+   pos = supporting feature (+), neg = strongly-against (−). */
+const CONDS=[
+  {name:"ADH type 1 (ADH1)",gene:"CASR (activating)",group:"Isolated hypoPTH",
+    rules:[["q_pth","low",3],["q_uca","high",4],["q_mg","low",2],["f_ad",true,1],
+      ["f_hypokalemic",true,3],["f_seizure",true,1]],
+    neg:[["q_pth","high",99]],
+    note:"Hypercalciuria + low PTH is the signature. Bartter type V if hypokalemic alkalosis. Caution: Ca/vit D worsens hypercalciuria."},
+  {name:"ADH type 2 (ADH2)",gene:"GNA11 (activating)",group:"Isolated hypoPTH",
+    rules:[["q_pth","low",3],["q_uca","normal",2],["f_shortstature",true,3],["f_ad",true,1],["f_seizure",true,1]],
+    neg:[["q_pth","high",99],["q_uca","high",3]],
+    note:"Like ADH1 but NO marked hypercalciuria + short stature."},
+  {name:"Familial isolated hypoPTH (PTH-gene)",gene:"PTH",group:"Isolated hypoPTH",
+    rules:[["q_pth","low",3],["f_ad",true,1],["f_ar",true,1]],
+    neg:[["q_pth","high",99]],
+    note:"Pure isolated hypoPTH, no syndromic features. AD or AR."},
+  {name:"Isolated parathyroid aplasia",gene:"GCM2 (GCMB)",group:"Isolated hypoPTH",
+    rules:[["q_pth","low",3],["f_ar",true,2],["f_ad",true,1],["f_seizure",true,1]],
+    neg:[["q_pth","high",99]],
+    note:"Commonest isolated genetic hypoPTH. LOF (AR) or dominant-negative (AD)."},
+  {name:"X-linked isolated hypoPTH",gene:"SOX3 region",group:"Isolated hypoPTH",
+    rules:[["q_pth","low",3],["f_xlinked",true,4],["q_sex","m",2],["f_seizure",true,2],["q_age","neonate",1]],
+    neg:[["q_pth","high",99],["q_sex","f",3]],
+    note:"Affected boys, infantile hypocalcemic seizures; carrier females unaffected."},
+  {name:"DiGeorge syndrome (22q11.2DS)",gene:"TBX1",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_cardiac",true,4],["f_immune",true,4],["f_cleft",true,2],["f_dysmorphic",true,1],["q_age","neonate",1]],
+    neg:[["q_pth","high",99]],
+    note:"Immunodeficiency + conotruncal cardiac + cleft palate. HypoPTH waxes/wanes."},
+  {name:"CHARGE syndrome",gene:"CHD7 / SEMA3E",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_coloboma",true,4],["f_cardiac",true,2],["f_deafness",true,2],["f_renal",true,1],["q_age","neonate",1]],
+    neg:[["q_pth","high",99]],
+    note:"Coloboma + choanal atresia + heart + ear/deafness. Hypocalcemia in 72% newborns."},
+  {name:"HDR / Barakat syndrome",gene:"GATA3",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_deafness",true,4],["f_renal",true,4],["f_ad",true,1]],
+    neg:[["q_pth","high",99],["f_cardiac",true,2],["f_immune",true,2]],
+    note:"HypoPTH + sensorineural deafness + renal dysplasia. No cardiac/immune/palatal defects."},
+  {name:"HRD / Sanjad-Sakati syndrome",gene:"TBCE",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_growthret",true,4],["f_dysmorphic",true,3],["f_devdelay",true,2],["f_arab",true,3],["f_ar",true,2]],
+    neg:[["q_pth","high",99]],
+    note:"Severe growth retardation + dysmorphism + dev delay. Mainly Arab descent, AR."},
+  {name:"Kenny-Caffey type 1",gene:"TBCE",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_medstenosis",true,4],["f_shortstature",true,2],["f_devdelay",true,2],["f_ar",true,2],["f_arab",true,1]],
+    neg:[["q_pth","high",99]],
+    note:"Medullary stenosis + short stature + dev delay. AR (allelic to Sanjad-Sakati)."},
+  {name:"Kenny-Caffey type 2",gene:"FAM111A",group:"Syndromic",
+    rules:[["q_pth","low",2],["f_medstenosis",true,4],["f_shortstature",true,2],["f_ad",true,2]],
+    neg:[["q_pth","high",99],["f_devdelay",true,2]],
+    note:"Medullary stenosis + short stature but NORMAL intellect. AD."},
+  {name:"APECED / APS-1",gene:"AIRE",group:"Autoimmune",
+    rules:[["q_pth","low",2],["f_candidiasis",true,4],["f_addison",true,4],["f_ar",true,1],["q_age","child",1]],
+    neg:[["q_pth","high",99]],
+    note:"Candidiasis → hypoPTH → Addison's triad. Anti-NALP5/anti-CaSR antibodies."},
+  {name:"Mitochondrial (Kearns-Sayre / MELAS / Pearson)",gene:"mtDNA / mt tRNA",group:"Metabolic",
+    rules:[["q_pth","low",2],["f_ophthalmo",true,3],["f_marrow",true,3],["f_lacticacid",true,3],["f_maternal",true,2],["f_devdelay",true,1]],
+    neg:[["q_pth","high",99]],
+    note:"Ophthalmoplegia/retinitis, cytopenias, lactic acidosis; maternal inheritance."},
+  {name:"PHP type 1A",gene:"GNAS (maternal LOF)",group:"PTH resistance",
+    rules:[["q_pth","high",4],["f_brachydactyly",true,3],["f_ossification",true,2],["f_multihormone",true,3],["q_gsa","low",4],["f_maternal",true,2]],
+    neg:[["q_pth","low",99]],
+    note:"AHO + multi-hormone resistance + reduced Gsα, maternal transmission."},
+  {name:"PHP type 1B",gene:"GNAS methylation",group:"PTH resistance",
+    rules:[["q_pth","high",4],["q_gsa","normal",2],["f_maternal",true,2]],
+    neg:[["q_pth","low",99],["f_brachydactyly",true,2]],
+    note:"Isolated renal PTH resistance, no AHO, normal Gsα."},
+  {name:"PHP type 1C",gene:"GNAS (distinct)",group:"PTH resistance",
+    rules:[["q_pth","high",4],["f_brachydactyly",true,3],["f_multihormone",true,3],["q_gsa","normal",3],["f_maternal",true,1]],
+    neg:[["q_pth","low",99]],
+    note:"AHO + multi-hormone resistance but NORMAL Gsα (variant of 1A)."},
+  {name:"PHP type 2",gene:"post-receptor",group:"PTH resistance",
+    rules:[["q_pth","high",4],["q_gsa","normal",1]],
+    neg:[["q_pth","low",99],["f_brachydactyly",true,2]],
+    note:"Normal urinary cAMP but blunted phosphaturia; no AHO."},
+  {name:"Pseudo-pseudohypoPTH",gene:"GNAS (paternal)",group:"PTH resistance",
+    rules:[["f_brachydactyly",true,4],["f_ossification",true,2],["f_paternal",true,4],["q_gsa","low",2]],
+    neg:[["q_pth","high",2],["f_multihormone",true,3]],
+    note:"AHO WITHOUT hormone resistance (normocalcemic); paternal GNAS."},
+  {name:"Blomstrand / Eiken (PTH1R)",gene:"PTH1R (inactivating)",group:"PTH resistance",
+    rules:[["q_pth","high",3],["f_chondro",true,5],["f_ar",true,2]],
+    neg:[["q_pth","low",99]],
+    note:"PTH/PTHrP receptor resistance → lethal chondrodysplasia / tooth-eruption failure."}
+];
+
+function generate(){
+  const results=[];
+  let maxPossible=1;
+  CONDS.forEach(c0=>{
+    let score=0,hits=[],blocked=false;
+    c0.rules.forEach(([id,want,w])=>{
+      let val = id.startsWith('q_')? v(id) : c(id);
+      let met = (want===true)? val===true : val===want;
+      if(met){score+=w;hits.push(labelFor(id,want));}
+    });
+    (c0.neg||[]).forEach(([id,want,w])=>{
+      let val = id.startsWith('q_')? v(id) : c(id);
+      let met = (want===true)? val===true : val===want;
+      if(met){if(w>=90){blocked=true;} else {score-=w;}}
+    });
+    let poss=c0.rules.reduce((s,r)=>s+r[2],0);
+    if(poss>maxPossible)maxPossible=poss;
+    results.push({...c0,score:blocked?-1:score,hits,blocked,poss});
+  });
+  const valid=results.filter(r=>!r.blocked && r.score>0).sort((a,b)=>b.score-a.score);
+  const el=document.getElementById('results');
+  if(!valid.length){
+    el.innerHTML='<div class="box warn">No supportive features entered, or the PTH direction excludes all conditions. Enter serum PTH plus at least one feature.</div>';
+    el.classList.add('show');return;
+  }
+  const top=valid[0].score;
+  let html='<h3>Ranked differential ('+valid.length+' candidates)</h3>';
+  valid.slice(0,8).forEach((r,i)=>{
+    const pct=Math.round(r.score/top*100);
+    const cls=i===0?'top':(i===1?'second':'');
+    html+=`<div class="rank ${cls}">
+      <h4><span>${i+1}. ${r.name} <span class="badge">${r.group}</span></span>
+        <span class="gtag">${r.gene} · score ${r.score}</span></h4>
+      <div class="scorebar"><span style="width:${pct}%"></span></div>
+      <div class="why"><b>Supported by:</b> ${r.hits.join(' · ')||'—'}</div>
+      <div class="why">${r.note}</div></div>`;
+  });
+  html+='<div class="box tip">Relative scores rank likelihood from the entered profile only. Confirm with the relevant gene test / biochemistry (see comparison tabs).</div>';
+  el.innerHTML=html;el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+function labelFor(id,want){
+  const m={
+    q_pth:{low:'PTH low',high:'PTH high'},
+    q_uca:{high:'hypercalciuria',normal:'normal urine Ca'},
+    q_mg:{low:'hypomagnesemia'},
+    q_gsa:{low:'Gsα reduced',normal:'Gsα normal'},
+    q_sex:{m:'male'},
+    q_age:{neonate:'neonatal onset',child:'childhood onset'}
+  };
+  if(m[id]&&m[id][want])return m[id][want];
+  const t={f_multihormone:'multi-hormone resistance',f_hypokalemic:'Bartter-like alkalosis',
+    f_candidiasis:'candidiasis',f_addison:"Addison's",f_lacticacid:'lactic acidosis',
+    f_shortstature:'short stature',f_growthret:'growth retardation',f_devdelay:'developmental delay',
+    f_dysmorphic:'dysmorphic facies',f_brachydactyly:'AHO/brachydactyly',f_ossification:'s.c. ossifications',
+    f_medstenosis:'medullary stenosis',f_chondro:'chondrodysplasia',f_cardiac:'cardiac defect',
+    f_immune:'immunodeficiency',f_cleft:'cleft palate',f_deafness:'deafness',f_renal:'renal anomaly',
+    f_coloboma:'coloboma/atresia',f_ophthalmo:'ophthalmoplegia',f_marrow:'cytopenias',f_seizure:'hypocalcemic seizures',
+    f_ad:'AD history',f_ar:'AR/consanguinity',f_xlinked:'X-linked',f_maternal:'maternal transmission',
+    f_paternal:'paternal transmission',f_arab:'Arab descent'};
+  return t[id]||id;
+}
+
+function resetForm(){
+  document.querySelectorAll('#sugg input[type=checkbox]').forEach(x=>x.checked=false);
+  document.querySelectorAll('#sugg select').forEach(x=>x.selectedIndex=0);
+  const el=document.getElementById('results');el.innerHTML='';el.classList.remove('show');
+}
+</script>
+</body>
+</html>

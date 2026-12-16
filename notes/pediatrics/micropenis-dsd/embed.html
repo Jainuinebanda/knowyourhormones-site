@@ -1,0 +1,306 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micropenis Diagnostic Flow</title>
+<style>
+  :root{
+    --navy:#1e3a6e;
+    --navy-dark:#16305c;
+    --bg:#dbe9f7;
+    --orange:#f2994a;
+    --black:#161c26;
+    --diamond:#2e5aa8;
+    --green:#3fae6a;
+    --red:#e05266;
+    --line:#16305c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;overflow-x:hidden;}
+  body{background:var(--bg);font-family:'Segoe UI',Arial,sans-serif;color:var(--black);}
+  .sheet{width:100%;max-width:520px;margin:0 auto;background:var(--bg);padding-bottom:30px;}
+
+  /* header */
+  .header{
+    background:var(--navy);color:#fff;padding:26px 20px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .header h1{margin:0;font-size:22px;font-weight:800;line-height:1.2;}
+  .header .icon{width:46px;height:46px;flex:none;}
+
+  .body{padding:22px 16px 6px;width:100%;}
+
+  /* vertical flow */
+  .flow{display:flex;flex-direction:column;align-items:center;width:100%;}
+  .arrow-v{width:3px;height:22px;background:var(--line);position:relative;flex:none;}
+  .arrow-v::after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);
+    border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--line);}
+
+  .oval{
+    background:var(--orange);color:#1a1a1a;font-weight:800;font-size:13px;
+    padding:12px 20px;border-radius:30px;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.15);
+    width:88%;max-width:320px;line-height:1.3;
+  }
+  .oval.start{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;font-size:13px;flex:none;}
+
+  .rect{
+    background:var(--black);color:#fff;font-weight:700;font-size:12.5px;
+    padding:12px 16px;border-radius:10px;text-align:center;line-height:1.4;
+    box-shadow:0 3px 6px rgba(0,0,0,.18);width:88%;max-width:320px;
+  }
+
+  .diamond-node{position:relative;width:min(72vw,240px);aspect-ratio:1;margin:2px auto;flex:none;}
+  .diamond-shape{
+    position:absolute;inset:8%;background:var(--diamond);transform:rotate(45deg);
+    border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.2);
+  }
+  .diamond-label{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#fff;font-weight:800;font-size:12px;padding:26%;line-height:1.28;
+  }
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:12px;margin:6px 0;
+  }
+  .badge .icon-circ{
+    width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:12px;flex:none;
+  }
+  .badge.yes .icon-circ{background:var(--green);} .badge.yes{color:var(--green);}
+  .badge.no .icon-circ{background:var(--red);} .badge.no{color:var(--red);}
+
+  /* branch block: indented sub-path under a diamond, always full-width stacked, never side-by-side */
+  .branch{
+    width:100%;display:flex;flex-direction:column;align-items:center;
+    border-left:4px solid var(--diamond);margin:4px 0 10px;padding:8px 0 2px 0;
+    background:rgba(46,90,168,0.05);border-radius:0 10px 10px 0;
+  }
+  .branch.exit{border-left-color:var(--orange);background:rgba(242,153,74,0.08);}
+
+  .pair{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;}
+
+  .stage-label{
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-dark);
+    font-weight:800;margin:18px 0 2px;text-align:center;
+  }
+
+  /* clinico-genetic correlation table */
+  .corr-wrap{width:94%;max-width:400px;margin:6px auto 4px;overflow-x:auto;}
+  .corr-table{width:100%;border-collapse:collapse;font-size:9.8px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.1);}
+  .corr-table th{background:var(--navy);color:#fff;padding:6px 5px;font-size:9px;text-transform:uppercase;letter-spacing:.02em;text-align:left;}
+  .corr-table td{padding:6px 5px;border-bottom:1px solid #e3e8ef;line-height:1.3;}
+  .corr-table tr:last-child td{border-bottom:none;}
+  .corr-table tr:nth-child(even) td{background:#f3f6fa;}
+  .corr-table td:first-child{font-weight:700;color:var(--diamond);}
+  .corr-table td:nth-child(2){font-weight:700;color:var(--navy-dark);}
+
+  .correlate{
+    font-size:9.5px;font-weight:600;color:#5a4522;background:#fdf1de;
+    border:1px dashed var(--orange);border-radius:8px;padding:5px 9px;
+    margin-top:-2px;width:84%;max-width:300px;text-align:center;line-height:1.3;
+  }
+  .correlate b{color:#a6621f;}
+
+  footer{
+    background:var(--navy);color:#fff;margin-top:26px;padding:14px 18px;
+    display:flex;flex-direction:column;gap:4px;align-items:center;font-size:10.5px;text-align:center;
+  }
+  footer .tag{font-weight:800;display:flex;align-items:center;gap:6px;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="header">
+    <h1>Micropenis<br>Diagnostic Flow</h1>
+    <svg class="icon" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="30" fill="#2e5aa8"/>
+      <path d="M32 16v32M16 32h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="body">
+
+    <div class="flow">
+      <div class="oval start">Start</div>
+      <div class="arrow-v"></div>
+      <div class="rect">Measure stretched penile length (SPL)</div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">SPL &lt; −2.5 SD?<br><span style="font-weight:400;">(term &lt;1.9cm)</span></div>
+      </div>
+
+      <div class="branch exit">
+        <div class="badge no"><span class="icon-circ">✕</span> No</div>
+        <div class="oval">Not Micropenis — Reassure / Alternate Workup</div>
+      </div>
+
+      <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+      <div class="arrow-v"></div>
+      <div class="rect">Exam: testicular volume/position · stature/proportion · dysmorphism · systemic screen</div>
+      <div class="arrow-v"></div>
+
+      <div class="stage-label">Clinico-Genetic Correlation — What the Exam Predicts</div>
+      <div class="corr-wrap">
+        <table class="corr-table">
+          <tr><th>Exam Clue</th><th>Expected</th><th>Confirm With</th></tr>
+          <tr><td>Anosmia</td><td>Kallmann</td><td>ANOS1·FGFR1·PROKR2·CHD7</td></tr>
+          <tr><td>Optic hypoplasia + midline defect</td><td>SOD / CPHD</td><td>HESX1·SOX2·PROP1</td></tr>
+          <tr><td>Obesity + hypotonia + delay</td><td>Prader-Willi</td><td>15q11–13 methylation</td></tr>
+          <tr><td>Polydactyly + retinal dystrophy</td><td>Bardet-Biedl</td><td>BBS gene panel</td></tr>
+          <tr><td>Webbed neck + PS + facies</td><td>Noonan</td><td>PTPN11·SOS1·RAF1</td></tr>
+          <tr><td>Coloboma + CHD + choanal atresia</td><td>CHARGE</td><td>CHD7</td></tr>
+          <tr><td>Renal anomaly / Wilms risk</td><td>WT1-related</td><td>WT1 analysis</td></tr>
+          <tr><td>IUGR + triangular facies</td><td>Silver-Russell</td><td>11p15 / UPD7 methylation</td></tr>
+          <tr><td>Mesomelic limb shortening</td><td>Robinow</td><td>ROR2·WNT5A·DVL1</td></tr>
+          <tr><td>Tall / eunuchoid, post-pubertal</td><td>Klinefelter</td><td>Karyotype 47,XXY</td></tr>
+          <tr><td>No dysmorphism</td><td>Non-syndromic</td><td>Proceed to lab cascade below</td></tr>
+        </table>
+      </div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">Testes bilaterally impalpable?</div>
+      </div>
+
+      <div class="branch">
+        <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+        <div class="rect">USS/MRI + hCG-stim test</div>
+        <div class="arrow-v"></div>
+        <div class="diamond-node" style="width:min(68vw,220px);">
+          <div class="diamond-shape"></div>
+          <div class="diamond-label" style="font-size:11px;">Testosterone rises post-hCG?</div>
+        </div>
+        <div class="pair" style="margin-top:6px;">
+          <div class="badge no"><span class="icon-circ">✕</span> No</div>
+          <div class="oval">Anorchia</div>
+          <div class="correlate"><b>Expect on exam:</b> empty scrotum, undetectable AMH/inhibin B</div>
+        </div>
+        <div class="pair" style="margin-top:10px;">
+          <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+          <div class="oval">High Cryptorchidism → Orchidopexy</div>
+          <div class="correlate"><b>Expect on exam:</b> AMH/inhibin B preserved, tissue on imaging</div>
+        </div>
+      </div>
+
+      <div class="badge no"><span class="icon-circ">✕</span> No</div>
+      <div class="arrow-v"></div>
+      <div class="rect">Send: LH · FSH · Testosterone (mini-puberty timed) · AMH + Inhibin B · Karyotype</div>
+      <div class="arrow-v"></div>
+
+      <div class="stage-label">Interpret Gonadotropin / Testosterone Pattern</div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">Biochemistry matches exam-predicted category?</div>
+      </div>
+
+      <div class="branch exit">
+        <div class="badge no"><span class="icon-circ">✕</span> No</div>
+        <div class="rect">Discordant — consider dual pathology / atypical expressivity → broaden to exome sequencing or CNV microarray, genetics MDT review</div>
+      </div>
+
+      <div class="badge yes"><span class="icon-circ">✓</span> Yes — Proceed</div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">LH/FSH low–normal<br>+ Testosterone low?</div>
+      </div>
+
+      <div class="branch">
+        <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+        <div class="rect">MRI pituitary + olfactory · smell test · axis screen</div>
+        <div class="arrow-v"></div>
+        <div class="rect">Genes: ANOS1 · FGFR1 · CHD7 · GNRHR → PROP1/HESX1/LHX3</div>
+        <div class="arrow-v"></div>
+        <div class="oval">Central Hypogonadotropic Hypogonadism</div>
+        <div class="correlate"><b>Expect on exam:</b> anosmia, midline/optic defects, obesity+hypotonia, or isolated (normosmic)</div>
+      </div>
+
+      <div class="badge no"><span class="icon-circ">✕</span> No</div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">LH/FSH elevated<br>+ Testosterone low?</div>
+      </div>
+
+      <div class="branch">
+        <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+        <div class="rect">hCG-stim (flat) · karyotype review</div>
+        <div class="arrow-v"></div>
+        <div class="rect">Genes: NR5A1 · LHCGR</div>
+        <div class="arrow-v"></div>
+        <div class="oval">Primary Gonadal Failure (e.g. Klinefelter 47,XXY)</div>
+        <div class="correlate"><b>Expect on exam:</b> tall/eunuchoid habitus post-puberty, or small/impalpable testes with dysgenesis features</div>
+      </div>
+
+      <div class="badge no"><span class="icon-circ">✕</span> No</div>
+      <div class="arrow-v"></div>
+
+      <div class="diamond-node">
+        <div class="diamond-shape"></div>
+        <div class="diamond-label">Testosterone normal/high<br>+ LH normal/high?</div>
+      </div>
+
+      <div class="branch">
+        <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+        <div class="rect">hCG-stim + steroid precursor profile</div>
+        <div class="arrow-v"></div>
+        <div class="diamond-node" style="width:min(68vw,220px);">
+          <div class="diamond-shape"></div>
+          <div class="diamond-label" style="font-size:11px;">T:DHT ratio &gt; 30?</div>
+        </div>
+        <div class="pair" style="margin-top:6px;">
+          <div class="badge yes"><span class="icon-circ">✓</span> Yes</div>
+          <div class="oval">5α-Reductase Deficiency (SRD5A2)</div>
+          <div class="correlate"><b>Expect on exam:</b> ambiguous/undervirilised genitalia at birth, further virilisation at puberty</div>
+        </div>
+        <div class="pair" style="margin-top:10px;">
+          <div class="badge no"><span class="icon-circ">✕</span> No</div>
+          <div class="rect">AR gene test</div>
+          <div class="arrow-v"></div>
+          <div class="oval">PAIS / Synthesis Defect (StAR · HSD3B2 · CYP17A1)</div>
+          <div class="correlate"><b>Expect on exam:</b> hypospadias/bifid scrotum ± partial labioscrotal fusion, normal-palpable testes</div>
+        </div>
+      </div>
+
+      <div class="branch exit">
+        <div class="badge no"><span class="icon-circ">✕</span> No</div>
+        <div class="rect">Repeat panel in mini-puberty window · hCG-stim to unmask reserve</div>
+        <div class="arrow-v"></div>
+        <div class="oval">Isolated / Constitutional Micropenis</div>
+        <div class="correlate"><b>Expect on exam:</b> no dysmorphism, normal stature, normal testicular volume — phallus-only finding</div>
+      </div>
+
+      <div class="arrow-v"></div>
+      <div class="rect">Testosterone trial (3 mo) → reassess SPL at 4–6 wk</div>
+      <div class="arrow-v"></div>
+      <div class="oval start" style="width:auto;height:auto;border-radius:30px;padding:14px 24px;">Confirmed Diagnosis → MDT</div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="tag">⚕ Paediatric Endocrinology — Micropenis Algorithm</div>
+    <div>Reference framework · verify against local assay ranges</div>
+  </footer>
+
+</div>
+</body>
+</html>
+micropenis_infographic_flow_v3_clinicogenetic-1.html
+Displaying micropenis_infographic_flow_v3_clinicogenetic-1.html.

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glucometer — Notes · knowyourhormones.in</title>
+<meta name="description" content="Study notes on the glucometer: mechanism of action, interferences, glucose targets, CGM technology, MARD and Clarke's error grid — from knowyourhormones.in, evidence-based endocrinology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F7F3;
+    --card:#FFFFFF;
+    --ink:#13291F;
+    --ink-soft:#4C6357;
+    --ink-faint:#7C9184;
+    --green:#157A5C;
+    --green-deep:#0E5B44;
+    --green-tint:#E2F1E9;
+    --lime:#C9DE4C;
+    --amber:#B96A1B;
+    --amber-tint:#FBF0E0;
+    --red:#B03A36;
+    --red-tint:#F9E9E7;
+    --blue:#2C6E8F;
+    --blue-tint:#E4EFF4;
+    --lcd:#0E2019;
+    --lcd-text:#9FEDB6;
+    --line:#D6E4DA;
+    --rail-w:232px;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--lime);color:var(--ink)}
+
+  /* ---------- signature: test-strip reading progress ---------- */
+  #stripbar{
+    position:fixed;top:0;left:0;right:0;height:5px;z-index:60;
+    background:rgba(19,41,31,.08);
+  }
+  #stripfill{
+    position:absolute;top:0;left:0;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--green-deep),var(--green));
+    transition:width .1s linear;
+  }
+  #strippad{
+    position:absolute;top:-3px;left:0;width:24px;height:11px;border-radius:6px;
+    background:var(--lime);border:2px solid var(--green-deep);
+    margin-left:-24px;opacity:0;transition:opacity .2s;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(242,247,243,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .wordmark{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;
+    color:var(--ink);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:baseline;gap:9px;
+  }
+  .wordmark .dot{width:11px;height:11px;border-radius:50%;background:var(--green);align-self:center;flex:none}
+  .wordmark .tld{color:var(--green);font-weight:700}
+  .site-tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-faint);
+  }
+  nav.toclinks{display:flex;gap:4px;flex-wrap:wrap}
+  nav.toclinks a{
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;
+    padding:6px 12px;border-radius:99px;transition:.15s;
+  }
+  nav.toclinks a:hover{background:var(--green-tint);color:var(--green-deep)}
+  nav.toclinks a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:64px 24px 40px;
+    display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--green-deep);font-weight:500;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--green)}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;
+    margin-bottom:22px;
+  }
+  h1 .st{color:var(--green)}
+  .dek{font-size:19px;color:var(--ink-soft);max-width:56ch;margin-bottom:26px}
+  .dek strong{color:var(--ink)}
+  .meta-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:6px 13px;color:var(--ink-soft);
+  }
+  .chip.hi{background:var(--green-tint);border-color:var(--green);color:var(--green-deep)}
+
+  /* meter card */
+  .meter-wrap{display:flex;justify-content:center}
+  .meter{
+    width:min(340px,100%);background:var(--card);
+    border:1.5px solid var(--line);border-radius:26px;
+    padding:26px 26px 22px;box-shadow:0 24px 50px -22px rgba(19,41,31,.28);
+  }
+  .meter-screen{
+    background:var(--lcd);border-radius:14px;padding:20px 20px 16px;
+    box-shadow:inset 0 0 0 3px rgba(159,237,182,.12), inset 0 3px 14px rgba(0,0,0,.5);
+    position:relative;overflow:hidden;
+  }
+  .meter-screen::after{ /* subtle LCD scanline sheen */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px);
+  }
+  .scr-label{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    color:rgba(159,237,182,.62);text-transform:uppercase;margin-bottom:6px;
+  }
+  .scr-value{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:52px;
+    color:var(--lcd-text);letter-spacing:.01em;line-height:1;
+    text-shadow:0 0 18px rgba(159,237,182,.35);
+  }
+  .scr-value .unit{font-size:15px;font-weight:500;color:rgba(159,237,182,.75);margin-left:6px}
+  .scr-sub{
+    display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;color:rgba(159,237,182,.62);
+  }
+  .scr-sub .flag{color:var(--lime);font-weight:700}
+  .meter-strip{ /* the test strip protruding from the meter */
+    height:15px;margin:0 auto;margin-top:18px;border-radius:0 0 7px 7px;
+    width:64%;background:linear-gradient(180deg,#E8E4D8,#DDD8CA);
+    border:1.5px solid #C9C3B2;border-top:none;position:relative;
+  }
+  .meter-strip::before{ /* reagent pad */
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:44px;height:8px;border-radius:0 0 5px 5px;background:var(--lime);
+  }
+  .meter-caption{
+    text-align:center;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:14px;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .meter{animation:floaty 7s ease-in-out infinite}
+
+  /* ---------- layout: rail + content ---------- */
+  .shell{
+    max-width:1180px;margin:0 auto;padding:24px 24px 0;
+    display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);gap:48px;
+    align-items:start;
+  }
+  aside.rail{position:sticky;top:84px;padding-bottom:40px}
+  .rail-title{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;padding-left:16px;
+  }
+  .rail ol{list-style:none}
+  .rail a{
+    display:flex;gap:11px;align-items:baseline;text-decoration:none;
+    font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    padding:7px 16px;border-left:2px solid var(--line);transition:.15s;
+  }
+  .rail a .n{
+    font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);
+    transition:.15s;
+  }
+  .rail a:hover{color:var(--green-deep);border-left-color:var(--green)}
+  .rail a.active{color:var(--green-deep);border-left-color:var(--green)}
+  .rail a.active .n{color:var(--green)}
+  .rail a:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+
+  main{min-width:0;padding-bottom:32px}
+
+  section{scroll-margin-top:96px;margin-bottom:72px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;
+    color:var(--green);letter-spacing:.04em;
+  }
+  h2{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:clamp(27px,3vw,34px);letter-spacing:-.02em;line-height:1.15;
+  }
+  .sec-sub{color:var(--ink-soft);font-size:16.5px;max-width:66ch;margin-bottom:26px}
+  h3{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;
+    letter-spacing:-.01em;margin:34px 0 14px;color:var(--ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  h3::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--lime);border:1.5px solid var(--green);flex:none}
+  p{margin-bottom:14px;max-width:70ch}
+  p b, li b{color:var(--ink)}
+  code{
+    font-family:"JetBrains Mono",monospace;font-size:.86em;
+    background:var(--green-tint);color:var(--green-deep);
+    padding:1.5px 6px;border-radius:5px;font-weight:500;
+  }
+
+  /* step cards (mechanism) */
+  .steps{display:grid;gap:14px;margin:20px 0}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;
+  }
+  .step-n{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;
+    color:var(--green);line-height:1.1;
+  }
+  .step h4{font-family:"Bricolage Grotesque",sans-serif;font-size:17.5px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+  .step p{font-size:15.5px;margin-bottom:8px}
+  .step ul{margin:8px 0 2px;padding-left:2px;list-style:none}
+  .step li{font-size:15px;color:var(--ink-soft);padding-left:20px;position:relative;margin-bottom:5px}
+  .step li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.55}
+  .mono-tag{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+    color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 7px;
+  }
+  .badge{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 10px;vertical-align:2px;margin-left:8px;
+  }
+  .badge.most{background:var(--green-tint);color:var(--green-deep)}
+  .badge.old{background:#EFEDE3;color:#8A7B4F}
+
+  /* enzyme grid */
+  .enzyme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+  .enzyme{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;border-top:3px solid var(--green);
+  }
+  .enzyme.legacy{border-top-color:#B9B08C}
+  .enzyme h4{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:var(--green-deep);margin-bottom:6px}
+  .enzyme p{font-size:14.5px;color:var(--ink-soft);margin:0}
+
+  /* callouts */
+  .callout{
+    border-radius:var(--radius);padding:18px 20px;margin:20px 0;
+    border:1px solid var(--line);border-left:4px solid var(--green);background:var(--card);
+  }
+  .callout .co-label{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--green-deep);
+    display:flex;gap:8px;align-items:center;
+  }
+  .callout p{font-size:15.5px;margin-bottom:8px}
+  .callout p:last-child{margin-bottom:0}
+  .callout.high{border-left-color:var(--amber);background:var(--amber-tint)}
+  .callout.high .co-label{color:var(--amber)}
+  .callout.low{border-left-color:var(--blue);background:var(--blue-tint)}
+  .callout.low .co-label{color:var(--blue)}
+  .callout.pearl{border-left-color:var(--lime);background:#F8FAE4}
+  .callout.pearl .co-label{color:#77731B}
+
+  /* timeline */
+  .timeline{margin:22px 0 8px;position:relative;padding-left:26px}
+  .timeline::before{
+    content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--green),var(--lime));
+  }
+  .t-item{position:relative;padding-bottom:22px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{
+    content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;
+    border-radius:50%;background:var(--card);border:2.5px solid var(--green);
+  }
+  .t-year{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;color:var(--green-deep)}
+  .t-item p{font-size:15.5px;margin:2px 0 0}
+
+  /* device group cards */
+  .dev-group{margin-bottom:26px}
+  .dev-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:14px;
+  }
+  .dev-card h4{
+    font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .dev-card ul{list-style:none;margin-top:4px}
+  .dev-card li{font-size:15px;color:var(--ink-soft);padding-left:20px;position:relative;margin-bottom:6px}
+  .dev-card li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.5}
+  .context-tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--blue);
+    background:var(--blue-tint);border-radius:99px;padding:3px 10px;
+  }
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+  thead th{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;text-align:left;
+    background:var(--green-deep);color:#EAF6EF;padding:12px 16px;
+  }
+  tbody td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  tbody tr:nth-child(even){background:#F7FAF7}
+  td .val{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink);font-size:14.5px}
+  td:first-child{color:var(--ink);font-weight:600}
+  .zone{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;
+    width:26px;height:26px;border-radius:7px;text-align:center;line-height:26px;
+    color:#fff;margin-right:8px;font-size:13px;
+  }
+  .zA{background:var(--green)}.zB{background:#7A9E3B}.zC{background:var(--amber)}.zD{background:#C25536}.zE{background:var(--red)}
+
+  /* LCD target chips inline */
+  .lcd-chip{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13.5px;
+    background:var(--lcd);color:var(--lcd-text);border-radius:7px;padding:2px 9px;
+    box-shadow:inset 0 0 0 2px rgba(159,237,182,.15);white-space:nowrap;
+  }
+
+  /* TIR cards */
+  .tir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:18px 0}
+  .tir{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .tir .tir-head{
+    background:var(--green-tint);padding:12px 18px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15.5px;color:var(--green-deep);
+  }
+  .tir .tir-body{padding:14px 18px}
+  .tir dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px}
+  .tir dt{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .tir dd{color:var(--ink-soft)}
+
+  /* formula */
+  .formula{
+    background:var(--card);border:1px dashed var(--green);border-radius:var(--radius);
+    padding:22px;margin:18px 0;text-align:center;
+  }
+  .formula .f-main{
+    font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:500;color:var(--ink);
+    display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+  }
+  .frac{display:inline-flex;flex-direction:column;text-align:center}
+  .frac .top{border-bottom:2px solid var(--ink);padding:0 10px 3px}
+  .frac .bot{padding-top:3px}
+  .formula .f-note{font-size:13px;color:var(--ink-faint);margin-top:10px;font-family:"JetBrains Mono",monospace}
+
+  /* revision box */
+  .revise{
+    background:var(--ink);border-radius:18px;padding:30px 30px 26px;color:#DCEDE2;margin:8px 0 40px;
+  }
+  .revise h3{color:var(--lcd-text);margin-top:0}
+  .revise h3::before{background:var(--lime)}
+  .revise ul{list-style:none;columns:2;column-gap:36px}
+  .revise li{
+    font-size:14.5px;padding-left:20px;position:relative;margin-bottom:10px;break-inside:avoid;color:#C4DCCB;
+  }
+  .revise li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+  .revise .rv-num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--lcd-text)}
+
+  /* footer */
+  footer{
+    border-top:1px solid var(--line);background:var(--card);
+  }
+  .foot-inner{
+    max-width:1180px;margin:0 auto;padding:34px 24px 44px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;
+  }
+  .foot-inner .fm{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px}
+  .foot-inner .fm span{color:var(--green)}
+  .foot-note{font-size:13px;color:var(--ink-faint);max-width:60ch}
+  .foot-note a{color:var(--green-deep);font-weight:600}
+  .foot-credit{font-size:13px;color:var(--ink-soft);margin-top:10px;display:flex;align-items:center;gap:8px}
+  .foot-credit::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);border:1.5px solid var(--green);flex:none}
+  .foot-credit b{color:var(--green-deep)}
+
+  @media (prefers-reduced-motion:reduce){
+    .meter{animation:none}
+    #stripfill{transition:none}
+  }
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:44px}
+    .meter-wrap{order:-1}
+    .meter{width:min(300px,100%);animation:none}
+    .shell{grid-template-columns:1fr;gap:0}
+    aside.rail{position:static;padding:0 0 8px}
+    .rail ol{display:flex;overflow-x:auto;gap:8px;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+    .rail-title{display:none}
+    .rail a{border:1px solid var(--line);border-radius:99px;white-space:nowrap;padding:6px 14px}
+    .rail a.active{background:var(--green-tint);border-color:var(--green)}
+    .revise ul{columns:1}
+    nav.toclinks{display:none}
+  }
+  @media print{
+    #stripbar,header,aside.rail,.meter-wrap{display:none}
+    body{background:#fff;font-size:12px}
+    .shell{display:block;padding:0}
+    section{page-break-inside:avoid}
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div id="stripbar" role="presentation"><div id="stripfill"></div><div id="strippad"></div></div>
+
+<header>
+  <div class="head-inner">
+    <a class="wordmark" href="../../../"><span class="dot"></span>knowyourhormones<span class="tld">.in</span></a>
+    <span class="site-tag">Evidence-based Endocrinology · Notes</span>
+    <nav class="toclinks" aria-label="Section shortcuts">
+      <a href="#mechanism">Mechanism</a>
+      <a href="#devices">Devices</a>
+      <a href="#errors">Interferences</a>
+      <a href="#targets">Targets</a>
+      <a href="#cgm">CGM</a>
+      <a href="#accuracy">MARD &amp; Clarke's</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="eyebrow">Endocrine notes · Point-of-care glucose</span>
+    <h1>The Glucometer,<br><span class="st">Decoded.</span></h1>
+    <p class="dek">How the strip in your patient's fingertip actually works, what silently skews its number, the targets worth memorising — and everything CGM, from <strong>lag time</strong> to <strong>MARD</strong> to <strong>Clarke's error grid</strong>.</p>
+    <div class="meta-chips">
+      <span class="chip hi">SMBG → CGM</span>
+      <span class="chip">Mechanism · 3 steps</span>
+      <span class="chip">Targets · Inpatient to pregnancy</span>
+      <span class="chip">Accuracy metrics</span>
+    </div>
+  </div>
+  <div class="meter-wrap">
+    <div class="meter" aria-hidden="true">
+      <div class="meter-screen">
+        <div class="scr-label">Fasting target · non-pregnant adult</div>
+        <div class="scr-value">80–130<span class="unit">mg/dL</span></div>
+        <div class="scr-sub"><span>SMBG · capillary</span><span class="flag">IN RANGE ✓</span></div>
+      </div>
+      <div class="meter-strip"></div>
+      <div class="meter-caption">Capillary whole blood · enzymatic · amperometric</div>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+<aside class="rail" aria-label="Table of contents">
+  <p class="rail-title">On this page</p>
+  <ol>
+    <li><a href="#mechanism"><span class="n">01</span>How it works</a></li>
+    <li><a href="#history"><span class="n">02</span>A short history</a></li>
+    <li><a href="#devices"><span class="n">03</span>The device landscape</a></li>
+    <li><a href="#errors"><span class="n">04</span>What skews a reading</a></li>
+    <li><a href="#targets"><span class="n">05</span>Targets to memorise</a></li>
+    <li><a href="#cgm"><span class="n">06</span>Continuous glucose monitoring</a></li>
+    <li><a href="#ambulatory"><span class="n">07</span>Ambulatory profile targets</a></li>
+    <li><a href="#mard"><span class="n">08</span>MARD</a></li>
+    <li><a href="#clarke"><span class="n">09</span>Clarke's error grid</a></li>
+    <li><a href="#ketones"><span class="n">10</span>Ketone testing methods</a></li>
+  </ol>
+</aside>
+
+<main>
+
+  <!-- ==================== 01 MECHANISM ==================== -->
+  <section id="mechanism">
+    <div class="sec-head"><span class="sec-num">01</span><h2>How a glucometer works</h2></div>
+    <p class="sec-sub">Every meter reading is a three-act play: a chemical reaction, an electrical signal, and a calculation. Knowing the mechanism is what lets you predict <em>why</em> a reading lies.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4>Enzymatic reaction</h4>
+          <p>The test strip carries a specific enzyme that reacts with glucose in <b>capillary whole blood</b>:</p>
+          <ul>
+            <li><span class="mono-tag">Glucose oxidase (GOx)</span> — oxidises glucose into <b>gluconic acid and hydrogen peroxide</b>.</li>
+            <li><span class="mono-tag">Glucose dehydrogenase (GDH)</span> — uses cofactors to oxidise glucose.</li>
+            <li><span class="mono-tag">Hexokinase</span> — the <b>gold standard lab method</b>; highly specific.</li>
+            <li><span class="mono-tag">O-toluidine</span> — (glucose + aromatic amine → coloured product); a legacy lab chemistry.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4>Signal generation</h4>
+          <p>The reaction is read by one of two detection methods:</p>
+          <ul>
+            <li><b>Electrochemical</b> <span class="badge most">Most common</span> — electron flow generates a current proportional to the glucose concentration.</li>
+            <li><b>Photometric / colorimetric</b> <span class="badge old">Older</span> — the reaction causes a colour change on the strip, and the meter measures the intensity of the colour with a light sensor.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h4>Signal processing</h4>
+          <p>An internal microprocessor converts the electrical current into a glucose reading, using a <b>calibration curve</b> programmed into the device or the strip.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout pearl">
+      <div class="co-label">◆ Why this matters clinically</div>
+      <p>Enzyme choice (GOx vs GDH, and the GDH cofactor FAD vs PQQ) is the key to most interference stories in section 04 — oxygen sensitivity, maltose traps, and NICU strip selection all trace back here.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 02 HISTORY ==================== -->
+  <section id="history">
+    <div class="sec-head"><span class="sec-num">02</span><h2>A short history, and a core caveat</h2></div>
+    <p class="sec-sub">Three dates to anchor the story — and one arterial-vs-venous caveat that examiners love.</p>
+
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-year">1965</span>
+        <p><b>Ames develops Dextrostix</b> — the first blood glucose test strip.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-year">1970</span>
+        <p><b>Ames reflectance meter</b> — the first portable glucometer is introduced.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-year">1999</span>
+        <p><b>The Minimed continuous glucose monitoring system</b> (Medtronic) — the first commercially available CGM.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="co-label">◆ Capillary ≠ venous</div>
+      <p>Glucometers measure <b>capillary blood glucose</b>, which reflects <b>arterial</b> glucose — so it runs higher than venous plasma glucose: <span class="lcd-chip">2–5 mg/dL</span> higher in the fasting state, and up to <span class="lcd-chip">20–70 mg/dL</span> higher in the postprandial state.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 03 DEVICES ==================== -->
+  <section id="devices">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The device landscape</h2></div>
+    <p class="sec-sub">Different settings demand different meters — the chemistry that works at home can be dangerous in an operation theatre or a neonatal unit.</p>
+
+    <div class="dev-group">
+      <h3>Self-monitoring (at-home) devices</h3>
+      <div class="dev-card">
+        <ul>
+          <li><b>Accu-Chek series</b> — Active, Instant, Guide</li>
+          <li><b>OneTouch series</b> — Select Plus, Verio Reflect</li>
+          <li><b>Contour series</b> — Contour Plus, Contour Next</li>
+          <li><b>FreeStyle series</b> — FreeStyle Optium Neo (Abbott)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dev-group">
+      <h3>Glucometers in the operation theatre</h3>
+      <div class="dev-card">
+        <h4>Nova StatStrip / StatStrip Xpress <span class="context-tag">OT</span></h4>
+        <ul>
+          <li>Specifically validated to adjust for <b>haematocrit variations</b> caused by blood loss, haemodilution or transfusion.</li>
+          <li>Formulated to eliminate false elevations from intraoperative drugs — e.g. <b>acetaminophen, dopamine, ascorbic acid</b>.</li>
+        </ul>
+      </div>
+      <div class="dev-card">
+        <h4>Roche Accu-Chek Inform II <span class="context-tag">Hospital POCT</span></h4>
+        <ul>
+          <li>Integrated hospital point-of-care device with <b>barcode scanning and EHR connectivity</b>.</li>
+        </ul>
+      </div>
+      <div class="dev-card">
+        <h4>Arterial blood gas analysers <span class="context-tag">Major surgery</span></h4>
+        <ul>
+          <li>ABG analysers (Radiometer ABL, Instrumentation Laboratory) are the <b>primary method for intraoperative glucose monitoring</b> during major cardiovascular or transplant surgeries.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dev-group">
+      <h3>NICU</h3>
+      <div class="dev-card">
+        <ul>
+          <li><b>Micro-volume handheld POCT glucometers</b> — require minimal sample volume (<span class="lcd-chip">0.2–0.6 µL</span>) to avoid iatrogenic blood loss.</li>
+          <li><b>Neonatal haematocrit-compensated meters</b> — neonates have a high haematocrit.</li>
+          <li><b>Enzyme specificity</b> — use GDH-FAD or advanced GOx chemistry; <b>avoid GDH-PQQ</b> because of potential interference from IV solutions containing non-glucose carbohydrates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 ERRORS ==================== -->
+  <section id="errors">
+    <div class="sec-head"><span class="sec-num">04</span><h2>What skews a reading</h2></div>
+    <p class="sec-sub">A glucometer is only as honest as its chemistry allows. The confounders split into two families — the patient and the environment.</p>
+
+    <h3>1 · Patient and physiological factors</h3>
+    <p><b>Haematocrit variations.</b> A high haematocrit (polycythaemia, neonates, severe dehydration) <b>falsely lowers</b> glucose readings — plasma volume is reduced, restricting diffusion to the enzyme layer. A low haematocrit <b>falsely elevates</b> glucose.</p>
+    <p><b>Perfusion and oxygenation.</b> Hypoperfusion delays capillary blood delivery to the strip.</p>
+
+    <h3>2 · Ingested interferences</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Substance</th><th>Where it bites</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Ascorbic acid</td><td>GOx-based strips</td><td><b>False high</b></td></tr>
+          <tr><td>Acetaminophen</td><td>Certain electrochemical sensors</td><td><b>False high</b></td></tr>
+          <tr><td>Maltose</td><td>From icodextrin peritoneal dialysis solutions or IV immunoglobulins — reacts with GDH-PQQ strips</td><td><b>False high</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3 · Operational and environmental factors</h3>
+    <div class="dev-card">
+      <ul>
+        <li><b>Residual skin contamination</b> — unwashed hands contaminated with fruit juice or sugars.</li>
+        <li><b>Altitude</b> — at high altitude, low oxygen slows glucose oxidation, so glucometers using GOx strips yield falsely <b>high</b> readings. GDH-based systems are less sensitive to ambient oxygen levels.</li>
+        <li><b>Humidity</b> — high humidity makes the enzyme on the strip react prematurely or break down → falsely high readings or error.</li>
+        <li><b>Temperature</b> — high temperature speeds up enzyme kinetics → false <b>high</b>; low temperature slows the enzymatic reaction → false <b>low</b>.</li>
+        <li><b>Strip expiry and storage</b> — damaged, exposed or expired strips alter enzyme potency.</li>
+      </ul>
+    </div>
+
+    <div class="callout high">
+      <div class="co-label">▲ False-high trap</div>
+      <p>The recurring villain across all three families is the <b>falsely high reading</b>: low haematocrit, ascorbic acid, acetaminophen, maltose (GDH-PQQ), unwashed hands, high altitude with GOx, humidity, and heat.</p>
+    </div>
+    <div class="callout low">
+      <div class="co-label">▼ False-low trap</div>
+      <p>Only a few push readings <b>down</b>: a high haematocrit (polycythaemia, neonates, severe dehydration) and cold temperatures. Remember the NICU — neonates sit at the top of the haematocrit range.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 05 TARGETS ==================== -->
+  <section id="targets">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Targets to memorise</h2></div>
+    <p class="sec-sub">The numbers shift with the setting — loosen up in the ICU, tighten in pregnancy.</p>
+
+    <h3>Inpatient and acute settings (OT, ICU and wards)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Population</th><th>Target</th><th>Action threshold</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Critically ill / perioperative</td>
+            <td><span class="val">140–180 mg/dL</span></td>
+            <td>Insulin indicated for persistent hyperglycaemia <span class="val">&gt; 180 mg/dL</span></td>
+          </tr>
+          <tr>
+            <td>Non-critically ill patients</td>
+            <td>Pre-meal / fasting <span class="val">&lt; 140 mg/dL</span></td>
+            <td>Random / postprandial <span class="val">&lt; 180 mg/dL</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Outpatient capillary (glucometer) targets</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Population</th><th>Fasting</th><th>Postprandial</th></tr></thead>
+        <tbody>
+          <tr><td>Non-pregnant adults</td><td><span class="val">80–130 mg/dL</span></td><td><span class="val">&lt; 180 mg/dL</span></td></tr>
+          <tr><td>Pre-existing diabetes in pregnancy</td><td><span class="val">70–95 mg/dL</span></td><td>1-h <span class="val">&lt; 140 mg/dL</span> · 2-h <span class="val">&lt; 120 mg/dL</span></td></tr>
+          <tr><td>Gestational diabetes</td><td><span class="val">70–95 mg/dL</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 06 CGM ==================== -->
+  <section id="cgm">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Continuous glucose monitoring</h2></div>
+    <p class="sec-sub">CGM has moved glucose monitoring from snapshots to a film strip — with its own physics, vocabulary, and device zoo.</p>
+
+    <h3>Why CGM won</h3>
+    <p>Reduced HbA1c, hypoglycaemia and DKA; <b>more time in range</b>; and less daily burden.</p>
+
+    <h3>Anatomy of the system</h3>
+    <div class="enzyme-grid">
+      <div class="enzyme"><h4>Sensor</h4><p>Inserted into <b>subcutaneous tissue</b> — abdomen, or back of the upper arm.</p></div>
+      <div class="enzyme"><h4>Transmitter</h4><p>Changes the signal from <b>analog to digital</b>.</p></div>
+      <div class="enzyme"><h4>Receiver</h4><p>Displays the data the transmitter sends.</p></div>
+    </div>
+
+    <h3>Sensor mechanics and lag time</h3>
+    <p><b>Mechanics.</b> CGM sensors use miniaturised <b>electrochemical glucose oxidase electrodes</b> embedded in a thin, flexible filament, measuring the continuous enzymatic oxidation of glucose in the <b>interstitial fluid (ISF)</b>.</p>
+    <div class="callout">
+      <div class="co-label">◆ The lag time</div>
+      <p>Glucose must diffuse from blood capillaries into the interstitial space, so CGM readings <b>lag behind blood glucose by <span class="lcd-chip">5–15 min</span></b>. The lag is most noticeable immediately after a meal or during heavy exercise.</p>
+    </div>
+
+    <h3>Types of CGM</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Key feature</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>rtCGM (real-time)</td><td>Continuous real-time glucose data, <b>has alarms</b></td><td>Dexcom G6, Medtronic Guardian 3</td></tr>
+          <tr><td>OTC-CGM</td><td>No alarms; available <b>without prescription</b></td><td>Dexcom Stelo</td></tr>
+          <tr><td>Professional CGM</td><td>In-office, worn for a short period for diagnostic evaluation; can be blinded or unblinded</td><td>Medtronic iPro2, FreeStyle Libre Pro</td></tr>
+          <tr><td>Flash glucose monitor</td><td>Requires <b>manual scanning / swiping</b> over the sensor to view readings. Side effect: contact dermatitis</td><td>FreeStyle Libre 1</td></tr>
+          <tr><td>Implantable CGM</td><td>Tiny <b>fluorescence-based</b> sensor under the skin of the upper arm; removable rechargeable transmitter worn on top of the skin, sending data to a mobile app; continuous wear up to <b>6 months to 1 year</b></td><td>Eversense E3, Eversense 365</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 07 AMBULATORY ==================== -->
+  <section id="ambulatory">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Ambulatory profile targets</h2></div>
+    <p class="sec-sub">The CGM report has its own scorecard: time in range, time below, time above — and the cut-offs change for the frail and the pregnant.</p>
+
+    <div class="tir-grid">
+      <div class="tir">
+        <div class="tir-head">Standard adults</div>
+        <div class="tir-body">
+          <dl>
+            <dt>TIR 70–180</dt><dd><span class="val">&gt; 70%</span> — reduced microvascular complications</dd>
+            <dt>TBR &lt; 70</dt><dd><span class="val">&lt; 4%</span></dd>
+            <dt>Level 2 &lt; 54</dt><dd><span class="val">&lt; 1%</span></dd>
+            <dt>TAR &gt; 180</dt><dd><span class="val">&lt; 25%</span></dd>
+            <dt>Level 2 &gt; 250</dt><dd><span class="val">&lt; 5%</span></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="tir">
+        <div class="tir-head">Older adults / high risk (hypoglycaemia-prone)</div>
+        <div class="tir-body">
+          <dl>
+            <dt>TIR 70–180</dt><dd><span class="val">&gt; 50%</span></dd>
+            <dt>TBR &lt; 70</dt><dd><span class="val">&lt; 1%</span></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="tir">
+        <div class="tir-head">Diabetes in pregnancy</div>
+        <div class="tir-body">
+          <dl>
+            <dt>TIR 63–140</dt><dd><span class="val">&gt; 70%</span></dd>
+            <dt>TBR &lt; 63</dt><dd><span class="val">&lt; 4%</span></dd>
+            <dt>Level 2 &lt; 54</dt><dd><span class="val">&lt; 1%</span></dd>
+            <dt>TAR &gt; 140</dt><dd><span class="val">&lt; 25%</span></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <h3>Three more report metrics</h3>
+    <div class="dev-card">
+      <ul>
+        <li><b>GMI — Glucose Management Indicator:</b> the estimated A1C derived from mean glucose.</li>
+        <li><b>CV — coefficient of variation:</b> glycemic variability; <span class="lcd-chip">&lt; 36%</span> = stable.</li>
+        <li><b>Data sufficiency:</b> days of active wear <span class="lcd-chip">&gt; 14 days</span> and <span class="lcd-chip">&gt; 70%</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 08 MARD ==================== -->
+  <section id="mard">
+    <div class="sec-head"><span class="sec-num">08</span><h2>MARD — how accurate is the sensor?</h2></div>
+    <p class="sec-sub">The Mean Absolute Relative Difference is the standard statistical metric for evaluating CGM accuracy against a reference lab glucose reading.</p>
+
+    <div class="formula">
+      <span class="f-main">
+        Absolute relative difference =
+        <span class="frac">
+          <span class="top">CGM value − reference value</span>
+          <span class="bot">reference value</span>
+        </span>
+        × 100
+      </span>
+      <p class="f-note">MARD = the average of these % differences, calculated across many readings.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>MARD</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td><span class="val">&lt; 10%</span></td><td>Gold-standard threshold for <b>non-adjunctive</b> CGM use</td></tr>
+          <tr><td><span class="val">10–15%</span></td><td>Acceptable accuracy, but may require occasional fingerstick checks during extreme values</td></tr>
+          <tr><td><span class="val">&gt; 15%</span></td><td>Lower accuracy</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Most modern CGMs achieve a MARD between <span class="lcd-chip">8% and 9.5%</span> — Dexcom G6/G7, FreeStyle Libre 2/3, and Medtronic Guardian 4. The ADA supports the use of FDA-cleared <b>non-adjunctive</b> CGMs.</p>
+
+    <h3>Limitations of MARD</h3>
+    <div class="dev-card">
+      <ul>
+        <li><b>Inaccurate at low glucose levels</b> — relative differences blow up when the reference value is small.</li>
+        <li><b>Lag-time effect</b> — can temporarily inflate MARD even if the sensor is functioning perfectly.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 09 CLARKE ==================== -->
+  <section id="clarke">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Clarke's error grid analysis</h2></div>
+    <p class="sec-sub">MARD measures distance; Clarke's grid measures <em>danger</em>. It categorises measurement errors by their potential clinical consequences.</p>
+    <p>The grid plots <b>reference blood glucose values</b> (x-axis, measured by a standard lab analyser) against <b>meter / CGM values</b> (y-axis), then divides the plot into five zones.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Zone</th><th>Meaning</th><th>Clinical consequence</th></tr></thead>
+        <tbody>
+          <tr><td><span class="zone zA">A</span>Zone A</td><td>Within 20% of reference (or both in the hypo range &lt; 70)</td><td><b>Clinically accurate</b> — correct treatment decisions</td></tr>
+          <tr><td><span class="zone zB">B</span>Zone B</td><td>Outside 20%, but a benign error</td><td>Would lead to no treatment or benign treatment — acceptable</td></tr>
+          <tr><td><span class="zone zC">C</span>Zone C</td><td>Overcorrection risk</td><td>Would prompt unnecessary treatment, driving glucose away from target</td></tr>
+          <tr><td><span class="zone zD">D</span>Zone D</td><td>Dangerous non-action</td><td>Misses a hypo- or hyperglycaemia that needed action — potentially dangerous</td></tr>
+          <tr><td><span class="zone zE">E</span>Zone E</td><td>Erroneous / opposite treatment</td><td>Reads high when truly low → treatment in the wrong direction — <b>most dangerous</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 10 KETONES ==================== -->
+  <section id="ketones">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Ketone testing methods</h2></div>
+    <p class="sec-sub">The same point-of-care logic, applied to ketones — each method reads a different molecule through a different chemistry.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>What it measures</th><th>Sample</th><th>Basis / technology</th></tr></thead>
+        <tbody>
+          <tr><td>Blood ketone meter</td><td>Beta-hydroxybutyrate</td><td>Capillary blood</td><td>Enzymatic amperometric (dehydrogenase)</td></tr>
+          <tr><td>Urine ketone dipstick</td><td>Acetoacetate (± acetone)</td><td>Urine</td><td>Nitroprusside colourimetric reaction</td></tr>
+          <tr><td>Serum / plasma lab ketone</td><td>Beta-hydroxybutyrate or acetoacetate</td><td>Venous</td><td>Lab analyser</td></tr>
+          <tr><td>Breath acetone analysers</td><td>Acetone</td><td>Exhaled breath</td><td>Emerging (electrochemical / optical) — research / consumer</td></tr>
+          <tr><td>Nitroprusside tablets</td><td>Acetoacetate / acetone</td><td>Blood / urine</td><td>Older tablet method</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== REVISION ==================== -->
+  <div class="revise">
+    <h3>One-pass revision — the numbers that matter</h3>
+    <ul>
+      <li>Inpatient critical target: <span class="rv-num">140–180</span> mg/dL; insulin if persistently <span class="rv-num">&gt; 180</span></li>
+      <li>Outpatient fasting (non-pregnant): <span class="rv-num">80–130</span> mg/dL · PP <span class="rv-num">&lt; 180</span></li>
+      <li>Pregnancy fasting: <span class="rv-num">70–95</span> mg/dL · 1-h <span class="rv-num">&lt; 140</span> · 2-h <span class="rv-num">&lt; 120</span></li>
+      <li>Capillary vs venous: <span class="rv-num">2–5</span> fasting · up to <span class="rv-num">20–70</span> postprandial</li>
+      <li>CGM lag: <span class="rv-num">5–15</span> min — worst post-meal / exercise</li>
+      <li>Adult TIR <span class="rv-num">&gt; 70%</span> · TAR &gt;180 <span class="rv-num">&lt; 25%</span> · TBR &lt;70 <span class="rv-num">&lt; 4%</span></li>
+      <li>Pregnancy TIR: <span class="rv-num">63–140</span> mg/dL, <span class="rv-num">&gt; 70%</span></li>
+      <li>CV <span class="rv-num">&lt; 36%</span> = stable variability · data <span class="rv-num">&gt; 14 days, &gt; 70%</span></li>
+      <li>MARD <span class="rv-num">&lt; 10%</span> = non-adjunctive gold standard · modern sensors <span class="rv-num">8–9.5%</span></li>
+      <li>NICU sample volume: <span class="rv-num">0.2–0.6 µL</span> · avoid GDH-PQQ in neonates</li>
+      <li>Implantable CGM wears <span class="rv-num">6 months–1 year</span> (Eversense)</li>
+      <li>Zone E = treatment in the <span class="rv-num">wrong direction</span> — most dangerous</li>
+    </ul>
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="fm">knowyourhormones<span>.in</span></div>
+      <p class="foot-note">Notes compiled from a teaching deck on glucometers and CGM. Educational content — verify against current guidelines and your institution's protocols before clinical application.</p>
+      <p class="foot-credit">Content by <b>Dr.&nbsp;Parvathy Unnikrishnan</b>, Diabetes Fellow, Endocrinology</p>
+    </div>
+    <p class="foot-note"><a href="../../../">← Back to knowyourhormones.in</a></p>
+  </div>
+</footer>
+
+<script>
+  // smooth in-page scrolling (click-driven, capture-safe)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',a.getAttribute('href')); }
+    });
+  });
+
+  // test-strip reading progress
+  const fill = document.getElementById('stripfill');
+  const pad = document.getElementById('strippad');
+  function updBar(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    fill.style.width = p + '%';
+    pad.style.left = p + '%';
+    pad.style.opacity = p > 2 ? 1 : 0;
+  }
+  document.addEventListener('scroll', updBar, {passive:true});
+  updBar();
+
+  // active TOC highlighting
+  const links = [...document.querySelectorAll('.rail a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-15% 0px -70% 0px'});
+  secs.forEach(s => io.observe(s));
+
+</script>
+</body>
+</html>
+

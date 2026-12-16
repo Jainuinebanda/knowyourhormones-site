@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single DKA Dose and Fluid Calculator</title>
+
+<style>
+:root{
+  --blue:#075985;
+  --blue2:#0284c7;
+  --red:#b91c1c;
+  --amber:#a16207;
+  --green:#047857;
+  --bg:#f3f8fc;
+  --card:#fff;
+  --border:#cbd5e1;
+  --text:#172033;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;
+}
+header{
+  padding:20px;
+  color:white;
+  background:linear-gradient(135deg,#0c4a6e,var(--blue2));
+}
+header>div,main,footer{max-width:1200px;margin:auto}
+h1{margin:0 0 4px}h2{margin-top:0;color:var(--blue)}
+h3{margin:10px 0 5px}
+main{padding:14px}
+.card{
+  margin:13px 0;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  box-shadow:0 3px 14px #0001;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.span2{grid-column:span 2}.span4{grid-column:span 4}
+label{display:block;margin-bottom:3px;font-weight:700}
+input,select,textarea,button{
+  width:100%;
+  padding:9px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text);
+  background:white;
+  font:inherit;
+}
+button{width:auto;cursor:pointer;font-weight:800}
+.primary{color:white;background:var(--blue)}
+.result{
+  min-height:48px;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#eff6ff;
+  white-space:pre-wrap;
+}
+.alert{
+  margin:10px 0;
+  padding:12px;
+  border-left:6px solid;
+  border-radius:8px;
+}
+.red{border-color:var(--red);background:#fef2f2}
+.amber{border-color:var(--amber);background:#fffbeb}
+.green{border-color:var(--green);background:#ecfdf5}
+.blue{border-color:var(--blue2);background:#eff6ff}
+.hard{
+  padding:11px;
+  border:2px solid var(--red);
+  border-radius:8px;
+  background:#fef2f2;
+  font-weight:800;
+}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+th,td{
+  padding:8px;
+  border:1px solid var(--border);
+  text-align:left;
+  vertical-align:top;
+}
+th{background:#eff6ff}
+.value{font-size:1.1rem;font-weight:900;color:var(--blue)}
+.small{color:#526174;font-size:.87rem}
+details{
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+summary{padding:11px;cursor:pointer;font-weight:800}
+details>div{padding:0 12px 12px}
+footer{padding:14px 14px 40px;color:#526174}
+
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr 1fr}
+  .span4{grid-column:span 2}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .span2,.span4{grid-column:span 1}
+}
+@media print{
+  body{background:white;font-size:11px}
+  header,.buttons,.no-print{display:none}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+
+<body>
+
+<header>
+<div>
+  <h1>DKA Fluid and Medication Calculator</h1>
+  <div>Single adult and pediatric clinical decision-support calculator</div>
+</div>
+</header>
+
+<main>
+
+<div class="alert red">
+  <strong>Emergency-use warning:</strong> Suspected DKA requires emergency transfer
+  and treatment in a monitored setting. This calculator is not suitable for
+  unsupervised OPD treatment.
+</div>
+
+<div class="alert amber">
+  <strong>Clinical governance:</strong> This is not an autonomous prescribing
+  system or validated medical device. Verify weight, calculations, product
+  concentrations, renal function, vascular access and all orders independently.
+  Local approved protocols and smart-pump limits take priority.
+</div>
+
+<section class="card">
+<h2>1. Patient and clinical data</h2>
+
+<div class="grid">
+
+  <div>
+    <label for="age">Age, years</label>
+    <input id="age" type="number" min="0" max="120" step="0.1">
+  </div>
+
+  <div>
+    <label for="pathway">Pathway</label>
+    <select id="pathway">
+      <option value="auto">Automatic by age</option>
+      <option value="adult">Adult</option>
+      <option value="pediatric">Pediatric</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="weight">Measured weight, kg</label>
+    <input id="weight" type="number" min="0.5" max="400" step="0.1">
+  </div>
+
+  <div>
+    <label for="height">Height, cm</label>
+    <input id="height" type="number" min="30" max="250" step="0.1">
+  </div>
+
+  <div>
+    <label for="knownDiabetes">Known diabetes</label>
+    <select id="knownDiabetes">
+      <option value="no">No/unknown</option>
+      <option value="yes">Yes</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="glucose">Current glucose</label>
+    <input id="glucose" type="number" min="0" step="0.1">
+  </div>
+
+  <div>
+    <label for="glucoseUnit">Glucose unit</label>
+    <select id="glucoseUnit">
+      <option value="mg">mg/dL</option>
+      <option value="mmol">mmol/L</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="bhb">Blood BHB, mmol/L</label>
+    <input id="bhb" type="number" min="0" step="0.1">
+  </div>
+
+  <div>
+    <label for="urineKetones">Urine ketones if no BHB</label>
+    <select id="urineKetones">
+      <option value="unknown">Unknown</option>
+      <option value="negative">Negative/trace</option>
+      <option value="positive">≥2+/moderate-large</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="ph">Venous pH</label>
+    <input id="ph" type="number" min="6.5" max="7.6" step="0.01">
+  </div>
+
+  <div>
+    <label for="bicarbonate">Bicarbonate, mmol/L</label>
+    <input id="bicarbonate" type="number" min="0" max="50" step="0.1">
+  </div>
+
+  <div>
+    <label for="sodium">Measured Na, mmol/L</label>
+    <input id="sodium" type="number" min="90" max="190" step="0.1">
+  </div>
+
+  <div>
+    <label for="potassium">K, mmol/L</label>
+    <input id="potassium" type="number" min="1" max="10" step="0.1">
+  </div>
+
+  <div>
+    <label for="chloride">Cl, mmol/L</label>
+    <input id="chloride" type="number" min="50" max="180" step="0.1">
+  </div>
+
+  <div>
+    <label for="urea">Urea, mmol/L</label>
+    <input id="urea" type="number" min="0" max="100" step="0.1">
+  </div>
+
+  <div>
+    <label for="hemodynamics">Hemodynamic state</label>
+    <select id="hemodynamics">
+      <option value="stable">Stable</option>
+      <option value="depleted">Volume depleted, not shocked</option>
+      <option value="shock">Shock/hypotension/poor perfusion</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="mentalStatus">Mental status</label>
+    <select id="mentalStatus">
+      <option value="alert">Alert</option>
+      <option value="drowsy">Drowsy/confused</option>
+      <option value="coma">Stupor/coma</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="renalStatus">Renal/urine status</label>
+    <select id="renalStatus">
+      <option value="normal">Urine output present; no major renal failure</option>
+      <option value="unknown">Unknown/not confirmed</option>
+      <option value="impaired">Oliguria, AKI, CKD or dialysis</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="fluidRisk">Fluid-overload risk</label>
+    <select id="fluidRisk">
+      <option value="no">No major risk identified</option>
+      <option value="yes">HF, CKD, pregnancy, frailty or other risk</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="dropFactor">Giving-set drop factor</label>
+    <select id="dropFactor">
+      <option value="10">10 drops/mL</option>
+      <option value="15">15 drops/mL</option>
+      <option value="20">20 drops/mL</option>
+      <option value="60">60 drops/mL — microdrip</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="insulinConcentration">Insulin concentration, units/mL</label>
+    <input id="insulinConcentration" type="number" min="0.01" max="10" step="0.01" value="1">
+  </div>
+
+  <div>
+    <label for="dextroseConcentration">Dextrose concentration</label>
+    <select id="dextroseConcentration">
+      <option value="5">D5 / 5%</option>
+      <option value="10" selected>D10 / 10%</option>
+      <option value="12.5">D12.5 / 12.5%</option>
+    </select>
+  </div>
+
+  <div class="span4 buttons">
+    <button class="primary" type="button" onclick="calculateAll()">
+      Calculate
+    </button>
+    <button type="button" onclick="window.print()">Print</button>
+    <button type="button" onclick="copySummary()">Copy summary</button>
+    <button type="button" onclick="resetCalculator()">Reset</button>
+  </div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>2. Diagnosis and physiology</h2>
+
+<div class="grid">
+  <div class="span2">
+    <label>Clinical interpretation</label>
+    <div id="diagnosisOutput" class="result">Enter clinical data.</div>
+  </div>
+
+  <div>
+    <label>Selected pathway</label>
+    <div id="pathwayOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>DKA severity</label>
+    <div id="severityOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>BMI</label>
+    <div id="bmiOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Body surface area</label>
+    <div id="bsaOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Corrected sodium</label>
+    <div id="correctedNaOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Anion gap</label>
+    <div id="anionGapOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Effective osmolality</label>
+    <div id="effectiveOsmOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Total osmolality</label>
+    <div id="totalOsmOutput" class="result">—</div>
+  </div>
+</div>
+
+<p class="small">
+  Height is used for BMI and body-surface area. Standard adult and pediatric DKA
+  fluid calculations are not determined from height alone.
+</p>
+</section>
+
+<section class="card">
+<h2>3. Automatic fluid calculation</h2>
+
+<div class="grid">
+  <div class="span2">
+    <label>Initial fluid</label>
+    <div id="initialFluidOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Ongoing pump rate</label>
+    <div id="fluidPumpOutput" class="result value">—</div>
+  </div>
+
+  <div>
+    <label>Gravity flow</label>
+    <div id="fluidDropsOutput" class="result value">—</div>
+  </div>
+</div>
+
+<div id="fluidWarning" class="alert blue">
+  Enter weight and clinical status.
+</div>
+</section>
+
+<section class="card">
+<h2>4. Automatic insulin calculation</h2>
+
+<div class="grid">
+  <div>
+    <label>Initial insulin dose</label>
+    <div id="insulinDoseOutput" class="result value">—</div>
+  </div>
+
+  <div>
+    <label>Insulin pump rate</label>
+    <div id="insulinPumpOutput" class="result value">—</div>
+  </div>
+
+  <div>
+    <label>Reduced insulin dose</label>
+    <div id="reducedInsulinOutput" class="result value">—</div>
+  </div>
+
+  <div>
+    <label>Insulin safety</label>
+    <div id="insulinSafetyOutput" class="result">—</div>
+  </div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Potassium and dextrose calculation</h2>
+
+<div class="grid">
+  <div class="span2">
+    <label>Potassium recommendation</label>
+    <div id="potassiumOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Potassium delivery</label>
+    <div id="potassiumDeliveryOutput" class="result value">—</div>
+  </div>
+
+  <div>
+    <label>Dextrose recommendation</label>
+    <div id="dextroseOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Glucose delivery</label>
+    <div id="glucoseDeliveryOutput" class="result value">—</div>
+  </div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Bicarbonate and pediatric cerebral-injury doses</h2>
+
+<div class="grid">
+  <div class="span2">
+    <label>Bicarbonate</label>
+    <div id="bicarbonateOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>3% saline</label>
+    <div id="hypertonicOutput" class="result">—</div>
+  </div>
+
+  <div>
+    <label>Mannitol 20%</label>
+    <div id="mannitolOutput" class="result">—</div>
+  </div>
+</div>
+
+<div class="alert red">
+  Suspected pediatric cerebral injury is treated clinically. Do not delay
+  hyperosmolar therapy for CT. Call PICU, anesthesia and senior pediatrics.
+</div>
+</section>
+
+<section class="card">
+<h2>7. Monitoring and resolution</h2>
+
+<div class="grid">
+  <div class="span2">
+    <label>Monitoring schedule</label>
+    <div id="monitoringOutput" class="result">
+      Hourly glucose, vital signs, neurologic status and fluid balance.
+    </div>
+  </div>
+
+  <div class="span2">
+    <label>Resolution criteria</label>
+    <div id="resolutionOutput" class="result">—</div>
+  </div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Generated clinical summary</h2>
+
+<textarea id="summaryOutput" rows="24" readonly></textarea>
+
+<div class="hard">
+  Never stop IV insulin solely because glucose normalizes. Continue insulin with
+  dextrose until ketonemia and acidosis have resolved, then provide adequate
+  overlap with subcutaneous basal insulin.
+</div>
+</section>
+
+<section class="card">
+<h2>Guideline basis</h2>
+<ul>
+  <li>
+    <a href="https://diabetesjournals.org/care/article/47/8/1257/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A">
+      International consensus report on adult hyperglycemic crises
+    </a>
+  </li>
+  <li>
+    <a href="https://www.ispad.org/resource/chapter-11-diabetic-ketoacidosis.html">
+      ISPAD pediatric DKA and HHS guidance
+    </a>
+  </li>
+  <li>
+    <a href="https://cps.ca/en/documents/position/current-recommendations-for-management-of-paediatric-diabetic-ketoacidosis">
+      Canadian Paediatric Society DKA guidance
+    </a>
+  </li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+This calculator requires institutional validation before clinical deployment.
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+function numberValue(id) {
+  const value = parseFloat($(id).value);
+  return Number.isFinite(value) ? value : null;
+}
+
+function round(value, decimals = 1) {
+  if (!Number.isFinite(value)) return "—";
+  const factor = Math.pow(10, decimals);
+  return Math.round(value * factor) / factor;
+}
+
+function glucoseValues() {
+  const entered = numberValue("glucose");
+
+  if (entered === null) {
+    return { mg: null, mmol: null };
+  }
+
+  if ($("glucoseUnit").value === "mg") {
+    return {
+      mg: entered,
+      mmol: entered / 18
+    };
+  }
+
+  return {
+    mg: entered * 18,
+    mmol: entered
+  };
+}
+
+function selectedPathway() {
+  const selection = $("pathway").value;
+  const age = numberValue("age");
+
+  if (selection !== "auto") {
+    return selection;
+  }
+
+  if (age === null) {
+    return null;
+  }
+
+  return age < 18 ? "pediatric" : "adult";
+}
+
+function calculateAll() {
+  const pathway = selectedPathway();
+  const age = numberValue("age");
+  const weight = numberValue("weight");
+  const height = numberValue("height");
+  const glucose = glucoseValues();
+  const bhb = numberValue("bhb");
+  const ph = numberValue("ph");
+  const bicarbonate = numberValue("bicarbonate");
+  const sodium = numberValue("sodium");
+  const potassium = numberValue("potassium");
+  const chloride = numberValue("chloride");
+  const urea = numberValue("urea");
+
+  if (weight === null || weight <= 0) {
+    clearClinicalOutputs();
+    $("diagnosisOutput").textContent =
+      "Enter a valid measured weight.";
+    return;
+  }
+
+  if (pathway === null) {
+    clearClinicalOutputs();
+    $("diagnosisOutput").textContent =
+      "Enter age or manually select the adult/pediatric pathway.";
+    return;
+  }
+
+  const summary = [];
+
+  calculateDiagnosis(
+    pathway,
+    age,
+    weight,
+    height,
+    glucose,
+    bhb,
+    ph,
+    bicarbonate,
+    sodium,
+    chloride,
+    urea,
+    summary
+  );
+
+  const fluid = calculateFluid(
+    pathway,
+    weight,
+    summary
+  );
+
+  calculateInsulin(
+    pathway,
+    weight,
+    potassium,
+    glucose,
+    summary
+  );
+
+  calculatePotassium(
+    pathway,
+    potassium,
+    fluid.rate,
+    summary
+  );
+
+  calculateDextrose(
+    pathway,
+    weight,
+    glucose,
+    fluid.rate,
+    summary
+  );
+
+  calculateBicarbonate(
+    pathway,
+    ph,
+    summary
+  );
+
+  calculateCerebralInjury(
+    pathway,
+    weight,
+    summary
+  );
+
+  calculateMonitoringAndResolution(
+    pathway,
+    summary
+  );
+
+  summary.unshift(
+    "DKA FLUID AND MEDICATION CALCULATION",
+    `Pathway: ${pathway}`,
+    `Age: ${age !== null ? age : "not entered"} years`,
+    `Weight: ${round(weight, 1)} kg`,
+    `Height: ${height !== null ? height : "not entered"} cm`,
+    ""
+  );
+
+  summary.push(
+    "",
+    "SAFETY CHECK",
+    "Verify measured weight, renal function, urine output, vascular access,",
+    "product concentration, local maximum infusion rates and smart-pump library.",
+    "This calculation does not constitute a medication order."
+  );
+
+  $("summaryOutput").value = summary.join("\n");
+}
+
+function calculateDiagnosis(
+  pathway,
+  age,
+  weight,
+  height,
+  glucose,
+  bhb,
+  ph,
+  bicarbonate,
+  sodium,
+  chloride,
+  urea,
+  summary
+) {
+  $("pathwayOutput").textContent =
+    pathway === "adult"
+      ? "Adult pathway"
+      : "Pediatric pathway";
+
+  if (height !== null && height > 0) {
+    const heightMetres = height / 100;
+    const bmi = weight / (heightMetres * heightMetres);
+    const bsa = Math.sqrt(height * weight / 3600);
+
+    $("bmiOutput").textContent =
+      `${round(bmi, 1)} kg/m²`;
+
+    $("bsaOutput").textContent =
+      `${round(bsa, 2)} m²`;
+  } else {
+    $("bmiOutput").textContent = "Enter height";
+    $("bsaOutput").textContent = "Enter height";
+  }
+
+  const knownDiabetes =
+    $("knownDiabetes").value === "yes";
+
+  const glucoseCriterion =
+    knownDiabetes ||
+    (glucose.mg !== null && glucose.mg >= 200);
+
+  const ketoneCriterion =
+    bhb !== null
+      ? bhb >= 3
+      : $("urineKetones").value === "positive";
+
+  const acidosisCriterion =
+    (ph !== null && ph < 7.3) ||
+    (bicarbonate !== null && bicarbonate < 18);
+
+  const dka =
+    glucoseCriterion &&
+    ketoneCriterion &&
+    acidosisCriterion;
+
+  let diagnosis;
+
+  if (dka) {
+    diagnosis = "Available findings meet DKA criteria.";
+  } else {
+    diagnosis =
+      "Available findings do not yet confirm all DKA criteria.";
+  }
+
+  if (
+    ketoneCriterion &&
+    acidosisCriterion &&
+    glucose.mg !== null &&
+    glucose.mg < 200
+  ) {
+    diagnosis +=
+      "\nPossible euglycemic DKA: do not exclude DKA because glucose is below 200 mg/dL.";
+  }
+
+  if (glucose.mg !== null && glucose.mg >= 600) {
+    diagnosis +=
+      "\nMarked hyperglycemia: evaluate urgently for HHS or mixed DKA/HHS.";
+  }
+
+  if (
+    $("mentalStatus").value === "coma" ||
+    $("hemodynamics").value === "shock"
+  ) {
+    diagnosis +=
+      "\nCritical-care/ICU escalation is indicated.";
+  }
+
+  $("diagnosisOutput").textContent = diagnosis;
+
+  let severity = "Insufficient data";
+
+  if (pathway === "adult") {
+    if (
+      (ph !== null && ph < 7.0) ||
+      (bicarbonate !== null && bicarbonate < 10) ||
+      (bhb !== null && bhb > 6) ||
+      $("mentalStatus").value === "coma"
+    ) {
+      severity = "Severe adult DKA/critical illness";
+    } else if (
+      (ph !== null && ph <= 7.25) ||
+      (bicarbonate !== null && bicarbonate < 15)
+    ) {
+      severity = "Moderate adult DKA";
+    } else if (dka) {
+      severity = "Mild adult DKA";
+    }
+  } else {
+    if (
+      (ph !== null && ph < 7.1) ||
+      (bicarbonate !== null && bicarbonate < 5)
+    ) {
+      severity = "Severe pediatric DKA";
+    } else if (
+      (ph !== null && ph < 7.2) ||
+      (bicarbonate !== null && bicarbonate < 10)
+    ) {
+      severity = "Moderate pediatric DKA";
+    } else if (dka) {
+      severity = "Mild pediatric DKA";
+    }
+  }
+
+  $("severityOutput").textContent = severity;
+
+  if (sodium !== null && glucose.mg !== null) {
+    const correctedNa =
+      sodium + 1.6 * Math.max(0, (glucose.mg - 100) / 100);
+
+    $("correctedNaOutput").textContent =
+      `${round(correctedNa, 1)} mmol/L`;
+
+    $("effectiveOsmOutput").textContent =
+      `${round(2 * sodium + glucose.mg / 18, 1)} mOsm/kg`;
+
+    if (urea !== null) {
+      $("totalOsmOutput").textContent =
+        `${round(2 * sodium + glucose.mg / 18 + urea, 1)} mOsm/kg`;
+    } else {
+      $("totalOsmOutput").textContent = "Enter urea";
+    }
+  } else {
+    $("correctedNaOutput").textContent =
+      "Enter Na and glucose";
+
+    $("effectiveOsmOutput").textContent =
+      "Enter Na and glucose";
+
+    $("totalOsmOutput").textContent =
+      "Enter Na, glucose and urea";
+  }
+
+  if (
+    sodium !== null &&
+    chloride !== null &&
+    bicarbonate !== null
+  ) {
+    $("anionGapOutput").textContent =
+      `${round(sodium - chloride - bicarbonate, 1)} mmol/L`;
+  } else {
+    $("anionGapOutput").textContent =
+      "Enter Na, Cl and bicarbonate";
+  }
+
+  summary.push(
+    "DIAGNOSIS",
+    diagnosis,
+    `Severity: ${severity}`
+  );
+}
+
+function calculateFluid(pathway, weight, summary) {
+  const dropFactor =
+    parseFloat($("dropFactor").value);
+
+  const hemodynamics =
+    $("hemodynamics").value;
+
+  const renalStatus =
+    $("renalStatus").value;
+
+  const fluidRisk =
+    $("fluidRisk").value;
+
+  let rate = null;
+  let initialText = "";
+  let warning = "";
+
+  if (pathway === "adult") {
+    const lowRate = 500;
+    const highRate = 1000;
+
+    const lowDrops =
+      lowRate * dropFactor / 60;
+
+    const highDrops =
+      highRate * dropFactor / 60;
+
+    initialText =
+      `Guideline initial range: ${lowRate}–${highRate} mL/h for approximately 2–4 hours.\n` +
+      `Volume over 2 hours: 1,000–2,000 mL.\n` +
+      `Volume over 4 hours: 2,000–4,000 mL.`;
+
+    $("fluidPumpOutput").textContent =
+      `${lowRate}–${highRate} mL/h`;
+
+    $("fluidDropsOutput").textContent =
+      `${round(lowDrops, 0)}–${round(highDrops, 0)} drops/min`;
+
+    if (
+      fluidRisk === "yes" ||
+      renalStatus !== "normal"
+    ) {
+      rate = 250;
+
+      warning =
+        "Fluid-overload or renal risk selected. Do not automatically administer the standard range. Consider 250 mL isotonic aliquots with repeated bedside reassessment and specialist input.";
+
+      $("fluidPumpOutput").textContent =
+        "250 mL aliquots with reassessment";
+
+      $("fluidDropsOutput").textContent =
+        "Use an infusion pump";
+    } else if (hemodynamics === "shock") {
+      warning =
+        "Shock selected. Use the institutional shock-resuscitation pathway with repeated reassessment and immediate critical-care involvement. A single calculated continuous rate is not a substitute for shock management.";
+
+      rate = null;
+    } else {
+      warning =
+        "No single adult weight/height formula determines the exact starting rate. Select within 500–1,000 mL/h according to perfusion, corrected sodium, urine output and comorbidity.";
+
+      rate = 750;
+    }
+  } else {
+    const lowBolus =
+      Math.min(10 * weight, 1000);
+
+    const highBolus =
+      Math.min(20 * weight, 1000);
+
+    const lowBolusRate =
+      lowBolus * 60 / 30;
+
+    const highBolusRate =
+      highBolus * 60 / 30;
+
+    initialText =
+      `Initial isotonic fluid: ${round(lowBolus, 0)}–${round(highBolus, 0)} mL ` +
+      `(10–20 mL/kg; maximum 1,000 mL).\n` +
+      `If administered over 30 minutes: ${round(lowBolusRate, 0)}–` +
+      `${round(highBolusRate, 0)} mL/h.`;
+
+    if (weight < 5) {
+      rate = null;
+
+      warning =
+        "Weight below 5 kg: use a neonatal/pediatric specialist fluid calculation.";
+    } else if (weight < 10) {
+      rate = 6.5 * weight;
+    } else if (weight < 20) {
+      rate = 6 * weight;
+    } else if (weight < 40) {
+      rate = 5 * weight;
+    } else {
+      rate = Math.min(4 * weight, 250);
+    }
+
+    if (rate !== null) {
+      const drops =
+        rate * dropFactor / 60;
+
+      $("fluidPumpOutput").textContent =
+        `${round(rate, 0)} mL/h`;
+
+      $("fluidDropsOutput").textContent =
+        `${round(drops, 0)} drops/min`;
+
+      warning =
+        "Pediatric ongoing rate uses a CPS-aligned approximation replacing about a 10% deficit over 36 hours. Do not combine it with another deficit formula.";
+    } else {
+      $("fluidPumpOutput").textContent =
+        "Specialist calculation required";
+
+      $("fluidDropsOutput").textContent = "—";
+    }
+
+    if (
+      hemodynamics === "shock" ||
+      fluidRisk === "yes" ||
+      renalStatus !== "normal"
+    ) {
+      warning +=
+        "\nShock, renal impairment or fluid-overload risk requires specialist reassessment and may override the calculated rate.";
+    }
+  }
+
+  $("initialFluidOutput").textContent =
+    initialText;
+
+  $("fluidWarning").textContent =
+    warning;
+
+  summary.push(
+    "",
+    "FLUID",
+    initialText,
+    rate !== null
+      ? `Calculated/reference ongoing rate: ${round(rate, 0)} mL/h`
+      : "No automatic ongoing rate",
+    warning
+  );
+
+  return { rate };
+}
+
+function calculateInsulin(
+  pathway,
+  weight,
+  potassium,
+  glucose,
+  summary
+) {
+  const concentration =
+    numberValue("insulinConcentration");
+
+  let initialDosePerKg;
+  let safety = "";
+  let hold = false;
+
+  if (pathway === "adult") {
+    initialDosePerKg = 0.1;
+
+    if (potassium === null) {
+      hold = true;
+      safety =
+        "HOLD: potassium is not entered.";
+    } else if (potassium < 3.5) {
+      hold = true;
+      safety =
+        "HOLD: adult K is below 3.5 mmol/L. Replace K before insulin.";
+    }
+  } else {
+    initialDosePerKg = 0.05;
+
+    if (potassium === null) {
+      hold = true;
+      safety =
+        "HOLD: potassium is not entered.";
+    } else if (potassium <= 3.0) {
+      hold = true;
+      safety =
+        "HOLD: pediatric K is 3.0 mmol/L or lower.";
+    }
+
+    safety +=
+      "\nNo pediatric insulin bolus. Start after at least 1 hour of fluid.";
+  }
+
+  const initialUnitsHour =
+    initialDosePerKg * weight;
+
+  const reducedUnitsHour =
+    0.05 * weight;
+
+  const initialPumpRate =
+    concentration !== null && concentration > 0
+      ? initialUnitsHour / concentration
+      : null;
+
+  const reducedPumpRate =
+    concentration !== null && concentration > 0
+      ? reducedUnitsHour / concentration
+      : null;
+
+  $("insulinDoseOutput").textContent =
+    `${round(initialUnitsHour, 2)} units/h`;
+
+  $("reducedInsulinOutput").textContent =
+    `${round(reducedUnitsHour, 2)} units/h`;
+
+  if (hold) {
+    $("insulinPumpOutput").textContent =
+      "HOLD";
+  } else if (initialPumpRate !== null) {
+    $("insulinPumpOutput").textContent =
+      `${round(initialPumpRate, 2)} mL/h`;
+  } else {
+    $("insulinPumpOutput").textContent =
+      "Enter concentration";
+  }
+
+  if (!hold && !safety) {
+    safety =
+      "Potassium threshold satisfied based on entered value. Confirm renal function and treatment timing.";
+  }
+
+  if (
+    pathway === "adult" &&
+    glucose.mg !== null &&
+    glucose.mg < 250
+  ) {
+    safety +=
+      "\nGlucose is below 250 mg/dL: add dextrose and use approximately 0.05 unit/kg/h while ketosis clears.";
+  }
+
+  if (
+    pathway === "pediatric" &&
+    glucose.mg !== null &&
+    glucose.mg < 300
+  ) {
+    safety +=
+      "\nGlucose is near/below the pediatric dextrose threshold: add dextrose while continuing insulin.";
+  }
+
+  $("insulinSafetyOutput").textContent =
+    safety;
+
+  summary.push(
+    "",
+    "INSULIN",
+    `Initial dose: ${round(initialUnitsHour, 2)} units/h`,
+    `Pump rate: ${hold ? "HOLD" : round(initialPumpRate, 2) + " mL/h"}`,
+    `Reduced dose: ${round(reducedUnitsHour, 2)} units/h`,
+    safety
+  );
+}
+
+function calculatePotassium(
+  pathway,
+  potassium,
+  fluidRate,
+  summary
+) {
+  const renalStatus =
+    $("renalStatus").value;
+
+  let concentration = 0;
+  let text = "";
+
+  if (potassium === null) {
+    text =
+      "Potassium is not entered. Do not start automatic replacement.";
+  } else if (renalStatus !== "normal") {
+    text =
+      "Renal function/urine output is impaired or uncertain. Do not automatically add potassium.";
+  } else if (pathway === "adult") {
+    if (potassium < 3.5) {
+      text =
+        "Adult K <3.5 mmol/L: postpone insulin and begin monitored potassium replacement according to the institutional concentrated-potassium policy.";
+    } else if (potassium < 5.0) {
+      concentration = 20;
+
+      text =
+        "Suggested starting concentration: 20–30 mmol/L. Calculator uses 20 mmol/L for the arithmetic delivery estimate.";
+    } else {
+      text =
+        "K ≥5 mmol/L: do not initially add potassium. Repeat K frequently.";
+    }
+  } else {
+    if (potassium <= 3.0) {
+      text =
+        "Pediatric K ≤3.0 mmol/L: defer insulin and begin monitored potassium replacement with urgent PICU/senior input.";
+    } else if (potassium < 5.0) {
+      concentration = 40;
+
+      text =
+        "Suggested pediatric concentration: approximately 40 mmol/L when urine output and renal function permit.";
+    } else {
+      text =
+        "K ≥5 mmol/L: do not initially add potassium. Repeat K frequently.";
+    }
+  }
+
+  let deliveryText = "No potassium in calculated fluid";
+
+  if (
+    concentration > 0 &&
+    fluidRate !== null
+  ) {
+    const mmolHour =
+      concentration * fluidRate / 1000;
+
+    deliveryText =
+      `${round(mmolHour, 2)} mmol/h at ${round(fluidRate, 0)} mL/h`;
+  }
+
+  $("potassiumOutput").textContent =
+    text;
+
+  $("potassiumDeliveryOutput").textContent =
+    deliveryText;
+
+  summary.push(
+    "",
+    "POTASSIUM",
+    text,
+    deliveryText,
+    "Local concentration, vascular-access and maximum mmol/hour limits remain controlling."
+  );
+}
+
+function calculateDextrose(
+  pathway,
+  weight,
+  glucose,
+  fluidRate,
+  summary
+) {
+  const concentration =
+    parseFloat($("dextroseConcentration").value);
+
+  let indicated = false;
+  let thresholdText = "";
+
+  if (pathway === "adult") {
+    indicated =
+      glucose.mg !== null &&
+      glucose.mg < 250;
+
+    thresholdText =
+      "Adult: add dextrose when glucose is below 250 mg/dL while insulin continues.";
+  } else {
+    indicated =
+      glucose.mg !== null &&
+      glucose.mg <= 300;
+
+    thresholdText =
+      "Pediatric: add dextrose around 270–300 mg/dL, or sooner if glucose is falling rapidly.";
+  }
+
+  let output =
+    indicated
+      ? `D${concentration} is indicated based on the entered glucose.`
+      : `D${concentration} is not yet automatically triggered by the entered glucose.`;
+
+  output += `\n${thresholdText}`;
+
+  let delivery = "Requires a valid fluid rate";
+
+  if (fluidRate !== null) {
+    const gramsHour =
+      concentration * fluidRate / 100;
+
+    const gir =
+      concentration * 10 * fluidRate /
+      (weight * 60);
+
+    delivery =
+      `${round(gramsHour, 1)} g/h; GIR ${round(gir, 2)} mg/kg/min at ${round(fluidRate, 0)} mL/h`;
+  }
+
+  $("dextroseOutput").textContent =
+    output;
+
+  $("glucoseDeliveryOutput").textContent =
+    delivery;
+
+  summary.push(
+    "",
+    "DEXTROSE",
+    output,
+    delivery
+  );
+}
+
+function calculateBicarbonate(
+  pathway,
+  ph,
+  summary
+) {
+  let output;
+
+  if (pathway === "pediatric") {
+    output =
+      "No routine pediatric bicarbonate. Consider only during CPR, life-threatening hyperkalemia or exceptional myocardial compromise after PICU consultation.";
+  } else if (ph === null) {
+    output =
+      "Enter venous pH.";
+  } else if (ph >= 7.0) {
+    output =
+      `pH ${round(ph, 2)}: bicarbonate is not indicated by the adult consensus threshold.`;
+  } else {
+    output =
+      `Adult pH ${round(ph, 2)} is below 7.0.\n` +
+      "With senior/critical-care approval: sodium bicarbonate 100 mmol in a final volume of 400 mL over 2 hours.\n" +
+      "Calculated pump rate: 200 mL/h.\n" +
+      "Recheck pH and potassium.";
+  }
+
+  $("bicarbonateOutput").textContent =
+    output;
+
+  summary.push(
+    "",
+    "BICARBONATE",
+    output
+  );
+}
+
+function calculateCerebralInjury(
+  pathway,
+  weight,
+  summary
+) {
+  const salineVolume =
+    Math.min(5 * weight, 250);
+
+  const salineRate10 =
+    salineVolume * 60 / 10;
+
+  const salineRate15 =
+    salineVolume * 60 / 15;
+
+  const mannitolLowG =
+    0.5 * weight;
+
+  const mannitolHighG =
+    Math.min(1 * weight, 100);
+
+  const mannitolLowMl =
+    mannitolLowG / 0.2;
+
+  const mannitolHighMl =
+    mannitolHighG / 0.2;
+
+  const mannitolLowRate20 =
+    mannitolLowMl * 60 / 20;
+
+  const mannitolHighRate15 =
+    mannitolHighMl * 60 / 15;
+
+  let salineText =
+    `${round(salineVolume, 0)} mL over 10–15 min\n` +
+    `${round(salineRate15, 0)}–${round(salineRate10, 0)} mL/h`;
+
+  let mannitolText =
+    `${round(mannitolLowG, 1)}–${round(mannitolHighG, 1)} g\n` +
+    `${round(mannitolLowMl, 0)}–${round(mannitolHighMl, 0)} mL of 20%\n` +
+    `Approx. ${round(mannitolLowRate20, 0)}–${round(mannitolHighRate15, 0)} mL/h`;
+
+  if (pathway !== "pediatric") {
+    salineText =
+      "Pediatric cerebral-injury regimen:\n" +
+      salineText;
+
+    mannitolText =
+      "Pediatric cerebral-injury regimen:\n" +
+      mannitolText;
+  }
+
+  $("hypertonicOutput").textContent =
+    salineText;
+
+  $("mannitolOutput").textContent =
+    mannitolText;
+
+  summary.push(
+    "",
+    "PEDIATRIC CEREBRAL-INJURY EMERGENCY DOSES",
+    `3% saline: ${salineText}`,
+    `Mannitol: ${mannitolText}`
+  );
+}
+
+function calculateMonitoringAndResolution(
+  pathway,
+  summary
+) {
+  let monitoring =
+    "• Glucose hourly\n" +
+    "• HR, BP, RR, SpO₂ and neurologic status hourly\n" +
+    "• Strict input/output and cumulative balance\n" +
+    "• Inspect IV access, insulin line and pump";
+
+  let resolution;
+
+  if (pathway === "adult") {
+    monitoring +=
+      "\n• K at baseline, 2 hours after insulin, then every 4 hours\n" +
+      "• Electrolytes, creatinine, BHB and VBG every 4 hours";
+
+    resolution =
+      "Adult DKA resolution:\n" +
+      "• BHB <0.6 mmol/L, and\n" +
+      "• pH ≥7.3 or bicarbonate ≥18 mmol/L\n" +
+      "• Clinical/hemodynamic stability\n" +
+      "Do not use glucose normalization alone.";
+  } else {
+    monitoring +=
+      "\n• Pediatric electrolytes and VBG every 2–4 hours by severity\n" +
+      "• BHB every 1–2 hours when available\n" +
+      "• Increase neurologic observation frequency when high risk";
+
+    resolution =
+      "Pediatric transition readiness:\n" +
+      "• BHB approximately <1 mmol/L and falling\n" +
+      "• Acidosis resolved or clearly resolving\n" +
+      "• Neurologically stable\n" +
+      "• Tolerating oral intake";
+  }
+
+  $("monitoringOutput").textContent =
+    monitoring;
+
+  $("resolutionOutput").textContent =
+    resolution;
+
+  summary.push(
+    "",
+    "MONITORING",
+    monitoring,
+    "",
+    "RESOLUTION",
+    resolution
+  );
+}
+
+function clearClinicalOutputs() {
+  [
+    "pathwayOutput",
+    "severityOutput",
+    "bmiOutput",
+    "bsaOutput",
+    "correctedNaOutput",
+    "anionGapOutput",
+    "effectiveOsmOutput",
+    "totalOsmOutput",
+    "initialFluidOutput",
+    "fluidPumpOutput",
+    "fluidDropsOutput",
+    "insulinDoseOutput",
+    "insulinPumpOutput",
+    "reducedInsulinOutput",
+    "insulinSafetyOutput",
+    "potassiumOutput",
+    "potassiumDeliveryOutput",
+    "dextroseOutput",
+    "glucoseDeliveryOutput",
+    "bicarbonateOutput",
+    "hypertonicOutput",
+    "mannitolOutput",
+    "resolutionOutput"
+  ].forEach(id => {
+    $(id).textContent = "—";
+  });
+
+  $("summaryOutput").value = "";
+}
+
+function resetCalculator() {
+  document.querySelectorAll("input").forEach(input => {
+    input.value = "";
+  });
+
+  document.querySelectorAll("select").forEach(select => {
+    select.selectedIndex = 0;
+  });
+
+  $("insulinConcentration").value = "1";
+  $("dextroseConcentration").value = "10";
+
+  clearClinicalOutputs();
+
+  $("diagnosisOutput").textContent =
+    "Enter clinical data.";
+}
+
+async function copySummary() {
+  const text =
+    $("summaryOutput").value;
+
+  if (!text) {
+    alert("Enter data and calculate first.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Clinical summary copied.");
+  } catch (error) {
+    $("summaryOutput").select();
+    document.execCommand("copy");
+    alert("Clinical summary copied.");
+  }
+}
+
+/*
+ * Automatic recalculation.
+ */
+let calculationTimer = null;
+
+function scheduleCalculation() {
+  clearTimeout(calculationTimer);
+
+  calculationTimer = setTimeout(() => {
+    const weight = numberValue("weight");
+
+    if (weight !== null && weight > 0) {
+      calculateAll();
+    }
+  }, 120);
+}
+
+document.querySelectorAll("input,select").forEach(element => {
+  element.addEventListener("input", scheduleCalculation);
+  element.addEventListener("change", scheduleCalculation);
+});
+</script>
+
+</body>
+</html>
+

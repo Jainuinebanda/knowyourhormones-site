@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyslipidemia Decision Tool — 2026 ACC/AHA</title>
+<style>
+:root{--ink:#0f172a;--ink2:#334155;--ink3:#64748b;--line:#e2e8f0;--bg:#f8fafc;--surface:#ffffff;
+--blue:#1d4ed8;--blue-lt:#dbeafe;--blue-dk:#1e3a5f;
+--green:#15803d;--green-lt:#dcfce7;--green-dk:#14532d;
+--yellow:#b45309;--yellow-lt:#fef3c7;
+--orange:#c2410c;--orange-lt:#ffedd5;
+--red:#b91c1c;--red-lt:#fee2e2;
+--purple:#6d28d9;--purple-lt:#ede9fe;
+--teal:#0f766e;--teal-lt:#ccfbf1;
+--sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+--sh2:0 4px 16px rgba(0,0,0,.09),0 2px 4px rgba(0,0,0,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.55}
+/* HEADER */
+.hdr{background:var(--blue-dk);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hdr-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.hdr-sub{font-size:11px;opacity:.7;margin-top:1px}
+.hdr-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 10px;font-size:11px;white-space:nowrap}
+/* PROGRESS */
+.prog-wrap{background:#fff;border-bottom:1.5px solid var(--line);padding:10px 20px;position:sticky;top:52px;z-index:190}
+.prog-steps{display:flex;align-items:center;gap:0;max-width:860px;margin:0 auto}
+.ps{display:flex;align-items:center;flex:1;gap:0}
+.ps-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;background:var(--line);color:var(--ink3);transition:all.2s;border:2px solid transparent}
+.ps.done .ps-dot{background:var(--green);color:#fff;border-color:var(--green)}
+.ps.active .ps-dot{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt)}
+.ps-label{font-size:10px;color:var(--ink3);margin-left:5px;white-space:nowrap;font-weight:500}
+.ps.active .ps-label{color:var(--blue);font-weight:700}
+.ps.done .ps-label{color:var(--green)}
+.ps-line{flex:1;height:2px;background:var(--line);min-width:10px}
+.ps.done .ps-line{background:var(--green)}
+/* WIZARD */
+.wiz{max-width:860px;margin:0 auto;padding:16px}
+.step-panel{display:none}
+.step-panel.active{display:block}
+/* CARDS */
+.card{background:var(--surface);border-radius:12px;border:1.5px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+.card-hd{padding:12px 16px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px}
+.card-icon{font-size:18px;flex-shrink:0}
+.card-title{font-weight:700;font-size:13px;color:var(--ink)}
+.card-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+.card-body{padding:14px 16px}
+/* FORM ELEMENTS */
+.field-grid{display:grid;gap:10px}
+.field-grid.c2{grid-template-columns:1fr 1fr}
+.field-grid.c3{grid-template-columns:1fr 1fr 1fr}
+.field-grid.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.field input,.field select{width:100%;padding:7px 10px;border:1.5px solid var(--line);border-radius:7px;font-size:13px;color:var(--ink);background:#fff;transition:border.15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt)}
+.field .unit{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.bmi-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;margin-top:4px}
+/* TOGGLE GROUPS */
+.toggle-group{display:flex;gap:6px;flex-wrap:wrap}
+.tgl{padding:6px 12px;border:1.5px solid var(--line);border-radius:20px;font-size:12px;cursor:pointer;font-weight:500;color:var(--ink2);transition:all.15s;background:#fff;user-select:none}
+.tgl:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-lt)}
+.tgl.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tgl.selected-green{background:var(--green);color:#fff;border-color:var(--green)}
+.tgl.selected-red{background:var(--red);color:#fff;border-color:var(--red)}
+/* SECTION DIVIDER */
+.sdiv{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);margin:14px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:6px}
+/* CHECKBOXES */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chk-item{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;cursor:pointer;border:1.5px solid var(--line);transition:all.15s;background:#fff}
+.chk-item:hover{border-color:var(--blue);background:var(--blue-lt)}
+.chk-item.checked{border-color:var(--blue);background:var(--blue-lt)}
+.chk-item input{width:14px;height:14px;accent-color:var(--blue)}
+.chk-item span{font-size:12px;color:var(--ink2)}
+/* NAV BUTTONS */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--line)}
+.btn{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all.15s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dk)}
+.btn-ghost{background:transparent;color:var(--ink3);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dk)}
+.btn-red{background:var(--red);color:#fff}
+/* PREVENT LINK BOX */
+.prevent-box{background:linear-gradient(135deg,#1e3a5f,#1d4ed8);color:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.prevent-box h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.prevent-box p{font-size:11.5px;opacity:.85;margin-bottom:12px;line-height:1.6}
+.prevent-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue-dk);padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;transition:all.15s;cursor:pointer;border:none}
+.prevent-btn:hover{background:#e0e7ff;transform:translateY(-1px)}
+/* RESULTS */
+#results{max-width:860px;margin:0 auto;padding:16px;display:none}
+.risk-banner{border-radius:12px;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.risk-banner.very-high{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff}
+.risk-banner.high{background:linear-gradient(135deg,#c2410c,#ea580c);color:#fff}
+.risk-banner.intermediate{background:linear-gradient(135deg,#b45309,#d97706);color:#fff}
+.risk-banner.borderline{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff}
+.risk-banner.low{background:linear-gradient(135deg,#15803d,#16a34a);color:#fff}
+.risk-banner.unknown{background:var(--line);color:var(--ink)}
+.rb-left h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.rb-left .rb-cat{font-size:12px;opacity:.85;margin-top:2px}
+.rb-right{text-align:right;flex-shrink:0}
+.rb-right .rb-ldl{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.rb-right .rb-ldl-label{font-size:11px;opacity:.8;margin-top:0}
+/* GOAL TILES */
+.goal-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.goal-tile{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;box-shadow:var(--sh)}
+.goal-tile .gt-val{font-size:18px;font-weight:800;color:var(--blue-dk);letter-spacing:-.01em}
+.goal-tile .gt-label{font-size:10px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.goal-tile.gap-tile{border-color:var(--orange);background:var(--orange-lt)}
+.goal-tile.gap-tile .gt-val{color:var(--orange)}
+.goal-tile.at-goal{border-color:var(--green);background:var(--green-lt)}
+.goal-tile.at-goal .gt-val{color:var(--green)}
+/* TREATMENT LADDER */
+.ladder{margin-bottom:14px}
+.ladder-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ladder-title::after{content:'';flex:1;height:1.5px;background:var(--line)}
+.step-card{border-radius:10px;border:2px solid var(--line);overflow:hidden;margin-bottom:8px;box-shadow:var(--sh)}
+.step-card.active-step{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt),var(--sh)}
+.step-card.goal-reached{border-color:var(--green);background:var(--green-lt)}
+.step-card.referral{border-color:var(--red)}
+.step-hd{padding:9px 14px;display:flex;align-items:center;gap:10px}
+.step-hd.blue{background:var(--blue-lt)}
+.step-hd.green{background:var(--green-lt)}
+.step-hd.orange{background:var(--orange-lt)}
+.step-hd.red{background:var(--red-lt)}
+.step-hd.purple{background:var(--purple-lt)}
+.step-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.step-badge.blue{background:var(--blue);color:#fff}
+.step-badge.green{background:var(--green);color:#fff}
+.step-badge.orange{background:var(--orange);color:#fff}
+.step-badge.red{background:var(--red);color:#fff}
+.step-badge.purple{background:var(--purple);color:#fff}
+.step-label{font-weight:700;font-size:12.5px;flex:1}
+.step-proj{text-align:right;font-size:11px;color:var(--ink3)}
+.step-proj .proj-val{font-size:16px;font-weight:800;display:block}
+.step-proj .proj-val.at{color:var(--green)}
+.step-proj .proj-val.above{color:var(--red)}
+.step-body{padding:11px 14px;background:#fff}
+.drug-main{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg);border-radius:8px;margin-bottom:8px;border:1.5px solid var(--line)}
+.drug-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.drug-name{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.drug-dose{font-size:13px;color:var(--blue);font-weight:700;margin-top:1px}
+.drug-route{font-size:11px;color:var(--ink3);margin-top:1px}
+.drug-reduction{display:inline-block;padding:2px 8px;background:var(--blue-lt);color:var(--blue);border-radius:10px;font-size:11px;font-weight:700;margin-top:4px}
+.detail-row{display:flex;gap:8px;margin-bottom:5px;font-size:11.5px;align-items:flex-start}
+.detail-icon{flex-shrink:0;width:16px;text-align:center;margin-top:1px}
+.detail-text{color:var(--ink2)}
+.alt-box{background:var(--purple-lt);border-radius:7px;padding:8px 10px;margin-top:8px}
+.alt-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--purple);margin-bottom:5px}
+.alt-item{font-size:11.5px;color:var(--ink2);padding:3px 0;border-bottom:1px solid rgba(109,40,217,.1)}
+.alt-item:last-child{border-bottom:none}
+.timeline-bar{background:var(--yellow-lt);border-left:3px solid var(--yellow);border-radius:0 7px 7px 0;padding:6px 10px;margin-top:8px;font-size:11.5px;color:var(--yellow)}
+.timeline-bar strong{font-weight:700}
+.goal-check{background:var(--green-lt);border:1.5px solid var(--green);border-radius:8px;padding:8px 12px;text-align:center;font-weight:700;color:var(--green);font-size:12.5px;margin-top:8px}
+/* SPECIAL NOTES */
+.notes-section{margin-bottom:14px}
+.note-item{display:flex;gap:8px;padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:12px;align-items:flex-start;border-left:3px solid transparent}
+.note-item.blue{background:var(--blue-lt);border-left-color:var(--blue);color:var(--ink2)}
+.note-item.orange{background:var(--orange-lt);border-left-color:var(--orange);color:var(--ink2)}
+.note-item.red{background:var(--red-lt);border-left-color:var(--red);color:var(--ink2)}
+.note-item.green{background:var(--green-lt);border-left-color:var(--green);color:var(--ink2)}
+.note-item.purple{background:var(--purple-lt);border-left-color:var(--purple);color:var(--ink2)}
+/* MONITORING */
+.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.monitor-item{background:var(--bg);border-radius:8px;padding:10px 12px;border:1.5px solid var(--line)}
+.monitor-item .mi-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);margin-bottom:4px}
+.monitor-item .mi-val{font-size:12px;color:var(--ink2);font-weight:500}
+/* RESET BTN */
+.reset-bar{text-align:center;margin-top:20px;padding-top:14px;border-top:1.5px solid var(--line)}
+/* RESPONSIVE */
+@media(max-width:700px){
+  .field-grid.c2,.field-grid.c3,.field-grid.c4{grid-template-columns:1fr 1fr}
+  .goal-tiles{grid-template-columns:1fr 1fr}
+  .monitor-grid{grid-template-columns:1fr}
+  .check-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .field-grid.c2,.field-grid.c3,.field-grid.c4{grid-template-columns:1fr}
+  .ps-label{display:none}
+  .hdr-badge{display:none}
+}
+.info-box{background:var(--blue-lt);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--ink2);margin-top:8px;border-left:3px solid var(--blue)}
+.warn-box{background:var(--red-lt);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--red);margin-top:8px;border-left:3px solid var(--red)}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-title">Dyslipidemia Clinical Decision Tool</div>
+    <div class="hdr-sub">2026 ACC/AHA Guideline · Blumenthal et al. Circulation 2026;153:e1154–e1276</div>
+  </div>
+  <div class="hdr-badge">Dr Rohil Jain · Endocrinology</div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="prog-wrap">
+  <div class="prog-steps" id="progSteps">
+    <div class="ps active" id="ps1"><div class="ps-dot" id="pd1">1</div><div class="ps-label">Patient</div><div class="ps-line"></div></div>
+    <div class="ps" id="ps2"><div class="ps-dot" id="pd2">2</div><div class="ps-label">History</div><div class="ps-line"></div></div>
+    <div class="ps" id="ps3"><div class="ps-dot" id="pd3">3</div><div class="ps-label">Risk Score</div><div class="ps-line"></div></div>
+    <div class="ps" id="ps4"><div class="ps-dot" id="pd4">4</div><div class="ps-label">Lipids</div><div class="ps-line"></div></div>
+    <div class="ps" id="ps5"><div class="ps-dot" id="pd5">5</div><div class="ps-label">Current Rx</div></div>
+  </div>
+</div>
+
+<!-- ==================== WIZARD ==================== -->
+<div class="wiz" id="wizard">
+
+<!-- STEP 1: Patient Profile -->
+<div class="step-panel active" id="step1">
+  <div class="card">
+    <div class="card-hd"><span class="card-icon">👤</span><div><div class="card-title">Patient Profile</div><div class="card-sub">Demographics & anthropometrics</div></div></div>
+    <div class="card-body">
+      <div class="field-grid c4">
+        <div class="field"><label>Age (years)</label><input type="number" id="age" min="18" max="100" placeholder="e.g. 52"></div>
+        <div class="field"><label>Sex</label>
+          <select id="sex"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" id="weight" min="30" max="200" placeholder="e.g. 72" oninput="calcBMI()"></div>
+        <div class="field"><label>Height (cm)</label><input type="number" id="height" min="100" max="220" placeholder="e.g. 165" oninput="calcBMI()"></div>
+      </div>
+      <div class="field-grid c2" style="margin-top:10px">
+        <div class="field">
+          <label>BMI (auto-calculated)</label>
+          <input type="text" id="bmi" readonly placeholder="—" style="background:var(--bg)">
+          <div id="bmiTag"></div>
+        </div>
+        <div class="field">
+          <label>Ethnicity / Ancestry</label>
+          <select id="ethnicity">
+            <option value="other">Other / Not specified</option>
+            <option value="south-asian">South Asian (Indian, Pakistani, Sri Lankan, Bangladeshi)</option>
+            <option value="east-asian">East Asian (Chinese, Japanese, Korean)</option>
+            <option value="african">African / African-American</option>
+            <option value="caucasian">Caucasian / European</option>
+          </select>
+          <div class="unit">South Asian: higher ASCVD risk at lower BMI — risk enhancer per 2026 guideline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div></div>
+    <button class="btn btn-primary" onclick="goStep(2)">Next: Clinical History →</button>
+  </div>
+</div>
+
+<!-- STEP 2: Clinical History -->
+<div class="step-panel" id="step2">
+  <div class="card">
+    <div class="card-hd"><span class="card-icon">🏥</span><div><div class="card-title">Clinical History</div><div class="card-sub">ASCVD status & comorbidities</div></div></div>
+    <div class="card-body">
+      <div class="sdiv">Section A — Established ASCVD (Secondary Prevention)</div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Does the patient have established ASCVD?</label>
+        <div class="toggle-group" id="ascvdToggle">
+          <div class="tgl" onclick="selectToggle('ascvdToggle',this,'yes');toggleASCVD(true)">✅ Yes — Established ASCVD</div>
+          <div class="tgl" onclick="selectToggle('ascvdToggle',this,'no');toggleASCVD(false)">❌ No — Primary Prevention</div>
+        </div>
+        <div class="unit">ASCVD = ACS, prior MI, ischaemic stroke, symptomatic PAD (with revascularisation or amputation)</div>
+      </div>
+
+      <div id="ascvdDetails" style="display:none">
+        <div class="sdiv" style="font-size:10.5px">Very High Risk Features — check ALL that apply</div>
+        <div class="info-box" style="margin-bottom:8px">Very high risk = ≥2 major ASCVD events OR 1 major event + ≥2 high-risk conditions → LDL-C goal &lt;55 mg/dL</div>
+        <div class="check-grid">
+          <div class="chk-item" onclick="toggleChk(this,'vhr_acs')"><input type="checkbox" id="vhr_acs"><span>ACS in past 12 months</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_mi2')"><input type="checkbox" id="vhr_mi2"><span>History of ≥2 MIs</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_stroke')"><input type="checkbox" id="vhr_stroke"><span>Ischaemic stroke</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_pad')"><input type="checkbox" id="vhr_pad"><span>Symptomatic PAD (revascularisation)</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_poly')"><input type="checkbox" id="vhr_poly"><span>Polyvascular disease (≥2 territories)</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_ldl70')"><input type="checkbox" id="vhr_ldl70"><span>Persistent LDL-C ≥70 mg/dL on max statin</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_dm')"><input type="checkbox" id="vhr_dm"><span>Diabetes mellitus</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_htn')"><input type="checkbox" id="vhr_htn"><span>Hypertension</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_ckd')"><input type="checkbox" id="vhr_ckd"><span>CKD (eGFR &lt;60)</span></div>
+          <div class="chk-item" onclick="toggleChk(this,'vhr_smoking')"><input type="checkbox" id="vhr_smoking"><span>Current smoker</span></div>
+        </div>
+      </div>
+
+      <div class="sdiv" style="margin-top:14px">Section B — Comorbidities</div>
+      <div class="field-grid c2">
+        <div class="field">
+          <label>Diabetes Mellitus</label>
+          <select id="diabetes">
+            <option value="none">No diabetes</option>
+            <option value="dm-standard">Yes — Age 40–75y, no additional high-risk features</option>
+            <option value="dm-high">Yes — Age 40–75y + multiple ASCVD risk factors</option>
+            <option value="dm-young">Yes — Age 20–39y (high-risk features only)</option>
+            <option value="dm-old">Yes — Age &gt;75y</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chronic Kidney Disease</label>
+          <select id="ckd">
+            <option value="0">No CKD</option>
+            <option value="3">CKD Stage 3 (eGFR 30–59)</option>
+            <option value="4">CKD Stage 4 (eGFR 15–29)</option>
+            <option value="5">CKD Stage 5 / Dialysis</option>
+            <option value="transplant">Kidney Transplant</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>HIV (PLHIV)</label>
+          <select id="hiv">
+            <option value="no">No</option>
+            <option value="yes-40-75">Yes — Age 40–75y</option>
+            <option value="yes-other">Yes — Age &lt;40y or &gt;75y</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Familial Hypercholesterolaemia</label>
+          <select id="fh">
+            <option value="none">None / Not suspected</option>
+            <option value="possible">Possible FH</option>
+            <option value="heFH">Definite/Probable HeFH</option>
+            <option value="hoFH">HoFH (Homozygous)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chronic Inflammatory Disease</label>
+          <select id="cid">
+            <option value="no">No</option>
+            <option value="yes">Yes (RA, SLE, Psoriasis, IBD)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Active Cancer / Heart Failure</label>
+          <select id="special">
+            <option value="none">Neither</option>
+            <option value="cancer">Active cancer</option>
+            <option value="hf-ischaemic">HF — ischaemic aetiology</option>
+            <option value="hf-nonischaemic">HF — non-ischaemic aetiology</option>
+            <option value="pregnancy">Planning pregnancy / Pregnant</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-ghost" onclick="goStep(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(3)">Next: Risk Score →</button>
+  </div>
+</div>
+
+<!-- STEP 3: Risk Score -->
+<div class="step-panel" id="step3">
+  <div class="prevent-box">
+    <h3>🔢 PREVENT-ASCVD Risk Score (2026 Guideline Recommended)</h3>
+    <p>The 2026 ACC/AHA guideline recommends the AHA PREVENT™ equations — NOT the older Pooled Cohort Equations — to estimate 10-year ASCVD risk in adults aged 30–79y for primary prevention decision-making. Calculate the score on the official AHA tool, then enter it below.</p>
+    <a href="https://professional.heart.org/en/guidelines-and-statements/prevent-calculator" target="_blank" class="prevent-btn">
+      🌐 Open PREVENT Calculator (AHA) — new tab
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-icon">🎯</span><div><div class="card-title">Enter PREVENT-ASCVD Score & Risk Modifiers</div><div class="card-sub">For primary prevention patients only. Skip if ASCVD established.</div></div></div>
+    <div class="card-body">
+      <div class="field-grid c2">
+        <div class="field">
+          <label>10-Year PREVENT-ASCVD Risk (%)</label>
+          <input type="number" id="preventScore" min="0" max="100" step="0.1" placeholder="Enter % from calculator e.g. 7.5">
+          <div class="unit">Leave blank if established ASCVD or not yet calculated</div>
+        </div>
+        <div class="field">
+          <label>CAC Score (Agatston Units) — if done</label>
+          <input type="number" id="cacScore" min="0" placeholder="Enter AU e.g. 120 · Leave blank if not done">
+          <div class="unit">CAC overrides PREVENT for risk classification when available (men ≥40y / women ≥45y)</div>
+        </div>
+        <div class="field">
+          <label>hsCRP (mg/L) — optional</label>
+          <input type="number" id="hscrp" min="0" step="0.1" placeholder="e.g. 3.2">
+          <div class="unit">≥2 mg/L on 2 occasions (no cause) → may indicate high-intensity statin in borderline risk</div>
+        </div>
+        <div class="field">
+          <label>Lp(a) (nmol/L) — optional</label>
+          <input type="number" id="lpa" min="0" placeholder="e.g. 160">
+          <div class="unit">≥125 nmol/L = risk enhancer; ≥250 nmol/L = ≥2× ASCVD risk</div>
+        </div>
+      </div>
+
+      <div class="sdiv">Risk Enhancers — check ALL present (for borderline/intermediate risk)</div>
+      <div class="check-grid">
+        <div class="chk-item" onclick="toggleChk(this,'re_fhx')"><input type="checkbox" id="re_fhx"><span>Family Hx premature ASCVD (&lt;55y M / &lt;65y F)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_tg')"><input type="checkbox" id="re_tg"><span>Persistent TG ≥150 mg/dL</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_hdl')"><input type="checkbox" id="re_hdl"><span>Low HDL-C (&lt;40M / &lt;50F mg/dL)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_abi')"><input type="checkbox" id="re_abi"><span>ABI &lt;0.9 (peripheral artery disease)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_menopause')"><input type="checkbox" id="re_menopause"><span>Early menopause (&lt;45y)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_preg')"><input type="checkbox" id="re_preg"><span>Adverse pregnancy outcome (preeclampsia, GDM, preterm)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_south')"><input type="checkbox" id="re_south"><span>South Asian ancestry (auto-counted if selected above)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'re_metsyn')"><input type="checkbox" id="re_metsyn"><span>Metabolic syndrome</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-ghost" onclick="goStep(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(4)">Next: Lipid Panel →</button>
+  </div>
+</div>
+
+<!-- STEP 4: Lipid Panel -->
+<div class="step-panel" id="step4">
+  <div class="card">
+    <div class="card-hd"><span class="card-icon">🩸</span><div><div class="card-title">Lipid Panel & Metabolic Data</div><div class="card-sub">Enter latest fasting values · Non-HDL-C auto-calculated</div></div></div>
+    <div class="card-body">
+      <div class="field-grid c3">
+        <div class="field"><label>LDL-C (mg/dL) *</label><input type="number" id="ldl" placeholder="e.g. 130" oninput="calcNonHDL()"><div class="unit">Use Martin/Hopkins equation (preferred over Friedewald)</div></div>
+        <div class="field"><label>Total Cholesterol (mg/dL)</label><input type="number" id="tc" placeholder="e.g. 210" oninput="calcNonHDL()"></div>
+        <div class="field"><label>HDL-C (mg/dL)</label><input type="number" id="hdl" placeholder="e.g. 45" oninput="calcNonHDL()"></div>
+        <div class="field"><label>Triglycerides (mg/dL)</label><input type="number" id="tg" placeholder="e.g. 180" oninput="calcNonHDL()"><div class="unit">TG ≥400 → use direct LDL-C measurement</div></div>
+        <div class="field"><label>Non-HDL-C (mg/dL)</label><input type="text" id="nonhdl" placeholder="Auto: TC − HDL-C" style="background:var(--bg)" readonly></div>
+        <div class="field"><label>eGFR (mL/min/1.73m²)</label><input type="number" id="egfr" placeholder="e.g. 55 · optional"></div>
+      </div>
+      <div class="field-grid c2" style="margin-top:10px">
+        <div class="field"><label>ApoB (mg/dL) — optional</label><input type="number" id="apob" placeholder="e.g. 85 · optional"><div class="unit">Useful when TG ≥150, DM, or LDL-C &lt;70 mg/dL</div></div>
+        <div class="field"><label>Current LDL-C on Rx?</label><select id="ldlOnRx"><option value="untreated">Untreated / Baseline LDL-C</option><option value="on-treatment">On treatment — this is on-treatment LDL-C</option></select></div>
+      </div>
+      <div id="tgAlert" class="warn-box" style="display:none;margin-top:8px">⚠️ TG ≥400 mg/dL: Friedewald LDL-C estimation unreliable. Use direct LDL-C measurement or Sampson/NIH equation.</div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-ghost" onclick="goStep(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(5)">Next: Current Treatment →</button>
+  </div>
+</div>
+
+<!-- STEP 5: Current Treatment -->
+<div class="step-panel" id="step5">
+  <div class="card">
+    <div class="card-hd"><span class="card-icon">💊</span><div><div class="card-title">Current Treatment & Tolerability</div><div class="card-sub">What is the patient currently on?</div></div></div>
+    <div class="card-body">
+      <div class="sdiv">Current Statin Therapy</div>
+      <div class="field-grid c3">
+        <div class="field"><label>Current Statin</label>
+          <select id="curStatin" onchange="updateStatinDoses()">
+            <option value="none">Not on any statin</option>
+            <option value="Atorvastatin">Atorvastatin</option>
+            <option value="Rosuvastatin">Rosuvastatin</option>
+            <option value="Pitavastatin">Pitavastatin</option>
+            <option value="Pravastatin">Pravastatin</option>
+            <option value="Simvastatin">Simvastatin</option>
+            <option value="Fluvastatin">Fluvastatin XL</option>
+            <option value="Lovastatin">Lovastatin</option>
+          </select>
+        </div>
+        <div class="field"><label>Current Dose</label>
+          <select id="curStatinDose"><option value="none">—</option></select>
+        </div>
+        <div class="field"><label>Duration of current statin</label>
+          <select id="statinDuration">
+            <option value="new">&lt;4 weeks (just started)</option>
+            <option value="recent">4–12 weeks</option>
+            <option value="established">&gt;12 weeks (established)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sdiv">Other Current LLT</div>
+      <div class="check-grid">
+        <div class="chk-item" onclick="toggleChk(this,'onEzetimibe')"><input type="checkbox" id="onEzetimibe"><span>Ezetimibe 10mg</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'onPCSK9')"><input type="checkbox" id="onPCSK9"><span>PCSK9 inhibitor (evolocumab / alirocumab / inclisiran)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'onBempedoic')"><input type="checkbox" id="onBempedoic"><span>Bempedoic acid 180mg</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'onFibrate')"><input type="checkbox" id="onFibrate"><span>Fibrate (fenofibrate / fenofibric acid)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'onOmega3')"><input type="checkbox" id="onOmega3"><span>Omega-3 FA (icosapent ethyl / omega-3 EE)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'onBAS')"><input type="checkbox" id="onBAS"><span>Bile acid sequestrant (colesevelam)</span></div>
+      </div>
+
+      <div class="sdiv">Statin Tolerability (SAMS)</div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Statin-attributed muscle symptoms history</label>
+        <div class="toggle-group" id="samsToggle">
+          <div class="tgl selected" onclick="selectToggle('samsToggle',this,'none')">✅ None — Tolerating statin well</div>
+          <div class="tgl" onclick="selectToggle('samsToggle',this,'mild')">⚠️ Mild SAMS — 1 statin tried</div>
+          <div class="tgl" onclick="selectToggle('samsToggle',this,'severe')">🚫 Severe — ≥2 statins failed (statin-intolerant)</div>
+        </div>
+      </div>
+
+      <div class="sdiv">Concomitant Interacting Drugs</div>
+      <div class="check-grid">
+        <div class="chk-item" onclick="toggleChk(this,'ddx_gemfib')"><input type="checkbox" id="ddx_gemfib"><span>Gemfibrozil (CONTRAINDICATED with statin)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'ddx_amio')"><input type="checkbox" id="ddx_amio"><span>Amiodarone</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'ddx_ccb')"><input type="checkbox" id="ddx_ccb"><span>Diltiazem or Verapamil</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'ddx_hiv')"><input type="checkbox" id="ddx_hiv"><span>HIV antiretrovirals (ritonavir/cobicistat-boosted)</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'ddx_cyclo')"><input type="checkbox" id="ddx_cyclo"><span>Cyclosporin / tacrolimus</span></div>
+        <div class="chk-item" onclick="toggleChk(this,'ddx_azole')"><input type="checkbox" id="ddx_azole"><span>Azole antifungals (ketoconazole)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-ghost" onclick="goStep(4)">← Back</button>
+    <button class="btn btn-green" onclick="generatePlan()">🧮 Generate Treatment Plan</button>
+  </div>
+</div>
+</div><!-- end wizard -->
+
+<!-- ==================== RESULTS ==================== -->
+<div id="results">
+  <div id="resultContent"></div>
+  <div class="reset-bar">
+    <button class="btn btn-ghost" onclick="resetTool()">↺ New Patient</button>
+    <button class="btn btn-primary" onclick="window.print()" style="margin-left:10px">🖨️ Print</button>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const state = { currentStep:1, ascvdPresent:false, samsGrade:'none' };
+
+// ===================== NAVIGATION =====================
+function goStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  for(let i=1;i<=5;i++){
+    const ps=document.getElementById('ps'+i);
+    ps.classList.remove('active','done');
+    if(i<n) ps.classList.add('done');
+    else if(i===n) ps.classList.add('active');
+  }
+  state.currentStep=n;
+  window.scrollTo(0,0);
+}
+
+// ===================== UI HELPERS =====================
+function selectToggle(groupId, el, val) {
+  document.querySelectorAll('#'+groupId+' .tgl').forEach(t=>t.classList.remove('selected','selected-green','selected-red'));
+  el.classList.add('selected');
+  el.dataset.value = val;
+}
+function getToggleValue(groupId) {
+  const sel = document.querySelector('#'+groupId+' .tgl.selected');
+  return sel ? sel.dataset.value : null;
+}
+function toggleChk(el, id) {
+  el.classList.toggle('checked');
+  document.getElementById(id).checked = el.classList.contains('checked');
+}
+function toggleASCVD(show) {
+  state.ascvdPresent = show;
+  document.getElementById('ascvdDetails').style.display = show ? 'block' : 'none';
+}
+function calcBMI() {
+  const w=+document.getElementById('weight').value, h=+document.getElementById('height').value/100;
+  if(w&&h){
+    const bmi=(w/(h*h)).toFixed(1);
+    document.getElementById('bmi').value=bmi;
+    const t=document.getElementById('bmiTag');
+    const eth=document.getElementById('ethnicity').value;
+    const obCut = (eth==='south-asian'||eth==='east-asian') ? 27.5 : 30;
+    const owCut = (eth==='south-asian'||eth==='east-asian') ? 23 : 25;
+    if(bmi<18.5){t.innerHTML='<span class="bmi-tag" style="background:#fee2e2;color:#b91c1c">Underweight — lower statin dose</span>';}
+    else if(bmi<owCut){t.innerHTML='<span class="bmi-tag" style="background:#dcfce7;color:#15803d">Normal weight</span>';}
+    else if(bmi<obCut){t.innerHTML='<span class="bmi-tag" style="background:#fef3c7;color:#b45309">Overweight — risk factor</span>';}
+    else{t.innerHTML='<span class="bmi-tag" style="background:#ffedd5;color:#c2410c">Obese — ↑ ASCVD risk; weight loss beneficial</span>';}
+  }
+}
+function calcNonHDL() {
+  const tc=+document.getElementById('tc').value, hdl=+document.getElementById('hdl').value, tg=+document.getElementById('tg').value;
+  if(tc&&hdl) document.getElementById('nonhdl').value=(tc-hdl);
+  document.getElementById('tgAlert').style.display = tg>=400?'block':'none';
+}
+
+// Statin dose options
+const statinDoses = {
+  Atorvastatin:['10mg','20mg','40mg','80mg'],
+  Rosuvastatin:['5mg','10mg','20mg','40mg'],
+  Pitavastatin:['1mg','2mg','4mg'],
+  Pravastatin:['20mg','40mg','80mg'],
+  Simvastatin:['10mg','20mg','40mg'],
+  Fluvastatin:['80mg XL'],
+  Lovastatin:['20mg','40mg']
+};
+function updateStatinDoses() {
+  const statin=document.getElementById('curStatin').value;
+  const doseEl=document.getElementById('curStatinDose');
+  doseEl.innerHTML='<option value="none">—</option>';
+  if(statin!=='none' && statinDoses[statin]) {
+    statinDoses[statin].forEach(d=>{ const o=document.createElement('option'); o.value=d; o.textContent=d; doseEl.appendChild(o); });
+  }
+}
+
+// Statin intensity lookup
+function getStatinIntensity(statin, dose) {
+  if(statin==='none') return 'none';
+  const highIntensity = { Atorvastatin:['40mg','80mg'], Rosuvastatin:['20mg','40mg'] };
+  const lowIntensity = { Pitavastatin:['1mg'], Pravastatin:['20mg'], Simvastatin:['10mg'], Lovastatin:['20mg'], Fluvastatin:['80mg XL'] };
+  if(highIntensity[statin]?.includes(dose)) return 'high';
+  if(lowIntensity[statin]?.includes(dose)) return 'low';
+  return 'moderate';
+}
+
+// ===================== RESET =====================
+function resetTool() {
+  document.getElementById('wizard').style.display='block';
+  document.getElementById('results').style.display='none';
+  goStep(1);
+  document.querySelectorAll('input[type=number], input[type=text]').forEach(i=>i.value='');
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+  document.querySelectorAll('.tgl').forEach(t=>t.classList.remove('selected','selected-green','selected-red'));
+  document.querySelectorAll('.chk-item').forEach(c=>c.classList.remove('checked'));
+  document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+  document.querySelector('#samsToggle .tgl').classList.add('selected');
+  document.getElementById('ascvdDetails').style.display='none';
+  document.getElementById('bmiTag').innerHTML='';
+  state.ascvdPresent=false; state.samsGrade='none';
+}
+
+// ===================== CORE ALGORITHM =====================
+function gatherData() {
+  const pt = {};
+  pt.age = +document.getElementById('age').value || 0;
+  pt.sex = document.getElementById('sex').value;
+  pt.weight = +document.getElementById('weight').value || 70;
+  pt.height = +document.getElementById('height').value || 165;
+  pt.bmi = +(pt.weight/(pt.height/100)**2).toFixed(1);
+  pt.ethnicity = document.getElementById('ethnicity').value;
+  pt.ascvd = state.ascvdPresent;
+  // VHR features
+  const vhrFields=['vhr_acs','vhr_mi2','vhr_stroke','vhr_pad','vhr_poly','vhr_ldl70','vhr_dm','vhr_htn','vhr_ckd','vhr_smoking'];
+  pt.vhrCount = vhrFields.filter(f=>document.getElementById(f)?.checked).length;
+  pt.vhrMajorEvents = ['vhr_acs','vhr_mi2','vhr_stroke','vhr_pad'].filter(f=>document.getElementById(f)?.checked).length;
+  pt.vhrHighRisk = ['vhr_poly','vhr_ldl70','vhr_dm','vhr_htn','vhr_ckd','vhr_smoking'].filter(f=>document.getElementById(f)?.checked).length;
+  // Very high risk: ≥2 major events OR 1 major + ≥2 high-risk
+  pt.veryHighRisk = pt.vhrMajorEvents>=2 || (pt.vhrMajorEvents>=1 && pt.vhrHighRisk>=2);
+  pt.diabetes = document.getElementById('diabetes').value;
+  pt.ckd = document.getElementById('ckd').value;
+  pt.hiv = document.getElementById('hiv').value;
+  pt.fh = document.getElementById('fh').value;
+  pt.cid = document.getElementById('cid').value==='yes';
+  pt.special = document.getElementById('special').value;
+  pt.preventScore = parseFloat(document.getElementById('preventScore').value)||null;
+  pt.cac = document.getElementById('cacScore').value!==''? +document.getElementById('cacScore').value : null;
+  pt.hscrp = parseFloat(document.getElementById('hscrp').value)||null;
+  pt.lpa = parseFloat(document.getElementById('lpa').value)||null;
+  pt.reCount = ['re_fhx','re_tg','re_hdl','re_abi','re_menopause','re_preg','re_south','re_metsyn'].filter(f=>document.getElementById(f)?.checked).length;
+  if(pt.ethnicity==='south-asian') pt.reCount++;
+  pt.ldl = +document.getElementById('ldl').value || 0;
+  pt.tc = +document.getElementById('tc').value||0;
+  pt.hdlVal = +document.getElementById('hdl').value||0;
+  pt.tg = +document.getElementById('tg').value||0;
+  pt.nonHdl = pt.tc&&pt.hdlVal ? pt.tc-pt.hdlVal : 0;
+  pt.egfr = +document.getElementById('egfr').value||null;
+  pt.apob = +document.getElementById('apob').value||null;
+  pt.ldlOnRx = document.getElementById('ldlOnRx').value;
+  pt.curStatin = document.getElementById('curStatin').value;
+  pt.curStatinDose = document.getElementById('curStatinDose').value;
+  pt.curStatinIntensity = getStatinIntensity(pt.curStatin, pt.curStatinDose);
+  pt.onEzetimibe = document.getElementById('onEzetimibe').checked;
+  pt.onPCSK9 = document.getElementById('onPCSK9').checked;
+  pt.onBempedoic = document.getElementById('onBempedoic').checked;
+  pt.onFibrate = document.getElementById('onFibrate').checked;
+  pt.onOmega3 = document.getElementById('onOmega3').checked;
+  pt.onBAS = document.getElementById('onBAS').checked;
+  pt.samsGrade = getToggleValue('samsToggle')||'none';
+  pt.ddx_gemfib = document.getElementById('ddx_gemfib').checked;
+  pt.ddx_amio = document.getElementById('ddx_amio').checked;
+  pt.ddx_ccb = document.getElementById('ddx_ccb').checked;
+  pt.ddx_hiv = document.getElementById('ddx_hiv').checked;
+  pt.ddx_cyclo = document.getElementById('ddx_cyclo').checked;
+  pt.ddx_azole = document.getElementById('ddx_azole').checked;
+  return pt;
+}
+
+function classifyRisk(pt) {
+  // 1. Established ASCVD
+  if(pt.ascvd) {
+    if(pt.veryHighRisk) return {cat:'sec-vhr', ldlGoal:55, nonHdlGoal:85, apoBGoal:65, reduction:50, label:'Very High Risk — Secondary Prevention', color:'very-high', needHighIntensity:true};
+    return {cat:'sec-high', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'High Risk — Secondary Prevention', color:'high', needHighIntensity:true};
+  }
+  // 2. HoFH
+  if(pt.fh==='hoFH') return {cat:'hoFH', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'HoFH — Refer Lipid Specialist Urgently', color:'very-high', special:'hoFH', needHighIntensity:true};
+  // 3. Severe hypercholesterolaemia
+  if(pt.ldl>=190) {
+    if(pt.fh==='heFH'||pt.fh==='possible') return {cat:'sev-fh', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'Severe Hypercholesterolaemia + HeFH', color:'high', needHighIntensity:true};
+    return {cat:'sev-clean', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:50, label:'Severe Hypercholesterolaemia (LDL-C ≥190 mg/dL)', color:'high', needHighIntensity:true};
+  }
+  // 4. CKD 3-4, age 40-75
+  if((pt.ckd==='3'||pt.ckd==='4')&&pt.age>=40&&pt.age<=75) return {cat:'ckd', ldlGoal:55, nonHdlGoal:85, apoBGoal:80, reduction:50, label:'CKD Stage 3–4 — LLT Recommended Regardless of LDL-C', color:'high', needHighIntensity:true, special:'ckd'};
+  if(pt.ckd==='transplant') return {cat:'ckd-tx', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'Kidney Transplant — High Risk', color:'high', needHighIntensity:true, special:'transplant'};
+  // 5. HIV, age 40-75
+  if(pt.hiv==='yes-40-75') return {cat:'hiv', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:35, label:'HIV (PLHIV) — Primary Prevention', color:'intermediate', special:'hiv', needHighIntensity:false};
+  // 6. Diabetes
+  if(pt.diabetes==='dm-high'||(pt.diabetes==='dm-standard'&&pt.preventScore>=10)) return {cat:'dm-high', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'Diabetes + High Risk Features — Primary Prevention', color:'high', needHighIntensity:true};
+  if(pt.diabetes==='dm-standard') return {cat:'dm-std', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:35, label:'Diabetes Age 40–75 — Primary Prevention (Moderate Intensity)', color:'intermediate', special:'dm'};
+  if(pt.diabetes==='dm-young') return {cat:'dm-young', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:35, label:'Diabetes Age 20–39y (high-risk features) — Consider LLT', color:'borderline', special:'dm-young'};
+  if(pt.diabetes==='dm-old') return {cat:'dm-old', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:35, label:'Diabetes >75y — Continue if on LLT; initiate with shared decision-making', color:'intermediate', special:'elderly'};
+  // 7. CAC-guided
+  if(pt.cac!==null) {
+    if(pt.cac>=1000) return {cat:'cac-1000', ldlGoal:55, nonHdlGoal:85, apoBGoal:65, reduction:50, label:'CAC ≥1000 AU — Secondary Prevention Level Risk', color:'very-high', needHighIntensity:true};
+    if(pt.cac>=300) return {cat:'cac-300', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:'CAC 300–999 AU — High Risk (Equivalent to Stable ASCVD)', color:'high', needHighIntensity:true};
+    if(pt.cac>=100) return {cat:'cac-100', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:30, label:'CAC 100–299 AU — Intermediate-High Risk', color:'intermediate', needHighIntensity:false};
+    if(pt.cac>=1) return {cat:'cac-1-99', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:30, label:'CAC 1–99 AU — Moderate Risk; statin to achieve ≥30% LDL-C reduction', color:'borderline', needHighIntensity:false};
+    return {cat:'cac-0', ldlGoal:null, nonHdlGoal:null, apoBGoal:null, reduction:0, label:'CAC 0 AU — Defer LLT; lifestyle; reassess in 3–7 years', color:'low', special:'cac-zero'};
+  }
+  // 8. PREVENT score
+  const sc=pt.preventScore;
+  if(sc===null) return {cat:'unknown', ldlGoal:null, label:'⚠ PREVENT Score Not Entered — Cannot Fully Classify', color:'unknown'};
+  if(sc>=10) return {cat:'primary-high', ldlGoal:70, nonHdlGoal:100, apoBGoal:80, reduction:50, label:`High Risk — Primary Prevention (PREVENT ${sc}% ≥10%)`, color:'high', needHighIntensity:true};
+  if(sc>=5) return {cat:'primary-inter', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:35, label:`Intermediate Risk — Primary Prevention (PREVENT ${sc}%, 5–<10%)`, color:'intermediate', needHighIntensity:false};
+  if(sc>=3) {
+    if(pt.reCount>=1||pt.hscrp>=2) return {cat:'primary-border-enhanced', ldlGoal:100, nonHdlGoal:130, apoBGoal:90, reduction:30, label:`Borderline Risk + Risk Enhancers — LLT Recommended (PREVENT ${sc}%)`, color:'borderline', needHighIntensity:false};
+    return {cat:'primary-border', ldlGoal:null, nonHdlGoal:null, apoBGoal:null, reduction:0, label:`Borderline Risk — Clinician-Patient Discussion (PREVENT ${sc}%, 3–<5%)`, color:'borderline', special:'lifestyle-discuss'};
+  }
+  return {cat:'primary-low', ldlGoal:null, nonHdlGoal:null, apoBGoal:null, reduction:0, label:`Low Risk — Lifestyle Only (PREVENT ${sc}% <3%)`, color:'low', special:'lifestyle-only'};
+}
+
+function getPreferredStatin(pt, intensity) {
+  const isSouthEastAsian = pt.ethnicity==='south-asian'||pt.ethnicity==='east-asian';
+  const isElderly = pt.age>=75;
+  const hasDDX_HIV = pt.ddx_hiv||pt.hiv!=='no';
+  const hasDDX_Cyclo = pt.ddx_cyclo;
+  const hasDDX_Amio = pt.ddx_amio;
+  const hasDDX_CCB = pt.ddx_ccb;
+  const hasDDX_Azole = pt.ddx_azole;
+  const ckdSevere = pt.ckd==='4';
+  const gemfib = pt.ddx_gemfib;
+
+  if(pt.hiv==='yes-40-75'||pt.hiv==='yes-other'||hasDDX_HIV) {
+    return {name:'Pitavastatin', dose:intensity==='high'?'4 mg OD':'2 mg OD', intensity:intensity==='high'?'moderate-high':'moderate', expectedRed:intensity==='high'?42:30, notes:'✅ PREFERRED in HIV — REPRIEVE trial (35% ↓ MACE). Minimal CYP3A4 DDI with ARVs. (Note: pitavastatin is moderate-high intensity — if 50% reduction needed, combine with ezetimibe)', alternatives:[{drug:'Pravastatin',dose:'40–80 mg OD',note:'No CYP3A4 metabolism — safe with most ARVs; moderate intensity only'}]};
+  }
+  if(hasDDX_Cyclo) {
+    return {name:'Pravastatin',dose:'20–40 mg OD',intensity:'moderate',expectedRed:30,notes:'✅ Preferred with cyclosporin/tacrolimus — no CYP3A4; low DDI risk. Monitor for adverse effects. Dose cap applies with cyclosporin.',alternatives:[{drug:'Rosuvastatin',dose:'5–10 mg OD (dose-capped)',note:'Use lowest dose with cyclosporin; monitor'}]};
+  }
+  if(gemfib) {
+    return {name:'',dose:'',intensity:'',expectedRed:0,notes:'🚫 GEMFIBROZIL MUST BE STOPPED before initiating any statin — high myopathy risk. If fibrate needed, switch to FENOFIBRATE which is safe with statins.',alternatives:[],error:'gemfibrozil'};
+  }
+  if(intensity==='high') {
+    if(isSouthEastAsian) {
+      return {name:'Atorvastatin',dose:'20–40 mg OD',intensity:'high',expectedRed:47,notes:`Start at 20 mg in South/East Asian patients (higher statin plasma levels). Titrate to 40 mg if needed and tolerated. ${hasDDX_Amio?'With amiodarone: cap atorvastatin at 40mg.':''}`,alternatives:[{drug:'Rosuvastatin',dose:'10–20 mg OD (start 10mg in Asian patients)',note:'Effective high-intensity option at lower doses in Asian patients; preferred if DDI concern with CYP3A4 drugs'}]};
+    }
+    if(isElderly) {
+      return {name:'Atorvastatin',dose:'40 mg OD',intensity:'high',expectedRed:49,notes:'Start at 40mg in patients >75y — avoid 80mg routinely (↑ myopathy/DDI risk in elderly). Escalate to 80mg only if well-tolerated and needed.',alternatives:[{drug:'Rosuvastatin',dose:'20 mg OD',note:'Good tolerability in elderly; monitor renal function'}]};
+    }
+    if(ckdSevere) {
+      return {name:'Atorvastatin',dose:'20–40 mg OD',intensity:'high',expectedRed:47,notes:'✅ Atorvastatin preferred in CKD — hepatic metabolism; no significant dose adjustment for CKD 3-4. Avoid high-dose rosuvastatin in severe CKD (renal clearance ↑).',alternatives:[{drug:'Pitavastatin',dose:'2–4 mg OD',note:'Minimal renal clearance; good option in severe CKD'}]};
+    }
+    if(hasDDX_CCB) {
+      return {name:'Atorvastatin',dose:'40 mg OD (max 20mg if simvastatin)',intensity:'high',expectedRed:49,notes:'With diltiazem/verapamil: atorvastatin preferred (less affected than simvastatin). Cap simvastatin at 10mg with diltiazem/verapamil — switch to atorvastatin instead.',alternatives:[{drug:'Rosuvastatin',dose:'20–40 mg OD',note:'Not significantly affected by diltiazem/verapamil — good alternative'}]};
+    }
+    if(hasDDX_Azole) {
+      return {name:'Rosuvastatin',dose:'10–20 mg OD',intensity:'high',expectedRed:44,notes:'With azole antifungals: rosuvastatin preferred (not primarily CYP3A4). Use lower doses. Avoid high-dose atorvastatin/simvastatin during azole course.',alternatives:[{drug:'Pravastatin',dose:'40–80 mg OD',note:'No CYP3A4 — safe with azoles but moderate intensity only'}]};
+    }
+    return {name:'Atorvastatin',dose:'40–80 mg OD',intensity:'high',expectedRed:50,notes:`Start at 40 mg; escalate to 80 mg if goal not met and well-tolerated. ${hasDDX_Amio?'⚠ With amiodarone: cap at 40mg.':''}`,alternatives:[{drug:'Rosuvastatin',dose:'20–40 mg OD',note:'Equivalent high-intensity; preferred if DDI concern with CYP3A4 drugs; longer half-life — can be taken any time'}]};
+  }
+  // Moderate intensity
+  if(isSouthEastAsian) return {name:'Atorvastatin',dose:'10 mg OD',intensity:'moderate',expectedRed:35,notes:'Start at 10mg in South/East Asian patients — titrate to 20mg if needed.',alternatives:[{drug:'Rosuvastatin',dose:'5 mg OD (start here in Asian patients)',note:'Very effective at 5mg in Asian patients — equivalent to 10mg in non-Asian'}]};
+  if(ckdSevere) return {name:'Atorvastatin',dose:'10–20 mg OD',intensity:'moderate',expectedRed:35,notes:'Atorvastatin preferred in CKD. Pitavastatin an option — minimal renal clearance.',alternatives:[{drug:'Pitavastatin',dose:'1–2 mg OD',note:'Very low renal excretion; useful in severe CKD'}]};
+  return {name:'Atorvastatin',dose:'10–20 mg OD',intensity:'moderate',expectedRed:35,notes:'Good tolerability; 30–40% LDL-C reduction expected.',alternatives:[{drug:'Rosuvastatin',dose:'5–10 mg OD',note:'Equivalent moderate-intensity; preferred if CYP3A4 DDI concern'},{drug:'Pitavastatin',dose:'2–4 mg OD',note:'Minimal DDI; useful in patients on multiple medications'}]};
+}
+
+function buildSteps(pt, risk) {
+  const steps=[];
+  const ldlGoal=risk.ldlGoal;
+  if(!ldlGoal) return steps;
+  const ldlBaseline = pt.ldl;
+  if(!ldlBaseline) return steps;
+  let projLDL = ldlBaseline;
+  const needHigh = risk.needHighIntensity || risk.reduction>=50;
+  const isOnStatin = pt.curStatin!=='none';
+  const curIntensity = pt.curStatinIntensity;
+  const sams = pt.samsGrade;
+  const alreadyOnEze = pt.onEzetimibe;
+  const alreadyOnPCSK9 = pt.onPCSK9;
+  const alreadyOnBempedoic = pt.onBempedoic;
+  let stepN = 1;
+
+  // ---- SAMS SEVERE: statin-intolerant pathway ----
+  if(sams==='severe') {
+    if(!alreadyOnEze||!alreadyOnBempedoic) {
+      const reductionEze = 0.18, reductionBempedoic = 0.20;
+      const comb = alreadyOnEze ? 0.20 : (alreadyOnBempedoic ? 0.18 : 0.38);
+      projLDL = Math.round(ldlBaseline*(1-comb));
+      const drugs = [];
+      if(!alreadyOnEze) drugs.push('Ezetimibe 10 mg OD');
+      if(!alreadyOnBempedoic) drugs.push('Bempedoic acid 180 mg OD');
+      steps.push({n:stepN++, col:'orange', label:'STATIN-FREE REGIMEN — INITIATE', drug:drugs.join(' + '), dose:'Both oral, once daily', route:'Oral', freq:'Once daily', icon:'💊', reduction:`Ezetimibe ~18% | Bempedoic acid ~20–24% | Combined: ~36–42% LDL-C reduction`, projLDL, atGoal:projLDL<=ldlGoal, timeline:'Initiate now · Recheck lipids in 4–12 weeks', notes:`CLEAR Outcomes trial: bempedoic acid reduced MACE in statin-intolerant patients. IMPROVE-IT: ezetimibe proven CV outcomes.`, alts:[], lifestyleNote:true});
+    } else { projLDL = ldlBaseline; }
+    if(projLDL>ldlGoal && !alreadyOnPCSK9) {
+      const prev=projLDL; projLDL=Math.round(prev*0.47);
+      steps.push({n:stepN++, col:'red', label:'ADD PCSK9 INHIBITOR (if still above goal)', drug:'Evolocumab', dose:'140 mg SC every 2 weeks', route:'Subcutaneous (auto-injector)', freq:'Every 2 weeks OR 420 mg SC monthly', icon:'💉', reduction:'~50–65% additional LDL-C reduction', projLDL, atGoal:projLDL<=ldlGoal, timeline:`Add if LDL-C still >${ldlGoal} mg/dL after 4–12 weeks · Recheck in 8–12 weeks`, notes:'FOURIER / ODYSSEY Outcomes: proven CV outcomes in high-risk patients. Self-injectable. High cost — consider inclisiran (HCP-administered, Q6M) as alternative.', alts:[{drug:'Alirocumab',dose:'75 mg SC Q2W (may ↑ to 150 mg Q2W)',note:'Alternate PCSK9 mAb — ODYSSEY Outcomes evidence'},{drug:'Inclisiran',dose:'284 mg SC: Day 0, Month 3, then Q6 months',note:'2nd-line PCSK9i — HCP-administered; outcomes data pending. Cost-effective for adherence-challenged patients.'}]});
+    }
+    if(projLDL>ldlGoal) {
+      steps.push({n:stepN++, col:'purple', label:'REFER LIPID SPECIALIST', drug:'Specialist evaluation required', dose:'', route:'', freq:'', icon:'🏥', reduction:'', projLDL, atGoal:false, timeline:'Refer urgently if goal not met on above regimen', notes:'Consider lomitapide (HoFH only), evinacumab, or lipoprotein apheresis. For HoFH: evinacumab dose = 15 mg/kg IV Q4W (weight-based: '+(pt.weight*15)+' mg IV Q4W for this patient).', alts:[], isReferral:true});
+    }
+    return steps;
+  }
+
+  // ---- SAMS MILD: try alternate statin ----
+  if(sams==='mild'&&isOnStatin) {
+    const altStatins = pt.curStatin==='Atorvastatin' ? 'rosuvastatin or pitavastatin' : 'atorvastatin or pitavastatin';
+    projLDL = Math.round(ldlBaseline*(needHigh?0.5:0.65));
+    steps.push({n:stepN++, col:'orange', label:'SWITCH STATIN (SAMS — 1 statin failed)', drug:'Try alternate statin at lowest effective dose', dose:needHigh?'e.g. Rosuvastatin 10–20 mg OD OR Pitavastatin 4 mg OD':'e.g. Rosuvastatin 5–10 mg OD OR Pitavastatin 2–4 mg OD', route:'Oral', freq:'Once daily', icon:'🔄', reduction:needHigh?'~50% (target high-intensity)':'~30–35%', projLDL, atGoal:projLDL<=ldlGoal, timeline:'Restart with '+altStatins+' at lowest dose · Recheck CK + lipids at 4–8 weeks', notes:'Exclude secondary causes (hypothyroidism, vitamin D deficiency). Try alternate-day dosing with rosuvastatin (e.g. 10mg on alternate days) if daily not tolerated — ~35–40% LDL-C reduction. CoQ10 supplementation NOT recommended (no evidence).', alts:[{drug:'Rosuvastatin (alternate-day)',dose:'10 mg every other day',note:'May be tolerated when daily dosing is not; ~35–40% LDL-C reduction'},{drug:'Pitavastatin',dose:'2–4 mg OD',note:'Less lipophilic; lower risk of SAMS; minimal CYP interaction'}]});
+  }
+
+  // ---- Standard statin pathway ----
+  if(!isOnStatin || (sams==='mild'&&isOnStatin)) {
+    // Already handled above for SAMS mild
+    if(sams!=='mild') {
+      const statInfo = getPreferredStatin(pt, needHigh?'high':'moderate');
+      if(statInfo.error==='gemfibrozil') {
+        steps.push({n:stepN++, col:'red', label:'⛔ STOP GEMFIBROZIL FIRST', drug:'Gemfibrozil must be discontinued', dose:'', route:'', freq:'', icon:'🚫', reduction:'', projLDL:ldlBaseline, atGoal:false, timeline:'Stop gemfibrozil → start fenofibrate if fibrate needed for TG → then statin is safe', notes:'Gemfibrozil with statin = major myopathy risk. Switch to fenofibrate/fenofibric acid (safe with statins) if fibrate needed. Then initiate statin after washout.', alts:[], isError:true});
+        return steps;
+      }
+      projLDL = Math.round(ldlBaseline*(1-statInfo.expectedRed/100));
+      steps.push({n:stepN++, col:'blue', label:'INITIATE STATIN — NOW', drug:statInfo.name, dose:statInfo.dose, route:'Oral', freq:'Once daily (can take at any time; evening preferred for simvastatin/lovastatin)', icon:'💊', reduction:`~${statInfo.expectedRed}% LDL-C reduction (${statInfo.intensity} intensity)`, projLDL, atGoal:projLDL<=ldlGoal, timeline:'Initiate now · Recheck lipids AND CK/LFTs in 4–12 weeks', notes:statInfo.notes, alts:statInfo.alternatives||[], lifestyleNote:true});
+    }
+  } else if(isOnStatin) {
+    // Patient is already on a statin
+    if(curIntensity==='none'||curIntensity==='low'||(curIntensity==='moderate'&&needHigh)) {
+      // Need to escalate
+      const statInfo = getPreferredStatin(pt, 'high');
+      if(statInfo.error) { steps.push({n:stepN++,col:'red',label:'⛔ STOP GEMFIBROZIL FIRST',drug:'Gemfibrozil must be discontinued',dose:'',route:'',freq:'',icon:'🚫',reduction:'',projLDL:ldlBaseline,atGoal:false,timeline:'',notes:'Stop gemfibrozil → start fenofibrate if fibrate needed → then escalate statin',alts:[],isError:true}); return steps; }
+      const incRed = curIntensity==='moderate' ? 0.20 : 0.50;
+      projLDL = Math.round(ldlBaseline*(1-incRed));
+      steps.push({n:stepN++, col:'blue', label:'INTENSIFY STATIN — NOW', drug:statInfo.name, dose:statInfo.dose, route:'Oral', freq:'Once daily', icon:'⬆️', reduction:`Escalate to high-intensity → total ~50% LDL-C reduction`, projLDL, atGoal:projLDL<=ldlGoal, timeline:`Currently on ${curIntensity} statin (${pt.curStatin} ${pt.curStatinDose}). Escalate now · Recheck in 4–12 weeks`, notes:statInfo.notes, alts:statInfo.alternatives||[]});
+    } else {
+      // Already on high-intensity statin — start at step 2
+      projLDL = ldlBaseline;
+    }
+  }
+
+  // Step: Add Ezetimibe
+  if(!alreadyOnEze && projLDL>ldlGoal) {
+    const prev=projLDL; projLDL=Math.round(prev*0.75);
+    steps.push({n:stepN++, col:'green', label:'ADD EZETIMIBE (if still above goal at 4–12 weeks)', drug:'Ezetimibe', dose:'10 mg OD', route:'Oral', freq:'Once daily (take at any time, regardless of food)', icon:'➕', reduction:'~25% additional LDL-C reduction (incremental on statin)', projLDL, atGoal:projLDL<=ldlGoal, timeline:`Add if LDL-C >${ldlGoal} mg/dL after ${steps.length>0?'Step '+steps.length:'statin initiation'} · Recheck in 4–12 weeks`, notes:'IMPROVE-IT trial: ezetimibe + statin significantly reduced CV events vs statin alone. Well tolerated. Cost-effective. Can also be used with bempedoic acid in statin-intolerant patients.', alts:[]});
+  }
+
+  // Step: Add PCSK9i or bempedoic acid
+  if(!alreadyOnPCSK9 && projLDL>ldlGoal) {
+    const prev=projLDL; projLDL=Math.round(prev*0.47);
+    steps.push({n:stepN++, col:'red', label:'ADD PCSK9 INHIBITOR (if still above goal)', drug:'Evolocumab', dose:'140 mg SC every 2 weeks', route:'Subcutaneous injection (auto-injector)', freq:'Q2W OR 420 mg SC monthly', icon:'💉', reduction:'~50–65% additional LDL-C reduction (FOURIER trial)', projLDL, atGoal:projLDL<=ldlGoal, timeline:`Add if LDL-C >${ldlGoal} mg/dL after Steps 1–${stepN-1} · Recheck in 8–12 weeks`, notes:'FOURIER (evolocumab): 15% ↓ MACE. ODYSSEY Outcomes (alirocumab): 15% ↓ MACE in post-ACS. Excellent tolerability. Self-injectable. Consider cost and access — inclisiran as alternative (HCP-administered Q6M).', alts:[{drug:'Alirocumab',dose:'75 mg SC Q2W → may ↑ to 150 mg Q2W if needed',note:'Alternate PCSK9 mAb. Post-ACS data from ODYSSEY Outcomes. Can dose-escalate.'},{drug:'Inclisiran',dose:'284 mg SC: Day 0, then Month 3, then every 6 months',note:'2nd-line PCSK9i (CV outcomes data pending). HCP-administered — useful for adherence. LDL-C ~50% reduction.'},{drug:'Bempedoic acid (if PCSK9i not accessible)',dose:'180 mg OD (oral)',note:'17–18% additional LDL-C on statin+EZE. CLEAR Outcomes: proven MACE reduction in statin-intolerant. Less effective than PCSK9i but oral and cheaper.'}]});
+  }
+
+  // Step: Specialist referral
+  if(projLDL>ldlGoal||(risk.cat==='hoFH')||(pt.fh==='hoFH')) {
+    const evdose = Math.round(pt.weight*15);
+    steps.push({n:stepN++, col:'purple', label:'REFER LIPID SPECIALIST', drug:'Lipid specialist referral required', dose:'', route:'', freq:'', icon:'🏥', reduction:'', projLDL, atGoal:projLDL<=ldlGoal, timeline:'Refer if goal not achieved on maximal tolerated statin + ezetimibe + PCSK9i', notes:`Consider: Inclisiran (if not tried), Lomitapide (HoFH only), Evinacumab — HoFH: ${evdose} mg IV Q4W (15 mg/kg × ${pt.weight} kg), Lipoprotein apheresis (Lp(a) ≥60 mg/dL or LDL-C ≥190 mg/dL with FH + CAD/PAD).`, alts:[], isReferral:true});
+  }
+  return steps;
+}
+
+function getSpecialNotes(pt, risk) {
+  const notes=[];
+  if(pt.ethnicity==='south-asian') notes.push({col:'orange',icon:'🌏',text:'South Asian ancestry: higher ASCVD risk at lower BMI and LDL-C. Use lower statin starting doses. South Asian ancestry is a 2026 guideline risk enhancer. Waist circumference cutoffs: ≥90cm (M) / ≥80cm (F) for metabolic syndrome in South Asians.'});
+  if(pt.tg>=500) notes.push({col:'red',icon:'⚠️',text:'TG ≥500 mg/dL: Pancreatitis risk. Urgent dietary restriction (fat <10–15% calories). Fenofibrate + referral to RDN required urgently. Statin still first-line for ASCVD risk but add fenofibrate for pancreatitis prevention. Rule out familial chylomicronemia syndrome (FCS).'});
+  else if(pt.tg>=200) notes.push({col:'orange',icon:'📈',text:`TG ${pt.tg} mg/dL (High): Address secondary causes. Statin first-line for ASCVD risk reduction. ${pt.diabetes!=='none'&&pt.ldlOnRx==='on-treatment'?'If TG 150–499 mg/dL on statin + LDL-C at goal + ASCVD RF in DM: consider icosapent ethyl (REDUCE-IT criteria, pure EPA) — COR 2a.':''} Fenofibrate to reduce TG (safe with statins; avoid gemfibrozil).`});
+  else if(pt.tg>=150) notes.push({col:'yellow',icon:'📊',text:`TG ${pt.tg} mg/dL (Borderline High): Lifestyle modification — reduce refined carbs, alcohol, weight loss. If DM + on statin + LDL at goal + TG 150–499 + additional ASCVD RF: icosapent ethyl (2.5g BD) is indicated to reduce ASCVD events (REDUCE-IT).`});
+  if(pt.lpa>=250) notes.push({col:'purple',icon:'🧬',text:`Lp(a) ${pt.lpa} nmol/L (≥2× ASCVD Risk): Intensify LDL-C lowering — PCSK9 mAbs lower Lp(a) by 15–30%. Statins do NOT lower Lp(a) (may mildly ↑). Aggressive control of all other modifiable RF. Refer lipid specialist if Lp(a) ≥200 nmol/L with ASCVD. Emerging Lp(a)-specific therapies (pelacarsen, olpasiran) in Phase 3 trials — watch for FDA approval.`});
+  else if(pt.lpa>=125) notes.push({col:'purple',icon:'🧬',text:`Lp(a) ${pt.lpa} nmol/L (Risk Enhancer, ~1.4× ASCVD Risk): Consider as additional indication to intensify LLT. PCSK9 mAbs provide 15–30% Lp(a) reduction — added benefit in high Lp(a) patients. Statins do NOT lower Lp(a).`});
+  if(pt.hscrp>=2) notes.push({col:'blue',icon:'🔴',text:`hsCRP ${pt.hscrp} mg/L (Elevated): If ≥2 mg/L on 2 successive occasions with no identifiable cause → supports high-intensity statin in borderline risk (JUPITER trial precedent). 2026 guideline COR 2a recommendation.`});
+  if(pt.special==='pregnancy'||pt.special==='pregnant') notes.push({col:'red',icon:'🤰',text:'Pregnancy/Planning: Statins should be discontinued preconception (months before) and during lactation. If needed, bile acid sequestrants (colesevelam, cholestyramine) are safest — non-absorbed. Avoid ezetimibe, PCSK9 mAbs, bempedoic acid in pregnancy (insufficient safety data). HoFH: lipoprotein apheresis during pregnancy.'});
+  if(pt.special==='hf-nonischaemic') notes.push({col:'blue',icon:'❤️',text:'Non-ischaemic HF: Statin does NOT improve mortality in non-ischaemic HF (CORONA, GISSI-HF trials). Do NOT initiate statin solely for HF management. Continue if already on statin for ASCVD (secondary prevention applies).'});
+  if(pt.ckd==='5') notes.push({col:'orange',icon:'🫘',text:'CKD Stage 5/Dialysis: Statin initiation does NOT reduce CV events in dialysis patients (4D, AURORA trials). Continue if already established. Avoid high-dose rosuvastatin. Atorvastatin preferred.'});
+  if(pt.ddx_gemfib) notes.push({col:'red',icon:'🚫',text:'⚠ GEMFIBROZIL + STATIN = CONTRAINDICATED: Increased myopathy/rhabdomyolysis risk. Switch to fenofibrate or fenofibric acid (safe with statins) if fibrate needed for hypertriglyceridemia.'});
+  if(pt.ddx_amio) notes.push({col:'orange',icon:'⚡',text:'Amiodarone interaction: Cap simvastatin at 20mg. Cap lovastatin at 40mg. Atorvastatin preferred (cap at 40mg). Rosuvastatin acceptable.'});
+  if(pt.ddx_ccb) notes.push({col:'orange',icon:'💊',text:'Diltiazem/Verapamil: Cap simvastatin at 10mg (risk of myopathy). Switch to atorvastatin (less affected). Rosuvastatin and pitavastatin have minimal interaction.'});
+  if(pt.fh==='hoFH') notes.push({col:'red',icon:'🧬',text:'HoFH: Requires URGENT referral to lipid specialist. Maximum LDL receptor dysfunction — reduced response to statins/ezetimibe/PCSK9 mAbs. Evinacumab (15 mg/kg IV Q4W, LDL-R independent) and lomitapide for HoFH. Lipoprotein apheresis often required. Genetic testing essential; cascade screening of family members.'});
+  if(pt.apob&&pt.ldl&&pt.apob>80&&pt.tg>=150) notes.push({col:'teal',icon:'🔬',text:`ApoB ${pt.apob} mg/dL (Elevated): ApoB is the better therapeutic target when TG ≥150 mg/dL or LDL-C is low but residual risk persists. Once LDL-C/non-HDL-C goals are met, use ApoB to guide further therapy intensification. Target ApoB: ${risk.apoBGoal} mg/dL.`});
+  return notes;
+}
+
+function generatePlan() {
+  const pt = gatherData();
+  const risk = classifyRisk(pt);
+  const steps = buildSteps(pt, risk);
+  const specialNotes = getSpecialNotes(pt, risk);
+  const ldlGoal = risk.ldlGoal;
+  const ldlBaseline = pt.ldl;
+  const gap = ldlGoal && ldlBaseline ? ldlBaseline-ldlGoal : null;
+  const pctRedNeeded = ldlGoal && ldlBaseline ? ((ldlBaseline-ldlGoal)/ldlBaseline*100).toFixed(1) : null;
+  const atGoalNow = ldlGoal && ldlBaseline ? ldlBaseline<=ldlGoal : false;
+
+  let html='';
+  // Risk banner
+  const riskColors={'very-high':'very-high','high':'high','intermediate':'intermediate','borderline':'borderline','low':'low'};
+  const bannerColor = riskColors[risk.color]||'unknown';
+  html+=`<div class="risk-banner ${bannerColor}">
+    <div class="rb-left">
+      <div class="rb-cat">ASCVD Risk Classification</div>
+      <h2>${risk.label}</h2>
+      ${pt.preventScore?`<div style="font-size:11px;opacity:.8;margin-top:4px">PREVENT-ASCVD 10-yr Risk: ${pt.preventScore}%</div>`:''}
+      ${pt.cac!==null?`<div style="font-size:11px;opacity:.8;margin-top:2px">CAC Score: ${pt.cac} AU</div>`:''}
+    </div>
+    <div class="rb-right">
+      ${ldlGoal?`<div class="rb-ldl-label" style="font-size:10px;opacity:.8">LDL-C TARGET</div><div class="rb-ldl">&lt;${ldlGoal} mg/dL</div>`:'<div class="rb-ldl">Lifestyle<br>Only</div>'}
+    </div>
+  </div>`;
+
+  // Goal tiles
+  if(ldlGoal) {
+    const isAtGoal = atGoalNow && pt.ldlOnRx==='on-treatment';
+    html+=`<div class="goal-tiles">
+      <div class="goal-tile"><div class="gt-val">&lt;${ldlGoal}</div><div class="gt-label">LDL-C Goal (mg/dL)</div></div>
+      <div class="goal-tile"><div class="gt-val">&lt;${risk.nonHdlGoal||'—'}</div><div class="gt-label">Non-HDL-C Goal (mg/dL)</div></div>
+      <div class="goal-tile"><div class="gt-val">&lt;${risk.apoBGoal||'—'}</div><div class="gt-label">ApoB Goal (mg/dL)</div></div>
+      ${ldlBaseline?`<div class="goal-tile ${isAtGoal?'at-goal':gap>0?'gap-tile':''}">
+        <div class="gt-val">${isAtGoal?'✅':gap>0?'+'+gap:'N/A'}</div>
+        <div class="gt-label">${isAtGoal?'AT GOAL':gap>0?`Gap (mg/dL) — Reduce ${pctRedNeeded}%`:'—'}</div>
+      </div>`:''} 
+    </div>`;
+    if(atGoalNow&&pt.ldlOnRx==='on-treatment') html+=`<div class="goal-check" style="margin-bottom:12px">✅ Patient is currently at LDL-C goal (${ldlBaseline} mg/dL ≤ ${ldlGoal} mg/dL) — Continue current regimen. Monitor every 3–6 months.</div>`;
+  }
+
+  // Treatment ladder
+  if(steps.length>0) {
+    html+=`<div class="ladder"><div class="ladder-title">Treatment Ladder — Step-by-Step Escalation Plan</div>`;
+    steps.forEach((s,i)=>{
+      const isFirst=i===0;
+      const atGoalClass=s.atGoal?' goal-reached':'';
+      const refClass=s.isReferral?' referral':'';
+      const errClass=s.isError?' referral':'';
+      const activeClass=isFirst?' active-step':'';
+      html+=`<div class="step-card${activeClass}${atGoalClass}${refClass}${errClass}">
+        <div class="step-hd ${s.col}">
+          <div class="step-badge ${s.col}">${s.icon||s.n}</div>
+          <div class="step-label">STEP ${s.n} — ${s.label}</div>
+          ${s.projLDL&&!s.isReferral?`<div class="step-proj">
+            <span class="proj-val ${s.atGoal?'at':'above'}">${s.projLDL}</span>
+            <span>mg/dL projected${s.atGoal?' ✅':' ↓'}</span>
+          </div>`:''}
+        </div>
+        <div class="step-body">
+          ${!s.isReferral&&!s.isError?`<div class="drug-main">
+            <div class="drug-icon">${s.icon}</div>
+            <div>
+              <div class="drug-name">${s.drug}</div>
+              <div class="drug-dose">${s.dose}</div>
+              <div class="drug-route">${s.route}${s.freq?' · '+s.freq:''}</div>
+              ${s.reduction?`<div class="drug-reduction">Expected: ${s.reduction}</div>`:''}
+            </div>
+          </div>`:''}
+          ${s.isReferral||s.isError?`<div class="warn-box">${s.notes}</div>`:`
+          <div class="detail-row"><span class="detail-icon">📝</span><div class="detail-text">${s.notes}</div></div>
+          ${s.lifestyleNote?'<div class="detail-row"><span class="detail-icon">🌿</span><div class="detail-text"><strong>Lifestyle (all steps):</strong> Mediterranean/plant-based diet, ↓ saturated fat/trans fat, ↑ physical activity ≥150 min/wk, smoking cessation, alcohol minimisation, healthy weight</div></div>':''}`}
+          ${s.alts&&s.alts.length>0?`<div class="alt-box"><div class="alt-title">Alternatives / Second-Choice Options</div>${s.alts.map(a=>`<div class="alt-item">💊 <strong>${a.drug}</strong> ${a.dose} — ${a.note}</div>`).join('')}</div>`:''}
+          <div class="timeline-bar">⏱ <strong>Timeline:</strong> ${s.timeline}</div>
+          ${s.atGoal?`<div class="goal-check">🎯 If ${s.projLDL} mg/dL achieved → AT GOAL (&lt;${ldlGoal} mg/dL). Continue this regimen. Monitor Q3–6 months.</div>`:(!s.isReferral&&!s.isError?`<div style="font-size:11px;color:var(--ink3);margin-top:6px;padding:4px 0">↓ If LDL-C still >${ldlGoal} mg/dL after this step → proceed to Step ${s.n+1}</div>`:'')}
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+  } else if(!ldlGoal) {
+    html+=`<div class="note-item green"><span>🌿</span><div><strong>Lifestyle & Primordial Prevention Only</strong><br>No pharmacotherapy indicated at this risk level. Focus on optimising all lifestyle factors. Recheck lipids and reassess ASCVD risk in 4–6 years (or sooner if risk factors change). ${risk.special==='cac-zero'?'Reassess CAC in 3–7 years.':''}</div></div>`;
+  }
+
+  // Special notes
+  if(specialNotes.length>0) {
+    html+=`<div class="notes-section"><div class="ladder-title">Clinical Alerts & Special Considerations</div>`;
+    specialNotes.forEach(n=>{ html+=`<div class="note-item ${n.col}"><span>${n.icon}</span><div>${n.text}</div></div>`; });
+    html+=`</div>`;
+  }
+
+  // Monitoring
+  html+=`<div class="card" style="margin-bottom:10px"><div class="card-hd"><span class="card-icon">📅</span><div class="card-title">Monitoring Schedule</div></div><div class="card-body"><div class="monitor-grid">
+    <div class="monitor-item"><div class="mi-label">After Initiation/Change</div><div class="mi-val">Lipid panel (fasting) + CK + ALT/AST in 4–12 weeks</div></div>
+    <div class="monitor-item"><div class="mi-label">Once Stable on LLT</div><div class="mi-val">Lipid panel every 3–12 months; CK/LFTs only if symptomatic</div></div>
+    <div class="monitor-item"><div class="mi-label">Lifestyle Counselling</div><div class="mi-val">Reassess at every visit; referral to registered dietitian (RDN) if TG ≥150 mg/dL with CKM features or TG ≥1000 mg/dL</div></div>
+    <div class="monitor-item"><div class="mi-label">LDL-C Estimation Method</div><div class="mi-val">Use Martin/Hopkins or Sampson/NIH equation (not Friedewald). Direct LDL-C if TG ≥400 mg/dL</div></div>
+    ${pt.apob?`<div class="monitor-item"><div class="mi-label">ApoB Monitoring</div><div class="mi-val">Check once LDL-C/non-HDL-C goals are met — use ApoB to guide further intensification (target &lt;${risk.apoBGoal} mg/dL)</div></div>`:''}
+    ${pt.diabetes!=='none'?`<div class="monitor-item"><div class="mi-label">Diabetes + Statin</div><div class="mi-val">Monitor HbA1c — high-intensity statins modestly increase diabetes risk (mainly in those with prediabetes). Benefit of LLT far outweighs this risk.</div></div>`:''}
+  </div></div></div>`;
+
+  // PREVENT link reminder
+  html+=`<div class="prevent-box" style="margin-bottom:10px"><h3>🔢 Reassess PREVENT-ASCVD Risk</h3><p>Reassess 10-year ASCVD risk with PREVENT™ equations at follow-up — especially after major changes in risk factors, lipid levels, or age milestones. Use the updated AHA calculator:</p><a href="https://professional.heart.org/en/guidelines-and-statements/prevent-calculator" target="_blank" class="prevent-btn">🌐 Open PREVENT-ASCVD Calculator</a></div>`;
+
+  document.getElementById('resultContent').innerHTML = html;
+  document.getElementById('wizard').style.display='none';
+  document.getElementById('results').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

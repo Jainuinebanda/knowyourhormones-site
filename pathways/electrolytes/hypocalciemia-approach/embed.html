@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypocalcemia — Interactive Clinical Approach & Calculators (Adult / Pediatric / Neonatal)</title>
+<style>
+  :root{
+    --bg:#0e1220; --panel:#161c2c; --panel2:#1e2638; --line:#2a3550;
+    --text:#e7edf6; --muted:#95a4bd; --accent:#4a9eff; --accent2:#38c172;
+    --warn:#f6ad55; --danger:#f56565; --violet:#a78bfa; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.55;font-size:14.5px}
+  a{color:var(--accent)}
+  header{background:linear-gradient(135deg,#12203a,#1a2f52);padding:28px 20px;border-bottom:3px solid var(--accent)}
+  header .in{max-width:1080px;margin:0 auto}
+  header h1{margin:0;font-size:1.5rem}
+  header p{color:var(--muted);margin:6px 0 0;font-size:.88rem;max-width:840px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px}
+  .disc{background:#2a2214;border:1px solid var(--warn);color:#ffd8a8;padding:11px 15px;border-radius:10px;font-size:.8rem;margin-bottom:18px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tab{padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--muted);user-select:none;transition:.15s}
+  .tab:hover{background:var(--panel2);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{display:none;animation:fade .2s}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  h2.sec{font-size:1.25rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:7px}
+  h3{color:var(--accent2);font-size:1.05rem;margin:22px 0 8px}
+  h4{color:var(--violet);font-size:.95rem;margin:16px 0 6px}
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;overflow-x:auto}
+  .node{max-width:760px;margin:0 auto;text-align:center}
+  .step{display:inline-block;padding:10px 16px;border-radius:9px;font-size:.82rem;border:1.5px solid var(--line);background:var(--panel2);margin:2px}
+  .step.start{background:#1a3350;border-color:var(--accent);font-weight:600}
+  .step.decision{background:#2e2617;border-color:var(--warn);border-radius:22px}
+  .step.result{background:#12261b;border-color:var(--accent2)}
+  .step.result.bad{background:#2a1717;border-color:var(--danger)}
+  .arrow{color:var(--muted);font-size:1.2rem;margin:3px 0}
+  .branch{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;align-items:flex-start}
+  .col{flex:1;min-width:180px;max-width:300px}
+  .lbl{font-size:.7rem;color:var(--warn);font-weight:600;margin-bottom:3px}
+  .tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:480px}
+  caption{caption-side:top;text-align:left;font-weight:600;color:var(--warn);padding:9px 12px;background:var(--panel2)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#22304a;font-weight:600}
+  tbody tr:nth-child(even){background:#141a29}
+  td.c,th.c{text-align:center}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:600}
+  .pill.sev{background:#3a1717;color:#ffb0b0;border:1px solid var(--danger)}
+  .pill.mod{background:#3a2f17;color:#ffd8a8;border:1px solid var(--warn)}
+  .pill.mild{background:#17332a;color:#a8f0c8;border:1px solid var(--accent2)}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:4px solid var(--accent);background:var(--panel)}
+  .box.key{border-color:var(--accent2);background:#12261b}
+  .box.warn{border-color:var(--warn);background:#2a2214}
+  .box.danger{border-color:var(--danger);background:#2a1717}
+  .box.tip{border-color:var(--violet);background:#20193a}
+  ul,ol{margin:8px 0;padding-left:22px}li{margin:5px 0}
+  .steps{list-style:none;padding-left:0;counter-reset:st}
+  .steps>li{counter-increment:st;position:relative;padding:10px 12px 10px 44px;margin:8px 0;background:var(--panel2);border-radius:9px;border-left:3px solid var(--accent)}
+  .steps>li::before{content:counter(st);position:absolute;left:10px;top:10px;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;text-align:center;font-weight:700;font-size:.8rem;line-height:24px}
+  .steps>li.d{border-left-color:var(--danger)}
+  .steps>li.d::before{background:var(--danger)}
+  .steps>li.g{border-left-color:var(--accent2)}
+  .steps>li.g::before{background:var(--accent2);content:"✓"}
+  .calc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+  .calc h3{margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.78rem;color:var(--muted)}
+  .field input,.field select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font-size:.9rem}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .btn{background:var(--accent);color:#fff;border:none;padding:10px 22px;border-radius:9px;font-size:.9rem;font-weight:600;cursor:pointer;margin-top:12px;transition:.15s}
+  .btn:hover{background:#3a8ae0}
+  .out{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--panel2);border-left:4px solid var(--accent2);font-size:.88rem;display:none}
+  .out.show{display:block}
+  .out .big{font-size:1.25rem;font-weight:700;color:var(--accent2)}
+  .out .rx{margin-top:10px;padding:10px 12px;background:#12261b;border-radius:8px;border-left:3px solid var(--accent2)}
+  .out .rx.bad{background:#2a1717;border-left-color:var(--danger)}
+  .imgref{font-size:.72rem;color:var(--muted);font-style:italic;margin-top:6px}
+  footer{color:var(--muted);font-size:.76rem;border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+  .backtop{position:fixed;bottom:20px;right:20px;background:var(--accent);color:#fff;padding:9px 13px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 10px #0008}
+  code{background:#22304a;padding:2px 6px;border-radius:5px}
+  @media print{.backtop,.tabs,.btn{display:none}.panel{display:block!important}body{background:#fff;color:#000}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Interactive Approach to Hypocalcemia</h1>
+  <p>Adult, pediatric &amp; neonatal evaluation columns, etiology, post-operative and outpatient management — with an integrated calculator suite for clinicians.</p>
+</div></header>
+
+<div class="wrap">
+<div class="disc"><b>⚠ Educational decision-support only.</b> Encodes a written protocol with published references. Not a substitute for clinical judgment or local guidelines. Verify all weight-based doses and thresholds before use. Prefer <b>ionized calcium</b> where available; hypoalbuminemia causes pseudohypocalcemia.</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="adult">Adult Approach</div>
+  <div class="tab" data-tab="peds">Pediatric</div>
+  <div class="tab" data-tab="neo">Neonatal</div>
+  <div class="tab" data-tab="postop">Post-op / Refractory</div>
+  <div class="tab" data-tab="etio">Preparations</div>
+  <div class="tab" data-tab="calc">⚙ Calculators</div>
+</div>
+
+<!-- ================= ADULT ================= -->
+<div class="panel active" id="adult">
+  <h2 class="sec">Approach to Hypocalcemia in Adults (Serum Ca &lt; 8.5 mg/dL)</h2>
+  <div class="flow"><div class="node">
+    <div class="step start">Repeat to confirm → Correct for serum albumin</div>
+    <div class="arrow">↓</div>
+    <div class="step decision">Any obvious cause? (CRF · hypoPTH · post-neck surgery · post-neck RT)</div>
+    <div class="branch">
+      <div class="col"><div class="lbl">YES</div><div class="step result">Manage accordingly</div></div>
+      <div class="col"><div class="lbl">NO — tests: Mg, BUN, Cr, PO₄, PTH, Ca, Vit D</div>
+        <div class="step decision">Check Magnesium</div>
+        <div class="branch">
+          <div class="col"><div class="lbl">Mg LOW (&lt;0.8 mEq/L)</div><div class="step result">Correct Mg; recheck — resolves in minutes (ensure RFT normal)</div></div>
+          <div class="col"><div class="lbl">Mg normal → PO₄/PTH</div>
+            <div class="step decision">Renal failure?</div>
+            <div class="branch">
+              <div class="col"><div class="lbl">Yes</div><div class="step result">Secondary HPT / renal osteodystrophy</div></div>
+              <div class="col"><div class="lbl">No → FEp</div>
+                <div class="branch">
+                  <div class="col"><div class="lbl">FEp &lt;5%</div><div class="step result">Low intake / tumour lysis / tissue breakdown</div></div>
+                  <div class="col"><div class="lbl">FEp &gt;5%</div><div class="step result">HypoPTH · PseudohypoPTH · Vit D def/resistance</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="imgref">FEp = (U<sub>P</sub> × S<sub>Cr</sub>) / (U<sub>Cr</sub> × S<sub>P</sub>) × 100 — use the ⚙ Calculators tab.</div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <caption>PTH-based interpretation (measure Vit D simultaneously with S. Ca)</caption>
+    <thead><tr><th>Condition</th><th class="c">PTH</th><th class="c">Vit D</th></tr></thead>
+    <tbody>
+      <tr><td>Hypoparathyroidism</td><td class="c">Normal / ↓</td><td class="c">N / ↑</td></tr>
+      <tr><td>Pseudohypoparathyroidism</td><td class="c">↑</td><td class="c">variable</td></tr>
+      <tr><td>Hypomagnesemia</td><td class="c">N / ↑ / ↓</td><td class="c">variable</td></tr>
+      <tr><td>Autosomal-dominant hypocalcemia</td><td class="c">Normal</td><td class="c">variable</td></tr>
+      <tr><td>Vitamin D deficiency</td><td class="c">↑</td><td class="c">↓</td></tr>
+      <tr><td>Vitamin D resistance</td><td class="c">↑</td><td class="c">variable</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Management — Stepwise</h3>
+  <ol class="steps">
+    <li class="d"><b>Severe / acute symptoms (tetany, seizures):</b> 10 mL of 10% calcium gluconate (93 mg elemental Ca) IV over 10 min → proceed to Step 2. Large vein + cardiac monitoring.</li>
+    <li><b>Less acute — infusion:</b> options below (use infusion calculator).</li>
+    <li><b>Chronic / minor:</b> Calcium carbonate 2.5–5 g/day (= 1–2 g elemental Ca) + calcitriol 0.25–1 µg/day.</li>
+    <li><b>Persistent:</b> suspect hypomagnesemia — send serum Mg; start replacement while awaiting results.</li>
+    <li class="g"><b>Goal:</b> relieve symptoms; keep serum Ca low-normal (&lt; 9.5 mg/dL).</li>
+  </ol>
+
+  <div class="tblwrap"><table>
+    <caption>Step 2 — IV infusion preparations</caption>
+    <thead><tr><th>Preparation</th><th class="c">Conc.</th><th class="c">Initial rate</th><th class="c">Max rate</th></tr></thead>
+    <tbody>
+      <tr><td>10 amps (930 mg) in 500 mL D5W</td><td class="c">1 mL ≈ 1.8 mg</td><td class="c">0.3 mg/kg/hr<br>(~10 mL/hr @60 kg)</td><td class="c">2 mg/kg/hr<br>(~1 mL/min @60 kg)</td></tr>
+      <tr><td>5 amps (~500 mg) in 500 mL D5W</td><td class="c">1 mL ≈ 1.0 mg</td><td class="c">0.5–1 mg/kg/hr<br>(~25–50 mL/hr @50 kg)</td><td class="c">2 mg/kg/hr<br>(~100 mL/hr)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box warn"><b>Precautions:</b> always infuse into a large vein; ideally with cardiac monitoring. In <b>digitalized patients</b>, infused calcium must not exceed 2 amps per 100 mL of fluid.</div>
+</div>
+
+<!-- ================= PEDIATRIC ================= -->
+<div class="panel" id="peds">
+  <h2 class="sec">Pediatric Hypocalcemia</h2>
+
+  <h3>Treatment at a glance</h3>
+  <div class="tblwrap"><table>
+    <caption>Pediatric calcium therapy</caption>
+    <thead><tr><th>Scenario</th><th>Dose</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill sev">Acute</span> Ca &lt;7.5 or tetany/laryngospasm/bronchospasm/seizures</td><td>10% calcium gluconate ≤ 2 mL/kg over 10 min (≈1.86 mg/kg elemental)</td><td>Cardiac monitoring (Sparling)</td></tr>
+      <tr><td><span class="pill mod">Maintenance</span></td><td>20–30 mg/kg/day elemental (≈1 mL gluconate/kg/dose q4–6h)</td><td>Severe seizures: up to 100 mg/kg/day → taper 75 → 50 → usual</td></tr>
+      <tr><td><span class="pill mild">Less severe (oral)</span></td><td>150 mg/kg/day; once Ca &gt;7.5 → 50 mg/kg/day</td><td>—</td></tr>
+      <tr><td>HypoPTH / PHP</td><td>Calcitriol 20–60 ng/kg/day (÷2) + elemental Ca 30–75 mg/kg/day (÷4, with meals)</td><td>Keep Ca low-normal</td></tr>
+      <tr><td>rhPTH option (children &amp; adults)</td><td>0.4–0.5 µg/kg SC q12h + 1200 mg/day Ca (qid) + 800 IU/day Vit D3</td><td>Safe &amp; effective</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box warn"><b>Avoid:</b> hypercalcemia, hypercalciuria (&gt;4 mg/kg/day), nephrocalcinosis, nephrolithiasis.</div>
+
+  <h3>Monitoring</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Interval</th><th>Tests</th></tr></thead>
+    <tbody>
+      <tr><td>Every 3 months</td><td>Ca, PO₄, Mg, creatinine, Ca/creatinine excretion, urinary calcium</td></tr>
+      <tr><td>Every 6 months</td><td>Renal ultrasound (nephrocalcinosis surveillance)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Diagnosis by PTH level</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th class="c">PTH</th><th>Consider</th></tr></thead>
+    <tbody>
+      <tr><td class="c">Low</td><td>Hypoparathyroidism — DiGeorge; HDR (hypoparathyroidism-deafness-renal dysplasia); APS1 (children), APS II (adults)</td></tr>
+      <tr><td class="c">Low-normal / normal</td><td>Hypocalcemic hypercalciuria (CaSR activating mutation); hypophosphatemic rickets</td></tr>
+      <tr><td class="c">High</td><td>Vit D / Ca-deficiency rickets; pseudohypoparathyroidism (exclude renal failure)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Urine clue:</b> hypercalciuria despite hypocalcemia → familial hypercalciuric hypocalcemia (activating CaSR mutation). Hypocalciuria → serum PO₄ &amp; PTH may be diagnostic.</div>
+</div>
+
+<!-- ================= NEONATAL ================= -->
+<div class="panel" id="neo">
+  <h2 class="sec">Neonatal Hypocalcemia</h2>
+
+  <div class="tblwrap"><table>
+    <caption>Definitions</caption>
+    <thead><tr><th>Birth weight</th><th class="c">Total Ca</th><th class="c">Ionized Ca</th></tr></thead>
+    <tbody>
+      <tr><td>&gt; 1500 g</td><td class="c">&lt; 7.5–8 mg/dL</td><td class="c">&lt; 4.4 mg/dL</td></tr>
+      <tr><td>&lt; 1500 g</td><td class="c">&lt; 7 mg/dL</td><td class="c">&lt; 3.6 mg/dL</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tblwrap"><table>
+    <caption>Early vs late onset</caption>
+    <thead><tr><th></th><th>Early (&lt;72 h)</th><th>Late (&gt;72 h)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mechanism</b></td><td>Exaggerated physiologic Ca fall; delayed PTH response</td><td>Usually symptomatic; ~end of week 1</td></tr>
+      <tr><td><b>Risk / causes</b></td><td>Preterm, IUGR, perinatal asphyxia, infant of diabetic mother</td><td>Excess phosphate, hypomagnesemia, hypoparathyroidism, Vit D deficiency</td></tr>
+      <tr><td><b>Epidemiology</b></td><td>~⅓ preterm &amp; most VLBW low Ca in first 48 h</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Etiology</h3>
+  <div class="tblwrap"><table>
+    <caption>Early-onset causes</caption>
+    <thead><tr><th>Maternal / perinatal</th><th>Neonatal / iatrogenic</th></tr></thead>
+    <tbody>
+      <tr><td>Prematurity · IUGR (low BW) · preeclampsia · asphyxia · sepsis · infant of diabetic mother · severe maternal Vit D deficiency · maternal hyperparathyroidism · mother on anticonvulsants (phenytoin, phenobarbital) · maternal high-dose antacids</td>
+      <td>Aminoglycosides &amp; anticonvulsants in newborn · iatrogenic — alkalosis, blood products, lipid infusions, diuretics, phototherapy</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tblwrap"><table>
+    <caption>Late-onset causes</caption>
+    <thead><tr><th>Category</th><th>Causes</th></tr></thead>
+    <tbody>
+      <tr><td>↑ Phosphate load</td><td>Cow-milk feeding · high-fiber formula · renal failure</td></tr>
+      <tr><td>Hypomagnesemia</td><td>—</td></tr>
+      <tr><td>Vitamin D deficiency</td><td>—</td></tr>
+      <tr><td>PTH resistance</td><td>Pseudohypoparathyroidism</td></tr>
+      <tr><td>Hypoparathyroidism (primary)</td><td>Isolated · CaSR activating mutation (hypercalciuric hypocalcemia) · syndromic (DiGeorge/CATCH-22, Kenny-Caffey, Barakat, Kearns-Sayre, Pearson)</td></tr>
+      <tr><td>Hypoparathyroidism (secondary)</td><td>Maternal hyperparathyroidism</td></tr>
+      <tr><td>Iatrogenic</td><td>Citrate-blood products · lipid infusions · bicarbonate · loop diuretics (furosemide) · phosphate therapy</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Evaluation flowchart</h3>
+  <div class="flow"><div class="node">
+    <div class="step start">↓ Ca → confirm with repeat + S. Albumin</div>
+    <div class="arrow">↓</div>
+    <div class="step decision">Screen for central defects / cardiac abnormalities (?DiGeorge)</div>
+    <div class="arrow">↓</div>
+    <div class="step">Labs: Mg, Ca, PO₄, ALP, PTH, Vit D + spot urine Ca/P/Cr</div>
+    <div class="arrow">↓</div>
+    <div class="branch">
+      <div class="col"><div class="lbl">↓ Urine Ca</div>
+        <div class="branch">
+          <div class="col"><div class="lbl">↓ PO₄, ↑ TRP (&lt;0.8–0.9)</div><div class="step result">Rickets work-up</div></div>
+          <div class="col"><div class="lbl">↑ PO₄ + PTH</div>
+            <div class="branch">
+              <div class="col"><div class="lbl">↓ PTH</div><div class="step result">Hypoparathyroidism (r/o maternal hyperPTH)</div></div>
+              <div class="col"><div class="lbl">↑ PTH</div><div class="step result">Pseudohypoparathyroidism</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col"><div class="lbl">↑ Urine Ca (Ca/Cr &gt;0.25)</div><div class="step result bad">Fanconi · FHH work-up</div></div>
+    </div>
+  </div>
+  <div class="imgref">Normal S.Ca: NB premature &lt;7.2 · FT &lt;8.0 · children &lt;8.7 mg/dL. Age Sp (PO₄): NB 5–8.5, 1yr 4–6.5, child 3.5–6.0, adolescent 3.4–5.5.</div>
+  </div>
+
+  <h3>Treatment (AIIMS NICU protocol)</h3>
+  <div class="box key"><b>Treat if:</b> total Ca &lt;8 mg/dL (term / preterm BW &gt;1.5 kg) · &lt;7 mg/dL (preterm BW &lt;1.5 kg).</div>
+  <div class="tblwrap"><table>
+    <caption>Neonatal calcium regimens (10% Ca gluconate = 9.3 mg elemental/mL)</caption>
+    <thead><tr><th>Category</th><th>Dose</th><th>Duration / notes</th></tr></thead>
+    <tbody>
+      <tr><td>Prevention (high-risk: preterm &lt;32 wk, sick IDM, severe asphyxia)</td><td>40 mg/kg/day elemental (4 mL/kg/day 10%)</td><td>×3 days; q6h orally if feeding; avoid oral if NEC risk (evidence limited)</td></tr>
+      <tr><td><span class="pill mild">Asymptomatic</span> (screen-detected)</td><td>80 mg/kg/day elemental (8 mL/kg/day 10%)</td><td>×48 h → 50% ×24 h → stop; oral OK if feeding</td></tr>
+      <tr><td><span class="pill sev">Symptomatic</span></td><td>Bolus 2 mL/kg 10% (1:1 with D5W) over 10 min → continuous infusion 80 mg/kg/day elemental</td><td>Cardiac monitoring; ×48 h → 50% ×24 h → stop; document normal Ca @48 h</td></tr>
+      <tr><td>Severe + poor cardiac function</td><td>Calcium chloride 20 mg/kg via central line over 10–30 min</td><td>Chloride needs no hepatic metabolism</td></tr>
+      <tr><td>TPN</td><td>500 mg/kg/day salt (50 mg/kg/day elemental)</td><td>Continuous infusion (Vuralli 2019)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>All categories treat ≥72 h</b> (symptomatic ≥48 h continuous, preferred over bolus). <b>Vit D deficiency:</b> 1000–2000 IU/day. <b>Hypoparathyroidism:</b> calcitriol 20–60 ng/kg/day.</div>
+</div>
+
+<!-- ================= POST-OP / REFRACTORY ================= -->
+<div class="panel" id="postop">
+  <h2 class="sec">Post-operative &amp; Refractory Hypocalcemia (adults)</h2>
+  <div class="box"><b>Monitoring:</b> corrected calcium on day of surgery, then every 24 h (all H&amp;N surgeries potentially involving parathyroids).</div>
+
+  <div class="tblwrap"><table>
+    <caption>Post-op management by serum calcium</caption>
+    <thead><tr><th class="c">Serum Ca (mg/dL)</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span class="pill sev">&lt; 7.0</span></td><td>IV calcium + oral 1 g TID + calcitriol 0.25 µg (1-0-1)</td></tr>
+      <tr><td class="c"><span class="pill mod">7.0–8.0</span></td><td>Calcium 1 g TID + calcitriol 0.25 µg (1-0-1)</td></tr>
+      <tr><td class="c"><span class="pill mild">8.0–8.5</span></td><td>Calcium 500 mg TID</td></tr>
+      <tr><td class="c">&gt; 8.5</td><td>No treatment needed</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tblwrap"><table>
+    <caption>If post-op Day 1 PTH available</caption>
+    <thead><tr><th>PTH &amp; Ca</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td>PTH &lt;15 pg/mL + Ca &lt;8 mg/dL</td><td>Calcium 1 g TID + calcitriol 0.25 µg BD</td></tr>
+      <tr><td>PTH &gt;15 pg/mL + Ca 8–8.5 mg/dL</td><td>Calcium 500 mg TID + calcitriol 0.25 µg OD</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Refractory post-op hypocalcemia</h3>
+  <div class="tblwrap"><table>
+    <caption>Advanced PTH-replacement options</caption>
+    <thead><tr><th>Agent</th><th>Dose</th></tr></thead>
+    <tbody>
+      <tr><td>Teriparatide (1-34 PTH) — Terifrac</td><td>20 µg SC OD</td></tr>
+      <tr><td>rhPTH (1-84)</td><td>Start 50 µg SC OD (thigh) + halve active Vit D → titrate 25 µg steps → max 100 µg/day</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>rhPTH (1-84) — indications</h4>
+  <ul>
+    <li>Inadequate serum Ca control (illness, compliance, absorption, changing requirements).</li>
+    <li>Oral requirement &gt;2.5 g calcium or &gt;1.5 µg active Vit D (&gt;3.0 µg 1-alpha analog).</li>
+    <li>Hypercalciuria, renal stones, nephrocalcinosis, or eGFR &lt;60 mL/min.</li>
+    <li>Hyperphosphatemia or Ca×PO₄ product &gt;55 mg²/dL² (4.4 mmol²/L²).</li>
+    <li>Malabsorptive GI disorder.</li>
+    <li>Reduced quality of life.</li>
+  </ul>
+  <div class="box key"><b>Monitoring &amp; goals:</b> check Ca within first week and after each dose change. Aim to minimize/eliminate active Vit D, reduce supplemental Ca to 500 mg/day, and keep serum Ca in low-normal range.</div>
+</div>
+
+<!-- ================= PREPARATIONS ================= -->
+<div class="panel" id="etio">
+  <h2 class="sec">Calcium &amp; Magnesium Preparations</h2>
+  <div class="tblwrap"><table>
+    <caption>Elemental calcium in preparations (Williams 14e, Table 29.6)</caption>
+    <thead><tr><th>Compound</th><th class="c">% Ca</th><th class="c">Unit strength</th><th class="c">Elemental Ca (mg)</th></tr></thead>
+    <tbody>
+      <tr><td>Calcium carbonate</td><td class="c">40%</td><td class="c">1250 mg</td><td class="c">500</td></tr>
+      <tr><td>Syrup Shelcal</td><td class="c">40%</td><td class="c">5 mL</td><td class="c">250</td></tr>
+      <tr><td>Calcium phosphate (Calcimax P syrup)</td><td class="c">38%</td><td class="c">1565 mg / 5 mL</td><td class="c">668 / 150</td></tr>
+      <tr><td>Calcium acetate</td><td class="c">25%</td><td class="c">950 mg</td><td class="c">167</td></tr>
+      <tr><td>Calcium citrate</td><td class="c">21%</td><td class="c">650 mg</td><td class="c">200</td></tr>
+      <tr><td>Calcium lactate</td><td class="c">13%</td><td class="c">1000 mg</td><td class="c">84</td></tr>
+      <tr><td>Calcium gluconate</td><td class="c">9%</td><td class="c">1000 mg</td><td class="c">93</td></tr>
+      <tr><td>Calcium orotate</td><td class="c">20.6%</td><td class="c">740 mg</td><td class="c">152.4</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tblwrap"><table>
+    <caption>Combination products</caption>
+    <thead><tr><th>Product</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>Shelcal CT</td><td>500 mg elemental Ca + 0.25 µg calcitriol</td></tr>
+      <tr><td>Shel D / Shelcal</td><td>500 mg elemental Ca + 250 IU Vit D3</td></tr>
+      <tr><td>Shelcal HD</td><td>500 mg elemental Ca + 500 IU Vit D3</td></tr>
+      <tr><td>Shelcal syrup (5 mL)</td><td>250 mg elemental Ca + 150 IU Vit D3</td></tr>
+      <tr><td>CCM (Ca citrate malate)</td><td>250 mg elemental Ca + 100 IU Vit D3 + 50 µg folate</td></tr>
+      <tr><td>Calcimax P</td><td>Vit D 200 IU + Ca 300 mg + Mg 75 mg + Zn 4 mg</td></tr>
+      <tr><td>Ostocalcium</td><td>Vit D 200 IU + Vit B12 2.5 + calcium phosphate 82 mg</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tblwrap"><table>
+    <caption>Calcium absorption &amp; magnesium preparations</caption>
+    <thead><tr><th>Ca salt</th><th class="c">Absorption</th><th>Mg salt</th><th class="c">% Mg</th><th class="c">Strength</th><th class="c">Elemental Mg</th></tr></thead>
+    <tbody>
+      <tr><td>Orotate</td><td class="c">95%</td><td>Mg oxide</td><td class="c">40%</td><td class="c">400</td><td class="c">241</td></tr>
+      <tr><td>Aspartate</td><td class="c">85%</td><td>Mg gluconate</td><td class="c">38%</td><td class="c">500</td><td class="c">27</td></tr>
+      <tr><td>CCM</td><td class="c">40%</td><td>Mg chloride</td><td class="c">25%</td><td class="c">535</td><td class="c">64</td></tr>
+      <tr><td>Carbonate</td><td class="c">8%</td><td>—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ================= CALCULATORS ================= -->
+<div class="panel" id="calc">
+  <h2 class="sec">⚙ Clinician Calculator Suite</h2>
+
+  <div class="calc">
+    <h3>1 · Corrected Calcium + Severity</h3>
+    <div class="grid">
+      <div class="field"><label>Measured total Ca (mg/dL)</label><input type="number" id="cc_ca" step="0.1" value="7.2"></div>
+      <div class="field"><label>Serum albumin (g/dL)</label><input type="number" id="cc_alb" step="0.1" value="3.0"></div>
+      <div class="field"><label>Population</label><select id="cc_pop">
+        <option value="adult">Adult / Child</option>
+        <option value="neo_term">Neonate/Preterm BW &gt;1.5 kg</option>
+        <option value="neo_vlbw">Preterm BW &lt;1.5 kg</option>
+      </select></div>
+      <div class="field"><label>Symptomatic?</label><select id="cc_sym"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <button class="btn" onclick="calcCorrected()">Calculate</button>
+    <div class="out" id="cc_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>2 · Fractional Excretion of Phosphate (FEp)</h3>
+    <div class="grid">
+      <div class="field"><label>Urine phosphate (U<sub>P</sub>)</label><input type="number" id="fe_up" step="0.1" value="40"></div>
+      <div class="field"><label>Serum creatinine (S<sub>Cr</sub>)</label><input type="number" id="fe_scr" step="0.01" value="0.9"></div>
+      <div class="field"><label>Urine creatinine (U<sub>Cr</sub>)</label><input type="number" id="fe_ucr" step="1" value="80"></div>
+      <div class="field"><label>Serum phosphate (S<sub>P</sub>)</label><input type="number" id="fe_sp" step="0.1" value="4"></div>
+    </div>
+    <button class="btn" onclick="calcFEp()">Calculate FEp</button>
+    <div class="out" id="fe_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>3 · Urine Calcium/Creatinine Ratio</h3>
+    <div class="grid">
+      <div class="field"><label>Spot urine calcium (mg/dL)</label><input type="number" id="cr_uca" step="0.1" value="8"></div>
+      <div class="field"><label>Spot urine creatinine (mg/dL)</label><input type="number" id="cr_ucr" step="0.1" value="20"></div>
+    </div>
+    <button class="btn" onclick="calcCaCr()">Calculate ratio</button>
+    <div class="out" id="cr_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>4 · Adult IV Calcium Gluconate Infusion Rate</h3>
+    <div class="grid">
+      <div class="field"><label>Weight (kg)</label><input type="number" id="inf_wt" value="60"></div>
+      <div class="field"><label>Preparation</label><select id="inf_prep">
+        <option value="1.8">10 amps in 500 mL D5W (1 mL ≈ 1.8 mg)</option>
+        <option value="1.0">5 amps in 500 mL D5W (1 mL ≈ 1.0 mg)</option>
+      </select></div>
+      <div class="field"><label>Target rate (mg/kg/hr)</label><input type="number" id="inf_rate" step="0.1" value="0.5"></div>
+    </div>
+    <button class="btn" onclick="calcInfusion()">Calculate rate</button>
+    <div class="out" id="inf_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>5 · Pediatric / Neonatal Calcium Dosing</h3>
+    <div class="grid">
+      <div class="field"><label>Weight (kg)</label><input type="number" id="pd_wt" step="0.1" value="3"></div>
+      <div class="field"><label>Scenario</label><select id="pd_sc">
+        <option value="neo_asym">Neonate — asymptomatic (80 mg/kg/d)</option>
+        <option value="neo_prev">Neonate — prevention (40 mg/kg/d)</option>
+        <option value="neo_bolus">Neonate — symptomatic bolus (2 mL/kg 10%)</option>
+        <option value="neo_tpn">Neonate — TPN (50 mg/kg/d elemental)</option>
+        <option value="peds_bolus">Child — acute bolus (≤2 mL/kg 10%)</option>
+        <option value="peds_maint">Child — IV maintenance (20–30 mg/kg/d)</option>
+        <option value="peds_oral">Child — oral (150 mg/kg/d)</option>
+      </select></div>
+    </div>
+    <button class="btn" onclick="calcPeds()">Calculate dose</button>
+    <div class="out" id="pd_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>6 · Post-op Hypocalcemia Rx Selector</h3>
+    <div class="grid">
+      <div class="field"><label>Serum Ca (mg/dL)</label><input type="number" id="po_ca" step="0.1" value="7.5"></div>
+      <div class="field"><label>Day-1 PTH available?</label><select id="po_pth_avail"><option value="no">No</option><option value="yes">Yes</option></select></div>
+      <div class="field"><label>PTH (pg/mL)</label><input type="number" id="po_pth" value="10"></div>
+    </div>
+    <button class="btn" onclick="calcPostop()">Get regimen</button>
+    <div class="out" id="po_out"></div>
+  </div>
+
+  <div class="calc">
+    <h3>7 · Elemental Calcium ⇄ Preparation Converter</h3>
+    <div class="grid">
+      <div class="field"><label>Target elemental Ca (mg)</label><input type="number" id="pr_target" value="1000"></div>
+      <div class="field"><label>Preparation</label><select id="pr_prep">
+        <option value="500|1250|Ca carbonate 1250 mg tab">Ca carbonate (500 mg elem / 1250 mg tab)</option>
+        <option value="200|650|Ca citrate 650 mg tab">Ca citrate (200 mg elem / 650 mg tab)</option>
+        <option value="167|950|Ca acetate 950 mg tab">Ca acetate (167 mg elem / 950 mg tab)</option>
+        <option value="84|1000|Ca lactate 1000 mg tab">Ca lactate (84 mg elem / 1000 mg tab)</option>
+        <option value="93|1000|Ca gluconate 10 mL 10%">Ca gluconate (93 mg elem / 10 mL 10%)</option>
+      </select></div>
+    </div>
+    <button class="btn" onclick="calcPrep()">Convert</button>
+    <div class="out" id="pr_out"></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>References:</b> Williams Textbook of Endocrinology 14e (p.1247, Table 29.6); AIIMS NICU protocol; Sparling (pediatric bolus); Vuralli 2019 (TPN); rhPTH(1-84) indications/dosing per protocol. Educational tool — verify all weight-based doses locally.</p>
+</footer>
+</div>
+
+<div class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+}));
+const num=id=>{const v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;};
+const val=id=>document.getElementById(id).value;
+function show(id,html){const e=document.getElementById(id);e.innerHTML=html;e.classList.add('show');}
+
+function calcCorrected(){
+  const ca=num('cc_ca'),alb=num('cc_alb'),pop=val('cc_pop'),sym=val('cc_sym')==='yes';
+  if(ca==null||alb==null){show('cc_out','Enter Ca and albumin.');return;}
+  const cc=+(ca+0.8*(4.0-alb)).toFixed(2);
+  let thr,popname;
+  if(pop==='neo_term'){thr=8;popname='Neonate/preterm BW >1.5 kg';}
+  else if(pop==='neo_vlbw'){thr=7;popname='Preterm BW <1.5 kg';}
+  else{thr=8.5;popname='Adult/child';}
+  let sev,cls;
+  if(cc>=thr){sev='At/above threshold — not hypocalcemic by this cutoff';cls='';}
+  else if(cc>=7.5){sev='MILD hypocalcemia';cls='';}
+  else{sev='SEVERE hypocalcemia (<7.5 mg/dL)';cls='bad';}
+  let treat;
+  if(cc<7.5) treat='<b>Therapy required</b> regardless of symptoms.';
+  else if(cc<thr && sym) treat='<b>Therapy required</b> — below threshold WITH symptoms.';
+  else if(cc<thr) treat='Below threshold but asymptomatic — treat per protocol / monitor.';
+  else treat='No hypocalcemia by this cutoff.';
+  show('cc_out',`Corrected Ca = <span class="big">${cc} mg/dL</span> (${(cc/4).toFixed(2)} mmol/L)<br>
+    <small>${popname} · threshold ${thr} mg/dL</small><div class="rx ${cls}">${sev}<br>${treat}</div>`);
+}
+function calcFEp(){
+  const up=num('fe_up'),scr=num('fe_scr'),ucr=num('fe_ucr'),sp=num('fe_sp');
+  if([up,scr,ucr,sp].some(x=>x==null)||ucr===0||sp===0){show('fe_out','Enter all four values.');return;}
+  const fep=+((up*scr)/(ucr*sp)*100).toFixed(1);
+  const interp=fep<5?'FEp &lt;5% → phosphate conservation: <b>low intake, tumour lysis, tissue breakdown</b>.'
+    :'FEp &gt;5% → phosphate wasting: <b>hypoPTH, pseudohypoPTH, or vit D deficiency/resistance</b>.';
+  show('fe_out',`FEp = <span class="big">${fep}%</span><div class="rx">${interp}</div>`);
+}
+function calcCaCr(){
+  const uca=num('cr_uca'),ucr=num('cr_ucr');
+  if(uca==null||ucr==null||ucr===0){show('cr_out','Enter urine Ca and Cr.');return;}
+  const r=+(uca/ucr).toFixed(2),high=r>0.25;
+  show('cr_out',`Urine Ca/Cr = <span class="big">${r}</span><div class="rx ${high?'bad':''}">${high
+    ?'Ratio &gt;0.25 → HYPERcalciuria despite hypocalcemia → consider <b>FHH / Fanconi</b> work-up.'
+    :'Ratio ≤0.25 → hypocalciuria → check <b>serum PO₄ &amp; PTH</b> (may be diagnostic).'}</div>`);
+}
+function calcInfusion(){
+  const wt=num('inf_wt'),conc=parseFloat(val('inf_prep')),rate=num('inf_rate');
+  if(wt==null||rate==null){show('inf_out','Enter weight and rate.');return;}
+  const mghr=wt*rate,mlhr=+(mghr/conc).toFixed(1),maxMg=wt*2,maxMl=+(maxMg/conc).toFixed(1),over=rate>2;
+  show('inf_out',`Delivering <b>${mghr.toFixed(1)} mg/hr</b> = <span class="big">${mlhr} mL/hr</span>.
+    <div class="rx ${over?'bad':''}">Max 2 mg/kg/hr = ${maxMg} mg/hr = ${maxMl} mL/hr.
+    ${over?'⚠ Exceeds max — reduce.':'Within safe range.'}<br>
+    <small>Large vein + cardiac monitoring. Digitalized: ≤2 amps per 100 mL.</small></div>`);
+}
+function calcPeds(){
+  const wt=num('pd_wt'),sc=val('pd_sc');
+  if(wt==null){show('pd_out','Enter weight.');return;}
+  let html='';
+  switch(sc){
+    case 'neo_asym':{const e=80*wt;html=`Asymptomatic: <b>${e} mg/day</b> elemental = <span class="big">${(8*wt).toFixed(1)} mL/day</span> 10% ×48 h → 50% (${e/2} mg/day) ×24 h → stop.`;break;}
+    case 'neo_prev':{const e=40*wt;html=`Prevention: <b>${e} mg/day</b> = <span class="big">${(4*wt).toFixed(1)} mL/day</span> 10% ×3 days (q6h if oral).`;break;}
+    case 'neo_bolus':{html=`Bolus: <span class="big">${(2*wt).toFixed(1)} mL</span> 10% (2 mL/kg) 1:1 D5W over 10 min, monitor → infusion 80 mg/kg/day (${80*wt} mg/day) ×48 h.`;break;}
+    case 'neo_tpn':{const e=50*wt;html=`TPN: <b>${e} mg/day</b> elemental (${(5*wt).toFixed(1)} mL/day 10%; 500 mg/kg/day salt) continuous.`;break;}
+    case 'peds_bolus':{html=`Bolus: ≤ <span class="big">${(2*wt).toFixed(1)} mL</span> 10% (${(1.86*wt).toFixed(1)} mg/kg elemental) over 10 min, monitor.`;break;}
+    case 'peds_maint':{html=`Maintenance: <b>${20*wt}–${30*wt} mg/day</b> elemental (≈${wt.toFixed(1)} mL/kg/dose q4–6h). Severe: up to ${100*wt} mg/day.`;break;}
+    case 'peds_oral':{html=`Oral: <b>${150*wt} mg/day</b>; once Ca &gt;7.5 → ${50*wt} mg/day.`;break;}
+  }
+  show('pd_out',`<div class="rx">${html}</div><small>10% Ca gluconate = 93 mg elemental/10 mL (9.3 mg/mL).</small>`);
+}
+function calcPostop(){
+  const ca=num('po_ca'),avail=val('po_pth_avail')==='yes',pth=num('po_pth');
+  if(ca==null){show('po_out','Enter serum Ca.');return;}
+  let rx;
+  if(avail && pth!=null){
+    if(pth<15 && ca<8) rx='PTH &lt;15 + Ca &lt;8 → <b>Ca 1 g TID + calcitriol 0.25 µg BD</b>.';
+    else if(pth>15 && ca>=8 && ca<=8.5) rx='PTH &gt;15 + Ca 8–8.5 → <b>Ca 500 mg TID + calcitriol 0.25 µg OD</b>.';
+  }
+  if(!rx){
+    if(ca<7) rx='Ca &lt;7.0 → <b>IV calcium + oral 1 g TID + calcitriol 0.25 µg (1-0-1)</b>.';
+    else if(ca<8) rx='Ca 7.0–8.0 → <b>Ca 1 g TID + calcitriol 0.25 µg (1-0-1)</b>.';
+    else if(ca<=8.5) rx='Ca 8.0–8.5 → <b>Ca 500 mg TID</b>.';
+    else rx='Ca &gt;8.5 → <b>No treatment needed</b>.';
+  }
+  show('po_out',`<div class="rx ${ca<7?'bad':''}">${rx}</div><small>Monitor corrected Ca on day of surgery then q24h.</small>`);
+}
+function calcPrep(){
+  const target=num('pr_target');const [elem,unit,name]=val('pr_prep').split('|');
+  if(target==null){show('pr_out','Enter target elemental Ca.');return;}
+  const e=parseFloat(elem),units=+(target/e).toFixed(2),salt=+(units*parseFloat(unit)).toFixed(0);
+  show('pr_out',`For <b>${target} mg elemental Ca</b> via ${name}:
+    <div class="rx"><span class="big">${units}</span> unit(s) (≈ ${salt} mg salt).<br><small>${elem} mg elemental per unit.</small></div>`);
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precocious Puberty — Adaptive Diagnostic Engine</title>
+<style>
+:root{
+  --bg:#0a1120;--panel:#111c33;--panel2:#182741;--line:#2a3b5c;--txt:#e9eefc;
+  --mut:#8ea3c7;--cyan:#38bdf8;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--vio:#a78bfa;--pink:#f472b6;--dim:#0d1526;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);
+  background:radial-gradient(1000px 500px at 15% -10%,#15233f,transparent),var(--bg);min-height:100vh}
+.top{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h1{margin:0;font-size:1.15rem;color:var(--cyan)}
+.top .sub{font-size:.76rem;color:var(--mut);max-width:780px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.75rem}
+.reset:hover{border-color:var(--cyan);color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 22px 60px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:940px){.wrap{grid-template-columns:1fr}}
+.rail{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.rail .seg{height:6px;flex:1;min-width:24px;border-radius:6px;background:var(--panel2)}
+.rail .seg.done{background:var(--cyan)} .rail .seg.cur{background:var(--vio);box-shadow:0 0 8px var(--vio)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qtag{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--vio);font-weight:700}
+.qtitle{font-size:1.15rem;margin:6px 0 4px;font-weight:700}
+.qhint{font-size:.8rem;color:var(--mut);margin-bottom:16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:11px;background:var(--dim);border:1.5px solid var(--line);cursor:pointer;transition:.15s;font-size:.9rem}
+.opt:hover{border-color:var(--cyan);transform:translateX(3px)}
+.opt.sel{border-color:var(--cyan);background:rgba(56,189,248,.14)}
+.opt .rb{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opt.sel .rb{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opt .sub{display:block;font-size:.72rem;color:var(--mut);margin-top:2px}
+.opt .ol{display:flex;flex-direction:column}
+.numrow{display:flex;gap:10px;margin-top:6px}
+.numrow input{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--dim);color:var(--txt);font-size:.9rem}
+.numrow input:focus{outline:none;border-color:var(--cyan)}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn.next{background:var(--cyan);color:#04263a} .btn.next:disabled{opacity:.4;cursor:not-allowed}
+.btn.back{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start;position:sticky;top:16px}
+.side h3{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--cyan)}
+.trail{list-style:none;margin:0;padding:0}
+.trail li{font-size:.78rem;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--mut)}
+.trail li b{color:var(--txt);display:block}
+.trail .ans{color:var(--cyan);font-weight:600}
+.empty{color:var(--mut);font-size:.8rem;font-style:italic}
+.dx{background:linear-gradient(135deg,#0f2136,#16294a);border:1px solid var(--cyan);border-radius:16px;padding:24px;animation:pop .3s ease}
+.dx .lead{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--grn)}
+.dx .name{font-size:1.5rem;font-weight:800;color:var(--cyan);margin:6px 0}
+.dx .cat{display:inline-block;font-size:.72rem;padding:3px 12px;border-radius:20px;border:1px solid var(--vio);color:var(--vio);margin-bottom:14px}
+.dx h4{margin:16px 0 6px;font-size:.82rem;color:var(--amb);text-transform:uppercase;letter-spacing:.5px}
+.dx p,.dx li{font-size:.85rem;line-height:1.55;color:var(--txt)}
+.dx ul{margin:4px 0;padding-left:18px;color:var(--mut)}
+.confirm{background:rgba(34,197,94,.1);border:1px solid var(--grn);border-radius:10px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.ddx{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.disc{grid-column:1/-1;font-size:.68rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.badge{display:inline-block;font-size:.62rem;padding:2px 8px;border-radius:20px;margin-left:6px}
+.b-central{background:#0e2c46;color:#7dd3fc} .b-periph{background:#3a2e10;color:#fde68a} .b-benign{background:#123a24;color:#86efac}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="top">
+  <div><h1>🌱 Precocious Puberty · Adaptive Diagnostic Engine</h1>
+  <div class="sub">Confirm precocity → separate benign variants → basal & GnRH-stimulated LH split central vs peripheral → isosexual/heterosexual + imaging converge on a single diagnosis. Answer one question and the next appears.</div></div>
+  <button class="reset" onclick="location.reload()">↺ Start over</button>
+</div>
+<div class="wrap">
+  <div><div class="rail" id="rail"></div><div id="stage"></div></div>
+  <div class="side"><h3>Decision trail</h3>
+    <ul class="trail" id="trail"><li class="empty">Answers will appear here as you progress…</li></ul></div>
+  <div class="disc">
+    Clinical decision support only. Logic synthesised from: StatPearls <i>Precocious Puberty</i> (2024); Endocrine Society CPP Clinical Practice Guideline (Latronico et al.); Klein et al., <i>Disorders of Puberty</i>, AAFP 2017; Schoelwer &amp; Eugster; Ab Rahim et al. (GnRH-test review 2020). Cutoffs shown (age <8 girls / <9 boys; basal LH ≥0.2–0.3 IU/L; GnRH-stimulated LH ≥3.3–5 IU/L pubertal; bone age advanced if >2 SD) are assay/protocol dependent — verify locally. Not a substitute for clinical judgement or specialist referral.
+  </div>
+</div>
+<script>
+const A={}; let path=[]; let curNode='q_confirm';
+
+const NODES={
+
+ /* ============ STEP 1 — confirm precocity ============ */
+ q_confirm:{tag:'Step 1 — Define',type:'compound_age',
+  title:'Is this precocious puberty by age & sex?',
+  hint:'Precocious = secondary sexual characteristics before 8 yr in girls, 9 yr in boys (consider 6 yr cutoff in Black girls). Enter sex and age; the tool flags whether formal work-up is indicated.',
+  next:()=> (A.__precocious===false) ? 'dx_normal' : 'q_tempo'},
+
+ /* ============ STEP 2 — tempo / progression ============ */
+ q_tempo:{tag:'Step 2 — Tempo',type:'choice',
+  title:'Tempo of development, growth velocity & bone age',
+  hint:'True precocity is progressive with accelerated growth and advanced bone age (>2 SD). Isolated, non-progressive signs with normal bone age suggest a benign variant.',
+  opts:[
+   {v:'progressive',t:'Progressive, multiple signs, fast growth, advanced bone age',s:'→ Full central/peripheral work-up'},
+   {v:'isolated',t:'Isolated / non-progressive sign, normal growth & bone age',s:'→ Benign variant pathway'}],
+  next:()=> A.tempo==='progressive' ? 'q_basalLH' : 'q_benign_sign'},
+
+ /* ---- benign variants ---- */
+ q_benign_sign:{tag:'Benign variant',type:'choice',
+  title:'Which isolated sign predominates?',
+  hint:'Benign normal variants are self-limited and need reassurance + follow-up, but exclude mimics (exogenous steroids, late-onset CAH, tumours).',
+  opts:[
+   {v:'thelarche',t:'Isolated breast development (girl, no other signs)',s:'→ Premature thelarche'},
+   {v:'adrenarche',t:'Pubic/axillary hair, body odour, acne — no thelarche/testis growth',s:'→ Premature adrenarche'},
+   {v:'menarche',t:'Isolated vaginal bleeding, no other pubertal signs',s:'→ Premature menarche (exclude local causes)'},
+   {v:'lipomastia',t:'Apparent breast tissue in an obese girl — fat, not glandular',s:'→ Lipomastia'}],
+  next:()=>({thelarche:'dx_thelarche',adrenarche:'dx_adrenarche',menarche:'dx_menarche',lipomastia:'dx_lipomastia'})[A.benign_sign]},
+
+ /* ============ STEP 3 — central vs peripheral (basal + GnRH) ============ */
+ q_basalLH:{tag:'Step 3 — HPG axis',type:'choice',
+  title:'Basal ultrasensitive LH ± GnRH/GnRHa stimulation test',
+  hint:'Basal LH ≥0.2–0.3 IU/L, or GnRH-stimulated LH ≥3.3–5 IU/L (pubertal LH/FSH pattern), indicates gonadotropin-DEPENDENT (central) PP. Suppressed LH/FSH with high sex steroids indicates gonadotropin-INDEPENDENT (peripheral) PP.',
+  opts:[
+   {v:'central',t:'LH pubertal (basal ≥0.2–0.3 or stimulated ≥3.3–5 IU/L)',s:'→ Central (gonadotropin-dependent) PP'},
+   {v:'peripheral',t:'LH/FSH suppressed WITH elevated estradiol/testosterone',s:'→ Peripheral (gonadotropin-independent) PP'}],
+  next:()=> A.basalLH==='central' ? 'q_central_mri' : 'q_sex'},
+
+ /* ============ CENTRAL BRANCH ============ */
+ q_central_mri:{tag:'Central PP · imaging',type:'choice',badge:'central',
+  title:'Brain MRI (hypothalamic–pituitary)',
+  hint:'MRI is indicated in all boys, girls <6 yr, and any child with neurological features. Girls 6–8 yr without CNS signs may not need routine MRI (per recent Endocrine Society guidance).',
+  opts:[
+   {v:'hamartoma',t:'Hypothalamic hamartoma (± gelastic seizures)',s:'→ Commonest organic CNS cause'},
+   {v:'tumor',t:'Other CNS lesion (glioma, germinoma, cyst, post-cranial-irradiation)',s:'→ Secondary organic CPP'},
+   {v:'syndrome',t:'Neurocutaneous / syndromic (NF1, tuberous sclerosis, Sturge-Weber)',s:'→ Syndromic CPP'},
+   {v:'normal',t:'Normal MRI',s:'→ Idiopathic / familial CPP'}],
+  next:()=>({hamartoma:'dx_hamartoma',tumor:'dx_cns_tumor',syndrome:'dx_syndromic_cpp'})[A.central_mri] || 'q_central_family'},
+
+ q_central_family:{tag:'Central PP · genetics',type:'choice',badge:'central',
+  title:'Family history / genetics (normal MRI)',
+  hint:'Familial CPP is increasingly attributed to MKRN3 or DLK1 loss-of-function (paternally inherited) or KISS1/KISS1R gain-of-function.',
+  opts:[
+   {v:'familial',t:'Positive family history of early puberty ± MKRN3/DLK1/KISS1 variant',s:'→ Familial (monogenic) CPP'},
+   {v:'idiopathic',t:'No family history, no identifiable cause',s:'→ Idiopathic CPP (commonest, esp. girls)'}],
+  next:()=> A.central_family==='familial' ? 'dx_familial_cpp' : 'dx_idiopathic_cpp'},
+
+ /* ============ PERIPHERAL BRANCH ============ */
+ q_sex:{tag:'Peripheral PP · sex',type:'choice',badge:'periph',
+  title:'Patient sex (directs the peripheral differential)',
+  hint:'Peripheral causes differ substantially by sex; also note whether findings are isosexual or contrasexual.',
+  opts:[
+   {v:'girl',t:'Girl',s:''},
+   {v:'boy',t:'Boy',s:''}],
+  next:()=> A.sex==='girl' ? 'q_girl_pattern' : 'q_boy_pattern'},
+
+ /* ---- girls peripheral ---- */
+ q_girl_pattern:{tag:'Peripheral · girl',type:'choice',badge:'periph',
+  title:'Direction of sex-steroid effect (girl)',
+  opts:[
+   {v:'estrogen',t:'Feminising — breast development, ↑ estradiol',s:'→ Estrogen source'},
+   {v:'androgen',t:'Virilising (heterosexual) — clitoromegaly, hirsutism, ↑ androgens',s:'→ Androgen source'}],
+  next:()=> A.girl_pattern==='estrogen' ? 'q_girl_estrogen' : 'q_androgen_source'},
+
+ q_girl_estrogen:{tag:'Peripheral · girl · estrogen',type:'choice',badge:'periph',
+  title:'Source of estrogen excess',
+  hint:'Very high estradiol with suppressed gonadotropins → autonomous ovarian source or McCune-Albright; consider hypothyroidism and exogenous exposure.',
+  opts:[
+   {v:'mas',t:'Café-au-lait (coast-of-Maine) + fibrous dysplasia + recurrent ovarian cysts',s:'→ McCune-Albright syndrome'},
+   {v:'cyst',t:'Autonomous ovarian follicular cyst on ultrasound',s:'→ Ovarian cyst'},
+   {v:'tumor',t:'Ovarian mass — granulosa/theca cell tumour',s:'→ Estrogen-secreting ovarian tumour'},
+   {v:'hypothyroid',t:'Severe hypothyroidism, ↑↑ TSH, delayed bone age, ovarian cysts',s:'→ Van Wyk-Grumbach syndrome'},
+   {v:'exo',t:'Exposure to estrogen cream/pill/supplement',s:'→ Exogenous estrogen'}],
+  next:()=>({mas:'dx_mas',cyst:'dx_ovarian_cyst',tumor:'dx_ovarian_tumor',hypothyroid:'dx_vanwyk',exo:'dx_exo_estrogen'})[A.girl_estrogen]},
+
+ /* ---- boys peripheral ---- */
+ q_boy_pattern:{tag:'Peripheral · boy',type:'choice',badge:'periph',
+  title:'Testicular examination is the key discriminator (boy)',
+  hint:'Bilateral testicular enlargement (out of proportion, without central LH) suggests hCG/LHR-driven; small/prepubertal testes with virilisation points to adrenal androgen; unilateral enlargement suggests a testicular tumour.',
+  opts:[
+   {v:'bilateral',t:'Bilateral testicular enlargement, virilisation, suppressed LH',s:'→ hCG-driven or LH-receptor-driven'},
+   {v:'small',t:'Small/prepubertal testes + virilisation (androgen excess)',s:'→ Adrenal androgen source'},
+   {v:'unilateral',t:'Unilateral testicular enlargement / mass',s:'→ Leydig cell tumour'}],
+  next:()=>({bilateral:'q_boy_bilateral',small:'q_androgen_source',unilateral:'dx_leydig'})[A.boy_pattern]},
+
+ q_boy_bilateral:{tag:'Peripheral · boy',type:'choice',badge:'periph',
+  title:'Bilateral testicular enlargement — hCG vs LH-receptor',
+  hint:'Measure β-hCG. Elevated hCG stimulates LH receptors (germ-cell/hepatic tumours). Normal hCG with familial early virilisation and activating LHCGR suggests testotoxicosis. Café-au-lait/fibrous dysplasia suggests MAS.',
+  opts:[
+   {v:'hcg',t:'↑ β-hCG (germ-cell / hepatoblastoma / mediastinal / pineal tumour)',s:'→ hCG-secreting tumour'},
+   {v:'testotox',t:'Normal hCG, autosomal-dominant family history, activating LHCGR',s:'→ Familial male-limited PP (testotoxicosis)'},
+   {v:'mas',t:'Café-au-lait + fibrous dysplasia (GNAS)',s:'→ McCune-Albright (rare in boys)'}],
+  next:()=>({hcg:'dx_hcg_tumor',testotox:'dx_testotoxicosis',mas:'dx_mas_boy'})[A.boy_bilateral]},
+
+ /* ---- shared androgen source (both sexes) ---- */
+ q_androgen_source:{tag:'Peripheral · androgen source',type:'choice',badge:'periph',
+  title:'Adrenal androgen work-up (17-OHP, DHEA-S, imaging)',
+  hint:'Distinguish congenital adrenal hyperplasia (↑17-OHP) from an androgen-secreting adrenal tumour (↑↑DHEA-S/testosterone, adrenal mass).',
+  opts:[
+   {v:'cah',t:'↑ 17-OH-progesterone (basal/ACTH-stimulated)',s:'→ Congenital adrenal hyperplasia (21-OH)'},
+   {v:'adrenaltumor',t:'↑↑ DHEA-S / testosterone + adrenal mass on imaging',s:'→ Adrenocortical tumour'},
+   {v:'exo',t:'Exposure to exogenous androgen (gel/supplement)',s:'→ Exogenous androgen'}],
+  next:()=>({cah:'dx_cah',adrenaltumor:'dx_adrenal_tumor',exo:'dx_exo_androgen'})[A.androgen_source]},
+
+ /* ===================== DIAGNOSES ===================== */
+ dx_normal:{type:'diagnosis',cat:'Not precocious',name:'Puberty within normal age range',because:'Onset is at/after 8 yr (girls) or 9 yr (boys), so it does not meet the criterion for precocity.',confirm:'Document Tanner staging, growth velocity and bone age; reassess if tempo is rapid.',next:['Reassure; routine follow-up.','Investigate only if progression is unusually rapid.'],ddx:'Early-normal puberty; rapidly progressive puberty (would still warrant assessment).'},
+
+ dx_thelarche:{type:'diagnosis',cat:'Benign variant',badge:'benign',name:'Premature thelarche',because:'Isolated, non-progressive breast development with normal growth velocity, normal bone age and prepubertal LH.',confirm:'Normal bone age; prepubertal gonadotropins; pelvic US shows prepubertal uterus/ovaries.',next:['Reassurance and watchful follow-up (3–6 monthly).','Re-evaluate if progression, growth acceleration or other pubertal signs appear.'],ddx:'Early CPP, exogenous estrogen, lipomastia.'},
+ dx_adrenarche:{type:'diagnosis',cat:'Benign variant',badge:'benign',name:'Premature adrenarche',because:'Early adrenal androgen effect (pubic/axillary hair, body odour, acne) without thelarche or testicular enlargement; bone age not significantly advanced.',confirm:'Modestly ↑ DHEA-S for age; exclude late-onset CAH (17-OHP) and androgen-secreting tumour.',next:['Reassurance; monitor for metabolic risk / PCOS later.','Check 17-OHP if virilisation or markedly advanced bone age.'],ddx:'Non-classic CAH, adrenal tumour, exogenous androgen.'},
+ dx_menarche:{type:'diagnosis',cat:'Benign variant',badge:'benign',name:'Premature (isolated) menarche',because:'Cyclical or single-episode vaginal bleeding without other pubertal signs; normal later puberty and adult height.',confirm:'Exclude local causes FIRST: foreign body, trauma/abuse, vulvovaginitis, genital tract tumour; pelvic US.',next:['Exclude sinister local causes.','Reassure once benign; follow up.'],ddx:'Sexual abuse, foreign body, tumour, McCune-Albright.'},
+ dx_lipomastia:{type:'diagnosis',cat:'Benign variant',badge:'benign',name:'Lipomastia (adipose pseudo-thelarche)',because:'Apparent breast enlargement due to adipose tissue in an obese child, not glandular breast tissue.',confirm:'Palpation ± ultrasound shows fat rather than glandular tissue; prepubertal hormones.',next:['Reassurance; weight-management support.'],ddx:'True premature thelarche, early CPP.'},
+
+ /* central */
+ dx_hamartoma:{type:'diagnosis',cat:'Central PP · organic',badge:'central',name:'Hypothalamic hamartoma',because:'Gonadotropin-dependent PP with an MRI hamartoma; ectopic GnRH pulse generator; often very early onset ± gelastic seizures.',confirm:'MRI (non-enhancing sessile/pedunculated tuber cinereum mass); pubertal GnRH-stimulated LH.',next:['GnRH-agonist therapy for the precocity.','Neurology/neurosurgery for seizures.'],ddx:'Other CNS lesions, idiopathic CPP.'},
+ dx_cns_tumor:{type:'diagnosis',cat:'Central PP · organic',badge:'central',name:'CNS lesion-associated CPP (glioma / germinoma / cyst / post-irradiation)',because:'Central PP driven by an intracranial lesion or prior CNS insult disrupting inhibition of GnRH.',confirm:'MRI characterises the lesion; tumour markers (β-hCG, AFP) if germinoma suspected.',next:['Neuro-oncology/neurosurgery referral for the lesion.','GnRH-agonist to control puberty.'],ddx:'Hypothalamic hamartoma, idiopathic CPP.'},
+ dx_syndromic_cpp:{type:'diagnosis',cat:'Central PP · syndromic',badge:'central',name:'Syndromic CPP (NF1 / tuberous sclerosis / Sturge-Weber)',because:'Central PP in a recognised neurocutaneous syndrome (e.g. optic glioma in NF1).',confirm:'Clinical syndrome criteria; MRI; genetic testing as appropriate.',next:['Manage underlying syndrome (MDT).','GnRH-agonist for the precocity.'],ddx:'Isolated organic CPP.'},
+ dx_familial_cpp:{type:'diagnosis',cat:'Central PP · genetic',badge:'central',name:'Familial (monogenic) CPP',because:'Gonadotropin-dependent PP with normal MRI and a positive family history; MKRN3/DLK1 loss-of-function (paternally inherited) or KISS1/KISS1R gain-of-function.',confirm:'Targeted gene testing (MKRN3, DLK1, KISS1, KISS1R); pubertal GnRH test.',next:['Genetic counselling.','GnRH-agonist therapy as indicated.'],ddx:'Idiopathic CPP, organic CPP.'},
+ dx_idiopathic_cpp:{type:'diagnosis',cat:'Central PP',badge:'central',name:'Idiopathic central precocious puberty',because:'Gonadotropin-dependent PP with normal MRI and no identifiable cause — the commonest form, especially in girls (~90–95%).',confirm:'Pubertal basal/stimulated LH; advanced bone age; normal MRI; pelvic US shows pubertal uterus/ovaries in girls.',next:['GnRH-agonist (e.g. depot leuprolide) if young onset / rapid tempo / advanced bone age, to preserve adult height & address psychosocial impact.','Monitor growth, bone age, LH/sex steroids.'],ddx:'Organic/familial CPP (re-image boys & girls <6 yr).'},
+
+ /* peripheral — girls estrogen */
+ dx_mas:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'McCune-Albright syndrome',because:'Gonadotropin-independent estrogen excess (recurrent autonomous ovarian cysts) with café-au-lait macules (coast-of-Maine borders) and polyostotic fibrous dysplasia; activating post-zygotic GNAS mutation.',confirm:'Clinical triad; low LH/FSH with fluctuating high estradiol; skeletal survey/bone scan; GNAS mutation in affected tissue.',next:['Aromatase inhibitor (letrozole/anastrozole) or tamoxifen in girls.','Screen other endocrinopathies (thyroid, GH, Cushing, phosphate wasting).'],ddx:'Autonomous ovarian cyst, ovarian tumour.'},
+ dx_ovarian_cyst:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Autonomous ovarian follicular cyst',because:'Estrogen from a functional ovarian cyst with suppressed gonadotropins; often transient/recurrent.',confirm:'Pelvic ultrasound; low LH/FSH with elevated estradiol; observe for resolution.',next:['Observe (many resolve); treat symptoms.','If recurrent, reconsider McCune-Albright.'],ddx:'McCune-Albright, granulosa cell tumour.'},
+ dx_ovarian_tumor:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Estrogen-secreting ovarian tumour (granulosa/theca cell)',because:'Autonomous estrogen from an ovarian neoplasm; suppressed gonadotropins, markedly elevated estradiol, adnexal mass.',confirm:'Pelvic US/MRI; inhibin/AMH as tumour markers; surgical histology.',next:['Surgical resection; oncology referral.','Post-op surveillance.'],ddx:'Ovarian cyst, McCune-Albright.'},
+ dx_vanwyk:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Van Wyk-Grumbach syndrome',because:'Severe long-standing primary hypothyroidism with ↑↑TSH causing "specificity spillover" onto FSH receptors → ovarian cysts and estrogenic PP; distinctively DELAYED bone age and poor growth.',confirm:'↑↑TSH, low free T4; pelvic US shows ovarian cysts; delayed bone age.',next:['Levothyroxine replacement — reverses the pubertal signs.','No GnRH-agonist needed.'],ddx:'Other peripheral estrogen sources (but bone age is advanced in those).'},
+ dx_exo_estrogen:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Exogenous estrogen exposure',because:'Estrogenic effect from external estrogen (creams, pills, supplements, contaminated products) with suppressed gonadotropins.',confirm:'Exposure history; signs regress after removal.',next:['Identify and remove the source.','Follow up for resolution.'],ddx:'Autonomous ovarian source.'},
+
+ /* peripheral — boys */
+ dx_leydig:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Leydig cell tumour',because:'Unilateral testicular enlargement with autonomous testosterone; suppressed gonadotropins; virilisation with asymmetric testes.',confirm:'Scrotal ultrasound; elevated testosterone with low LH; surgical histology (Reinke crystals).',next:['Surgical management; oncology input.','Post-op monitoring.'],ddx:'Testotoxicosis (bilateral), hCG tumour.'},
+ dx_hcg_tumor:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'hCG-secreting tumour',because:'β-hCG stimulates testicular LH receptors → testosterone and bilateral testicular enlargement (germ-cell tumour, hepatoblastoma, mediastinal or pineal tumour).',confirm:'Elevated β-hCG (± AFP); imaging to localise (CNS, liver, mediastinum, gonad).',next:['Oncology referral; resection ± chemo/radiotherapy.','Tumour-marker monitoring.'],ddx:'Testotoxicosis, McCune-Albright.'},
+ dx_testotoxicosis:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'Familial male-limited PP (testotoxicosis)',because:'Autosomal-dominant activating LHCGR mutation → autonomous Leydig-cell testosterone with bilateral testicular enlargement, normal hCG and suppressed gonadotropins.',confirm:'LHCGR gene test; high testosterone with prepubertal LH; positive family history.',next:['Aromatase inhibitor + androgen antagonist (± GnRH-agonist if secondary CPP develops).','Genetic counselling.'],ddx:'hCG tumour, McCune-Albright.'},
+ dx_mas_boy:{type:'diagnosis',cat:'Peripheral PP',badge:'periph',name:'McCune-Albright syndrome (boy)',because:'Rare in boys; GNAS-activating mutation causing autonomous testicular activity with café-au-lait macules and fibrous dysplasia.',confirm:'Clinical triad; GNAS mutation; skeletal survey.',next:['Aromatase inhibitor + androgen antagonist (as for testotoxicosis).','Screen other endocrinopathies.'],ddx:'Testotoxicosis, hCG tumour.'},
+
+ /* peripheral — shared androgen */
+ dx_cah:{type:'diagnosis',cat:'Peripheral PP · androgen',badge:'periph',name:'Congenital adrenal hyperplasia (21-hydroxylase)',because:'Adrenal androgen excess (independent of the HPG axis) causing virilising PPP; ↑17-OHP; commonest cause of peripheral PP overall.',confirm:'Elevated 17-OHP (basal/ACTH-stimulated); CYP21A2 gene test; electrolytes.',next:['Glucocorticoid replacement (± mineralocorticoid).','Watch for secondary CPP once androgens fall (may then need GnRH-agonist).'],ddx:'Adrenal tumour, exogenous androgen.'},
+ dx_adrenal_tumor:{type:'diagnosis',cat:'Peripheral PP · androgen',badge:'periph',name:'Androgen-secreting adrenocortical tumour',because:'Autonomous adrenal androgens (↑↑DHEA-S ± testosterone) with an adrenal mass; suppressed gonadotropins; rapid virilisation.',confirm:'Adrenal CT/MRI; markedly elevated DHEA-S; surgical histology.',next:['Surgical resection; oncology referral.','Post-op surveillance.'],ddx:'CAH, exogenous androgen.'},
+ dx_exo_androgen:{type:'diagnosis',cat:'Peripheral PP · androgen',badge:'periph',name:'Exogenous androgen exposure',because:'Virilisation from external androgen (transdermal gel transfer, supplements) with suppressed gonadotropins and low adrenal precursors.',confirm:'Exposure history; regression after removal; normal 17-OHP/DHEA-S.',next:['Identify and eliminate the source.','Follow up for resolution.'],ddx:'CAH, adrenal tumour.'},
+};
+
+/* ===================== ENGINE ===================== */
+const stage=document.getElementById('stage'),trailEl=document.getElementById('trail'),railEl=document.getElementById('rail');
+function render(){
+  const n=NODES[curNode];
+  if(n.type==='diagnosis'){renderDx(n);updateTrail();updateRail(true);return;}
+  updateRail(false);
+  const bdg=n.badge?`<span class="badge b-${n.badge}">${n.badge==='central'?'CENTRAL':n.badge==='periph'?'PERIPHERAL':'BENIGN'}</span>`:'';
+  let html=`<div class="qcard"><div class="qtag">${n.tag}${bdg}</div>
+    <div class="qtitle">${n.title}</div><div class="qhint">${n.hint||''}</div>`;
+  if(n.type==='choice'){
+    html+='<div class="opts">';
+    n.opts.forEach(o=>{const sel=A['__pick_'+curNode]===o.v?'sel':'';
+      html+=`<div class="opt ${sel}" onclick="pickOpt('${o.v}')"><span class="rb"></span>
+        <span class="ol"><span>${o.t}</span>${o.s?`<span class="sub">${o.s}</span>`:''}</span></div>`;});
+    html+='</div>';
+  } else if(n.type==='compound_age'){
+    html+=`<label class="qhint" style="margin-bottom:4px">Sex</label><div class="opts">
+      <div class="opt ${A.__sex==='girl'?'sel':''}" onclick="pickSex('girl')"><span class="rb"></span>Girl (cutoff 8 yr; 6 yr in Black girls)</div>
+      <div class="opt ${A.__sex==='boy'?'sel':''}" onclick="pickSex('boy')"><span class="rb"></span>Boy (cutoff 9 yr)</div></div>
+      <div class="numrow"><input type="number" step="0.1" id="ageIn" placeholder="Age at onset of signs (years)" value="${A.__age||''}" oninput="onAge(this.value)"></div>
+      <div id="ageMsg" class="qhint" style="margin-top:10px"></div>`;
+  }
+  html+=`<div class="nav"><button class="btn back" onclick="goBack()" ${path.length?'':'style="visibility:hidden"'}>← Back</button>
+    <button class="btn next" id="nextBtn" onclick="goNext()" disabled>Next →</button></div></div>`;
+  stage.innerHTML=html; refreshNext(); if(curNode==='q_confirm')ageEval(); updateTrail();
+}
+function pickOpt(v){A['__pick_'+curNode]=v;render();}
+function pickSex(s){A.__sex=s;A.sex=s;ageEval();}
+function onAge(v){A.__age=v;ageEval();}
+function ageEval(){
+  const msg=document.getElementById('ageMsg');if(!msg)return;
+  const s=A.__sex,a=parseFloat(A.__age);
+  if(s&&!isNaN(a)){
+    const cut=s==='girl'?8:9;
+    if(a<cut){A.__precocious=true;msg.innerHTML=`<span style="color:#fca5a5;font-weight:700">⛔ Onset at ${a} yr < ${cut} yr — meets criterion for precocious puberty. Proceed.</span>`;}
+    else{A.__precocious=false;msg.innerHTML=`<span style="color:#86efac;font-weight:700">✅ Onset at ${a} yr ≥ ${cut} yr — not precocious by age (consider rapid tempo separately).</span>`;}
+  } else {A.__precocious=null;msg.innerHTML='';}
+  refreshNext();
+}
+function refreshNext(){
+  const btn=document.getElementById('nextBtn');if(!btn)return;
+  const n=NODES[curNode];let ok=false;
+  if(n.type==='choice')ok=!!A['__pick_'+curNode];
+  else if(n.type==='compound_age')ok=A.__precocious!==null&&A.__precocious!==undefined;
+  btn.disabled=!ok;
+}
+function goNext(){
+  const n=NODES[curNode];
+  if(n.type==='choice'){A[curNode.replace(/^q_/,'')]=A['__pick_'+curNode];}
+  path.push(curNode); curNode=n.next(); render();
+}
+function goBack(){ if(!path.length)return; curNode=path.pop(); render(); }
+function renderDx(n){
+  stage.innerHTML=`<div class="dx"><div class="lead">✔ Single most likely diagnosis</div>
+    <div class="name">${n.name}</div><div class="cat">${n.cat}</div>
+    <h4>Why this diagnosis</h4><p>${n.because}</p>
+    <div class="confirm"><b>Confirm with:</b> ${n.confirm}</div>
+    <h4>Recommended next steps</h4><ul>${n.next.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="ddx"><b>Still consider (differential):</b> ${n.ddx}</div>
+    <div class="nav"><button class="btn back" onclick="goBack()">← Back</button>
+    <button class="btn next" onclick="location.reload()">↺ New patient</button></div></div>`;
+}
+const READ={q_confirm:'Age & sex',q_tempo:'Tempo/bone age',q_benign_sign:'Benign sign',q_basalLH:'LH pattern',
+ q_central_mri:'Brain MRI',q_central_family:'Genetics',q_sex:'Sex',q_girl_pattern:'Effect (girl)',
+ q_girl_estrogen:'Estrogen source',q_boy_pattern:'Testes',q_boy_bilateral:'hCG vs LHR',q_androgen_source:'Androgen source'};
+function humanAns(id){
+  const n=NODES[id];
+  if(id==='q_confirm')return `${A.__sex||'?'}, onset ${A.__age||'?'} yr → ${A.__precocious?'precocious':'not precocious'}`;
+  const v=A['__pick_'+id],o=n.opts?n.opts.find(x=>x.v===v):null;return o?o.t:v;
+}
+function updateTrail(){
+  if(!path.length){trailEl.innerHTML='<li class="empty">Answers will appear here as you progress…</li>';return;}
+  trailEl.innerHTML=path.map(id=>`<li><b>${READ[id]||id}</b><span class="ans">${humanAns(id)}</span></li>`).join('');
+}
+function updateRail(final){
+  let segs='';const count=path.length,approx=6;
+  for(let i=0;i<approx;i++){let cls=i<count?'done':(i===count&&!final?'cur':'');segs+=`<div class="seg ${cls}"></div>`;}
+  railEl.innerHTML=segs;
+}
+render();
+</script>
+</body>
+</html>

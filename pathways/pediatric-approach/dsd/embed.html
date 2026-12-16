@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSD / Micropenis — Adaptive Diagnostic Engine</title>
+<style>
+:root{
+  --bg:#0a1120;--panel:#111c33;--panel2:#182741;--line:#2a3b5c;--txt:#e9eefc;
+  --mut:#8ea3c7;--cyan:#38bdf8;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--vio:#a78bfa;--pink:#f472b6;--dim:#0d1526;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);
+  background:radial-gradient(1000px 500px at 15% -10%,#15233f,transparent),var(--bg);min-height:100vh}
+.top{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h1{margin:0;font-size:1.15rem;color:var(--cyan)}
+.top .sub{font-size:.76rem;color:var(--mut);max-width:760px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.75rem}
+.reset:hover{border-color:var(--cyan);color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 22px 60px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:940px){.wrap{grid-template-columns:1fr}}
+.rail{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.rail .seg{height:6px;flex:1;min-width:24px;border-radius:6px;background:var(--panel2)}
+.rail .seg.done{background:var(--cyan)} .rail .seg.cur{background:var(--vio);box-shadow:0 0 8px var(--vio)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qtag{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--vio);font-weight:700}
+.qtitle{font-size:1.15rem;margin:6px 0 4px;font-weight:700}
+.qhint{font-size:.8rem;color:var(--mut);margin-bottom:16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:11px;background:var(--dim);border:1.5px solid var(--line);cursor:pointer;transition:.15s;font-size:.9rem}
+.opt:hover{border-color:var(--cyan);transform:translateX(3px)}
+.opt.sel{border-color:var(--cyan);background:rgba(56,189,248,.14)}
+.opt .rb{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opt.sel .rb{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opt .sub{display:block;font-size:.72rem;color:var(--mut);margin-top:2px}
+.opt .ol{display:flex;flex-direction:column}
+.numrow{display:flex;gap:10px;margin-top:6px}
+.numrow input{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--dim);color:var(--txt);font-size:.9rem}
+.numrow input:focus{outline:none;border-color:var(--cyan)}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn.next{background:var(--cyan);color:#04263a} .btn.next:disabled{opacity:.4;cursor:not-allowed}
+.btn.back{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start;position:sticky;top:16px}
+.side h3{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--cyan)}
+.trail{list-style:none;margin:0;padding:0}
+.trail li{font-size:.78rem;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--mut)}
+.trail li b{color:var(--txt);display:block}
+.trail .ans{color:var(--cyan);font-weight:600}
+.empty{color:var(--mut);font-size:.8rem;font-style:italic}
+.dx{background:linear-gradient(135deg,#0f2136,#16294a);border:1px solid var(--cyan);border-radius:16px;padding:24px;animation:pop .3s ease}
+.dx .lead{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--grn)}
+.dx .name{font-size:1.5rem;font-weight:800;color:var(--cyan);margin:6px 0}
+.dx .cat{display:inline-block;font-size:.72rem;padding:3px 12px;border-radius:20px;border:1px solid var(--vio);color:var(--vio);margin-bottom:14px}
+.dx h4{margin:16px 0 6px;font-size:.82rem;color:var(--amb);text-transform:uppercase;letter-spacing:.5px}
+.dx p,.dx li{font-size:.85rem;line-height:1.55;color:var(--txt)}
+.dx ul{margin:4px 0;padding-left:18px;color:var(--mut)}
+.confirm{background:rgba(34,197,94,.1);border:1px solid var(--grn);border-radius:10px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.ddx{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.disc{grid-column:1/-1;font-size:.68rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.badge{display:inline-block;font-size:.62rem;padding:2px 8px;border-radius:20px;margin-left:6px}
+.b-xy{background:#0e2c46;color:#7dd3fc} .b-xx{background:#3a1830;color:#f9a8d4} .b-chr{background:#3a2e10;color:#fde68a}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="top">
+  <div><h1>🧬 DSD / Micropenis · Adaptive Diagnostic Engine</h1>
+  <div class="sub">Now branches on karyotype into three arms — 46,XY DSD, 46,XX DSD, and sex-chromosome/chimeric (ovotesticular / MGD). Answer one question → the next relevant question appears → converges on a single diagnosis.</div></div>
+  <button class="reset" onclick="location.reload()">↺ Start over</button>
+</div>
+
+<div class="wrap">
+  <div><div class="rail" id="rail"></div><div id="stage"></div></div>
+  <div class="side"><h3>Decision trail</h3>
+    <ul class="trail" id="trail"><li class="empty">Answers will appear here as you progress…</li></ul></div>
+  <div class="disc">
+    Clinical decision support only. Logic synthesised from: Endotext <i>46,XY DSD</i> (Domenice 2022); Yavaş Abalı et al., <i>Non-CAH 46,XX DSD</i>, Front Endocrinol 2024; Ferrari et al., <i>Testicular differentiation in 46,XX DSD</i>, Front Endocrinol 2024; GeneReviews <i>Nonsyndromic 46,XX Testicular DSD</i> (Délot 2022); StatPearls <i>Micropenis</i> / <i>5α-RD</i>; Medscape. Karyotype, SRY/FISH, gonadal histology & steroid profiling are the pivotal discriminators; hormone cutoffs are assay/age dependent. Confirm with molecular genetics and MDT. Not a substitute for clinical judgement.
+  </div>
+</div>
+
+<script>
+const SPL={term:1.9,"1":2.6,"5":4.0,"10":3.8,adult:7.5};
+const LBL={term:"Term newborn","1":"1 yr","5":"5 yr","10":"10 yr",adult:"Adult"};
+const A={}; let path=[]; let curNode='q_spl';
+const gnLow=()=>(A.lh==='low'||A.lh==='normal')&&(A.fsh==='low'||A.fsh==='normal');
+const gnHigh=()=>A.lh==='high'||A.fsh==='high';
+
+const NODES={
+
+ q_spl:{tag:'Step 1 — Presentation',type:'compound_spl',
+  title:'Confirm the finding — stretched penile length (SPL) / genital ambiguity',
+  hint:'Micropenis = normally-formed penis >2.5 SD below mean for age. Ambiguous genitalia or non-palpable gonads should trigger the full DSD pathway. Depress the suprapubic fat pad before measuring.',
+  next:()=> (A.__micro==='norm') ? 'dx_pseudo' : 'q_karyotype'},
+
+ /* ============ MASTER FORK: KARYOTYPE ============ */
+ q_karyotype:{tag:'Step 2 — MASTER FORK',type:'choice',
+  title:'Karyotype (± FISH for SRY)',
+  hint:'Karyotype is the primary branch point that separates the three DSD arms. Send FISH/microarray for SRY on any XX or ambiguous case.',
+  opts:[
+   {v:'xy',t:'46,XY',s:'→ 46,XY DSD arm (under-virilised male)'},
+   {v:'xx',t:'46,XX',s:'→ 46,XX DSD arm (virilised female / XX male)'},
+   {v:'chr',t:'45,X/46,XY · 46,XX/46,XY · 47,XXY etc.',s:'→ Sex-chromosome / chimeric arm'}
+  ],
+  next:()=> ({xy:'q_testes',xx:'q_srystatus',chr:'q_chr_type'})[A.karyotype]},
+
+ /* ================= 46,XY ARM ================= */
+ q_testes:{tag:'46,XY arm · gonads',type:'choice',badge:'xy',
+  title:'Testicular examination',
+  opts:[
+   {v:'normal',t:'Both descended, normal volume'},
+   {v:'small',t:'Descended but small'},
+   {v:'crypt',t:'Cryptorchid (uni/bilateral)'},
+   {v:'impalp',t:'Impalpable / absent',s:'? anorchia'}],
+  next:()=>'q_gonadotropins'},
+
+ q_gonadotropins:{tag:'46,XY arm · central vs primary',type:'gn',badge:'xy',
+  title:'Basal gonadotropins — LH & FSH',
+  hint:'Primary fork of the XY arm: low/normal = central (hypogonadotropic); high = primary testicular (hypergonadotropic). Interpret during mini-puberty (2 wk–6 mo).',
+  next:()=> gnHigh() ? 'q_amh_high' : 'q_testo_central'},
+
+ q_testo_central:{tag:'46,XY · central branch',type:'choice',badge:'xy',
+  title:'Testosterone level (basal / stimulated)',
+  opts:[
+   {v:'low',t:'Low testosterone',s:'Confirms hypogonadotropic hypogonadism'},
+   {v:'normal',t:'Normal / adequate testosterone',s:'Re-route to androgen action pathway'}],
+  next:()=> A.testo_central==='normal' ? 'q_tdht' : 'q_central_features'},
+
+ q_central_features:{tag:'46,XY · localise central cause',type:'choice',badge:'xy',
+  title:'Most prominent associated feature',
+  opts:[
+   {v:'anosmia',t:'Anosmia / hyposmia',s:'→ Kallmann'},
+   {v:'panhypo',t:'Hypoglycaemia / midline defect / multiple pituitary deficits',s:'→ Congenital hypopituitarism'},
+   {v:'syndrome',t:'Obesity + hypotonia + developmental delay',s:'→ Prader-Willi / Bardet-Biedl'},
+   {v:'adrenal',t:'Adrenal insufficiency / salt-wasting',s:'→ Adrenal hypoplasia congenita (DAX1)'},
+   {v:'isolated',t:'None — isolated',s:'→ Isolated GnRH deficiency'}],
+  next:()=>({anosmia:'dx_kallmann',panhypo:'dx_hypopit',syndrome:'dx_pws',adrenal:'dx_dax1',isolated:'dx_ihh'})[A.central_features]},
+
+ q_amh_high:{tag:'46,XY · primary branch',type:'choice',badge:'xy',
+  title:'AMH & Inhibin B (Sertoli-cell function)',
+  hint:'With high gonadotropins: undetectable AMH/inhibin B ⇒ no functional testis tissue (anorchia/dysgenesis); detectable ⇒ tissue present → hCG + precursors.',
+  opts:[
+   {v:'absent',t:'Undetectable / very low',s:'No/low testicular tissue'},
+   {v:'present',t:'Detectable / normal',s:'Tissue present → hCG'}],
+  next:()=> A.amh_high==='absent' ? 'q_dysg_vs_anorchia' : 'q_hcg_high'},
+
+ q_dysg_vs_anorchia:{tag:'46,XY · absent Sertoli markers',type:'choice',badge:'xy',
+  title:'Any gonadal tissue / Müllerian structures on imaging?',
+  hint:'AMH is a Sertoli marker: if absent AND no gonad on imaging → anorchia; if streak gonad ± Müllerian remnants → gonadal dysgenesis (AMH low because dysgenetic).',
+  opts:[
+   {v:'none',t:'No gonad found; no Müllerian structures',s:'→ Anorchia / testicular regression'},
+   {v:'streak',t:'Streak gonad ± uterus/Müllerian remnants',s:'→ Complete/partial 46,XY gonadal dysgenesis'}],
+  next:()=> A.dysg_vs_anorchia==='none' ? 'dx_anorchia' : 'dx_xygd'},
+
+ q_hcg_high:{tag:'46,XY · hCG test',type:'choice',badge:'xy',
+  title:'hCG-stimulated testosterone response',
+  hint:'Normal peak ≈391±129 ng/dL; subnormal <130. Flat rise with detectable AMH ⇒ Leydig/biosynthetic defect.',
+  opts:[
+   {v:'rise',t:'Adequate rise (> ~130–300 ng/dL)',s:'Leydig cells functional'},
+   {v:'flat',t:'Poor / flat rise (< ~130 ng/dL)',s:'Leydig or biosynthetic defect'}],
+  next:()=> A.hcg_high==='flat' ? 'q_precursors' : 'q_partial_gd'},
+
+ q_partial_gd:{tag:'46,XY · dysgenetic vs receptor',type:'choice',badge:'xy',
+  title:'T rises but gonadotropins high — pattern?',
+  opts:[
+   {v:'dysgenesis',t:'FSH>LH, ± Müllerian remnants, partial virilisation',s:'→ Partial gonadal dysgenesis'},
+   {v:'lhr',t:'Isolated Leydig hypoplasia picture',s:'→ LH-receptor (LHCGR) defect'}],
+  next:()=> A.partial_gd==='dysgenesis' ? 'dx_pgd' : 'dx_lhcgr'},
+
+ q_precursors:{tag:'46,XY · steroid precursors',type:'choice',badge:'xy',
+  title:'Which precursor accumulates (pre-block)?',
+  hint:'Steroids upstream of the enzyme block accumulate on hCG stimulation and name the defect.',
+  opts:[
+   {v:'andro',t:'↑ Androstenedione, ↑ Andro:Testosterone ratio',s:'→ 17β-HSD type 3 deficiency'},
+   {v:'17ohp',t:'↑ 17-OH-progesterone / 17-OH steroids ± hypertension',s:'→ 17α-hydroxylase/17,20-lyase (CYP17A1)'},
+   {v:'dhea',t:'↑ Δ5 steroids (17-OH-pregnenolone, DHEA)',s:'→ 3β-HSD type II'},
+   {v:'allprec',t:'ALL steroids low, ↑ ACTH, adrenal crisis',s:'→ StAR / P450scc (lipoid CAH)'},
+   {v:'mixed',t:'Mixed deficits + skeletal (Antley-Bixler)',s:'→ P450 oxidoreductase (POR)'}],
+  next:()=>({andro:'dx_17bhsd','17ohp':'dx_17oh',dhea:'dx_3bhsd',allprec:'dx_star',mixed:'dx_por'})[A.precursors]},
+
+ q_tdht:{tag:'46,XY · androgen action',type:'choice',badge:'xy',
+  title:'Testosterone : DHT ratio',
+  hint:'Normal/high T with under-virilisation localises distal to testosterone. High T:DHT = failure to make DHT.',
+  opts:[
+   {v:'high',t:'Elevated T:DHT (≥ 10–20)',s:'→ 5α-reductase-2 deficiency'},
+   {v:'normal',t:'Normal T:DHT',s:'DHT made → androgen insensitivity'}],
+  next:()=> A.tdht==='high' ? 'dx_5ard' : 'q_ais_degree'},
+
+ q_ais_degree:{tag:'46,XY · androgen insensitivity',type:'choice',badge:'xy',
+  title:'Degree of under-virilisation',
+  opts:[
+   {v:'partial',t:'Partial — micropenis / ambiguous',s:'→ PAIS'},
+   {v:'complete',t:'Complete — female external genitalia, testes present',s:'→ CAIS'}],
+  next:()=> A.ais_degree==='complete' ? 'dx_cais' : 'dx_pais'},
+
+ /* ================= 46,XX ARM ================= */
+ q_srystatus:{tag:'46,XX arm · MASTER SUB-FORK',type:'choice',badge:'xx',
+  title:'SRY / testicular tissue status (FISH + gonadal assessment)',
+  hint:'The XX arm splits on whether the gonad has been masculinised. Virilised external genitalia but normal ovaries → androgen-excess (CAH etc.). Testicular/ovotesticular tissue → gonadal-differentiation disorder.',
+  opts:[
+   {v:'ovary',t:'Normal ovaries, virilised external genitalia (androgen excess)',s:'→ CAH / aromatase / exogenous'},
+   {v:'testis',t:'Testicular tissue present (SRY+ or gain-of-function)',s:'→ 46,XX testicular DSD'},
+   {v:'ovotestis',t:'Both ovarian AND testicular tissue',s:'→ 46,XX ovotesticular DSD'}],
+  next:()=>({ovary:'q_xx_source',testis:'q_xx_sry',ovotestis:'q_ot_karyo'})[A.srystatus]},
+
+ q_xx_source:{tag:'46,XX · androgen-excess source',type:'choice',badge:'xx',
+  title:'Source of androgen excess',
+  hint:'Fetal androgen excess in 46,XX with normal ovaries. CAH (adrenal) is by far the commonest; distinguish from aromatase deficiency, glucocorticoid resistance and exogenous exposure.',
+  opts:[
+   {v:'cah',t:'Adrenal — ↑ precursors, salt-wasting / adrenal signs',s:'→ CAH (commonest, >90%)'},
+   {v:'aromatase',t:'↑ Testosterone & androstenedione, very low E2, ± maternal virilisation',s:'→ Aromatase deficiency'},
+   {v:'gcr',t:'↑ ACTH & cortisol, hypertension, hypokalaemia (no Cushing)',s:'→ Primary glucocorticoid resistance'},
+   {v:'exo',t:'Maternal androgen/progestin exposure or androgen-secreting tumour',s:'→ Gestational/exogenous hyperandrogenism'}],
+  next:()=> A.xx_source==='cah' ? 'q_cah_type' : ({aromatase:'dx_aromatase',gcr:'dx_gcr',exo:'dx_exo'})[A.xx_source]},
+
+ q_cah_type:{tag:'46,XX · CAH subtype',type:'choice',badge:'xx',
+  title:'Which steroid pattern (CAH enzyme block)?',
+  hint:'The accumulating precursor identifies the CAH enzyme. 21-hydroxylase deficiency causes >90% of 46,XX DSD.',
+  opts:[
+   {v:'21oh',t:'↑↑ 17-OH-progesterone ± salt-wasting',s:'→ 21-hydroxylase deficiency (CYP21A2)'},
+   {v:'11oh',t:'↑ 11-deoxycortisol/DOC + HYPERTENSION',s:'→ 11β-hydroxylase deficiency (CYP11B1)'},
+   {v:'3b',t:'↑ Δ5 steroids (17-OH-pregnenolone, DHEA)',s:'→ 3β-HSD type II'},
+   {v:'por',t:'Mixed 21-OH + 17-OH deficits + skeletal (Antley-Bixler)',s:'→ P450 oxidoreductase (POR)'}],
+  next:()=>({'21oh':'dx_21oh','11oh':'dx_11oh','3b':'dx_3bhsd_xx',por:'dx_por_xx'})[A.cah_type]},
+
+ q_xx_sry:{tag:'46,XX testicular DSD · genetics',type:'choice',badge:'xx',
+  title:'SRY / molecular result',
+  hint:'~80% of 46,XX testicular DSD are SRY-positive (Yp→X translocation). SRY-negative cases are usually SOX9/SOX3 duplications or NR5A1/other gain-of-function.',
+  opts:[
+   {v:'pos',t:'SRY-positive (FISH/CMA)',s:'→ SRY-translocation 46,XX testicular DSD'},
+   {v:'neg',t:'SRY-negative',s:'→ SOX9/SOX3 dup / NR5A1 etc.'}],
+  next:()=> A.xx_sry==='pos' ? 'dx_xxt_sry' : 'dx_xxt_nosry'},
+
+ /* ============ CHROMOSOMAL / OVOTESTICULAR ARM ============ */
+ q_chr_type:{tag:'Sex-chromosome arm',type:'choice',badge:'chr',
+  title:'Which sex-chromosome pattern?',
+  hint:'Chimeric/mosaic and aneuploid karyotypes define this arm; gonadal histology finalises ovotesticular vs dysgenetic diagnoses.',
+  opts:[
+   {v:'47xxy',t:'47,XXY',s:'→ Klinefelter'},
+   {v:'mosaicY',t:'45,X/46,XY mosaic',s:'→ Mixed gonadal dysgenesis vs ovotesticular'},
+   {v:'chimera',t:'46,XX/46,XY chimerism',s:'→ Ovotesticular DSD (classic)'}],
+  next:()=>({'47xxy':'dx_klinefelter',mosaicY:'q_ot_histo',chimera:'q_ot_histo'})[A.chr_type]},
+
+ q_ot_karyo:{tag:'Ovotesticular · karyotype',type:'choice',badge:'chr',
+  title:'Karyotype in this ovotesticular case',
+  hint:'Most 46,XX OT-DSD are SRY-negative; a 46,XX/46,XY karyotype strongly supports OT-DSD; 45,X/46,XY overlaps with mixed gonadal dysgenesis.',
+  opts:[
+   {v:'xx',t:'46,XX (SRY usually negative)'},
+   {v:'chimera',t:'46,XX/46,XY chimerism'},
+   {v:'mosaicY',t:'45,X/46,XY mosaic'}],
+  next:()=>'q_ot_histo'},
+
+ q_ot_histo:{tag:'Ovotesticular · histology',type:'choice',badge:'chr',
+  title:'Gonadal histology (biopsy is the gold standard)',
+  hint:'Ovotesticular DSD requires BOTH ovarian follicles and testicular tubules (as an ovotestis or separate gonads). Streak/dysgenetic tissue with a Y line points to mixed gonadal dysgenesis instead.',
+  opts:[
+   {v:'both',t:'Both ovarian follicles AND testicular tubules confirmed',s:'→ Ovotesticular DSD'},
+   {v:'streak',t:'One dysgenetic/streak gonad + one testis (Y present)',s:'→ Mixed gonadal dysgenesis'}],
+  next:()=> A.ot_histo==='both' ? 'dx_ovotesticular' : 'dx_mgd'},
+
+ /* ===================== DIAGNOSES ===================== */
+ dx_pseudo:{type:'diagnosis',cat:'Not true micropenis',name:'Pseudo-micropenis (buried / concealed penis)',
+  because:'SPL within normal range once fat pad depressed.',confirm:'Re-measure with full fat-pad compression; corporeal length normal.',
+  next:['Reassure; address obesity.','No hormonal work-up unless SPL truly subnormal.'],ddx:'If SPL truly low, restart down the hormonal pathway.'},
+
+ /* -- XY central -- */
+ dx_kallmann:{type:'diagnosis',cat:'46,XY · hypogonadotropic',name:'Kallmann syndrome',because:'Low/normal LH·FSH + low testosterone + anosmia (GnRH neuron migration defect).',confirm:'Olfactory bulb MRI; gene panel (ANOS1/KAL1, FGFR1, PROK2, CHD7).',next:['Pituitary/olfactory MRI.','Screen other pituitary axes.','Gonadotropin/testosterone induction at appropriate age.'],ddx:'Normosmic IHH, CHARGE syndrome.'},
+ dx_hypopit:{type:'diagnosis',cat:'46,XY · hypogonadotropic',name:'Congenital hypopituitarism (MPHD)',because:'Micropenis + neonatal hypoglycaemia/jaundice/midline defect + low gonadotropins.',confirm:'Anterior pituitary screen (ACTH/cortisol, TSH/fT4, PRL, GH/IGF-1); pituitary MRI (ectopic posterior pituitary, SOD).',next:['Urgent cortisol & GH assessment.','MRI brain/pituitary.','Replace hormones; testosterone trial for phallus.'],ddx:'Septo-optic dysplasia, isolated GH deficiency.'},
+ dx_pws:{type:'diagnosis',cat:'46,XY · syndromic hypogonadotropic',name:'Prader-Willi / Bardet-Biedl spectrum',because:'Central hypogonadism with obesity, hypotonia, developmental delay.',confirm:'PWS methylation (15q11-q13) or BBS gene panel.',next:['Genetic confirmation.','MDT: nutrition, GH (PWS), developmental support.'],ddx:'Other syndromic hypogonadotropic causes.'},
+ dx_dax1:{type:'diagnosis',cat:'46,XY · hypogonadotropic + adrenal',name:'Adrenal hypoplasia congenita (DAX1/NR0B1)',because:'Primary adrenal insufficiency + hypogonadotropic hypogonadism + micropenis.',confirm:'NR0B1/DAX1 gene test; ACTH, cortisol, electrolytes, renin.',next:['Treat adrenal insufficiency (may be life-saving).','Genetic confirmation.'],ddx:'Other combined adrenal+gonadal failure.'},
+ dx_ihh:{type:'diagnosis',cat:'46,XY · hypogonadotropic',name:'Isolated (normosmic) hypogonadotropic hypogonadism',because:'Low/normal gonadotropins + low T, normal smell, no pituitary/midline defect.',confirm:'Normal remaining pituitary axes & MRI; gene panel (GNRHR, KISS1R, TAC3).',next:['Exclude other pituitary deficits.','Gonadotropin/testosterone therapy.'],ddx:'Kallmann (anosmic), constitutional delay.'},
+
+ /* -- XY primary/synthesis/action -- */
+ dx_klinefelter:{type:'diagnosis',cat:'Sex-chromosome · primary',name:'Klinefelter syndrome (47,XXY)',because:'High LH·FSH + low testosterone + 47,XXY; small firm testes.',confirm:'Karyotype 47,XXY (obtained).',next:['Testosterone replacement at puberty.','Fertility counselling.','Developmental/educational support.'],ddx:'Other sex-chromosome aneuploidies.'},
+ dx_anorchia:{type:'diagnosis',cat:'46,XY · primary',name:'Anorchia / testicular regression syndrome',because:'High gonadotropins + impalpable testes + undetectable AMH/inhibin B + no gonad on imaging.',confirm:'Undetectable AMH & inhibin B, flat hCG; imaging/laparoscopy; consider DHX37.',next:['Confirm absence with imaging ± laparoscopy.','Testosterone replacement at puberty; prosthesis discussion.'],ddx:'Bilateral intra-abdominal cryptorchidism (AMH detectable).'},
+ dx_xygd:{type:'diagnosis',cat:'46,XY · gonadal dysgenesis',name:'46,XY gonadal dysgenesis (complete = Swyer / partial)',because:'High gonadotropins, low AMH, streak/dysgenetic gonad ± Müllerian remnants (AMH deficient → uterus persists).',confirm:'Gene panel (SRY, NR5A1/SF1, MAP3K1, DHX37, WT1, SOX9); imaging for Müllerian structures.',next:['Gonadectomy for tumour risk (gonadoblastoma) per MDT.','Hormone replacement.'],ddx:'Mixed GD (mosaic), ovotesticular DSD.'},
+ dx_lhcgr:{type:'diagnosis',cat:'46,XY · T-production defect',name:'Leydig cell hypoplasia (LHCGR defect)',because:'High LH, low T, detectable AMH; Leydig unresponsive to LH; precursors NOT accumulated.',confirm:'LHCGR gene test; flat T despite hCG; normal precursors.',next:['Genetic confirmation.','Testosterone replacement; MDT.'],ddx:'Biosynthesis defects (precursors accumulate).'},
+ dx_pgd:{type:'diagnosis',cat:'46,XY · gonadal dysgenesis',name:'Partial gonadal dysgenesis (46,XY)',because:'46,XY, elevated gonadotropins (FSH>LH), partial virilisation ± Müllerian remnants.',confirm:'Imaging for Müllerian structures; gene panel (NR5A1, MAP3K1, DHX37, WT1, SOX9).',next:['Tumour surveillance of dysgenetic gonads.','MDT & sex-of-rearing discussion.'],ddx:'Mixed GD (mosaic), ovotesticular DSD.'},
+ dx_17bhsd:{type:'diagnosis',cat:'46,XY · biosynthesis defect',name:'17β-HSD type 3 deficiency',because:'Flat T on hCG with ↑ androstenedione and ↑ androstenedione:testosterone ratio (commonest synthesis defect).',confirm:'HSD17B3 gene test; elevated A/T ratio post-hCG.',next:['Genetic confirmation.','Note virilisation may occur at puberty; MDT.'],ddx:'5α-RD2 (↑T:DHT), PAIS.'},
+ dx_17oh:{type:'diagnosis',cat:'46,XY · biosynthesis defect',name:'Combined 17α-hydroxylase / 17,20-lyase deficiency (CYP17A1)',because:'Low T with ↑ progesterone/17-OH steroids; hypertension + hypokalaemia from mineralocorticoid excess.',confirm:'CYP17A1 gene test; steroid profile; BP & electrolytes.',next:['Treat hypertension/hypokalaemia.','Glucocorticoid; sex-steroid replacement.'],ddx:'Isolated 17,20-lyase deficiency, cytochrome b5 defect.'},
+ dx_3bhsd:{type:'diagnosis',cat:'46,XY · biosynthesis defect',name:'3β-HSD type II deficiency',because:'↑ Δ5 steroids (17-OH-pregnenolone, DHEA), elevated Δ5:Δ4 ratios; salt-wasting possible.',confirm:'HSD3B2 gene test; ↑17-OH-pregnenolone & ratio to cortisol.',next:['Treat adrenal insufficiency/salt-wasting.','Steroid replacement; MDT.'],ddx:'Other CAH variants, StAR deficiency.'},
+ dx_star:{type:'diagnosis',cat:'46,XY · biosynthesis defect',name:'Lipoid CAH — StAR (or P450scc) deficiency',because:'ALL adrenal & gonadal steroids low, ↑ ACTH, severe salt-wasting; 46,XY under-virilised.',confirm:'STAR (or CYP11A1) gene test; adrenal imaging (lipid-laden adrenals).',next:['Urgent gluco- + mineralocorticoid replacement — crisis risk.','Genetic confirmation.'],ddx:'P450scc deficiency, 3β-HSD II.'},
+ dx_por:{type:'diagnosis',cat:'46,XY · biosynthesis defect',name:'P450 oxidoreductase (POR) deficiency',because:'Mixed 17α-/21-hydroxylase deficits + skeletal features (Antley-Bixler).',confirm:'POR gene test; urinary steroid metabolome (GC-MS).',next:['Steroid replacement; orthopaedic/craniofacial MDT.','Stress-dose guidance.'],ddx:'Isolated CYP17A1 or CYP21A2 defects.'},
+ dx_5ard:{type:'diagnosis',cat:'46,XY · androgen metabolism',name:'5α-reductase type 2 deficiency',because:'Normal/high T with elevated T:DHT (≥10–20) — failure to convert T→DHT.',confirm:'SRD5A2 gene test; elevated T:DHT (basal/hCG).',next:['Genetic confirmation.','Counsel re pubertal virilisation; topical DHT can aid phallic growth.','MDT & sex-of-rearing discussion.'],ddx:'17β-HSD3 (↑A/T), PAIS.'},
+ dx_pais:{type:'diagnosis',cat:'46,XY · androgen action',name:'Partial androgen insensitivity (PAIS)',because:'Normal/high T & LH, normal T:DHT, but partial under-virilisation ⇒ AR resistance.',confirm:'AR gene test; poor phallic response to testosterone trial supports it.',next:['AR sequencing.','MDT; individualised plan.'],ddx:'5α-RD2 (↑T:DHT), 17β-HSD3, mild GD.'},
+ dx_cais:{type:'diagnosis',cat:'46,XY · androgen action',name:'Complete androgen insensitivity (CAIS)',because:'46,XY, high/normal T & LH, normal T:DHT, female external genitalia with testes. (Female phenotype, not micropenis.)',confirm:'AR gene test; inguinal/labial testes; AMH intact so no Müllerian structures.',next:['MDT; gonadal management & tumour-risk discussion.','Oestrogen after gonadectomy if performed.'],ddx:'If a phallus present, reconsider PAIS.'},
+
+ /* -- XX androgen excess -- */
+ dx_21oh:{type:'diagnosis',cat:'46,XX · CAH',name:'21-hydroxylase deficiency (CYP21A2) — classic CAH',because:'46,XX, virilised genitalia, normal ovaries, ↑↑ 17-OH-progesterone ± salt-wasting (commonest cause of 46,XX DSD, >90%).',confirm:'Markedly elevated 17-OHP (basal/ACTH-stimulated); CYP21A2 gene test; electrolytes & renin.',next:['URGENT: assess for salt-wasting crisis; gluco- + mineralocorticoid replacement.','MDT; genetics; family counselling.'],ddx:'11β-hydroxylase (hypertension), 3β-HSD II, POR.'},
+ dx_11oh:{type:'diagnosis',cat:'46,XX · CAH',name:'11β-hydroxylase deficiency (CYP11B1)',because:'46,XX virilisation with ↑ 11-deoxycortisol & DOC → HYPERTENSION and hypokalaemia (vs salt-wasting in 21-OH).',confirm:'Elevated 11-deoxycortisol/DOC; CYP11B1 gene test; BP & electrolytes.',next:['Glucocorticoid replacement; manage hypertension.','MDT; genetics.'],ddx:'21-hydroxylase deficiency, POR.'},
+ dx_3bhsd_xx:{type:'diagnosis',cat:'46,XX · CAH',name:'3β-HSD type II deficiency (46,XX)',because:'↑ Δ5 steroids (17-OH-pregnenolone, DHEA) with mild virilisation; salt-wasting possible.',confirm:'HSD3B2 gene test; elevated Δ5:Δ4 ratios.',next:['Treat adrenal insufficiency.','Steroid replacement; MDT.'],ddx:'21-OH deficiency, POR.'},
+ dx_por_xx:{type:'diagnosis',cat:'46,XX · CAH',name:'P450 oxidoreductase (POR) deficiency (46,XX)',because:'Combined 21-/17-hydroxylase deficits + skeletal features (Antley-Bixler); may cause maternal virilisation in pregnancy.',confirm:'POR gene test; urinary steroid metabolome (GC-MS).',next:['Steroid replacement; craniofacial/orthopaedic MDT.'],ddx:'Isolated CYP21A2 / CYP17A1 defects.'},
+ dx_aromatase:{type:'diagnosis',cat:'46,XX · androgen excess',name:'Aromatase deficiency (CYP19A1)',because:'46,XX virilisation with ↑ testosterone & androstenedione but VERY LOW estradiol; often maternal virilisation in pregnancy (placental aromatase failure); normal ovaries.',confirm:'CYP19A1 gene test; low E1/E2 with high androgens; at puberty hypergonadotropic hypogonadism + multicystic ovaries.',next:['Oestrogen replacement from puberty.','Monitor bone/metabolic health; MDT.'],ddx:'CAH (androgens high but E2 not selectively low), exogenous androgens.'},
+ dx_gcr:{type:'diagnosis',cat:'46,XX · androgen excess',name:'Primary glucocorticoid resistance (NR3C1 / Chrousos syndrome)',because:'↑ ACTH → ↑ cortisol, mineralocorticoid & androgen excess WITHOUT Cushingoid features; hypertension, hypokalaemia, mild 46,XX virilisation.',confirm:'Elevated cortisol/24-h UFC with resistance to dexamethasone suppression; NR3C1 gene test.',next:['High-dose dexamethasone to suppress ACTH.','Mineralocorticoid-receptor antagonist for BP.'],ddx:'Cushing syndrome, CAH, PCOS.'},
+ dx_exo:{type:'diagnosis',cat:'46,XX · androgen excess',name:'Gestational / exogenous hyperandrogenism',because:'46,XX virilisation from maternal androgens, synthetic progestins, or maternal androgen-secreting tumour (luteoma, arrhenoblastoma, Krukenberg); fetal adrenals/ovaries normal.',confirm:'Maternal history & androgen levels; normal fetal 17-OHP; imaging for maternal tumour; virilisation is non-progressive after birth.',next:['Reassure if exposure-related & self-limited.','Investigate/treat maternal source.'],ddx:'CAH (progressive, ↑precursors), aromatase deficiency.'},
+
+ /* -- XX testicular / ovotesticular -- */
+ dx_xxt_sry:{type:'diagnosis',cat:'46,XX · testicular DSD',name:'46,XX testicular DSD — SRY-positive (Yp→X translocation)',because:'46,XX karyotype with testicular tissue and SRY detected by FISH/CMA (~80% of XX testicular DSD); usually male external genitalia, azoospermia, no Müllerian structures.',confirm:'FISH/CMA showing SRY on Xp; hypergonadotropic hypogonadism.',next:['Testosterone replacement; fertility counselling (azoospermia expected).','MDT follow-up.'],ddx:'SRY-negative XX testicular DSD, ovotesticular DSD.'},
+ dx_xxt_nosry:{type:'diagnosis',cat:'46,XX · testicular DSD',name:'46,XX testicular DSD — SRY-negative',because:'Testicular tissue in a 46,XX individual without SRY — usually SOX9/SOX3 duplication or NR5A1/other pro-testis gain-of-function.',confirm:'CMA for SOX9/SOX3 duplications (regulatory CNVs); NR5A1/WT1/RSPO1/WNT4 sequencing.',next:['Genetic/CNV analysis.','Hormone replacement; MDT.'],ddx:'SRY-positive XX testicular DSD, ovotesticular DSD (may share genetics).'},
+ dx_ovotesticular:{type:'diagnosis',cat:'Ovotesticular DSD',name:'Ovotesticular DSD',because:'BOTH ovarian follicles and testicular tubules present (ovotestis or separate gonads) confirmed on histology; most are 46,XX (often SRY-negative), some 46,XX/46,XY chimeric or mosaic. Müllerian structures often present on the ovarian side.',confirm:'Gonadal biopsy is gold standard; karyotype ± chimerism studies; SRY FISH; imaging for uterus/hemiuterus.',next:['MDT for gonadal management (fertility potential on ovarian side; tumour risk on testicular/Y-bearing tissue).','Sex-of-rearing discussion with family & psychology.'],ddx:'Mixed gonadal dysgenesis, gonadal dysgenesis, XX testicular DSD.'},
+ dx_mgd:{type:'diagnosis',cat:'Sex-chromosome · gonadal dysgenesis',name:'Mixed gonadal dysgenesis (45,X/46,XY)',because:'A dysgenetic/streak gonad on one side and a (dysgenetic) testis on the other, with a 45,X/46,XY line; asymmetric genitalia/gonads common.',confirm:'Mosaic karyotype; gonadal histology (streak + testis, not both tissues in one gonad); imaging for Müllerian structures.',next:['Tumour-risk assessment of streak/dysgenetic Y-bearing gonad (gonadoblastoma) — often gonadectomy.','MDT & sex-of-rearing discussion.'],ddx:'Ovotesticular DSD (both tissue types), partial gonadal dysgenesis.'},
+};
+
+/* ===================== ENGINE ===================== */
+const stage=document.getElementById('stage'),trailEl=document.getElementById('trail'),railEl=document.getElementById('rail');
+function render(){
+  const n=NODES[curNode];
+  if(n.type==='diagnosis'){renderDx(n);updateTrail();updateRail(true);return;}
+  updateRail(false);
+  const bdg=n.badge?`<span class="badge b-${n.badge}">${n.badge==='xy'?'46,XY':n.badge==='xx'?'46,XX':'CHROMOSOMAL'}</span>`:'';
+  let html=`<div class="qcard"><div class="qtag">${n.tag}${bdg}</div>
+    <div class="qtitle">${n.title}</div><div class="qhint">${n.hint||''}</div>`;
+  if(n.type==='choice'){
+    html+='<div class="opts">';
+    n.opts.forEach(o=>{const sel=A['__pick_'+curNode]===o.v?'sel':'';
+      html+=`<div class="opt ${sel}" onclick="pickOpt('${o.v}')"><span class="rb"></span>
+        <span class="ol"><span>${o.t}</span>${o.s?`<span class="sub">${o.s}</span>`:''}</span></div>`;});
+    html+='</div>';
+  } else if(n.type==='gn'){ html+=segTri('lh','LH')+segTri('fsh','FSH');
+  } else if(n.type==='compound_spl'){
+    html+=`<label class="qhint" style="margin-bottom:4px">Age group</label><div class="opts" id="ageOpts">`;
+    Object.keys(LBL).forEach(k=>{const sel=A.__age===k?'sel':'';
+      html+=`<div class="opt ${sel}" onclick="pickAge('${k}')"><span class="rb"></span>${LBL[k]} (cutoff ${SPL[k]} cm)</div>`;});
+    html+=`</div><div class="numrow"><input type="number" step="0.1" id="splIn" placeholder="Measured SPL (cm) — or leave for ambiguous genitalia" value="${A.__spl||''}" oninput="onSpl(this.value)"></div>
+      <div class="opts" style="margin-top:10px"><div class="opt ${A.__amb?'sel':''}" onclick="toggleAmb()"><span class="rb"></span>Ambiguous genitalia / non-palpable gonads (skip SPL → go straight to DSD work-up)</div></div>
+      <div id="splMsg" class="qhint" style="margin-top:10px"></div>`;
+  }
+  html+=`<div class="nav"><button class="btn back" onclick="goBack()" ${path.length?'':'style="visibility:hidden"'}>← Back</button>
+    <button class="btn next" id="nextBtn" onclick="goNext()" disabled>Next →</button></div></div>`;
+  stage.innerHTML=html; refreshNext(); if(curNode==='q_spl')splEval(); updateTrail();
+}
+function segTri(g,label){
+  const vals=[['low','Low','#f59e0b'],['normal','Normal','#38bdf8'],['high','High','#ef4444']];
+  let h=`<div style="margin:10px 0 4px;font-size:.8rem;color:var(--mut)">${label}</div><div class="opts" style="flex-direction:row;gap:8px">`;
+  vals.forEach(v=>{const sel=A[g]===v[0];
+    h+=`<div class="opt ${sel?'sel':''}" style="flex:1;justify-content:center;border-color:${sel?v[2]:'var(--line)'};${sel?'background:'+v[2]+'22':''}" onclick="pickGn('${g}','${v[0]}')">${v[1]}</div>`;});
+  return h+'</div>';
+}
+function pickOpt(v){A['__pick_'+curNode]=v;render();}
+function pickGn(g,v){A[g]=v;render();}
+function pickAge(k){A.__age=k;splEval();}
+function onSpl(v){A.__spl=v;A.__amb=false;splEval();}
+function toggleAmb(){A.__amb=!A.__amb;if(A.__amb){A.__micro='micro';}else{splEval();}render();}
+function splEval(){
+  const msg=document.getElementById('splMsg');if(!msg)return;
+  if(A.__amb){A.__micro='micro';msg.innerHTML='<span style="color:#f9a8d4;font-weight:700">Ambiguous genitalia — proceeding to karyotype-led DSD pathway.</span>';refreshNext();return;}
+  const a=A.__age,s=parseFloat(A.__spl);
+  if(a&&!isNaN(s)){
+    if(s<SPL[a]){A.__micro='micro';msg.innerHTML=`<span style="color:#fca5a5;font-weight:700">⛔ ${s} cm < ${SPL[a]} cm — micropenis confirmed. Proceed to karyotype.</span>`;}
+    else{A.__micro='norm';msg.innerHTML=`<span style="color:#86efac;font-weight:700">✅ ${s} cm ≥ ${SPL[a]} cm — not micropenis (assess concealed penis).</span>`;}
+  } else {A.__micro=null;msg.innerHTML='';}
+  refreshNext();
+}
+function refreshNext(){
+  const btn=document.getElementById('nextBtn');if(!btn)return;
+  const n=NODES[curNode];let ok=false;
+  if(n.type==='choice')ok=!!A['__pick_'+curNode];
+  else if(n.type==='gn')ok=!!A.lh&&!!A.fsh;
+  else if(n.type==='compound_spl')ok=!!A.__micro;
+  btn.disabled=!ok;
+}
+function goNext(){
+  const n=NODES[curNode];
+  if(n.type==='choice'){A[curNode.replace(/^q_/,'')]=A['__pick_'+curNode];}
+  path.push(curNode); curNode=n.next(); render();
+}
+function goBack(){ if(!path.length)return; curNode=path.pop(); render(); }
+function renderDx(n){
+  stage.innerHTML=`<div class="dx"><div class="lead">✔ Single most likely diagnosis</div>
+    <div class="name">${n.name}</div><div class="cat">${n.cat}</div>
+    <h4>Why this diagnosis</h4><p>${n.because}</p>
+    <div class="confirm"><b>Confirm with:</b> ${n.confirm}</div>
+    <h4>Recommended next steps</h4><ul>${n.next.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="ddx"><b>Still consider (differential):</b> ${n.ddx}</div>
+    <div class="nav"><button class="btn back" onclick="goBack()">← Back</button>
+    <button class="btn next" onclick="location.reload()">↺ New patient</button></div></div>`;
+}
+const READ={q_spl:'Presentation',q_karyotype:'Karyotype',q_testes:'Testes',q_gonadotropins:'LH/FSH',
+ q_testo_central:'Testosterone',q_central_features:'Central cause',q_amh_high:'AMH/Inhibin B',
+ q_dysg_vs_anorchia:'Gonad/Müllerian',q_hcg_high:'hCG response',q_partial_gd:'Pattern',q_precursors:'Precursors',
+ q_tdht:'T:DHT',q_ais_degree:'Virilisation',q_srystatus:'XX gonad status',q_xx_source:'Androgen source',
+ q_cah_type:'CAH subtype',q_xx_sry:'SRY status',q_chr_type:'Chromosome pattern',q_ot_karyo:'OT karyotype',q_ot_histo:'Gonadal histology'};
+function humanAns(id){
+  const n=NODES[id];
+  if(id==='q_spl')return A.__amb?'Ambiguous genitalia':`${LBL[A.__age]||'?'}, SPL ${A.__spl||'?'} cm → ${A.__micro==='micro'?'micropenis':'normal'}`;
+  if(id==='q_gonadotropins')return `LH ${A.lh}, FSH ${A.fsh}`;
+  const v=A['__pick_'+id],o=n.opts?n.opts.find(x=>x.v===v):null;return o?o.t:v;
+}
+function updateTrail(){
+  if(!path.length){trailEl.innerHTML='<li class="empty">Answers will appear here as you progress…</li>';return;}
+  trailEl.innerHTML=path.map(id=>`<li><b>${READ[id]||id}</b><span class="ans">${humanAns(id)}</span></li>`).join('');
+}
+function updateRail(final){
+  let segs='';const count=path.length,approx=9;
+  for(let i=0;i<approx;i++){let cls=i<count?'done':(i===count&&!final?'cur':'');segs+=`<div class="seg ${cls}"></div>`;}
+  railEl.innerHTML=segs;
+}
+render();
+</script>
+</body>
+</html>
+

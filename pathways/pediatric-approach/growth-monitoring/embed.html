@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluation of Growth &amp; GHD Workup — Clinical Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F2EA; --paper-raised:#FFFFFF; --ink:#1E2A3A; --ink-soft:#4A5568;
+  --navy:#1E3A5F; --navy-deep:#14263E;
+  --sage:#4F7A63; --sage-bg:#E7EFE9;
+  --gold:#B8892B; --gold-bg:#F3E9D3;
+  --rust:#B0492F; --rust-bg:#F5E3DD;
+  --clay:#A25B3F; --clay-bg:#F0DED2;
+  --line:#D8D2C2;
+  --shadow:0 1px 2px rgba(30,42,58,0.06), 0 4px 14px rgba(30,42,58,0.05);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:6rem;}
+::selection{background:var(--gold-bg); color:var(--navy-deep);}
+
+header.hero{ background:var(--navy-deep); color:#EFE9DA; padding:4rem 6vw 2.4rem; position:relative; overflow:hidden; border-bottom:6px solid var(--sage);}
+header.hero::before{content:""; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(90deg, rgba(239,233,218,0.035) 0px, rgba(239,233,218,0.035) 1px, transparent 1px, transparent 64px),
+  repeating-linear-gradient(0deg, rgba(239,233,218,0.035) 0px, rgba(239,233,218,0.035) 1px, transparent 1px, transparent 64px); pointer-events:none;}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--sage); font-weight:600; margin-bottom:1rem; position:relative; display:flex; gap:0.6rem;}
+.eyebrow::before{content:"§";}
+h1{font-family:'Source Serif 4',serif; font-weight:700; font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-0.01em; max-width:20ch; position:relative;}
+.hero-sub{margin-top:1rem; max-width:62ch; color:#C7BFA9; font-size:1rem; position:relative;}
+
+nav.subnav{position:sticky; top:0; z-index:50; background:rgba(245,242,234,0.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); overflow-x:auto; white-space:nowrap; padding:0.7rem 6vw;}
+nav.subnav a{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft); text-decoration:none; margin-right:1.4rem; letter-spacing:0.02em;}
+nav.subnav a:hover{color:var(--navy-deep);}
+
+main{max-width:1180px; margin:0 auto; padding:0 6vw;}
+section{margin-top:4rem; scroll-margin-top:3.6rem;}
+.section-head{display:flex; align-items:baseline; gap:1rem; margin-bottom:1.5rem; border-bottom:2px solid var(--ink); padding-bottom:0.6rem;}
+.section-num{font-family:'IBM Plex Mono',monospace; font-size:0.85rem; color:var(--sage); font-weight:600;}
+h2{font-family:'Source Serif 4',serif; font-size:1.6rem; font-weight:600; color:var(--navy-deep);}
+h3{font-family:'Source Serif 4',serif; font-size:1.1rem; font-weight:600; color:var(--navy-deep); margin-bottom:0.6rem;}
+.lede{color:var(--ink-soft); font-size:0.95rem; max-width:76ch; margin-bottom:1.5rem;}
+
+/* Calculator cards */
+.calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;}
+.calc-card{background:var(--paper-raised); border-radius:12px; box-shadow:var(--shadow); padding:1.6rem; border-top:4px solid var(--sage);}
+.calc-card.gold{border-top-color:var(--gold);}
+.calc-card.clay{border-top-color:var(--clay);}
+.field-row{display:flex; gap:0.7rem; margin-bottom:0.7rem; flex-wrap:wrap;}
+.field{flex:1; min-width:120px; display:flex; flex-direction:column; gap:0.3rem;}
+label{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft);}
+input[type=number], select{
+  border:1.5px solid var(--line); border-radius:6px; padding:0.5rem 0.6rem; font-family:'Inter',sans-serif; font-size:0.9rem; background:var(--paper);
+}
+input:focus, select:focus{outline:2px solid var(--sage); outline-offset:1px;}
+button.calc-btn{
+  margin-top:0.4rem; background:var(--navy-deep); color:#EFE9DA; border:none; border-radius:100px; padding:0.6rem 1.3rem;
+  font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.03em; cursor:pointer;
+}
+button.calc-btn:hover{background:var(--navy);}
+.result-box{margin-top:1rem; background:var(--sage-bg); border:1px solid var(--sage); border-radius:8px; padding:0.9rem 1.1rem; font-size:0.88rem; display:none;}
+.result-box.show{display:block;}
+.result-box .big{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:1.15rem; color:var(--navy-deep);}
+.formula-note{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft); background:rgba(30,42,58,0.04); padding:0.5rem 0.7rem; border-radius:6px; margin-top:0.6rem; line-height:1.5;}
+
+/* Flowchart engine (reused) */
+.flow{display:flex; flex-direction:column; align-items:center; gap:0;}
+.flow-row{display:flex; align-items:stretch; justify-content:center; gap:1.2rem; flex-wrap:wrap; width:100%;}
+.node{background:var(--paper-raised); border:1.5px solid var(--ink); border-radius:8px; padding:0.8rem 1rem; font-size:0.84rem; max-width:250px; box-shadow:var(--shadow); text-align:left; position:relative;}
+.node.start{background:var(--navy-deep); color:#EFE9DA; border-color:var(--navy-deep); text-align:center; font-weight:600; border-radius:100px; padding:0.7rem 1.4rem; max-width:320px;}
+.node.decision{background:var(--gold-bg); border-color:var(--gold); border-radius:6px; font-weight:600; text-align:center;}
+.node.end-good{background:var(--sage-bg); border-color:var(--sage); font-weight:600; text-align:center; border-radius:100px;}
+.node.end-bad{background:var(--rust-bg); border-color:var(--rust); font-weight:600; text-align:center; border-radius:100px;}
+.node.action{background:#FFFFFF; border-color:var(--navy);}
+.node .tag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:0.3rem;}
+.connector{width:2px; height:1.8rem; background:var(--ink); align-self:center; position:relative;}
+.connector::after{content:""; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%); border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--ink);}
+.branch-wrap{width:100%; position:relative; margin-top:0.9rem;}
+.branch-labels{display:flex; justify-content:center; gap:3.5rem; font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--ink-soft); margin-bottom:0.4rem; flex-wrap:wrap;}
+.branch-labels span{background:var(--paper); padding:0 0.4rem;}
+
+/* Tables */
+.table-wrap{overflow-x:auto; border-radius:10px; box-shadow:var(--shadow); background:var(--paper-raised); margin-bottom:1rem;}
+.table-wrap.scroll-y{max-height:420px; overflow-y:auto;}
+table{width:100%; border-collapse:collapse; font-size:0.83rem; min-width:600px;}
+th{background:var(--navy-deep); color:#EFE9DA; text-align:left; padding:0.75rem 0.9rem; font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase; font-weight:600; position:sticky; top:0;}
+td{padding:0.7rem 0.9rem; border-bottom:1px solid var(--line); vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:rgba(184,137,43,0.045);}
+td.row-label{font-weight:600; color:var(--navy-deep); white-space:nowrap;}
+
+/* Callouts */
+.callout{border-radius:10px; padding:1.1rem 1.3rem; font-size:0.86rem; margin-top:1.2rem; display:flex; gap:0.8rem; align-items:flex-start;}
+.callout.danger{background:var(--rust-bg); border:1px solid var(--rust); color:#7A3121;}
+.callout.info{background:var(--gold-bg); border:1px solid var(--gold); color:#7A5A17;}
+.callout.good{background:var(--sage-bg); border:1px solid var(--sage); color:#2E4A3A;}
+.callout .icon{font-family:'IBM Plex Mono',monospace; font-weight:700; flex-shrink:0;}
+
+/* Timeline reused for priming/steps */
+.timeline{border-left:3px solid var(--navy); margin-left:1rem; padding-left:2rem; display:flex; flex-direction:column; gap:1.4rem;}
+.tl-step{position:relative;}
+.tl-step::before{content:attr(data-n); position:absolute; left:-2.65rem; top:0; width:2.1rem; height:2.1rem; border-radius:50%; background:var(--navy-deep); color:#EFE9DA; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; font-weight:600;}
+.tl-step h4{font-family:'Source Serif 4',serif; font-size:1rem; color:var(--navy-deep); margin-bottom:0.25rem;}
+.tl-step p{font-size:0.86rem; color:var(--ink-soft);}
+
+/* details/accordion for big reference tables */
+details.ref-table{background:var(--paper-raised); border-radius:10px; box-shadow:var(--shadow); margin-bottom:1.2rem; overflow:hidden;}
+details.ref-table summary{cursor:pointer; list-style:none; padding:1rem 1.3rem; font-family:'Source Serif 4',serif; font-weight:600; color:var(--navy-deep); display:flex; justify-content:space-between; align-items:center; background:var(--clay-bg);}
+details.ref-table summary::-webkit-details-marker{display:none;}
+details.ref-table summary::after{content:"+"; font-family:'IBM Plex Mono',monospace; font-size:1.2rem; color:var(--clay);}
+details.ref-table[open] summary::after{content:"−";}
+details.ref-table .inner{padding:1.2rem 1.3rem;}
+
+.chip-row{display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.2rem;}
+.chip{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; border:1px solid var(--ink); padding:0.3rem 0.7rem; border-radius:100px; color:var(--ink-soft);}
+
+footer{text-align:center; margin-top:5rem; color:var(--ink-soft); font-size:0.78rem; font-family:'IBM Plex Mono',monospace;}
+
+@media(max-width:760px){
+  .calc-grid{grid-template-columns:1fr;}
+  .flow-row{flex-direction:column; align-items:center;}
+  header.hero{padding:3rem 5vw 2rem;}
+}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Auxology · Endocrinology — Protocol Reference</div>
+  <h1>Evaluation of Growth &amp; Growth Hormone Deficiency Workup</h1>
+  <p class="hero-sub">Height/SDS calculators, target-height prediction, bone-age reference tables, growth-velocity norms, and the full pediatric-to-adult GHD diagnostic and treatment algorithm.</p>
+</header>
+
+<nav class="subnav">
+  <a href="#measure">Measuring Height</a>
+  <a href="#sds">SDS Calculator</a>
+  <a href="#target">Target Height</a>
+  <a href="#velocity">Growth Velocity</a>
+  <a href="#weech">Weech's Formulae</a>
+  <a href="#step1">Step 1–2 · Risk &amp; Screening</a>
+  <a href="#priming">Priming Protocol</a>
+  <a href="#step3">Step 3 · Stimulation Testing</a>
+  <a href="#boneage">Bone Age Tables</a>
+  <a href="#adultghd">Adult GHD Algorithm</a>
+  <a href="#dosing">GH Dosing</a>
+  <a href="#monitoring">Monitoring</a>
+</nav>
+
+<main>
+
+  <!-- MEASURING HEIGHT -->
+  <section id="measure">
+    <div class="section-head"><span class="section-num">01</span><h2>How to Measure Height</h2></div>
+    <p class="lede">Children ≥2 years, cooperative, and able to stand independently are measured standing on a stadiometer; younger or non-cooperative children get a recumbent length on an infantometer.</p>
+    <div class="timeline">
+      <div class="tl-step" data-n="1"><h4>Prepare the child</h4><p>Remove shoes, hats, and bulky clothing. Undo hairstyles and remove hair accessories that would raise the measured height.</p></div>
+      <div class="tl-step" data-n="2"><h4>Position the body</h4><p>Erect stance, shoulders level, hands at sides, knees/thighs together, weight even on both feet, heels together and touching the base of the board. Aim for all four contact points — head, back, buttocks, heels — on the vertical surface; if the natural stance won't allow all four, at minimum keep head+buttocks or buttocks+heels in contact.</p></div>
+      <div class="tl-step" data-n="3"><h4>Align the Frankfort Plane</h4><p>Guide the chin so an imaginary line from the lower eye-socket margin to the tragus notch is horizontal — parallel to the headpiece, perpendicular to the back piece. Best judged standing at the child's eye level, directly to the side.</p></div>
+      <div class="tl-step" data-n="4"><h4>Lower the headpiece</h4><p>Bring it down firmly onto the crown at a right angle to the measuring surface, re-checking that heels stay flat and contact points are maintained. Read to the nearest 1/8 inch (1 mm) and record immediately.</p></div>
+    </div>
+    <div class="callout info" style="margin-top:1.4rem;"><span class="icon">i</span><span><strong>Sitting height</strong> (crown to sitting surface, thighs horizontal, weight on buttocks not feet) minus standing height gives an accurate estimate of leg length (subischeal height). Infants &lt;2 years are measured recumbent with an infantometer.</span></div>
+  </section>
+
+  <!-- SDS CALCULATOR -->
+  <section id="sds">
+    <div class="section-head"><span class="section-num">02</span><h2>Height SDS Calculator</h2></div>
+    <p class="lede">Height SDS = (Patient's height − 50th centile height) / SD, where SD = (50th centile height − 3rd centile height) / 1.88. Enter the chart values for the child's age/sex and the SDS plus nearest centile band is computed automatically.</p>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h3>Compute SDS from chart values</h3>
+        <div class="field-row">
+          <div class="field"><label>Patient height (cm)</label><input type="number" id="sdsPatient" step="0.1" placeholder="e.g. 118.5"></div>
+          <div class="field"><label>50th centile height (cm)</label><input type="number" id="sds50" step="0.1" placeholder="e.g. 122.0"></div>
+          <div class="field"><label>3rd centile height (cm)</label><input type="number" id="sds3" step="0.1" placeholder="e.g. 111.5"></div>
+        </div>
+        <button class="calc-btn" onclick="calcSDS()">Calculate SDS</button>
+        <div class="result-box" id="sdsResult"></div>
+        <div class="formula-note">SD = (50th − 3rd) / 1.88 &nbsp;·&nbsp; SDS = (Patient − 50th) / SD</div>
+      </div>
+      <div class="calc-card gold">
+        <h3>Centile ↔ SD reference</h3>
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead><tr><th>Centile</th><th>SD</th></tr></thead>
+            <tbody>
+              <tr><td>0.1</td><td>−3.00</td></tr>
+              <tr><td>1st</td><td>−2.32</td></tr>
+              <tr><td>3rd</td><td>−1.88</td></tr>
+              <tr><td>5th</td><td>−1.64</td></tr>
+              <tr><td>15.9</td><td>−1.00</td></tr>
+              <tr><td>25th</td><td>−0.67</td></tr>
+              <tr><td>50th</td><td>0</td></tr>
+              <tr><td>75th</td><td>0.67</td></tr>
+              <tr><td>84.1</td><td>1.00</td></tr>
+              <tr><td>95th</td><td>1.64</td></tr>
+              <tr><td>97th</td><td>1.88</td></tr>
+              <tr><td>99th</td><td>2.32</td></tr>
+              <tr><td>99.9th</td><td>3.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET HEIGHT -->
+  <section id="target">
+    <div class="section-head"><span class="section-num">03</span><h2>Target / Predicted Adult Height Calculator</h2></div>
+    <p class="lede">Two accepted methods: Tanner's mid-parental height (MPH) and the regression-to-mean genetic target height, which corrects for the population's tendency to converge toward its own mean adult height.</p>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h3>Tanner Mid-Parental Height</h3>
+        <div class="field-row">
+          <div class="field"><label>Father's height (cm)</label><input type="number" id="mphFather" step="0.1"></div>
+          <div class="field"><label>Mother's height (cm)</label><input type="number" id="mphMother" step="0.1"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Patient sex</label>
+            <select id="mphSex"><option value="M">Male</option><option value="F">Female</option></select>
+          </div>
+          <div class="field"><label>Population SD (cm, default 8.5)</label><input type="number" id="mphSD" step="0.1" value="8.5"></div>
+        </div>
+        <button class="calc-btn" onclick="calcMPH()">Calculate MPH</button>
+        <div class="result-box" id="mphResult"></div>
+        <div class="formula-note">MPH = mean parental height ± 6.5 cm (+ for boys, − for girls) &nbsp;·&nbsp; Target range = MPH ± 2 SD</div>
+      </div>
+      <div class="calc-card gold">
+        <h3>Regression-to-Mean Genetic Target Height</h3>
+        <div class="field-row">
+          <div class="field"><label>MPH (cm)</label><input type="number" id="regMPH" step="0.1"></div>
+          <div class="field"><label>Population mean adult height (cm)</label><input type="number" id="regPopMean" step="0.1"></div>
+        </div>
+        <button class="calc-btn" onclick="calcRegression()">Calculate Genetic TH</button>
+        <div class="result-box" id="regResult"></div>
+        <div class="formula-note">Genetic TH = MPH + [(Population mean − MPH) × 20%] &nbsp;·&nbsp; Target height range = Genetic TH ± 10 cm &nbsp;·&nbsp; An individual can compensate only up to 20% of the MPH–population-mean gap.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH VELOCITY -->
+  <section id="velocity">
+    <div class="section-head"><span class="section-num">04</span><h2>Growth Velocity — Normal Milestones &amp; Charts</h2></div>
+    <div class="chip-row">
+      <span class="chip">Yr 1 — 25 cm</span>
+      <span class="chip">Yr 2 — 12.5 cm</span>
+      <span class="chip">Yr 3–4 — 6–7 cm/yr</span>
+      <span class="chip">Pre-pubertal — 5 cm/yr</span>
+      <span class="chip">Pubertal spurt — 3 yrs</span>
+      <span class="chip">Boys peak — 9.5 cm/yr</span>
+      <span class="chip">Girls peak — 8.3 cm/yr</span>
+    </div>
+    <div class="callout danger"><span class="icon">✕</span><span>Height velocity SDS below the <strong>25th centile</strong> on serial measurement needs evaluation — velocity is a more sensitive early flag than a single height point.</span></div>
+
+    <details class="ref-table" style="margin-top:1.4rem;">
+      <summary>Table — Girls Height Velocity Percentiles, Indian children aged 5–17 (cm/yr)</summary>
+      <div class="inner">
+        <div class="table-wrap scroll-y">
+          <table>
+            <thead><tr><th>Age</th><th>n</th><th>3rd</th><th>10th</th><th>25th</th><th>50th</th><th>75th</th><th>90th</th><th>97th</th></tr></thead>
+            <tbody>
+              <tr><td>5</td><td>51</td><td>5.0</td><td>5.5</td><td>6.1</td><td>6.6</td><td>7.3</td><td>7.9</td><td>8.6</td></tr>
+              <tr><td>5.5</td><td>–</td><td>4.7</td><td>5.3</td><td>5.8</td><td>6.4</td><td>7.0</td><td>7.7</td><td>8.5</td></tr>
+              <tr><td>6</td><td>157</td><td>4.5</td><td>5.0</td><td>5.5</td><td>6.2</td><td>6.8</td><td>7.5</td><td>8.3</td></tr>
+              <tr><td>6.5</td><td>–</td><td>4.2</td><td>4.7</td><td>5.3</td><td>5.9</td><td>6.6</td><td>7.4</td><td>8.2</td></tr>
+              <tr><td>7</td><td>212</td><td>3.9</td><td>4.5</td><td>5.1</td><td>5.7</td><td>6.5</td><td>7.3</td><td>8.1</td></tr>
+              <tr><td>7.5</td><td>–</td><td>3.7</td><td>4.3</td><td>4.9</td><td>5.7</td><td>6.4</td><td>7.3</td><td>8.2</td></tr>
+              <tr><td>8</td><td>282</td><td>3.6</td><td>4.2</td><td>4.9</td><td>5.7</td><td>6.5</td><td>7.4</td><td>8.5</td></tr>
+              <tr><td>8.5</td><td>–</td><td>3.5</td><td>4.2</td><td>4.9</td><td>5.8</td><td>6.7</td><td>7.8</td><td>9.0</td></tr>
+              <tr><td>9</td><td>294</td><td>3.4</td><td>4.2</td><td>5.0</td><td>6.0</td><td>7.1</td><td>8.3</td><td>9.7</td></tr>
+              <tr><td>9.5</td><td>–</td><td>3.3</td><td>4.2</td><td>5.1</td><td>6.3</td><td>7.5</td><td>9.0</td><td>10.6</td></tr>
+              <tr><td>10</td><td>296</td><td>3.2</td><td>4.1</td><td>5.2</td><td>6.5</td><td>7.9</td><td>9.6</td><td>11.5</td></tr>
+              <tr><td>10.5</td><td>–</td><td>3.0</td><td>4.0</td><td>5.2</td><td>6.6</td><td>8.2</td><td>10.1</td><td>12.3</td></tr>
+              <tr><td>11</td><td>324</td><td>2.6</td><td>3.6</td><td>4.9</td><td>6.4</td><td>8.2</td><td>10.2</td><td>12.7</td></tr>
+              <tr><td>11.5</td><td>–</td><td>2.2</td><td>3.1</td><td>4.4</td><td>5.9</td><td>7.7</td><td>9.9</td><td>12.4</td></tr>
+              <tr><td>12</td><td>329</td><td>1.6</td><td>2.5</td><td>3.7</td><td>5.1</td><td>6.9</td><td>9.0</td><td>11.5</td></tr>
+              <tr><td>12.5</td><td>–</td><td>1.1</td><td>1.9</td><td>2.9</td><td>4.2</td><td>5.8</td><td>7.8</td><td>10.2</td></tr>
+              <tr><td>13</td><td>318</td><td>0.7</td><td>1.3</td><td>2.1</td><td>3.2</td><td>4.7</td><td>6.4</td><td>8.5</td></tr>
+              <tr><td>13.5</td><td>–</td><td>0.4</td><td>0.9</td><td>1.5</td><td>2.4</td><td>3.6</td><td>5.0</td><td>6.8</td></tr>
+              <tr><td>14</td><td>208</td><td>0.2</td><td>0.6</td><td>1.1</td><td>1.9</td><td>3.0</td><td>4.3</td><td>5.9</td></tr>
+              <tr><td>14.5</td><td>–</td><td>0.1</td><td>0.4</td><td>0.8</td><td>1.5</td><td>2.4</td><td>3.5</td><td>4.9</td></tr>
+              <tr><td>15</td><td>117</td><td>0.1</td><td>0.2</td><td>0.6</td><td>1.1</td><td>1.8</td><td>2.8</td><td>4.0</td></tr>
+              <tr><td>15.5</td><td>–</td><td>0.0</td><td>0.2</td><td>0.4</td><td>0.9</td><td>1.6</td><td>2.4</td><td>3.5</td></tr>
+              <tr><td>16</td><td>20</td><td>–</td><td>0.1</td><td>0.4</td><td>0.8</td><td>1.4</td><td>2.2</td><td>–</td></tr>
+              <tr><td>16.5</td><td>–</td><td>–</td><td>0.0</td><td>0.2</td><td>0.6</td><td>1.1</td><td>1.7</td><td>–</td></tr>
+              <tr><td>17</td><td>20</td><td>–</td><td>0.0</td><td>0.1</td><td>0.4</td><td>0.7</td><td>1.2</td><td>–</td></tr>
+              <tr><td>17.5</td><td>–</td><td>–</td><td>0.0</td><td>0.1</td><td>0.3</td><td>0.5</td><td>0.9</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- WEECH'S FORMULAE -->
+  <section id="weech">
+    <div class="section-head"><span class="section-num">05</span><h2>Weech's Formulae Calculator</h2></div>
+    <p class="lede">Quick bedside estimates of expected weight-for-age and height-for-age.</p>
+    <div class="calc-grid">
+      <div class="calc-card clay">
+        <h3>Expected weight for age</h3>
+        <div class="field-row">
+          <div class="field"><label>Age value</label><input type="number" id="weechAge" step="0.1" placeholder="e.g. 5"></div>
+          <div class="field"><label>Unit</label>
+            <select id="weechUnit">
+              <option value="m0-3">0–3 months (growth rate g/day)</option>
+              <option value="m3-12">3–12 months</option>
+              <option value="y1-6">1–6 years</option>
+              <option value="y7-12">7–12 years</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcWeech()">Calculate</button>
+        <div class="result-box" id="weechResult"></div>
+        <div class="formula-note">
+          0–3 mo: gain 25–35 g/day &nbsp;·&nbsp; 3–12 mo: (age in months + 9) / 2 kg &nbsp;·&nbsp; 1–6 yr: (age in years × 2) + 8 kg &nbsp;·&nbsp; 7–12 yr: [(age in years × 7) − 5] / 2 kg
+        </div>
+      </div>
+      <div class="calc-card">
+        <h3>Expected height for age (2–12 yr)</h3>
+        <div class="field-row">
+          <div class="field"><label>Age (years)</label><input type="number" id="weechHtAge" step="0.1" placeholder="e.g. 6"></div>
+        </div>
+        <button class="calc-btn" onclick="calcWeechHt()">Calculate</button>
+        <div class="result-box" id="weechHtResult"></div>
+        <div class="formula-note">Height (cm) = Age in years × 6 + 77</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1-2 -->
+  <section id="step1">
+    <div class="section-head"><span class="section-num">06</span><h2>Step 1–2 · Defining Risk &amp; Screening for GH–IGF1 Axis Disorders</h2></div>
+    <div class="flow">
+      <div class="node start">Child with concern for short stature / poor growth</div>
+      <div class="connector"></div>
+      <div class="flow-row">
+        <div class="node action"><span class="tag">Auxological red flags</span>Height SDS &lt; −3 · severe deceleration · Ht &lt;−2SD + HV &lt;−1SD over 2y · Ht &lt;−1.5SD + HV &lt;−1.5SD over 2y</div>
+        <div class="node action"><span class="tag">Risk factors</span>Brain tumor / cranial irradiation / HP abnormality · incidental MRI finding · consanguinity or affected relative · craniofacial midline defects</div>
+      </div>
+      <div class="connector"></div>
+      <div class="node decision">Any risk factor or auxological red flag present?</div>
+      <div class="branch-wrap">
+        <div class="branch-labels"><span>NO</span><span>YES</span></div>
+        <div class="flow-row">
+          <div class="node end-good">Follow clinically — reassess in 6 months</div>
+          <div class="node action">Proceed to <strong>Step 2</strong>: Bone age + laboratory panel (CBC, ESR, creatinine, calcium, phosphorus, albumin, ALP, urine routine, VBG, free T4, TSH, total IgA, TTG-IgA, karyotype in females) + IGF-1 / IGFBP-3</div>
+        </div>
+      </div>
+      <div class="connector"></div>
+      <div class="node decision">IGF-1 / IGFBP-3 result?</div>
+      <div class="branch-wrap">
+        <div class="branch-labels"><span>Both &gt; −1 SD</span><span>Both &lt; −2 SD</span></div>
+        <div class="flow-row">
+          <div class="node end-good">Follow clinically — return to Step 1 in 6 months</div>
+          <div class="node action">Proceed to <strong>Step 4</strong> — order MRI. GH provocative testing is optional if MRI is abnormal</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout info">
+      <span class="icon">i</span>
+      <span><strong>IGF-1/IGFBP-3 by age:</strong> &lt;3 years — use IGFBP-3 alone; 3–5 years — IGF-1 + IGFBP-3 (or IGF-1 alone if cost-limited); &gt;5 years — IGF-1 alone. IGF-1 &gt;0 SDS at any age makes GHD unlikely. Bone-age–adjusted IGF-1 is more reliable.</span>
+    </div>
+    <div class="callout danger">
+      <span class="icon">✕</span>
+      <span><strong>Immediate investigation triggers</strong> in a child with short stature: signs of an intracranial lesion; neonatal hypoglycemia, prolonged jaundice, hepatitis, microphallus, or traumatic delivery; height &lt;−3 SD; Ht &lt;−2SD with HV &lt;−1SD over 1y; a fall in height SD &gt;0.5 over 1y (age &gt;2); HV &lt;−2SD over 1y or &gt;1.5SD below mean sustained over 2y; or signs of multiple pituitary hormone deficiency.</span>
+    </div>
+  </section>
+
+  <!-- PRIMING -->
+  <section id="priming">
+    <div class="section-head"><span class="section-num">07</span><h2>Sex-Steroid Priming Before GH Stimulation Testing</h2></div>
+    <p class="lede">Priming reduces false-positive GHD in peripubertal children who haven't yet had their pubertal rise in GH secretion.</p>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h3>Who needs priming</h3>
+        <p style="font-size:0.88rem; color:var(--ink-soft);">Prepubertal children with bone age &gt; 8–10 years (once the pisiform has appeared), OR prepubertal boys &gt;11 years / girls &gt;10 years chronological age.</p>
+      </div>
+      <div class="calc-card gold">
+        <h3>Priming regimens</h3>
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <tbody>
+              <tr><td class="row-label">Girls &lt;20 kg</td><td>Estradiol valerate 1 mg, evening, 2 days before testing</td></tr>
+              <tr><td class="row-label">Girls &gt;20 kg</td><td>Estradiol valerate 2 mg, evening, 2 days before testing</td></tr>
+              <tr><td class="row-label">Boys</td><td>Depot testosterone 50–100 mg IM single dose, 72 h before testing (lower dose if severe height/weight retardation)</td></tr>
+              <tr><td class="row-label">Alternative</td><td>Premarin 5 mg (8 × 0.625 mg tabs) night before + morning of test</td></tr>
+              <tr><td class="row-label">Alternative</td><td>Ethinyl estradiol 50–100 mcg — 10 mcg/day × 3 days before testing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3">
+    <div class="section-head"><span class="section-num">08</span><h2>Step 3 · Testing GH Secretion</h2></div>
+    <div class="flow">
+      <div class="node start">Confirmed low IGF-1/IGFBP-3 (or MRI abnormality)</div>
+      <div class="connector"></div>
+      <div class="node decision">Auxological criteria + hypothalamic-pituitary defect (major congenital malformation, tumor, irradiation) + ≥1 additional pituitary hormone deficiency — all three present?</div>
+      <div class="branch-wrap">
+        <div class="branch-labels"><span>YES</span><span>NO</span></div>
+        <div class="flow-row">
+          <div class="node end-good">No provocation testing needed — diagnose GHD directly</div>
+          <div class="node action">Perform <strong>two</strong> GH stimulation tests (Clonidine + Glucagon), priming first if indicated</div>
+        </div>
+      </div>
+      <div class="connector"></div>
+      <div class="node decision">Peak GH on stimulation testing?</div>
+      <div class="branch-wrap">
+        <div class="branch-labels"><span>&lt; 7 ng/ml</span><span>&gt; 7 ng/ml</span></div>
+        <div class="flow-row">
+          <div class="node end-bad">GHD supported → proceed to Step 4 (imaging)<br><span style="font-weight:400;font-size:0.78rem;">&lt; 3 ng/ml is almost certain GHD</span></div>
+          <div class="node end-good">Repeat Step 1 in 6 months</div>
+        </div>
+      </div>
+      <div class="connector"></div>
+      <div class="node decision">Basal GH &gt; 5 ng/ml OR stimulated GH &gt; 15 ng/ml with LOW IGF-1?</div>
+      <div class="branch-wrap">
+        <div class="branch-labels"><span>YES</span></div>
+        <div class="flow-row">
+          <div class="node end-bad">Suspect GH insensitivity → IGF-1 generation test / genetics</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout good"><span class="icon">✓</span><span><strong>Congenital hypopituitarism shortcut:</strong> a newborn with hypoglycemia, GH that never rises above 5 µg/L, deficiency of ≥1 other pituitary hormone, and/or the classic imaging triad (ectopic posterior pituitary + pituitary hypoplasia + abnormal stalk) can be diagnosed as GHD without formal provocative testing.</span></div>
+
+    <details class="ref-table" style="margin-top:1.4rem;">
+      <summary>When genetics should be ordered</summary>
+      <div class="inner">
+        <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--ink-soft); display:flex; flex-direction:column; gap:0.4rem;">
+          <li>Severe familial forms of isolated GHD</li>
+          <li>Specific syndromic MPHD: anophthalmia/microphthalmia; spastic diplegia with developmental delay; esophageal atresia; short rigid cervical spine; deafness; hypogonadotropic hypogonadism</li>
+          <li>Severe short stature (&lt;−3 SDS, or &gt;3 SD below mid-parental target)</li>
+          <li>Body disproportion and/or skeletal dysplasia</li>
+          <li>SGA infants without adequate catch-up growth</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- BONE AGE TABLES -->
+  <section id="boneage">
+    <div class="section-head"><span class="section-num">09</span><h2>Bone Age — Reference Tables &amp; Prediction Methods</h2></div>
+    <p class="lede">The Greulich &amp; Pyle atlas remains the reference standard for skeletal maturation. Two classic reference tables below support (a) predicted adult height via the Bayley–Pinneau method and (b) normal variability of skeletal vs. chronological age from the Brush Foundation Study.</p>
+
+    <div class="calc-card" style="max-width:640px; margin-bottom:1.4rem;">
+      <h3>Bayley–Pinneau Predicted Adult Height</h3>
+      <div class="formula-note" style="margin-top:0;">Predicted Adult Height = Current height ÷ Fraction of adult height attained at that bone age (from Table 7-1, right)</div>
+      <p style="font-size:0.85rem; color:var(--ink-soft); margin-top:0.6rem;"><strong>Fallacies:</strong> overestimates final height with accelerated bone age; underestimates with retarded bone age; less reliable in Asian populations.</p>
+    </div>
+
+    <details class="ref-table">
+      <summary>Table 7-1 — Fraction of Adult Height Attained at Each Bone Age</summary>
+      <div class="inner">
+        <div class="table-wrap scroll-y">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Bone Age (yr-mo)</th><th colspan="3">Girls</th><th colspan="3">Boys</th></tr>
+              <tr><th>Retarded</th><th>Average</th><th>Advanced</th><th>Retarded</th><th>Average</th><th>Advanced</th></tr>
+            </thead>
+            <tbody id="boneAgeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="ref-table">
+      <summary>Brush Foundation Study — Skeletal Age Variability, Girls (months)</summary>
+      <div class="inner">
+        <div class="table-wrap scroll-y">
+          <table>
+            <thead><tr><th>Chronological Age</th><th>N (hand films)</th><th>Mean Skeletal Age (mo)</th><th>SD (mo)</th></tr></thead>
+            <tbody>
+              <tr><td>3 mo</td><td>108</td><td>3.02</td><td>0.72</td></tr>
+              <tr><td>6 mo</td><td>121</td><td>6.04</td><td>1.16</td></tr>
+              <tr><td>9 mo</td><td>122</td><td>9.05</td><td>1.36</td></tr>
+              <tr><td>12 mo</td><td>117</td><td>12.04</td><td>1.77</td></tr>
+              <tr><td>18 mo</td><td>93</td><td>18.22</td><td>3.49</td></tr>
+              <tr><td>2 yr</td><td>101</td><td>24.16</td><td>4.64</td></tr>
+              <tr><td>2.5 yr</td><td>98</td><td>30.96</td><td>5.37</td></tr>
+              <tr><td>3 yr</td><td>133</td><td>36.63</td><td>5.97</td></tr>
+              <tr><td>3.5 yr</td><td>131</td><td>43.50</td><td>7.48</td></tr>
+              <tr><td>4 yr</td><td>154</td><td>50.14</td><td>8.98</td></tr>
+              <tr><td>4.5 yr</td><td>152</td><td>60.06</td><td>10.73</td></tr>
+              <tr><td>5 yr</td><td>167</td><td>66.21</td><td>11.65</td></tr>
+              <tr><td>6 yr</td><td>191</td><td>78.50</td><td>10.23</td></tr>
+              <tr><td>7 yr</td><td>200</td><td>89.30</td><td>9.64</td></tr>
+              <tr><td>8 yr</td><td>201</td><td>100.66</td><td>10.23</td></tr>
+              <tr><td>9 yr</td><td>195</td><td>113.86</td><td>10.74</td></tr>
+              <tr><td>10 yr</td><td>206</td><td>125.66</td><td>11.73</td></tr>
+              <tr><td>11 yr</td><td>203</td><td>137.87</td><td>11.94</td></tr>
+              <tr><td>12 yr</td><td>198</td><td>149.62</td><td>10.24</td></tr>
+              <tr><td>13 yr</td><td>179</td><td>162.28</td><td>10.67</td></tr>
+              <tr><td>14 yr</td><td>170</td><td>174.25</td><td>11.30</td></tr>
+              <tr><td>15 yr</td><td>117</td><td>183.62</td><td>9.23</td></tr>
+              <tr><td>16 yr</td><td>64</td><td>189.44</td><td>7.31</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="ref-table">
+      <summary>Brush Foundation Study — Skeletal Age Variability, Boys (months)</summary>
+      <div class="inner">
+        <div class="table-wrap scroll-y">
+          <table>
+            <thead><tr><th>Chronological Age</th><th>N (hand films)</th><th>Mean Skeletal Age (mo)</th><th>SD (mo)</th></tr></thead>
+            <tbody>
+              <tr><td>3 mo</td><td>121</td><td>3.01</td><td>0.69</td></tr>
+              <tr><td>6 mo</td><td>129</td><td>6.09</td><td>1.13</td></tr>
+              <tr><td>9 mo</td><td>137</td><td>9.56</td><td>1.43</td></tr>
+              <tr><td>12 mo</td><td>130</td><td>12.74</td><td>1.97</td></tr>
+              <tr><td>18 mo</td><td>106</td><td>19.36</td><td>3.52</td></tr>
+              <tr><td>2 yr</td><td>105</td><td>25.97</td><td>3.92</td></tr>
+              <tr><td>2.5 yr</td><td>107</td><td>32.40</td><td>4.52</td></tr>
+              <tr><td>3 yr</td><td>127</td><td>38.21</td><td>5.08</td></tr>
+              <tr><td>3.5 yr</td><td>138</td><td>43.89</td><td>5.40</td></tr>
+              <tr><td>4 yr</td><td>170</td><td>49.04</td><td>6.66</td></tr>
+              <tr><td>4.5 yr</td><td>176</td><td>56.00</td><td>8.36</td></tr>
+              <tr><td>5 yr</td><td>191</td><td>62.43</td><td>8.79</td></tr>
+              <tr><td>6 yr</td><td>186</td><td>75.46</td><td>9.17</td></tr>
+              <tr><td>7 yr</td><td>182</td><td>88.20</td><td>8.91</td></tr>
+              <tr><td>8 yr</td><td>168</td><td>101.38</td><td>9.10</td></tr>
+              <tr><td>9 yr</td><td>160</td><td>113.90</td><td>9.00</td></tr>
+              <tr><td>10 yr</td><td>177</td><td>125.68</td><td>9.79</td></tr>
+              <tr><td>11 yr</td><td>154</td><td>137.32</td><td>10.09</td></tr>
+              <tr><td>12 yr</td><td>165</td><td>148.82</td><td>10.38</td></tr>
+              <tr><td>13 yr</td><td>175</td><td>158.39</td><td>10.44</td></tr>
+              <tr><td>14 yr</td><td>163</td><td>170.02</td><td>10.72</td></tr>
+              <tr><td>15 yr</td><td>124</td><td>182.72</td><td>11.32</td></tr>
+              <tr><td>16 yr</td><td>99</td><td>195.32</td><td>12.86</td></tr>
+              <tr><td>17 yr</td><td>68</td><td>206.21</td><td>13.05</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="callout info">
+      <span class="icon">i</span>
+      <span><strong>BoneXpert / AHP models:</strong> AHP(x-ray) uses age, bone age and height; AHP(parental) uses only parental heights and ethnicity; AHP(x+p) combines age/bone age/height with parental height; AHP(x+m) adds height at menarche for girls.</span>
+    </div>
+  </section>
+
+  <!-- ADULT GHD ALGORITHM -->
+  <section id="adultghd">
+    <div class="section-head"><span class="section-num">10</span><h2>Adult GHD — Diagnostic Algorithm</h2></div>
+    <div class="flow">
+      <div class="node start">Adult patient with clinical suspicion of GHD</div>
+      <div class="connector"></div>
+      <div class="flow-row">
+        <div class="node action"><span class="tag">Path A</span>Congenital/genetic defects or organic disease with ≥3 hormone deficiencies AND low IGF-1 (&lt;−2.0 SDS)</div>
+        <div class="node action"><span class="tag">Path B</span>Organic GHD with 0, 1, or 2 hormone deficiencies, low IGF-1 (&lt;0 SDS)</div>
+        <div class="node action"><span class="tag">Path C</span>Idiopathic isolated childhood GHD or suspected hypothalamic GHD</div>
+      </div>
+      <div class="connector"></div>
+      <div class="flow-row">
+        <div class="node end-good">Path A → No further testing required — treat</div>
+        <div class="node decision">Path B → Further testing required</div>
+        <div class="node decision">Path C: high suspicion + low IGF-1 (&lt;0 SDS) → further testing<br>low suspicion + normal IGF-1 (≥0 SDS) → observe</div>
+      </div>
+      <div class="connector"></div>
+      <div class="flow-row">
+        <div class="node action"><span class="tag">ITT</span>Treat if peak GH ≤ 5.0 µg/L</div>
+        <div class="node action"><span class="tag">Macimorelin</span>Treat if peak GH ≤ 2.8 µg/L</div>
+        <div class="node action"><span class="tag">GHRH-Arginine / Glucagon</span>See cutoffs by BMI band below</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADULT GHD TESTS TABLE -->
+  <section>
+    <div class="section-head"><span class="section-num">11</span><h2>Adult GHD — Stimulation Tests &amp; Diagnostic Cutoffs</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Test</th><th>Dose</th><th>Diagnostic Cutoff</th><th>Notes / Side Effects</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Glucagon</td><td>1 mg IM (1.5 mg if &gt;90 kg)</td><td>&lt; 3 µg/L</td><td>Nausea, vomiting, headache, delayed hypoglycemia</td></tr>
+          <tr><td class="row-label">Insulin Tolerance Test</td><td>Insulin 0.05–0.15 U/kg IV</td><td>&lt; 5 µg/L</td><td>Avoid in epilepsy, IHD, pregnancy, age &gt;65; requires close supervision</td></tr>
+          <tr><td class="row-label">GHRH–Arginine</td><td>GHRH 1 mcg/kg (max 100 mcg) IV + Arginine 0.5 g/kg (max 30 g) IV infusion</td><td>&lt;11 µg/L (BMI&lt;25) · &lt;8 µg/L (BMI 25–30) · &lt;4 µg/L (BMI&gt;30)</td><td>Not widely available; may not detect hypothalamic disease accurately</td></tr>
+          <tr><td class="row-label">Macimorelin</td><td>Ghrelin receptor agonist, 0.5 mg/kg oral solution</td><td>&lt; 2.8 µg/L</td><td>Avoid with QT-prolonging drugs; may not detect hypothalamic disease</td></tr>
+          <tr><td class="row-label">Random IGF-1</td><td>—</td><td>Below age-matched control</td><td>Useful if ≥3 pituitary hormone deficits; can be normal in adult GHD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info"><span class="icon">i</span><span>GHRH–Arginine and Macimorelin are not performed routinely in most settings.</span></div>
+  </section>
+
+  <!-- GH DOSING -->
+  <section id="dosing">
+    <div class="section-head"><span class="section-num">12</span><h2>GH Dosing</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indication</th><th>mg/kg/week</th><th>mcg/kg/day</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">GH deficiency</td><td>0.16–0.24</td><td>22–35</td></tr>
+          <tr><td class="row-label">SGA</td><td>0.24–0.47</td><td>35–67</td></tr>
+          <tr><td class="row-label">Prader-Willi</td><td>0.24–0.30</td><td>35–42</td></tr>
+          <tr><td class="row-label">Turner syndrome</td><td>0.35–0.49</td><td>50–70</td></tr>
+          <tr><td class="row-label">Chronic renal failure</td><td>0.35–1.05</td><td>50–150</td></tr>
+          <tr><td class="row-label">Idiopathic short stature</td><td>0.24–0.47</td><td>35–67</td></tr>
+          <tr><td class="row-label">Noonan syndrome</td><td>0.33</td><td>45–50</td></tr>
+          <tr><td class="row-label">SHOX deficiency</td><td>0.35</td><td>45–50</td></tr>
+          <tr><td class="row-label">Russell-Silver syndrome</td><td>0.24–0.47</td><td>35–67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">
+      <span class="icon">i</span>
+      <span>FDA-approved indications: Turner syndrome, Noonan syndrome, Prader-Willi syndrome, SHOX deficiency, chronic renal insufficiency, idiopathic short stature, and SGA. Start severe GHD at 50% of the normal dose, building up over 1 month to avoid benign intracranial hypertension. Lonapegsomatropin: 0.24 mg/kg/week in children &gt;1 year. Give as daily evening injections.</span>
+    </div>
+    <div class="callout danger">
+      <span class="icon">✕</span>
+      <span><strong>Higher malignancy risk</strong> on GH therapy in: Neurofibromatosis-1, Down syndrome, Bloom syndrome, Fanconi anemia, Noonan syndrome, Diamond-Blackfan anemia. <strong>Side effects to monitor:</strong> benign intracranial hypertension, SCFE, scoliosis progression.</span>
+    </div>
+
+    <h3 style="margin-top:1.8rem;">Adult GH Replacement Dosing</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Age band</th><th>Starting dose</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">&lt; 30 years</td><td>0.4–0.5 mg/day (higher if transitioning from pediatric dosing)</td></tr>
+          <tr><td class="row-label">30–60 years</td><td>0.2–0.3 mg/day</td></tr>
+          <tr><td class="row-label">&gt; 60 years</td><td>0.1–0.2 mg/day</td></tr>
+          <tr><td class="row-label">Somapacitan (weekly)</td><td>30–60y: 1.5 mg · &gt;60y: 1 mg · women: 2 mg</td></tr>
+          <tr><td class="row-label">Transition patients</td><td>Resume at 50% of childhood dose</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.86rem; color:var(--ink-soft); margin-top:0.8rem;">Women need higher doses than men. Titrate every 3 months by 0.1–0.2 mg/day based on IGF-1, side effects, and comorbidities — use lower doses with DM/glucose intolerance/obesity, higher target IGF-1 SDS if on oral estrogen.</p>
+  </section>
+
+  <!-- MONITORING -->
+  <section id="monitoring">
+    <div class="section-head"><span class="section-num">13</span><h2>Monitoring GH Therapy</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Endpoint</th><th>Rationale</th><th>Measure</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Short term</td><td colspan="2" style="font-weight:600; color:var(--navy-deep);">Assess response</td></tr>
+          <tr><td>Reduction in fat mass</td><td>Assess response</td><td>Skinfold thickness</td></tr>
+          <tr><td>Vision &amp; headache</td><td>Raised ICT</td><td>Fundoscopy</td></tr>
+          <tr><td>Limp assessment</td><td>SCFE</td><td>X-ray</td></tr>
+          <tr><td class="row-label">Medium term</td><td colspan="2" style="font-weight:600; color:var(--navy-deep);">3–6 months</td></tr>
+          <tr><td>Bone maturation</td><td>Rate of skeletal maturation</td><td>Yearly bone age</td></tr>
+          <tr><td>Pubertal status</td><td>Early puberty</td><td>6-month Tanner staging</td></tr>
+          <tr><td>Thyroid status</td><td>PPT central hypothyroidism</td><td>TFT at 3 months, then yearly</td></tr>
+          <tr><td>Other hormones</td><td>Evolving MPHD</td><td>Gonadotroph &amp; corticotroph function</td></tr>
+          <tr><td>Metabolic status</td><td>Insulin insensitivity</td><td>Fasting glucose + FLP yearly</td></tr>
+          <tr><td class="row-label">Long term</td><td colspan="2" style="font-weight:600; color:var(--navy-deep);">Outcome</td></tr>
+          <tr><td>Growth outcome</td><td>Final height within target</td><td>Final height</td></tr>
+          <tr><td>Bone mineralisation</td><td>GH effect on bone</td><td>DEXA scan</td></tr>
+          <tr><td>Malignancy risk</td><td>? GH-cancer risk</td><td>Cancer registry</td></tr>
+          <tr><td>CV risk</td><td>Hyperinsulinism</td><td>Fasting glucose, insulin, BP, lipids</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout good">
+      <span class="icon">✓</span>
+      <span><strong>Expected auxology:</strong> 10–12 cm/yr in year 1, 7–9 cm/yr in years 2–3, 5 cm/yr thereafter; height SDS should rise by ≥0.25 in year 1. <strong>Inadequate response:</strong> Δ height velocity &lt;2 cm/yr, height velocity SDS &lt;0, or Δ height SDS &lt;0.3/yr during the first 6–12 months.</span>
+    </div>
+    <div class="callout info">
+      <span class="icon">i</span>
+      <span><strong>IGF-1 target:</strong> GHD patients — close to 0 SDS (25th–50th centile); non-GHD — close to +1 SDS; &gt;2 SDS → reduce dose. A 20% rhGH dose change typically shifts IGF-1 by ~1 SDS. High baseline IGF-1 is expected in SGA and Russell-Silver syndrome.</span>
+    </div>
+
+    <h3 style="margin-top:1.8rem;">Stopping &amp; Transition</h3>
+    <div class="flow-row" style="align-items:stretch;">
+      <div class="node action" style="max-width:320px;"><span class="tag">Stop pediatric dosing</span>Growth velocity &lt; 2–2.5 cm/yr, or bone age 14y (girls) / 15y (boys)</div>
+      <div class="node action" style="max-width:320px;"><span class="tag">Persistent GHD (no retest needed)</span>≥3 pituitary hormone deficiencies of any cause, GHD with a documented genetic mutation, or a structural HP defect (except isolated ectopic posterior pituitary)</div>
+      <div class="node action" style="max-width:320px;"><span class="tag">Re-evaluate</span>1 month off GH + IGF-1 + provocation testing in: GHD with only 1 other deficiency, idiopathic isolated GHD (± small/ectopic posterior pituitary), and post-irradiation patients</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>EVALUATION OF GROWTH &amp; GHD WORKUP — PROTOCOL REFERENCE · FOR CLINICAL EDUCATION USE</footer>
+
+<script>
+// ---------- SDS calculator ----------
+function calcSDS(){
+  const p = parseFloat(document.getElementById('sdsPatient').value);
+  const c50 = parseFloat(document.getElementById('sds50').value);
+  const c3 = parseFloat(document.getElementById('sds3').value);
+  const box = document.getElementById('sdsResult');
+  if(isNaN(p)||isNaN(c50)||isNaN(c3)){ box.innerHTML="Please fill in all three values."; box.classList.add('show'); return; }
+  const sd = (c50-c3)/1.88;
+  const sds = (p-c50)/sd;
+  const centileTable=[[-3,0.1],[-2.32,1],[-1.88,3],[-1.64,5],[-1,15.9],[-0.67,25],[0,50],[0.67,75],[1,84.1],[1.64,95],[1.88,97],[2.32,99],[3,99.9]];
+  let nearest=centileTable[0];
+  for(const row of centileTable){ if(Math.abs(row[0]-sds) < Math.abs(nearest[0]-sds)) nearest=row; }
+  box.innerHTML = `<div class="big">SDS = ${sds.toFixed(2)}</div>SD (population) = ${sd.toFixed(2)} cm &nbsp;·&nbsp; Nearest reference centile: ~${nearest[1]}th`;
+  box.classList.add('show');
+}
+
+// ---------- MPH calculator ----------
+function calcMPH(){
+  const f = parseFloat(document.getElementById('mphFather').value);
+  const m = parseFloat(document.getElementById('mphMother').value);
+  const sex = document.getElementById('mphSex').value;
+  const sdv = parseFloat(document.getElementById('mphSD').value) || 8.5;
+  const box = document.getElementById('mphResult');
+  if(isNaN(f)||isNaN(m)){ box.innerHTML="Enter both parents' heights."; box.classList.add('show'); return; }
+  const mean = (f+m)/2;
+  const mph = sex==='M' ? mean+6.5 : mean-6.5;
+  const lo = (mph-2*sdv).toFixed(1), hi=(mph+2*sdv).toFixed(1);
+  box.innerHTML = `<div class="big">MPH = ${mph.toFixed(1)} cm</div>Target range (±2SD): ${lo} – ${hi} cm`;
+  box.classList.add('show');
+}
+
+// ---------- Regression to mean ----------
+function calcRegression(){
+  const mph = parseFloat(document.getElementById('regMPH').value);
+  const pop = parseFloat(document.getElementById('regPopMean').value);
+  const box = document.getElementById('regResult');
+  if(isNaN(mph)||isNaN(pop)){ box.innerHTML="Enter MPH and population mean height."; box.classList.add('show'); return; }
+  const genTH = mph + (pop-mph)*0.20;
+  box.innerHTML = `<div class="big">Genetic TH = ${genTH.toFixed(1)} cm</div>Target height range: ${(genTH-10).toFixed(1)} – ${(genTH+10).toFixed(1)} cm`;
+  box.classList.add('show');
+}
+
+// ---------- Weech's weight ----------
+function calcWeech(){
+  const age = parseFloat(document.getElementById('weechAge').value);
+  const unit = document.getElementById('weechUnit').value;
+  const box = document.getElementById('weechResult');
+  if(isNaN(age)){ box.innerHTML="Enter an age value."; box.classList.add('show'); return; }
+  let out="";
+  if(unit==='m0-3'){ out = `Expected daily weight gain: 25–35 g/day (not age-dependent within this window)`; }
+  else if(unit==='m3-12'){ const w=(age+9)/2; out = `Expected weight ≈ <span class="big">${w.toFixed(2)} kg</span>`; }
+  else if(unit==='y1-6'){ const w=(age*2)+8; out = `Expected weight ≈ <span class="big">${w.toFixed(2)} kg</span>`; }
+  else if(unit==='y7-12'){ const w=((age*7)-5)/2; out = `Expected weight ≈ <span class="big">${w.toFixed(2)} kg</span>`; }
+  box.innerHTML = out;
+  box.classList.add('show');
+}
+function calcWeechHt(){
+  const age = parseFloat(document.getElementById('weechHtAge').value);
+  const box = document.getElementById('weechHtResult');
+  if(isNaN(age)){ box.innerHTML="Enter an age in years (2–12)."; box.classList.add('show'); return; }
+  const h = age*6+77;
+  box.innerHTML = `Expected height ≈ <span class="big">${h.toFixed(1)} cm</span>`;
+  box.classList.add('show');
+}
+
+// ---------- Bone age fraction table (Table 7-1) ----------
+const boneAgeData = [
+["6-0",0.733,0.720,null,0.680,null,null],
+["6-3",0.742,0.729,null,0.690,null,null],
+["6-6",0.751,0.738,null,0.700,null,null],
+["6-9",0.763,0.751,null,0.709,null,null],
+["7-0",0.770,0.757,0.712,0.718,0.695,0.670],
+["7-3",0.779,0.765,0.722,0.728,0.702,0.676],
+["7-6",0.788,0.772,0.732,0.738,0.709,0.683],
+["7-9",0.797,0.782,0.742,0.747,0.716,0.689],
+["8-0",0.804,0.790,0.750,0.756,0.723,0.696],
+["8-3",0.813,0.801,0.760,0.765,0.731,0.703],
+["8-6",0.823,0.810,0.771,0.773,0.739,0.709],
+["8-9",0.836,0.821,0.784,0.779,0.746,0.715],
+["9-0",0.841,0.827,0.790,0.786,0.752,0.720],
+["9-3",0.851,0.836,0.800,0.794,0.761,0.728],
+["9-6",0.858,0.844,0.809,0.800,0.769,0.734],
+["9-9",0.866,0.853,0.819,0.807,0.777,0.741],
+["10-0",0.874,0.862,0.828,0.812,0.784,0.747],
+["10-3",0.884,0.874,0.841,0.816,0.791,0.753],
+["10-6",0.896,0.884,0.856,0.819,0.795,0.758],
+["10-9",0.907,0.896,0.870,0.821,0.800,0.763],
+["11-0",0.918,0.906,0.883,0.823,0.804,0.767],
+["11-3",0.922,0.910,0.887,0.827,0.812,0.776],
+["11-6",0.926,0.914,0.891,0.832,0.818,0.786],
+["11-9",0.929,0.918,0.897,0.839,0.827,0.800],
+["12-0",0.932,0.922,0.901,0.845,0.834,0.809],
+["12-3",0.942,0.932,0.913,0.852,0.843,0.818],
+["12-6",0.949,0.941,0.924,0.860,0.853,0.828],
+["12-9",0.957,0.950,0.935,0.869,0.863,0.839],
+["13-0",0.964,0.958,0.945,0.880,0.876,0.850],
+["13-3",0.971,0.967,0.955,null,0.890,0.863],
+["13-6",0.977,0.974,0.963,null,0.902,0.875],
+["13-9",0.981,0.978,0.968,null,0.914,0.890],
+["14-0",0.983,0.980,0.972,null,0.927,0.905],
+["14-3",0.986,0.983,0.977,null,0.938,0.918],
+["14-6",0.989,0.986,0.980,null,0.948,0.930],
+["14-9",0.992,0.988,0.983,null,0.958,0.943],
+["15-0",0.994,0.990,0.986,null,0.968,0.958],
+["15-3",0.995,0.991,0.988,null,0.973,0.967],
+["15-6",0.996,0.993,0.990,null,0.976,0.971],
+["15-9",0.997,0.994,0.992,null,0.980,0.976],
+["16-0",0.998,0.996,0.993,null,0.982,0.980],
+["16-3",0.999,0.996,0.994,null,0.985,0.983],
+["16-6",0.999,0.997,0.995,null,0.987,0.985],
+["16-9",0.9995,0.998,0.997,null,0.989,0.988],
+["17-0",1.00,0.999,0.998,null,0.991,0.990],
+["17-3",null,null,null,null,0.993,null],
+["17-6",null,0.9995,0.9995,null,0.994,null],
+["17-9",null,null,null,null,0.995,null],
+["18-0",null,1.00,null,null,0.996,null],
+["18-3",null,null,null,null,0.998,null],
+["18-6",null,null,null,null,1.00,null]
+];
+(function renderBoneAgeTable(){
+  const tbody=document.getElementById('boneAgeTableBody');
+  let html='';
+  boneAgeData.forEach(r=>{
+    html+=`<tr><td class="row-label">${r[0]}</td><td>${r[1]??'—'}</td><td>${r[2]??'—'}</td><td>${r[3]??'—'}</td><td>${r[4]??'—'}</td><td>${r[5]??'—'}</td><td>${r[6]??'—'}</td></tr>`;
+  });
+  tbody.innerHTML=html;
+})();
+</script>
+
+</body>
+</html>
+

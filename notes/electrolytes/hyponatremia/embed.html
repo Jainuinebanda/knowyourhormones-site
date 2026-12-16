@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyponatremia — Protocol Notes</title>
+<style>
+:root{--bg:#fbfbfa;--ink:#1b2430;--muted:#5f6f7e;--line:#e2e7ee;--brand:#0b5c8a;
+--red:#b3261e;--redbg:#fdecea;--amber:#8a5a00;--amberbg:#fff6e3;--green:#1b6b3a;--greenbg:#e9f7ee;--blue:#0b4f8a;--bluebg:#eaf2fb;}
+*{box-sizing:border-box}
+body{margin:0;font:15.5px/1.65 Georgia,"Iowan Old Style",serif;background:var(--bg);color:var(--ink)}
+#top{position:sticky;top:0;z-index:5;background:#0b5c8a;color:#fff;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#top h1{font:600 18px/1.2 "Segoe UI",sans-serif;margin:0;flex:1 1 240px}
+#top input{flex:1 1 220px;padding:7px 10px;border:0;border-radius:6px;font:14px "Segoe UI",sans-serif}
+#top button{background:#fff;color:#0b5c8a;border:0;border-radius:6px;padding:7px 12px;font:600 13px "Segoe UI",sans-serif;cursor:pointer}
+.layout{display:flex;gap:26px;max-width:1180px;margin:0 auto;padding:18px}
+nav{flex:0 0 234px;position:sticky;top:66px;align-self:flex-start;font:13.5px/1.7 "Segoe UI",sans-serif;max-height:82vh;overflow:auto}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:2px 0;border-left:3px solid transparent;padding-left:9px}
+nav a:hover{color:var(--brand);border-left-color:var(--brand)}
+nav b{display:block;color:var(--ink);margin:12px 0 3px;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+main{flex:1 1 auto;min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin-bottom:16px}
+h2{font:600 19px/1.3 "Segoe UI",sans-serif;color:var(--brand);margin:0 0 10px;border-bottom:2px solid var(--line);padding-bottom:7px}
+h3{font:600 15px/1.3 "Segoe UI",sans-serif;margin:16px 0 6px}
+p{margin:9px 0}
+ul,ol{margin:8px 0 8px 20px;padding:0}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font:13.5px/1.5 "Segoe UI",sans-serif;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#eff4f9;color:var(--brand);font-weight:600}
+.box{border-left:5px solid;padding:10px 13px;border-radius:6px;margin:11px 0;font:14px/1.6 "Segoe UI",sans-serif}
+.red{border-color:var(--red);background:var(--redbg)}
+.amb{border-color:var(--amber);background:var(--amberbg)}
+.grn{border-color:var(--green);background:var(--greenbg)}
+.blu{border-color:var(--blue);background:var(--bluebg)}
+.f{background:#f4f7fa;border:1px solid var(--line);border-radius:7px;padding:9px 12px;font:14px/1.7 "Consolas",monospace;margin:9px 0;overflow-x:auto}
+.pill{display:inline-block;background:#eff4f9;color:var(--brand);border-radius:20px;padding:1px 9px;font:600 11.5px "Segoe UI",sans-serif}
+.hide{display:none}
+footer{max-width:1180px;margin:0 auto;padding:10px 18px 40px;font:12.5px "Segoe UI",sans-serif;color:var(--muted)}
+@media(max-width:860px){nav{display:none}.layout{padding:12px}}
+@media print{#top,nav{display:none}section{break-inside:avoid;border:0;padding:0}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div id="top">
+  <h1>Hyponatremia — Protocol Notes</h1>
+  <input id="q" placeholder="Filter sections (e.g. SIADH, vaptan, neonate, ODS)" oninput="filt()">
+  <button onclick="window.print()">Print</button>
+</div>
+
+<div class="layout">
+<nav>
+  <b>Foundations</b>
+  <a href="#def">Definitions &amp; severity</a>
+  <a href="#approach">The five-step approach</a>
+  <b>Diagnosis</b>
+  <a href="#s1">Step 1 — serum osmolality</a>
+  <a href="#s2">Step 2 — urine osmolality</a>
+  <a href="#s3">Step 3 — urine sodium</a>
+  <a href="#ancillary">Ancillary biochemistry</a>
+  <a href="#siadh">SIADH criteria</a>
+  <a href="#csw">SIADH vs salt wasting</a>
+  <b>Treatment</b>
+  <a href="#principles">Principles</a>
+  <a href="#severe">Severe symptoms</a>
+  <a href="#modsev">Moderately severe</a>
+  <a href="#acute">Acute, no severe symptoms</a>
+  <a href="#chronic">Chronic, no severe symptoms</a>
+  <a href="#volume">By volume status</a>
+  <a href="#vaptan">Vaptans &amp; 2nd line</a>
+  <b>Safety</b>
+  <a href="#limits">Correction limits</a>
+  <a href="#over">Overcorrection rescue</a>
+  <a href="#ods">Osmotic demyelination</a>
+  <a href="#pitfalls">Pitfalls</a>
+  <b>Numbers</b>
+  <a href="#formulas">Formula sheet</a>
+  <a href="#constants">Constants &amp; TBW</a>
+  <b>Paediatrics</b>
+  <a href="#ped">Paediatric hyponatremia</a>
+  <a href="#neo">Neonates</a>
+  <a href="#pedsiadh">Paediatric SIADH</a>
+  <a href="#examples">Worked examples</a>
+  <b>Reference</b>
+  <a href="#drugs">Drug causes</a>
+  <a href="#src">Sources</a>
+</nav>
+
+<main>
+
+<section id="def">
+<h2>Definitions and severity</h2>
+<p>Hyponatremia is a serum sodium below 135 mEq/L, measured either by indirect ion-selective electrode potentiometry (IISE, the routine laboratory method, which dilutes the sample) or by direct ion-selective electrode potentiometry (DISE, as on a blood gas analyser, which does not dilute and therefore avoids the pseudohyponatremia artefact).</p>
+<table>
+<tr><th>Biochemical severity (adult)</th><th>Serum Na</th><th>Time course</th><th>Definition</th></tr>
+<tr><td>Mild</td><td>130–135 mmol/L</td><td>Acute</td><td>Documented as lasting &lt;48 h</td></tr>
+<tr><td>Moderate</td><td>125–129 mmol/L</td><td>Chronic</td><td>Documented ≥48 h, <b>or duration cannot be classified</b></td></tr>
+<tr><td>Profound</td><td>&lt;125 mmol/L</td><td colspan="2">When in doubt, treat as chronic — that assumption is the safer one, because it imposes the slower correction limit.</td></tr>
+</table>
+<p>Two classifications matter and they are independent: how low the sodium is (biochemical severity) and how sick the patient is (symptom severity). Treatment urgency is driven by <b>symptoms</b>, not by the number.</p>
+<table>
+<tr><th>Symptom grade</th><th>Features</th></tr>
+<tr><td>Severe</td><td>Seizures, coma or obtundation (GCS ≤8), cardiorespiratory distress, abnormal somnolence, deep vomiting with altered mental state</td></tr>
+<tr><td>Moderately severe</td><td>Nausea without vomiting, headache, confusion</td></tr>
+<tr><td>Mild / absent</td><td>Nonspecific or none; often incidental biochemistry</td></tr>
+</table>
+</section>
+
+<section id="approach">
+<h2>The five-step approach</h2>
+<ol>
+<li><b>Is the patient symptomatic?</b> If severely so, start 3 % saline immediately, before any of the steps below.</li>
+<li><b>Serum osmolality</b> — separate hypotonic (true), isotonic (pseudo) and hypertonic (translocational) hyponatremia.</li>
+<li><b>Urine osmolality</b> — separate water excess with suppressed ADH (&lt;100) from ADH-driven states (&gt;100).</li>
+<li><b>Urine sodium</b> — with volume status, separate renal from extrarenal sodium handling. Same urine sample as the osmolality.</li>
+<li><b>Treat the cause, respect the ceiling, monitor the sodium.</b></li>
+</ol>
+</section>
+
+<section id="s1">
+<h2>Step 1 — serum osmolality</h2>
+<p>Normal is 280–295 mOsm/kg H₂O and it should ideally be <b>measured by osmometer</b>. If no osmometer is available, random blood sugar, serum triglycerides and serum protein will usually let you distinguish the three types.</p>
+<div class="f">Posm = 2 × Na + glucose/18 + BUN/2.8 &nbsp;&nbsp;(normal 280–295 mOsm/kg)</div>
+<table>
+<tr><th>Type</th><th>Osmolality</th><th>Causes</th><th>Comment</th></tr>
+<tr><td>Hypotonic</td><td>&lt;280</td><td>All the true causes</td><td>The only type that causes brain oedema</td></tr>
+<tr><td>Isotonic (pseudohyponatremia)</td><td>280–295</td><td>Hyperproteinemia, hyperlipidemia</td><td>DISE or undiluted IISE overcomes the artefact</td></tr>
+<tr><td>Hypertonic</td><td>&gt;295</td><td>Hyperglycemia, mannitol</td><td>Water shifts out of cells; treat the osmole</td></tr>
+</table>
+<h3>Corrections</h3>
+<div class="f">Glucose:  Na<sub>corr</sub> = Na + 1.6 per 100 mg/dL glucose above 100 mg/dL
+Triglyceride: Na<sub>corr</sub> = Na + 0.2 × TG
+Protein (&gt;8 g/dL): Na<sub>corr</sub> = Na + 0.025 × TP</div>
+<p>Rules of thumb that go with these: above a triglyceride of 100 mg/dL, every further 500 mg/dL lowers the measured sodium by about 1.0 mEq/L; above a protein of 8 g/dL, every further 1 g/dL lowers it by about 4.0 mEq/L.</p>
+<div class="box amb">The protocol's triglyceride and protein coefficients only reconcile with the rules of thumb if the inputs are in g/L rather than mg/dL and g/dL. Cross-check both, and where it matters clinically, simply re-measure the sodium by DISE on a blood gas sample.</div>
+<div class="box grn"><b>Non-hypotonic hyponatremia does not cause brain oedema</b> — and therefore never justifies hypertonic saline.</div>
+</section>
+
+<section id="s2">
+<h2>Step 2 — urine osmolality</h2>
+<p>Physiologically, maximally dilute urine is what you expect in hyponatremia, because a normal kidney should be dumping the water load. A urine osmolality below 100 mOsm/kg on a spot sample always indicates maximally dilute urine, and therefore appropriately suppressed ADH.</p>
+<table>
+<tr><th>Urine osmolality</th><th>Interpretation</th><th>Think of</th></tr>
+<tr><td>&lt;100 mOsm/kg</td><td>ADH-independent water excess; kidney responding correctly</td><td>Primary polydipsia, low solute intake (beer potomania, tea-and-toast), excessive hypotonic fluid or irrigation, resolved transient ADH stimulus</td></tr>
+<tr><td>&gt;100 mOsm/kg</td><td>Urine inappropriately concentrated — ADH is acting</td><td>SIADH, hypovolemia, oedematous states, diuretics, endocrine deficiency, advanced CKD</td></tr>
+</table>
+<div class="box blu">A urine osmolality &lt;100 flags a patient whose sodium can rise dangerously fast the moment the water load stops, because a free water diuresis is already running. These are classic overcorrection candidates.</div>
+</section>
+
+<section id="s3">
+<h2>Step 3 — urine sodium</h2>
+<p>Urine osmolality and urine sodium are best measured on the <b>same sample</b>. Clinical assessment of volume status is less accurate than the urine sodium.</p>
+<h3>On diuretics</h3>
+<ul>
+<li>Urine Na ≤30 mmol/L suggests a low effective arterial blood volume even in a patient taking a diuretic.</li>
+<li>Urine Na &gt;30 mmol/L means the diuretic should be considered contributory — but other causes are not excluded.</li>
+<li>If hyponatremia persists after the diuretic is stopped, other causes require consideration.</li>
+<li>Thiazides are the most commonly implicated. Mineralocorticoid receptor blockers and amiloride also cause it. Loop diuretics are a less common cause because they blunt the medullary concentrating gradient.</li>
+</ul>
+<h3>Without diuretics</h3>
+<p>A clinical assessment of volume status aids the differential further. Fractional excretion of sodium is more accurate than urine sodium alone because it corrects for variation in urine volume.</p>
+<div class="f">FE<sub>Na</sub> (%) = (U<sub>Na</sub> × P<sub>Cr</sub>) / (P<sub>Na</sub> × U<sub>Cr</sub>) × 100</div>
+<table>
+<tr><th>FE<sub>Na</sub> (normal renal function, hyponatremia)</th><th>Interpretation</th></tr>
+<tr><td>&lt;0.1 %</td><td>Hypovolemic hyponatremia</td></tr>
+<tr><td>&gt;0.1 %</td><td>Hypervolemic or normovolemic hyponatremia</td></tr>
+</table>
+</section>
+
+<section id="ancillary">
+<h2>Ancillary biochemistry</h2>
+<table>
+<tr><th>Pattern</th><th>Suggests</th></tr>
+<tr><td>Low serum uric acid and low urea</td><td>SIADH, thiazide-induced hyponatremia, hypopituitarism, hypervolemia</td></tr>
+<tr><td>Normal or high uric acid and urea</td><td>Hypovolemia</td></tr>
+<tr><td>Metabolic alkalosis + hypokalemia</td><td>Diuretic use or vomiting</td></tr>
+<tr><td>Metabolic acidosis + hypokalemia</td><td>Diarrhoea or laxative abuse</td></tr>
+<tr><td>Metabolic acidosis + hyperkalemia (no renal failure)</td><td>Primary adrenal insufficiency</td></tr>
+<tr><td>Normal acid–base and normal potassium</td><td>SIADH</td></tr>
+</table>
+<p>Other investigations as indicated: thyroid profile, 8 a.m. cortisol, ACTH and ACTH stimulation testing, CT or MRI brain, and chest imaging.</p>
+</section>
+
+<section id="siadh">
+<h2>SIADH — Bartter and Schwartz criteria</h2>
+<p>All essential criteria must be met. If they are not, the presence of supplemental criteria increases the likelihood of the diagnosis.</p>
+<table>
+<tr><th>Essential</th><th>Supplemental</th></tr>
+<tr>
+<td>Effective serum osmolality &lt;275 mOsm/kg<br>Urine osmolality &gt;100 mOsm/kg<br>Clinical euvolemia<br>Urine Na &gt;30 mmol/L on a normal salt and water intake<br>No adrenal, thyroid, pituitary or renal insufficiency<br>No recent use of diuretics</td>
+<td>Serum uric acid &lt;4 mg/dL (&lt;0.24 mmol/L)<br>Serum urea &lt;21.6 mg/dL<br>FE<sub>Na</sub> &gt;0.5 %<br>FE<sub>urea</sub> &gt;55 %<br>FE<sub>urate</sub> &gt;12 %<br>Failure to correct with 0.9 % NaCl<br>Correction with fluid restriction<br>Abnormal water load test / elevated plasma AVP for the osmolality</td>
+</tr>
+</table>
+<p>The paediatric section of the protocol states the criteria slightly more simply: absence of renal, adrenal or thyroid insufficiency, heart failure, cirrhosis or nephrotic syndrome; urine osmolality &gt;100 mOsm/kg; serum osmolality &lt;280 mOsm/kg with sodium &lt;135; urine sodium &gt;30 mEq/L; and correction of the hyponatremia with fluid restriction.</p>
+</section>
+
+<section id="csw">
+<h2>Distinguishing SIADH from cerebral / renal salt wasting</h2>
+<p>Both give a urine sodium above 30, and estimating volume status clinically often fails to separate them. Useful discriminators:</p>
+<ul>
+<li><b>Input/output charting</b> — a negative balance points to salt wasting.</li>
+<li><b>Saline challenge.</b> Where there is doubt, start 0.9 % NaCl with sodium monitoring and review at 6–8 h. Hypovolemic hyponatremia improves; SIADH may not correct and usually worsens, because the kidney excretes the salt in a more concentrated urine and retains the water (desalination).</li>
+<li><b>Dynamic FE<sub>urate</sub></b> — fractional excretion of urate is high in both, but it <i>does not fall</i> after correction of the hyponatremia in salt wasting, whereas it normalises in SIADH.</li>
+<li><b>Dynamic FE<sub>Na</sub></b> — after a 24-hour trial of 0.9 % NaCl, SIADH shows a change in FE<sub>Na</sub> of more than 0.5 % with little change in plasma sodium; salt depletion shows a rise in serum sodium with a FE<sub>Na</sub> change under 0.5 %.</li>
+<li><b>FE<sub>urea</sub></b> will be under 55 % after a saline challenge in salt-depleted states.</li>
+</ul>
+<div class="f">FE<sub>X</sub> (%) = (U<sub>X</sub> / P<sub>X</sub>) ÷ (U<sub>Cr</sub> / P<sub>Cr</sub>) × 100</div>
+</section>
+
+<section id="principles">
+<h2>Principles of treatment</h2>
+<ol>
+<li>Symptoms dictate urgency; the sodium value dictates the ceiling.</li>
+<li>Stop the contributing fluids and drugs — this alone often corrects the sodium, sometimes too quickly.</li>
+<li>Make a prompt diagnostic assessment and give cause-specific treatment in parallel with symptomatic treatment.</li>
+<li>Never let the sodium rise faster than the ceiling; the risk of osmotic demyelination is created by <i>your</i> treatment, not by the disease.</li>
+<li>Measure the sodium often. Predictive formulas underestimate the actual rise.</li>
+</ol>
+<div class="box red"><b>Adrenal insufficiency caution.</b> Where AI is strongly suspected, treat the AI and withhold active sodium correction for 6 hours because of the risk of overcorrection — unless there is an acute emergency from the hyponatremia itself, such as seizures.</div>
+</section>
+
+<section id="severe">
+<h2>Any level of hyponatremia with severe symptoms</h2>
+<ul>
+<li>ICU setting. IV infusion of <b>2 mL/kg of 3 % hypertonic saline over 20 minutes</b>.</li>
+<li>Check serum Na after 20 minutes; meanwhile repeat the same 2 mL/kg infusion over the next 20 minutes.</li>
+<li>This may be repeated twice, or until a target rise of <b>5 mmol/L</b> in serum sodium is achieved.</li>
+<li>The same protocol may be followed on the ward when the sodium is below 120.</li>
+</ul>
+<h3>If symptoms improve</h3>
+<p>Stop the hypertonic saline, keep the line open with the smallest feasible volume of 0.9 % NaCl, start cause-specific treatment, and limit the total rise to 10 mmol/L in the first 24 hours.</p>
+<h3>If symptoms do not improve</h3>
+<p>Continue 3 % saline aiming for a further 1 mmol/L per hour. Stop when the symptoms improve, when the rise reaches 10 mmol/L in total, or when the sodium reaches 130 mmol/L — whichever comes first — and look actively for an additional cause of the symptoms.</p>
+<div class="box blu">If symptom improvement cannot be assessed because the patient is intubated or sedated, treat them as though improvement is present — that is, stop escalating.</div>
+</section>
+
+<section id="modsev">
+<h2>Moderately severe symptoms</h2>
+<ul>
+<li>Prompt diagnostic assessment; stop the offending fluids and medications; cause-specific treatment.</li>
+<li>Single infusion of 2 mL/kg 3 % saline over 20 minutes, aiming for a 5 mmol/L rise over 24 hours.</li>
+<li>Monitor sodium at 1, 6 and 12 hours, then 6-hourly.</li>
+<li>If the sodium falls further, manage as severely symptomatic hyponatremia.</li>
+<li>If there is no improvement, explore additional causes for the symptoms.</li>
+</ul>
+</section>
+
+<section id="acute">
+<h2>Acute hyponatremia without severe or moderately severe symptoms</h2>
+<p>Give a single IV infusion of 2 mL/kg 3 % hypertonic saline over 20–30 minutes and check the sodium at 4 hours in these situations:</p>
+<ul>
+<li>Stable ward patient where the acute fall exceeds 10 mmol/L <i>and</i> the absolute sodium is below 120.</li>
+<li>ICU patients, traumatic brain injury and neurosurgical patients — here even a fall of less than 10 mmol/L warrants it, because the brain has no room to accommodate oedema.</li>
+</ul>
+<p>If the acute decrease is under 10 mmol/L in a stable patient: stop the fluids, medications and other contributory factors, make a prompt diagnostic assessment, give cause-specific treatment, and monitor. No hypertonic saline.</p>
+</section>
+
+<section id="chronic">
+<h2>Chronic hyponatremia without severe or moderately severe symptoms</h2>
+<ul>
+<li>Stop non-essential fluids and medications and other contributory factors; treat the cause.</li>
+<li><b>Mild (130–135):</b> do not treat with the sole aim of increasing the serum sodium.</li>
+<li><b>Moderate or profound:</b> limit the rise to 10 mmol/L during the first 24 hours and 8 mmol/L during every 24 hours thereafter. Check the sodium every 6 hours until it has stabilised.</li>
+<li><b>Recommendation against vasopressin receptor antagonists</b> in this group, because of the risk of a rapid increase in serum sodium.</li>
+</ul>
+</section>
+
+<section id="volume">
+<h2>Management by volume status</h2>
+<h3>Reduced circulating volume</h3>
+<ul>
+<li>Restore ECF volume with 0.9 % saline or a balanced crystalloid at <b>0.5–1.0 mL/kg/h</b>.</li>
+<li>With haemodynamic instability, the need for rapid fluid resuscitation overrides the risk of an overly rapid rise in sodium — but anticipate the rise and check the sodium frequently, because ADH switches off abruptly once volume is restored.</li>
+</ul>
+<h3>Expanded ECF volume</h3>
+<ul>
+<li>Mild or moderate hyponatremia: do not treat with the sole aim of raising the sodium — it does not improve outcome and it risks overcorrection.</li>
+<li>Severe hyponatremia: fluid restriction, to prevent further fluid overload.</li>
+<li>Vaptans only with the caveat that urine sodium and urine osmolality should be high.</li>
+</ul>
+<h3>SIADH</h3>
+<ul>
+<li>Moderate hyponatremia: <b>fluid restriction is first line</b>.</li>
+<li>Predict the response with the Furst ratio and the urine osmolality before committing to restriction alone.</li>
+</ul>
+<div class="f">Furst ratio = (urine Na + urine K) / serum Na</div>
+<table>
+<tr><th>Furst ratio</th><th>Electrolyte-free water clearance</th><th>Restriction target</th></tr>
+<tr><td>&lt;0.5</td><td>Positive</td><td>≈1 L/day usually enough</td></tr>
+<tr><td>0.5–1.0</td><td>Marginal</td><td>≤500 mL/day; slow response</td></tr>
+<tr><td>&gt;1.0</td><td>Negative</td><td>Restriction alone will fail — add solute or a vaptan</td></tr>
+</table>
+<div class="f">Free water excess = TBW − [(actual serum Na / desired serum Na) × TBW]</div>
+</section>
+
+<section id="vaptan">
+<h2>Vaptans and second-line treatment</h2>
+<p>Second-line options after fluid restriction: vaptans, or the combination of a low-dose loop diuretic with oral sodium chloride.</p>
+<table>
+<tr><th>Indications</th><th>Contraindications</th></tr>
+<tr>
+<td>Euvolemic hyponatremia (SIADH) with serum Na &gt;125<br>Hypervolemic hyponatremia — congestive cardiac failure, cirrhosis — with serum Na &gt;125<br>Urine sodium and urine osmolality should be high</td>
+<td>Serum Na &lt;120 — risk of overly rapid correction<br>Hypovolemia; hypernatremia<br>Patients who cannot perceive or respond to thirst<br>Clinically relevant hepatic impairment<br>Anuria, pregnancy, nursing mothers<br>Hypersensitivity to the drug or any ingredient</td>
+</tr>
+</table>
+<div class="box blu"><b>Bridging rule.</b> When the sodium is under 120, give 3 % saline at 0.5 mL/kg/h; once the sodium rises above 125, stop the hypertonic saline and start the vaptan.</div>
+<p>Expect roughly a 5–7 mEq/L rise in the first 24 hours, but the effect is highly variable. The commonest adverse effects are increased thirst, polyuria and dry mouth. Vaptans are a reasonable second-line agent for short-term use in SIADH after conservative measures have failed; do not fluid-restrict during initiation, and monitor the sodium closely.</p>
+</section>
+
+<section id="limits">
+<h2>Correction limits</h2>
+<table>
+<tr><th>Population / situation</th><th>First 24 h</th><th>Each subsequent 24 h</th></tr>
+<tr><td>Adult, standard</td><td>≤10 mmol/L</td><td>≤8 mmol/L</td></tr>
+<tr><td>Adult with multiple ODS risk factors</td><td>4–6 mmol/L (widely used safety margin)</td><td>≤6–8 mmol/L</td></tr>
+<tr><td>Emergency phase, severe symptoms</td><td>5 mmol/L quickly — and it counts towards the 24-hour total</td><td>—</td></tr>
+<tr><td>Paediatric</td><td>Target 6–8 mEq/L; maximum 8–10 mEq/L</td><td>6–8 mEq/L</td></tr>
+<tr><td>Neonatal (Turkish Neonatal Society)</td><td>Up to 12 mEq/L/day; ≤1 mEq/L/h until Na 120, then ≤0.5 mEq/L/h</td><td>Up to 12 mEq/L/day</td></tr>
+</table>
+<div class="f">Adrogué–Madias: ΔNa per litre of infusate = (Na<sub>inf</sub> + K<sub>inf</sub> − Na<sub>serum</sub>) / (TBW + 1)</div>
+<div class="box amb"><b>Keep in mind that the actual increase may exceed the calculated increase.</b> The formula assumes a closed system with no urine output. Any patient who starts a water diuresis — treated hypovolemia, replaced cortisol, stopped thiazide, stopped desmopressin, resolved nausea — will outrun the prediction.</div>
+</section>
+
+<section id="over">
+<h2>Overcorrection — recognition and rescue</h2>
+<p>Overcorrection is defined as a rise of more than 10 mmol/L in the first 24 hours, or more than 8 mmol/L in any 24 hours thereafter.</p>
+<ol>
+<li>Discontinue the ongoing active treatment.</li>
+<li>Consult an expert to discuss whether to start an infusion of <b>10 mL/kg body weight of electrolyte-free water</b> (for example a glucose solution) over 1 hour, under strict monitoring of urine output and fluid balance.</li>
+<li>Consult an expert to discuss whether to add <b>IV desmopressin 2 micrograms</b>, with the understanding that this should not be repeated more frequently than every 8 hours.</li>
+<li>Recheck the sodium every 1–2 hours until it is back within the ceiling.</li>
+</ol>
+<div class="box red"><b>Typographical warning.</b> The source protocol prints the desmopressin dose as "2 mg". The correct dose is 2 <b>micrograms</b> IV — a thousandfold difference. Always verify against the drug label.</div>
+<div class="box blu"><b>Watch the urine.</b> A sudden increase in dilute urine output is the earliest sign that the sodium is about to overshoot. Check the sodium immediately rather than waiting for the next scheduled draw.</div>
+</section>
+
+<section id="ods">
+<h2>Osmotic demyelination syndrome — who is at risk</h2>
+<ul>
+<li>Chronic hyponatremia</li>
+<li>Speed of correction</li>
+<li>Alcohol abuse</li>
+<li>Liver disease</li>
+<li>Use of thiazides or antidepressant medications</li>
+<li>Prior cerebral anoxic injury</li>
+<li>Malnutrition, especially secondary to alcoholism</li>
+<li>Very low initial sodium concentration (&lt;105 mmol/L)</li>
+</ul>
+<p>Hypokalemia is an additional recognised risk factor and should be corrected alongside. ODS characteristically declares itself two to six days after an overly rapid correction — dysarthria, dysphagia, quadriparesis, behavioural change, or a locked-in state — often after an initial neurological improvement. It is largely irreversible, which is why the ceilings are treated as hard limits rather than targets.</p>
+</section>
+
+<section id="pitfalls">
+<h2>Practical pitfalls</h2>
+<ul>
+<li><b>Treating a number instead of a patient.</b> Mild chronic hyponatremia does not need sodium-directed treatment.</li>
+<li><b>Giving 0.9 % saline in SIADH.</b> If the urine osmolality exceeds that of the infusate, isotonic saline lowers the sodium further.</li>
+<li><b>Forgetting that the emergency 5 mmol/L counts</b> towards the 24-hour allowance.</li>
+<li><b>Unrecognised free water diuresis</b> after the ADH stimulus is removed — the commonest route to overcorrection.</li>
+<li><b>Assuming acute when the duration is unknown.</b> Unclassifiable duration is chronic by definition.</li>
+<li><b>Missing adrenal insufficiency or hypothyroidism</b> before labelling a patient as SIADH.</li>
+<li><b>Sampling urine at the wrong time</b> — after a diuretic dose or after saline has already been given, the indices become uninterpretable.</li>
+<li><b>Not stopping the culprit drug</b> — thiazides and SSRIs are frequently continued through the whole admission.</li>
+<li><b>Correcting sodium without correcting potassium</b> — giving potassium itself raises the sodium.</li>
+</ul>
+</section>
+
+<section id="formulas">
+<h2>Formula sheet</h2>
+<div class="f">Posm = 2Na + glucose/18 + BUN/2.8                        (normal 280–295)
+Effective osmolality = 2Na + glucose/18
+Na deficit = TBW × (desired Na − serum Na)
+Free water excess = TBW − [(actual Na / desired Na) × TBW]
+ΔNa per L infusate = (Na_inf + K_inf − Na_serum) / (TBW + 1)
+3 % saline rate (mL/h) = weight (kg) × desired rise (mmol/L/h)
+FE_Na (%)  = (U_Na × P_Cr) / (P_Na × U_Cr) × 100        cut-off 0.1 %
+FE_X (%)   = (U_X / P_X) ÷ (U_Cr / P_Cr) × 100
+Furst ratio = (U_Na + U_K) / serum Na
+Vaptan bridge = 3 % saline 0.5 mL/kg/h while Na &lt; 120</div>
+<p>Worked deficit example from the protocol: a 35 kg patient with a sodium of 120 and a target of 135 needs (0.6 × 35) × (135 − 120) = 315 mEq. The deficit may instead be calculated to restore the sodium to 130 mEq/L and administered over 48 hours. A 70 kg man whose sodium is to rise by 0.5 mEq/L/h needs 3 % saline at 35 mL/h.</p>
+</section>
+
+<section id="constants">
+<h2>Constants, TBW fractions and salt equivalents</h2>
+<table>
+<tr><th>Fluid</th><th>Sodium content</th></tr>
+<tr><td>3 % saline</td><td>514 mEq Na/L (≈0.5 mEq/mL)</td></tr>
+<tr><td>0.9 % saline</td><td>154 mEq Na/L</td></tr>
+</table>
+<table>
+<tr><th>Total body water</th><th>Fraction of weight</th></tr>
+<tr><td>Newborn, preterm</td><td>80 %</td></tr>
+<tr><td>Newborn, term</td><td>75 %</td></tr>
+<tr><td>Infants</td><td>70 %</td></tr>
+<tr><td>Children</td><td>60 %</td></tr>
+<tr><td>Adult male / female</td><td>60 % / 50 %</td></tr>
+<tr><td>Elderly male / female</td><td>50 % / 45 %</td></tr>
+</table>
+<table>
+<tr><th>Salt</th><th>Equivalent</th></tr>
+<tr><td>1 gram salt</td><td>17 mEq sodium = 400 mg sodium</td></tr>
+<tr><td>1 teaspoon salt</td><td>5–6 g (the daily salt requirement)</td></tr>
+<tr><td>1 tablespoon salt</td><td>17 g</td></tr>
+<tr><td>Usual Indian diet</td><td>6–8 g salt/day</td></tr>
+</table>
+<p>Extra salt is advised in stable patients and is given as salt tablets, capsules, or via nasogastric tube.</p>
+</section>
+
+<section id="ped">
+<h2>Paediatric hyponatremia</h2>
+<table>
+<tr><th>Grade</th><th>Serum Na</th></tr>
+<tr><td>Mild</td><td>130–134 mEq/L</td></tr>
+<tr><td>Moderate</td><td>120–129 mEq/L</td></tr>
+<tr><td>Severe</td><td>&lt;120 mEq/L</td></tr>
+</table>
+<p>Acute hyponatremia in children is defined as onset within 12 hours (Nelson), or within 24 hours by other sources.</p>
+<h3>Step 1 — treat symptomatic hyponatremia</h3>
+<ul>
+<li>Transfer to ICU for hyponatremic seizures or encephalopathy.</li>
+<li>Give 3 % hypertonic saline <b>irrespective of aetiology</b>.</li>
+<li>Dose: <b>3–5 mL/kg as an infusion over 5–10 minutes</b>.</li>
+<li>The bolus can be repeated after 5–15 minutes until Na &gt;120 mmol/L and/or seizures stop. Each 5 mL/kg produces roughly a 5 mmol/L rise.</li>
+<li>On improvement, stop the hypertonic saline and start 0.9 % NaCl until cause-specific treatment begins.</li>
+<li>Monitor sodium frequently, guided by the clinical condition.</li>
+</ul>
+<p>For acutely symptomatic patients, 3 % saline repeated up to two times is indicated until the seizures resolve; the initial goal is to raise the sodium by 5 mEq/L over the first several hours, with a targeted total of less than 8–9 mEq/L over the initial 24 hours. In <b>chronic</b> hyponatremia with severe symptoms, 3–5 mL/kg of 3 % saline is the suggested initial therapy to raise the sodium acutely by only 2.5–4 mEq/L, with subsequent sodium adjusted to keep the total daily correction in the 6–8 mEq/L range.</p>
+<h3>Steps 2 to 4</h3>
+<ol>
+<li>Determine serum osmolality — true hyponatremia is osmolality &lt;280. Exclude pseudohyponatremia from hyperglycemia, hyperlipidemia, hyperproteinemia and mannitol.</li>
+<li>The child's fluid status is the key to both cause and treatment: classify as hypovolemic, euvolemic or hypervolemic. In hypo- and hypervolemic states, urine sodium separates renal from extrarenal causes. In euvolemia, urine osmolality separates SIADH from primary polydipsia.</li>
+<li>Correct slowly according to aetiology and volume status: hypovolemic — rehydrate with normal saline; normovolemic — fluid restrict; hypervolemic — fluid restrict with or without diuretics.</li>
+<li>If the sodium rises more than 10 mmol/L in the first 24 hours or more than 8 mmol/L in the following 24 hours, stop the active treatment and discuss free water or IV desmopressin 6–8 hourly with endocrinology, particularly in chronic hyponatremia.</li>
+</ol>
+<div class="box grn"><b>No hypertonic saline is needed</b> for acute asymptomatic hyponatremia, chronic asymptomatic hyponatremia, or chronic hyponatremia with mild-to-moderate symptoms. The targeted rate in this setting is 6–8 mEq/L over 24 hours, and these children need attention to the underlying condition far more than to their volume status or sodium supplementation.</div>
+</section>
+
+<section id="neo">
+<h2>Neonates (Turkish Neonatal Society guideline 2018)</h2>
+<ul>
+<li><b>CNS signs or seizures related to acute hyponatremia:</b> 3 % NaCl 2 mL/kg over 10–15 minutes; if symptoms persist it may be repeated a second or third time. After the symptoms disappear, continue correction more slowly, up to 12 mEq/L per day.</li>
+<li><b>Serum Na &lt;120 mEq/L without convulsions:</b> irrespective of volume status, 3 % NaCl is given over 4–6 hours to raise the sodium to 120 mEq/L (sodium content 513 mEq/L, approximately 0.5 mEq/mL).</li>
+<li>A 1 mEq/L rise is expected from each 1 mL/kg of 3 % NaCl; the rate of rise should not exceed 1 mEq/L per hour. Once the sodium reaches 120, continue more slowly — up to 12 mEq/L per day or 0.5 mEq/L per hour.</li>
+<li>MSD Manual: neonates with symptomatic hyponatremia such as lethargy or confusion require emergency treatment with IV 3 % saline to prevent seizure or coma.</li>
+</ul>
+</section>
+
+<section id="pedsiadh">
+<h2>Paediatric SIADH treatment</h2>
+<ul>
+<li>Fluid restriction to 60–75 % of maintenance, giving isotonic fluids only.</li>
+<li>Treat the underlying cause — asthma, pneumonia, meningitis, bronchiolitis and so on.</li>
+<li>Fluid restriction takes time to correct the sodium. A urine osmolality above 600 mmol/L predicts a lack of response to restriction alone.</li>
+<li>Use 3 % saline only if the hyponatremia is symptomatic or the sodium fails to rise with fluid restriction; add a diuretic if 3 % saline is used.</li>
+<li>Consider vaptans for chronic SIADH after consulting endocrinology. Nelson advises restriction to 1 L/m²/day with full diuresis; in young children fluid restriction may not provide adequate calories for growth, and vaptans — although not FDA-approved — may be used to allow sufficient fluid intake.</li>
+</ul>
+</section>
+
+<section id="examples">
+<h2>Worked examples</h2>
+<h3>Example 1 — hyponatremia with dehydration</h3>
+<p>A 4-month-old with high colostomy losses, 5 kg, sodium 115, having seizures. The child is symptomatic.</p>
+<ol>
+<li>Give 3 % NaCl bolus 3–5 mL/kg; the seizure is controlled and the repeat sodium is 120.</li>
+<li>Confirm true hyponatremia with a serum osmolality below 280.</li>
+<li>Assess volume status by clinical examination, IVC ultrasound, BUN and uric acid. If dehydrated, check urine sodium — it will be below 20 with GI (extrarenal) losses.</li>
+<li>Correct dehydration with isotonic IV fluid: 5 % dehydration corrected over 48 hours plus maintenance plus replacement of ongoing losses is a good starting point. Monitor sodium every 4–6 hours, making sure it does not correct rapidly. Maximum rate of correction 8–10 mEq in 24 hours.</li>
+</ol>
+<p>For this 5 kg child with sodium 120, low urine sodium and 5 % dehydration, the starting prescription is 0.9 % NaCl at 5 mL/h for slow dehydration correction, plus 0.9 % NaCl in dextrose at 20 mL/h as maintenance, plus volume-for-volume replacement of ongoing losses with 0.9 % NaCl. Titrate the rate to the desired rate of rise; if the sodium climbs too fast, reduce the fluid rate and increase or change to more hypotonic fluid.</p>
+<h3>Example 2 — euvolemic hyponatremia</h3>
+<p>A 3-year-old admitted for appendicitis develops post-operative seizures with a sodium of 120.</p>
+<ol>
+<li>Treat the symptomatic hyponatremia with 3 % saline as above.</li>
+<li>Repeat the sodium. Confirm hypotonic hyponatremia with serum osmolality and glucose. Send urine sodium and osmolality, renal function and uric acid. Exclude hypothyroidism and glucocorticoid deficiency.</li>
+<li>Assess volume status: no evidence of dehydration, urine sodium &gt;20, urine osmolality &gt;100 indicates SIADH. Where mild dehydration cannot be excluded, use the response to 0.9 % NaCl together with the dynamic change in FE<sub>urate</sub> after correction to distinguish clinically inapparent salt wasting from SIADH.</li>
+<li>Treat as SIADH — fluid restriction with isotonic fluid, treat the precipitant.</li>
+</ol>
+</section>
+
+<section id="drugs">
+<h2>Drug and disease causes worth screening for</h2>
+<table>
+<tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Diuretics</td><td>Thiazides (most common), mineralocorticoid receptor blockers, amiloride; loop diuretics less often</td></tr>
+<tr><td>Psychotropics</td><td>SSRIs and SNRIs, tricyclics, antipsychotics, MDMA</td></tr>
+<tr><td>Anticonvulsants</td><td>Carbamazepine, oxcarbazepine, valproate</td></tr>
+<tr><td>Others</td><td>NSAIDs, cyclophosphamide, vincristine, desmopressin, opioids, PPIs</td></tr>
+<tr><td>Pulmonary</td><td>Pneumonia, tuberculosis, small cell lung cancer, positive pressure ventilation</td></tr>
+<tr><td>CNS</td><td>Meningitis, encephalitis, haemorrhage, trauma, tumours, post-neurosurgical states</td></tr>
+<tr><td>Endocrine</td><td>Hypothyroidism, primary and secondary adrenal insufficiency, hypopituitarism</td></tr>
+<tr><td>Situational</td><td>Pain, nausea, post-operative state, endurance exercise, hypotonic maintenance fluids</td></tr>
+</table>
+</section>
+
+<section id="src">
+<h2>Sources cited within the protocol</h2>
+<ul>
+<li>European clinical practice guideline on the diagnosis and treatment of hyponatraemia (correction limits, bolus regimens, desmopressin rescue).</li>
+<li>Sodium disorders in the elderly, <i>Journal of the National Medical Association</i>, March 2005 (free water excess formula).</li>
+<li>Brenkert TE, Estrada CM, McMorrow SP, Abramo TJ. <i>Pediatr Emerg Care</i> 2013;29(1):71-3, Cincinnati Children's Hospital Medical Center (paediatric 3 % saline dosing).</li>
+<li><i>Crit Care Med</i> 1991, Children's Hospital of Michigan (acutely symptomatic paediatric goals).</li>
+<li>Turkish Neonatal Society guideline 2018; MSD Manual (neonatal management).</li>
+<li>Nelson Textbook of Pediatrics; Royal Children's Hospital Melbourne clinical practice guidelines.</li>
+<li>Bartter FC, Schwartz WB — original SIADH criteria.</li>
+</ul>
+<div class="box amb">These notes reproduce and organise a local institutional protocol. Where the protocol and standard references differ — the desmopressin dose, the triglyceride and protein correction coefficients — the discrepancy is flagged in the relevant section. Verify against your own formulary and specialist advice before acting.</div>
+</section>
+
+</main>
+</div>
+
+<footer>Reference notes for clinician use. Companion file: hyponatremia-calculator.html</footer>
+
+<script>
+function filt(){
+  const q=document.getElementById('q').value.toLowerCase().trim();
+  document.querySelectorAll('main section').forEach(s=>{
+    s.classList.toggle('hide', q!=="" && !s.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thyroid Workup Form</title>
+  <style>
+    :root{
+      --primary:#0f4c81;
+      --secondary:#eaf3fb;
+      --border:#cfd8e3;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#dbeafe;
+      --danger:#fee2e2;
+      --success:#dcfce7;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#f7f9fc;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:24px auto;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:0 8px 28px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+
+    .header{
+      background:linear-gradient(135deg,var(--primary),#1d6fb8);
+      color:#fff;
+      padding:24px 28px;
+    }
+
+    .header h1{
+      margin:0 0 6px;
+      font-size:28px;
+      letter-spacing:.4px;
+    }
+
+    .header p{
+      margin:0;
+      opacity:.95;
+      font-size:14px;
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:end;
+      padding:18px 24px;
+      background:var(--secondary);
+      border-bottom:1px solid var(--border);
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:180px;
+      flex:1;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:700;
+      color:#334155;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:14px;
+      background:#fff;
+    }
+
+    textarea{
+      min-height:82px;
+      resize:vertical;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      border-radius:8px;
+      padding:11px 16px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .btn-primary{background:var(--primary); color:#fff;}
+    .btn-secondary{background:#e5e7eb; color:#111827;}
+    .btn-outline{background:#fff; border:1px solid var(--border); color:#111827;}
+
+    .content{
+      padding:24px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:14px;
+    }
+
+    .col-12{grid-column:span 12;}
+    .col-9{grid-column:span 9;}
+    .col-8{grid-column:span 8;}
+    .col-6{grid-column:span 6;}
+    .col-4{grid-column:span 4;}
+    .col-3{grid-column:span 3;}
+
+    .card{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:18px;
+      margin-bottom:18px;
+      background:#fff;
+    }
+
+    .card h2{
+      margin:0 0 14px;
+      font-size:20px;
+      color:var(--primary);
+      border-bottom:2px solid var(--secondary);
+      padding-bottom:8px;
+    }
+
+    .card h3{
+      margin:18px 0 10px;
+      font-size:16px;
+      color:#0f172a;
+    }
+
+    .subtle{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:-6px;
+      margin-bottom:12px;
+    }
+
+    .check-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(180px, 1fr));
+      gap:8px 18px;
+      margin-top:8px;
+    }
+
+    .check-grid.two{grid-template-columns:repeat(2, minmax(220px,1fr));}
+    .check-grid.four{grid-template-columns:repeat(4, minmax(140px,1fr));}
+
+    .check-item{
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      padding:6px 0;
+      font-size:14px;
+    }
+
+    .check-item input[type="checkbox"]{
+      width:auto;
+      margin-top:2px;
+      transform:scale(1.05);
+    }
+
+    .pill{
+      display:inline-block;
+      background:var(--accent);
+      color:#1e3a8a;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .alert{
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      color:#9a3412;
+      padding:12px 14px;
+      border-radius:10px;
+      font-size:13px;
+      margin-bottom:16px;
+    }
+
+    .redflags{
+      background:#fff5f5;
+      border:1px solid #fecaca;
+      border-radius:10px;
+      padding:14px;
+    }
+
+    .footer{
+      border-top:1px solid var(--border);
+      background:#fafafa;
+      padding:18px 24px 28px;
+      font-size:12px;
+      color:#4b5563;
+      line-height:1.6;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    @media (max-width: 900px){
+      .col-9,.col-8,.col-6,.col-4,.col-3{grid-column:span 12;}
+      .check-grid,.check-grid.two,.check-grid.four{grid-template-columns:1fr;}
+    }
+
+    @media print{
+      body{
+        background:#fff;
+      }
+      .container{
+        margin:0;
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+        max-width:100%;
+      }
+      .toolbar button,
+      .footer-note-print-hide{
+        display:none !important;
+      }
+      .toolbar{
+        background:#fff;
+      }
+      input, select, textarea{
+        border:1px solid #999;
+        background:#fff;
+        color:#000;
+      }
+      .card{
+        break-inside:avoid;
+        page-break-inside:avoid;
+      }
+    }
+  </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Thyroid Workup Form</h1>
+      <p>Printable clinical template for Hypothyroid, Hyperthyroid, Thyroid Nodule, and Thyroid Cancer evaluation</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field" style="max-width:260px;">
+        <label for="categorySelect">Select Workup Category</label>
+        <select id="categorySelect" onchange="showSection()">
+          <option value="all">All Sections</option>
+          <option value="hypothyroid">Hypothyroid</option>
+          <option value="hyperthyroid">Hyperthyroid</option>
+          <option value="nodule">Thyroid Nodule</option>
+          <option value="cancer">Thyroid Cancer</option>
+        </select>
+
+      </div>
+<div class="btns no-print">
+  <button class="btn-primary" type="button" onclick="generateSummary()">Submit & Generate Summary</button>
+  <button class="btn-outline" type="button" onclick="copyGeneratedSummary()">Copy Summary</button>
+  <button class="btn-outline" type="button" onclick="window.print()">Print</button>
+  <button class="btn-outline" type="button" onclick="clearForm()">Clear</button>
+</div>
+
+      <div class="field" style="max-width:180px;">
+        <label for="visitType">Visit Type</label>
+        <select id="visitType">
+          <option>New</option>
+          <option>Follow-up</option>
+          <option>Post-op</option>
+          <option>Review</option>
+        </select>
+      </div>
+
+      <div class="btn-group footer-note-print-hide">
+        <button class="btn-primary" onclick="window.print()">Print Form</button>
+        <button class="btn-outline" onclick="clearForm()">Clear Form</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="card">
+        <h2>Patient Details</h2>
+        <div class="grid">
+          <div class="field col-4">
+            <label>Patient Name</label>
+            <input type="text" />
+          </div>
+          <div class="field col-4">
+            <label>Hospital / MRN / ID</label>
+            <input type="text" />
+          </div>
+          <div class="field col-4">
+            <label>Date</label>
+            <input type="date" />
+          </div>
+
+          <div class="field col-3">
+            <label>Age</label>
+            <input type="text" />
+          </div>
+          <div class="field col-3">
+            <label>Sex</label>
+            <select>
+              <option></option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field col-3">
+            <label>Phone</label>
+            <input type="text" />
+          </div>
+          <div class="field col-3">
+            <label>Referring Doctor</label>
+            <input type="text" />
+          </div>
+
+          <div class="field col-6">
+            <label>Address</label>
+            <input type="text" />
+          </div>
+          <div class="field col-6">
+            <label>Occupation</label>
+            <input type="text" />
+          </div>
+
+          <div class="field col-12">
+            <label>Chief Complaint</label>
+            <textarea></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Vitals</h2>
+        <div class="grid">
+          <div class="field col-3"><label>Blood Pressure</label><input type="text" placeholder="e.g. 120/80 mmHg" /></div>
+          <div class="field col-3"><label>Pulse</label><input type="text" placeholder="bpm" /></div>
+          <div class="field col-3"><label>Respiratory Rate</label><input type="text" placeholder="/min" /></div>
+          <div class="field col-3"><label>Temperature</label><input type="text" placeholder="°C / °F" /></div>
+
+          <div class="field col-3"><label>SpO₂</label><input type="text" placeholder="%" /></div>
+          <div class="field col-3"><label>Weight</label><input type="text" placeholder="kg" /></div>
+          <div class="field col-3"><label>Height</label><input type="text" placeholder="cm" /></div>
+          <div class="field col-3"><label>BMI</label><input type="text" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>General History</h2>
+        <div class="grid">
+          <div class="field col-6">
+            <label>Past Medical / Surgical History</label>
+            <textarea placeholder="Autoimmune disease, thyroid surgery, radioiodine, irradiation, pregnancy/postpartum, diabetes, HTN, etc."></textarea>
+          </div>
+          <div class="field col-6">
+            <label>Current Medications / Allergies</label>
+            <textarea placeholder="Levothyroxine, antithyroid drugs, amiodarone, lithium, contrast exposure, supplements, drug allergies"></textarea>
+          </div>
+
+          <div class="field col-6">
+            <label>Family History</label>
+            <textarea placeholder="Thyroid disease, thyroid cancer, MEN2, autoimmune disease"></textarea>
+          </div>
+          <div class="field col-6">
+            <label>Social / Relevant Exposure History</label>
+            <textarea placeholder="Smoking, radiation exposure, iodine intake, occupational exposure"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <section id="section-hypothyroid" class="work-section">
+        <div class="card">
+          <div class="pill">Hypothyroid Workup</div>
+          <h2>Hypothyroid History Checklist</h2>
+          <p class="subtle">Common symptom and risk review</p>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Fatigue / lethargy</label>
+            <label class="check-item"><input type="checkbox"> Cold intolerance</label>
+            <label class="check-item"><input type="checkbox"> Weight gain</label>
+            <label class="check-item"><input type="checkbox"> Constipation</label>
+            <label class="check-item"><input type="checkbox"> Dry skin</label>
+            <label class="check-item"><input type="checkbox"> Hair loss / thinning</label>
+            <label class="check-item"><input type="checkbox"> Puffy face / edema</label>
+            <label class="check-item"><input type="checkbox"> Depression / low mood</label>
+            <label class="check-item"><input type="checkbox"> Memory / concentration issues</label>
+            <label class="check-item"><input type="checkbox"> Menstrual disturbance</label>
+            <label class="check-item"><input type="checkbox"> Hoarse voice</label>
+            <label class="check-item"><input type="checkbox"> Neck swelling / goiter</label>
+            <label class="check-item"><input type="checkbox"> Myalgia / cramps</label>
+            <label class="check-item"><input type="checkbox"> Snoring / sleepiness</label>
+            <label class="check-item"><input type="checkbox"> Reduced appetite</label>
+          </div>
+
+          <h3>Risk / Etiology Checklist</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Hashimoto / autoimmune thyroiditis history</label>
+            <label class="check-item"><input type="checkbox"> Prior thyroid surgery</label>
+            <label class="check-item"><input type="checkbox"> Radioiodine / neck radiation</label>
+            <label class="check-item"><input type="checkbox"> Postpartum thyroiditis</label>
+            <label class="check-item"><input type="checkbox"> Family history of thyroid disease</label>
+            <label class="check-item"><input type="checkbox"> Amiodarone use</label>
+            <label class="check-item"><input type="checkbox"> Lithium use</label>
+            <label class="check-item"><input type="checkbox"> Poor medication adherence</label>
+          </div>
+
+          <h3>Hypothyroid Examination</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Bradycardia</label>
+            <label class="check-item"><input type="checkbox"> Dry/coarse skin</label>
+            <label class="check-item"><input type="checkbox"> Non-pitting edema</label>
+            <label class="check-item"><input type="checkbox"> Periorbital puffiness</label>
+            <label class="check-item"><input type="checkbox"> Delayed reflex relaxation</label>
+            <label class="check-item"><input type="checkbox"> Goiter present</label>
+            <label class="check-item"><input type="checkbox"> Thyroid tenderness absent</label>
+            <label class="check-item"><input type="checkbox"> Voice change</label>
+            <label class="check-item"><input type="checkbox"> Weight excess noted</label>
+          </div>
+
+          <div class="grid">
+            <div class="field col-6">
+              <label>Key Exam Notes</label>
+              <textarea></textarea>
+            </div>
+            <div class="field col-6">
+              <label>Investigations / Plan</label>
+              <textarea placeholder="TSH, Free T4, +/- TPO antibodies, CBC, lipid profile, follow-up plan"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-hyperthyroid" class="work-section">
+        <div class="card">
+          <div class="pill">Hyperthyroid Workup</div>
+          <h2>Hyperthyroid History Checklist</h2>
+          <p class="subtle">Symptom, Graves-related, and trigger review</p>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Heat intolerance</label>
+            <label class="check-item"><input type="checkbox"> Sweating</label>
+            <label class="check-item"><input type="checkbox"> Palpitations</label>
+            <label class="check-item"><input type="checkbox"> Weight loss</label>
+            <label class="check-item"><input type="checkbox"> Increased appetite</label>
+            <label class="check-item"><input type="checkbox"> Tremor</label>
+            <label class="check-item"><input type="checkbox"> Anxiety / irritability</label>
+            <label class="check-item"><input type="checkbox"> Insomnia</label>
+            <label class="check-item"><input type="checkbox"> Frequent stools / diarrhea</label>
+            <label class="check-item"><input type="checkbox"> Menstrual disturbance</label>
+            <label class="check-item"><input type="checkbox"> Hair loss</label>
+            <label class="check-item"><input type="checkbox"> Neck fullness / swelling</label>
+            <label class="check-item"><input type="checkbox"> Eye pain / redness</label>
+            <label class="check-item"><input type="checkbox"> Bulging eyes / diplopia</label>
+            <label class="check-item"><input type="checkbox"> Muscle weakness</label>
+          </div>
+
+          <h3>Risk / Cause Checklist</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Graves disease / family history</label>
+            <label class="check-item"><input type="checkbox"> Thyroiditis history</label>
+            <label class="check-item"><input type="checkbox"> Toxic nodule / multinodular goiter</label>
+            <label class="check-item"><input type="checkbox"> Recent iodine contrast</label>
+            <label class="check-item"><input type="checkbox"> Amiodarone exposure</label>
+            <label class="check-item"><input type="checkbox"> Pregnancy / postpartum</label>
+            <label class="check-item"><input type="checkbox"> Prior hyperthyroid treatment</label>
+            <label class="check-item"><input type="checkbox"> Antithyroid drug side effects</label>
+          </div>
+
+          <h3>Hyperthyroid Examination</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Tachycardia</label>
+            <label class="check-item"><input type="checkbox"> Irregular pulse / AF</label>
+            <label class="check-item"><input type="checkbox"> Fine tremor</label>
+            <label class="check-item"><input type="checkbox"> Warm moist skin</label>
+            <label class="check-item"><input type="checkbox"> Diffuse goiter</label>
+            <label class="check-item"><input type="checkbox"> Thyroid bruit</label>
+            <label class="check-item"><input type="checkbox"> Ophthalmopathy</label>
+            <label class="check-item"><input type="checkbox"> Lid lag / stare</label>
+            <label class="check-item"><input type="checkbox"> Proximal myopathy</label>
+          </div>
+
+          <div class="grid">
+            <div class="field col-6">
+              <label>Key Exam Notes</label>
+              <textarea></textarea>
+            </div>
+            <div class="field col-6">
+              <label>Investigations / Plan</label>
+              <textarea placeholder="TSH, Free T4, T3, TRAb/TSI, CBC/LFT before antithyroid drugs, ultrasound, uptake scan if indicated"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-nodule" class="work-section">
+        <div class="card">
+          <div class="pill">Thyroid Nodule Workup</div>
+          <h2>Thyroid Nodule History Checklist</h2>
+          <p class="subtle">Focused malignancy-risk and compressive symptom review</p>
+
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Neck lump noticed by patient</label>
+            <label class="check-item"><input type="checkbox"> Incidental imaging finding</label>
+            <label class="check-item"><input type="checkbox"> Rapid growth</label>
+            <label class="check-item"><input type="checkbox"> Pain / tenderness</label>
+            <label class="check-item"><input type="checkbox"> Hoarseness</label>
+            <label class="check-item"><input type="checkbox"> Dysphagia</label>
+            <label class="check-item"><input type="checkbox"> Dyspnea / pressure symptoms</label>
+            <label class="check-item"><input type="checkbox"> Cough / choking sensation</label>
+            <label class="check-item"><input type="checkbox"> Hyperthyroid symptoms</label>
+            <label class="check-item"><input type="checkbox"> Hypothyroid symptoms</label>
+            <label class="check-item"><input type="checkbox"> Prior thyroid disease</label>
+            <label class="check-item"><input type="checkbox"> Prior FNA / biopsy</label>
+          </div>
+
+          <h3>Malignancy Risk Factors</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Childhood head/neck radiation</label>
+            <label class="check-item"><input type="checkbox"> Radiation fallout exposure in youth</label>
+            <label class="check-item"><input type="checkbox"> Family history of thyroid cancer</label>
+            <label class="check-item"><input type="checkbox"> MEN2 / Cowden / FAP / related syndrome</label>
+            <label class="check-item"><input type="checkbox"> Voice change / hoarseness</label>
+            <label class="check-item"><input type="checkbox"> Suspicious prior ultrasound</label>
+          </div>
+
+          <h3>Nodule Examination</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Solitary nodule</label>
+            <label class="check-item"><input type="checkbox"> Multinodular gland</label>
+            <label class="check-item"><input type="checkbox"> Firm / hard consistency</label>
+            <label class="check-item"><input type="checkbox"> Fixed to surrounding tissue</label>
+            <label class="check-item"><input type="checkbox"> Tender nodule</label>
+            <label class="check-item"><input type="checkbox"> Cervical lymphadenopathy</label>
+            <label class="check-item"><input type="checkbox"> Tracheal deviation</label>
+            <label class="check-item"><input type="checkbox"> Voice abnormality noted</label>
+          </div>
+
+          <div class="grid">
+            <div class="field col-4">
+              <label>Nodule Size / Side</label>
+              <input type="text" placeholder="e.g. 2.1 cm, right lobe" />
+            </div>
+            <div class="field col-4">
+              <label>Mobility</label>
+              <input type="text" placeholder="Mobile / Fixed" />
+            </div>
+            <div class="field col-4">
+              <label>Lymph Nodes</label>
+              <input type="text" placeholder="Present / Absent / Level" />
+            </div>
+
+            <div class="field col-6">
+              <label>Ultrasound / Imaging Notes</label>
+              <textarea placeholder="Echogenicity, calcification, borders, shape, vascularity, cervical nodes"></textarea>
+            </div>
+            <div class="field col-6">
+              <label>Investigations / Plan</label>
+              <textarea placeholder="TSH, neck ultrasound, radionuclide scan if TSH low, FNA if indicated, ENT/surgery referral"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-cancer" class="work-section">
+        <div class="card">
+          <div class="pill">Thyroid Cancer Status</div>
+          <h2>Thyroid Cancer History Checklist</h2>
+          <p class="subtle">Use for suspected, confirmed, post-op, or follow-up status</p>
+
+          <div class="grid">
+            <div class="field col-4">
+              <label>Cancer Status</label>
+              <select>
+                <option></option>
+                <option>Suspected</option>
+                <option>Confirmed</option>
+                <option>Post-op Follow-up</option>
+                <option>Recurrence Surveillance</option>
+              </select>
+            </div>
+            <div class="field col-4">
+              <label>Histology / Type</label>
+              <select>
+                <option></option>
+                <option>Papillary</option>
+                <option>Follicular</option>
+                <option>Medullary</option>
+                <option>Anaplastic</option>
+                <option>Other / Unknown</option>
+              </select>
+            </div>
+            <div class="field col-4">
+              <label>Date of Diagnosis</label>
+              <input type="date" />
+            </div>
+          </div>
+
+          <h3>Symptoms / History</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Neck mass</label>
+            <label class="check-item"><input type="checkbox"> Rapid enlargement</label>
+            <label class="check-item"><input type="checkbox"> Hoarseness</label>
+            <label class="check-item"><input type="checkbox"> Dysphagia</label>
+            <label class="check-item"><input type="checkbox"> Dyspnea / stridor</label>
+            <label class="check-item"><input type="checkbox"> Neck pain</label>
+            <label class="check-item"><input type="checkbox"> Weight loss</label>
+            <label class="check-item"><input type="checkbox"> Cough</label>
+            <label class="check-item"><input type="checkbox"> Bone pain / metastasis symptoms</label>
+            <label class="check-item"><input type="checkbox"> Prior neck radiation</label>
+            <label class="check-item"><input type="checkbox"> Family history of thyroid cancer</label>
+            <label class="check-item"><input type="checkbox"> MEN2 / endocrine syndrome history</label>
+          </div>
+
+          <h3>Treatment History</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Hemithyroidectomy</label>
+            <label class="check-item"><input type="checkbox"> Total thyroidectomy</label>
+            <label class="check-item"><input type="checkbox"> Neck dissection</label>
+            <label class="check-item"><input type="checkbox"> Radioactive iodine</label>
+            <label class="check-item"><input type="checkbox"> External beam radiation</label>
+            <label class="check-item"><input type="checkbox"> Systemic therapy</label>
+            <label class="check-item"><input type="checkbox"> Levothyroxine suppression therapy</label>
+            <label class="check-item"><input type="checkbox"> Prior pathology available</label>
+          </div>
+
+          <h3>Cancer Examination</h3>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox"> Thyroid/neck mass palpable</label>
+            <label class="check-item"><input type="checkbox"> Cervical lymphadenopathy</label>
+            <label class="check-item"><input type="checkbox"> Scar healthy</label>
+            <label class="check-item"><input type="checkbox"> Scar recurrence concern</label>
+            <label class="check-item"><input type="checkbox"> Voice change present</label>
+            <label class="check-item"><input type="checkbox"> Airway concern</label>
+            <label class="check-item"><input type="checkbox"> Hypocalcemia symptoms post-op</label>
+            <label class="check-item"><input type="checkbox"> Distant disease concern</label>
+          </div>
+
+          <div class="redflags">
+            <strong>Red Flag Notes:</strong>
+            rapidly enlarging neck mass, hoarseness, fixed lesion, cervical lymph nodes, airway symptoms, dysphagia, and prior radiation exposure.
+          </div>
+
+          <div class="grid" style="margin-top:14px;">
+            <div class="field col-4">
+              <label>Stage / Risk</label>
+              <input type="text" placeholder="TNM / ATA risk / unknown" />
+            </div>
+            <div class="field col-4">
+              <label>Latest Tg / Calcitonin / CEA</label>
+              <input type="text" />
+            </div>
+            <div class="field col-4">
+              <label>Latest Imaging Date</label>
+              <input type="date" />
+            </div>
+
+            <div class="field col-6">
+              <label>Pathology / Imaging Notes</label>
+              <textarea placeholder="Ultrasound, CT/MRI, pathology, lymph node status, margins, extrathyroidal extension"></textarea>
+            </div>
+            <div class="field col-6">
+              <label>Plan / Follow-up</label>
+              <textarea placeholder="Endocrine surgery review, oncology follow-up, ultrasound surveillance, thyroglobulin trend, calcitonin monitoring"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="card">
+        <h2>Overall Examination Summary</h2>
+        <div class="grid">
+          <div class="field col-12">
+            <label>General / Neck Examination Summary</label>
+            <textarea placeholder="General appearance, neck inspection, palpation findings, thyroid size, tenderness, nodules, bruit, lymph nodes, eye signs, tremor, skin, reflexes"></textarea>
+          </div>
+          <div class="field col-6">
+            <label>Provisional Diagnosis</label>
+            <textarea></textarea>
+          </div>
+          <div class="field col-6">
+            <label>Recommended Tests / Orders</label>
+            <textarea placeholder="TSH, Free T4, T3, thyroid antibodies, ultrasound, radionuclide scan, FNA, CBC, LFT, calcium, thyroglobulin, calcitonin, etc."></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <strong>Note:</strong> This is a printable clinical template and should be adapted to your local protocol, specialty workflow, and documentation requirements.<br>
+      <strong>Reference basis for checklist design:</strong>
+      <br>• American Thyroid Association – Hypothyroidism: https://www.thyroid.org/hypothyroidism/
+      <br>• American Thyroid Association – Hyperthyroidism: https://www.thyroid.org/hyperthyroidism/
+      <br>• 2015 ATA Guidelines for Thyroid Nodules and Differentiated Thyroid Cancer: https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/
+      <br>• NICE Thyroid Cancer assessment guidance summary: https://www.ncbi.nlm.nih.gov/books/NBK589159/
+    </div>
+  </div>
+<div class="card" id="summaryOutputCard">
+  <h2>Auto-Generated Summary & Impression</h2>
+  <p class="muted">Click “Submit & Generate Summary” after filling the form. You can edit the generated text before printing.</p>
+
+  <div class="grid">
+    <div class="field col-12">
+      <label>Generated Clinical Summary</label>
+      <textarea id="generatedSummary" style="min-height:180px;"></textarea>
+    </div>
+
+    <div class="field col-12">
+      <label>Generated Impression</label>
+      <textarea id="generatedImpression" style="min-height:120px;"></textarea>
+    </div>
+  </div>
+</div>
+
+  <script>
+  function showSection(){
+    const value = document.getElementById("categorySelect").value;
+    const ids = ["hypo","hyper","nodule","cancer"];
+    ids.forEach(id=>{
+      const el = document.getElementById("section-" + id);
+      if(value === "all" || value === id){
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    });
+  }
+
+  function clearForm(){
+    const fields = document.querySelectorAll("input, textarea, select");
+    fields.forEach(f=>{
+      if(f.type === "checkbox"){
+        f.checked = false;
+      } else if(f.id === "categorySelect"){
+        f.value = "all";
+      } else if(f.tagName.toLowerCase() === "select"){
+        f.selectedIndex = 0;
+      } else {
+        f.value = "";
+      }
+    });
+
+    const s = document.getElementById("generatedSummary");
+    const i = document.getElementById("generatedImpression");
+    if(s) s.value = "";
+    if(i) i.value = "";
+
+    showSection();
+  }
+
+  function normalize(str){
+    return (str || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function getValueByLabel(labelText, root=document){
+    const labels = [...root.querySelectorAll("label")];
+    const found = labels.find(l => normalize(l.textContent) === normalize(labelText));
+    if(!found) return "";
+    const container = found.closest(".field") || found.parentElement;
+    const control = container.querySelector("input:not([type='checkbox']), select, textarea");
+    return control ? control.value.trim() : "";
+  }
+
+  function getValueByLabelInSection(sectionId, labelText){
+    const root = document.getElementById(sectionId);
+    if(!root) return "";
+    return getValueByLabel(labelText, root);
+  }
+
+  function getCheckedLabels(sectionId){
+    const root = document.getElementById(sectionId);
+    if(!root) return [];
+    return [...root.querySelectorAll(".check-item input[type='checkbox']:checked")]
+      .map(cb => cb.parentElement.textContent.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+  }
+
+  function textFromCell(cell){
+    if(!cell) return "";
+    const control = cell.querySelector("input:not([type='checkbox']), select, textarea");
+    if(control) return control.value.trim();
+    return cell.innerText.trim();
+  }
+
+  function cellChecked(cell){
+    return !!cell && !!cell.querySelector("input[type='checkbox']:checked");
+  }
+
+  function getCardByTitle(title){
+    return [...document.querySelectorAll(".card")]
+      .find(card => normalize(card.querySelector("h2")?.textContent || "") === normalize(title));
+  }
+
+  function prettyList(arr, max=10){
+    const clean = [...new Set(arr.filter(Boolean))];
+    if(clean.length === 0) return "";
+    if(clean.length <= max) return clean.join(", ");
+    return clean.slice(0, max).join(", ") + " +" + (clean.length - max) + " more";
+  }
+
+  function parseNum(str){
+    const m = String(str || "").match(/-?\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+
+  function containsAny(str, keywords){
+    const s = normalize(str);
+    return keywords.some(k => s.includes(normalize(k)));
+  }
+
+  function formatLab(row, fallbackName=""){
+    if(!row) return "";
+    const label = row.label || fallbackName;
+    if(!(row.result || row.note || row.details)) return "";
+    let out = label;
+    if(row.result) out += " " + row.result;
+    if(row.units) out += " " + row.units;
+    if(row.note) out += " [" + row.note + "]";
+    if(row.details) out += " (" + row.details + ")";
+    return out.trim();
+  }
+
+  function getRowDataInSection(sectionId, rowPrefix){
+    const section = document.getElementById(sectionId);
+    if(!section) return null;
+
+    const rows = [...section.querySelectorAll("tbody tr")];
+    const row = rows.find(r => {
+      const firstCell = r.querySelector("td");
+      return normalize(firstCell ? firstCell.innerText : "").startsWith(normalize(rowPrefix));
+    });
+
+    if(!row) return null;
+
+    const cells = row.querySelectorAll("td");
+
+    return {
+      label: textFromCell(cells[0]),
+      date: textFromCell(cells[1]),
+      result: textFromCell(cells[2]),
+      units: textFromCell(cells[3]),
+      ref: textFromCell(cells[4]),
+      note: textFromCell(cells[5]),
+      details: textFromCell(cells[3])
+    };
+  }
+
+  function extractCommonExamFindings(){
+    const card = getCardByTitle("Common Thyroid Examination Columns");
+    if(!card) return [];
+
+    return [...card.querySelectorAll("tbody tr")].map(tr => {
+      const cells = tr.querySelectorAll("td");
+      const label = textFromCell(cells[0]);
+      const abnormal = cellChecked(cells[2]);
+      const finding = textFromCell(cells[3]);
+      const remarks = textFromCell(cells[4]);
+
+      if(abnormal || finding || remarks){
+        let text = label;
+        if(finding) text += ": " + finding;
+        if(remarks) text += " (" + remarks + ")";
+        return text;
+      }
+      return "";
+    }).filter(Boolean);
+  }
+
+  function extractSectionExamFindings(sectionId){
+    const section = document.getElementById(sectionId);
+    if(!section) return [];
+
+    const tables = [...section.querySelectorAll("table")];
+    const examTable = tables.find(t => {
+      const prev = t.previousElementSibling;
+      return prev && /examination/i.test(prev.textContent);
+    });
+
+    if(!examTable) return [];
+
+    return [...examTable.querySelectorAll("tbody tr")].map(tr => {
+      const cells = tr.querySelectorAll("td");
+      const label = textFromCell(cells[0]);
+      const present = cellChecked(cells[2]);
+      const details = textFromCell(cells[3]);
+      const notes = textFromCell(cells[4]);
+
+      if(present || details || notes){
+        let text = label;
+        if(details) text += ": " + details;
+        if(notes) text += " (" + notes + ")";
+        return text;
+      }
+      return "";
+    }).filter(Boolean);
+  }
+
+  function getVitalsSummary(){
+    const vitals = [];
+    const bp = getValueByLabel("BP");
+    const pulse = getValueByLabel("Pulse");
+    const rr = getValueByLabel("RR");
+    const temp = getValueByLabel("Temp");
+    const spo2 = getValueByLabel("SpO₂");
+    const weight = getValueByLabel("Weight");
+    const height = getValueByLabel("Height");
+    const bmi = getValueByLabel("BMI");
+
+    if(bp) vitals.push("BP " + bp);
+    if(pulse) vitals.push("Pulse " + pulse);
+    if(rr) vitals.push("RR " + rr);
+    if(temp) vitals.push("Temp " + temp);
+    if(spo2) vitals.push("SpO₂ " + spo2);
+    if(weight) vitals.push("Weight " + weight);
+    if(height) vitals.push("Height " + height);
+    if(bmi) vitals.push("BMI " + bmi);
+
+    return vitals;
+  }
+
+  function generateSummary(){
+    const categoryValue = document.getElementById("categorySelect").value;
+    const categoryText = document.getElementById("categorySelect").selectedOptions[0].text;
+
+    const name = getValueByLabel("Patient Name");
+    const mrn = getValueByLabel("MRN / UHID");
+    const date = getValueByLabel("Date");
+    const age = getValueByLabel("Age");
+    const sex = getValueByLabel("Sex");
+    const chiefComplaint = getValueByLabel("Chief Complaint");
+    const visitType = getValueByLabel("Visit Type");
+    const clinician = getValueByLabel("Consultant / Clinician");
+
+    const vitals = getVitalsSummary();
+    const generalExam = extractCommonExamFindings();
+
+    const summaryParts = [];
+    const impressionParts = [];
+
+    let intro = "Patient";
+    if(name) intro += " " + name;
+    if(age || sex){
+      intro += ", ";
+      if(age) intro += age + "-year-old ";
+      if(sex) intro += sex;
+    }
+    if(mrn) intro += " (MRN/UHID: " + mrn + ")";
+    if(date) intro += ", seen on " + date;
+    if(visitType) intro += " for a " + visitType.toLowerCase() + " visit";
+    intro += " under " + categoryText + " evaluation.";
+    summaryParts.push(intro);
+
+    if(chiefComplaint){
+      summaryParts.push("Chief complaint: " + chiefComplaint + ".");
+    }
+
+    if(vitals.length){
+      summaryParts.push("Vitals: " + vitals.join(", ") + ".");
+    }
+
+    if(generalExam.length){
+      summaryParts.push("General/thyroid examination notable for: " + prettyList(generalExam, 12) + ".");
+    }
+
+    if(categoryValue === "hypo"){
+      const symptoms = getCheckedLabels("section-hypo");
+      const exam = extractSectionExamFindings("section-hypo");
+
+      const tsh = getRowDataInSection("section-hypo", "TSH");
+      const ft4 = getRowDataInSection("section-hypo", "Free T4");
+      const antiTPO = getRowDataInSection("section-hypo", "Anti-TPO");
+      const lipids = getRowDataInSection("section-hypo", "Lipid profile");
+
+      if(symptoms.length){
+        summaryParts.push("Positive hypothyroid features: " + prettyList(symptoms, 12) + ".");
+      }
+      if(exam.length){
+        summaryParts.push("Hypothyroid-specific examination findings: " + prettyList(exam, 10) + ".");
+      }
+
+      const labs = [formatLab(tsh,"TSH"), formatLab(ft4,"Free T4"), formatLab(antiTPO,"Anti-TPO"), formatLab(lipids,"Lipid profile")].filter(Boolean);
+      if(labs.length){
+        summaryParts.push("Relevant labs: " + labs.join("; ") + ".");
+      }
+
+      const tshText = (tsh?.result || "") + " " + (tsh?.note || "");
+      const ft4Text = (ft4?.result || "") + " " + (ft4?.note || "");
+      const antiTpoText = (antiTPO?.result || "") + " " + (antiTPO?.note || "");
+
+      if(containsAny(tshText, ["high", "elevated"]) && containsAny(ft4Text, ["low"])){
+        impressionParts.push("Biochemical pattern is compatible with overt primary hypothyroidism.");
+      } else if(containsAny(tshText, ["high", "elevated"]) && containsAny(ft4Text, ["normal"])){
+        impressionParts.push("Biochemical pattern is compatible with subclinical hypothyroidism.");
+      } else if(tsh?.result || ft4?.result){
+        impressionParts.push("Hypothyroid workup entered; correlate TSH and free T4 with laboratory reference range.");
+      }
+
+      if(containsAny(antiTpoText, ["positive", "reactive", "raised", "elevated"])){
+        impressionParts.push("Autoimmune thyroiditis / Hashimoto pattern is likely.");
+      }
+
+      if(symptoms.length && impressionParts.length === 0){
+        impressionParts.push("Clinical features are suggestive of hypothyroidism pending biochemical correlation.");
+      }
+    }
+
+    else if(categoryValue === "hyper"){
+      const symptoms = getCheckedLabels("section-hyper");
+      const exam = extractSectionExamFindings("section-hyper");
+
+      const tsh = getRowDataInSection("section-hyper", "TSH");
+      const ft4 = getRowDataInSection("section-hyper", "Free T4");
+      const t3 = getRowDataInSection("section-hyper", "T3");
+      const trab = getRowDataInSection("section-hyper", "TRAb");
+      const cbc = getRowDataInSection("section-hyper", "CBC");
+      const lft = getRowDataInSection("section-hyper", "LFT");
+      const scan = getRowDataInSection("section-hyper", "Uptake scan");
+
+      if(symptoms.length){
+        summaryParts.push("Positive hyperthyroid features: " + prettyList(symptoms, 12) + ".");
+      }
+      if(exam.length){
+        summaryParts.push("Hyperthyroid-specific examination findings: " + prettyList(exam, 10) + ".");
+      }
+
+      const labs = [formatLab(tsh,"TSH"), formatLab(ft4,"Free T4"), formatLab(t3,"T3"), formatLab(trab,"TRAb/TSI"), formatLab(cbc,"CBC"), formatLab(lft,"LFT"), formatLab(scan,"Uptake scan")].filter(Boolean);
+      if(labs.length){
+        summaryParts.push("Relevant labs/investigations: " + labs.join("; ") + ".");
+      }
+
+      const tshText = (tsh?.result || "") + " " + (tsh?.note || "");
+      const ft4Text = (ft4?.result || "") + " " + (ft4?.note || "");
+      const t3Text = (t3?.result || "") + " " + (t3?.note || "");
+      const trabText = (trab?.result || "") + " " + (trab?.note || "");
+      const symptomText = symptoms.join(" ");
+
+      if(containsAny(tshText, ["low", "suppressed"]) && (containsAny(ft4Text, ["high", "elevated"]) || containsAny(t3Text, ["high", "elevated"]))){
+        impressionParts.push("Biochemical pattern is compatible with overt hyperthyroidism / thyrotoxicosis.");
+      } else if(containsAny(tshText, ["low", "suppressed"]) && (containsAny(ft4Text, ["normal"]) || containsAny(t3Text, ["normal"]))){
+        impressionParts.push("Biochemical pattern is compatible with subclinical hyperthyroidism.");
+      } else if(tsh?.result || ft4?.result || t3?.result){
+        impressionParts.push("Hyperthyroid workup entered; correlate TSH, free T4, and T3 with assay reference ranges.");
+      }
+
+      if(containsAny(trabText, ["positive", "reactive", "raised", "elevated"]) || containsAny(symptomText, ["Graves disease / family history"])){
+        impressionParts.push("Findings may favor Graves disease when correlated with clinical and imaging features.");
+      }
+
+      if(containsAny((scan?.result || "") + " " + (scan?.note || ""), ["hot nodule", "toxic", "diffuse uptake", "thyroiditis"])){
+        impressionParts.push("Imaging pattern should be correlated to distinguish Graves disease, toxic nodular disease, or thyroiditis.");
+      }
+    }
+
+    else if(categoryValue === "nodule"){
+      const symptoms = getCheckedLabels("section-nodule");
+      const exam = extractSectionExamFindings("section-nodule");
+
+      const tsh = getRowDataInSection("section-nodule", "TSH");
+      const us = getRowDataInSection("section-nodule", "Neck Ultrasound");
+      const fna = getRowDataInSection("section-nodule", "FNA Cytology");
+      const molecular = getRowDataInSection("section-nodule", "Molecular Testing");
+      const scan = getRowDataInSection("section-nodule", "Radionuclide Scan");
+      const ct = getRowDataInSection("section-nodule", "Cross-sectional imaging");
+
+      if(symptoms.length){
+        summaryParts.push("Positive thyroid nodule history/risk features: " + prettyList(symptoms, 12) + ".");
+      }
+      if(exam.length){
+        summaryParts.push("Nodule examination findings: " + prettyList(exam, 10) + ".");
+      }
+
+      const labs = [formatLab(tsh,"TSH"), formatLab(us,"Neck Ultrasound"), formatLab(fna,"FNA Cytology"), formatLab(molecular,"Molecular Testing"), formatLab(scan,"Radionuclide Scan"), formatLab(ct,"Cross-sectional imaging")].filter(Boolean);
+      if(labs.length){
+        summaryParts.push("Relevant investigations: " + labs.join("; ") + ".");
+      }
+
+      const fnaText = ((fna?.result || "") + " " + (fna?.note || "")).toLowerCase();
+      const usText = ((us?.result || "") + " " + (us?.note || "")).toLowerCase();
+      const riskText = symptoms.join(" ").toLowerCase();
+      const tshText = ((tsh?.result || "") + " " + (tsh?.note || "")).toLowerCase();
+
+      if(fnaText.includes("bethesda vi") || fnaText.includes("malignant")){
+        impressionParts.push("Cytology is diagnostic/suspicious for malignancy and requires definitive oncologic-surgical correlation.");
+      } else if(fnaText.includes("bethesda v") || fnaText.includes("suspicious")){
+        impressionParts.push("Cytology is suspicious for malignancy.");
+      } else if(fna?.result){
+        impressionParts.push("Thyroid nodule evaluation should be interpreted in conjunction with ultrasound risk features and cytology.");
+      }
+
+      if(containsAny(riskText, ["rapid growth", "hoarseness", "childhood head/neck radiation", "family thyroid cancer", "cervical lymph nodes"])){
+        impressionParts.push("High-risk clinical features are present.");
+      }
+
+      if(containsAny(usText, ["suspicion", "microcalcification", "irregular", "taller-than-wide", "lymph node", "extrathyroidal"])){
+        impressionParts.push("Ultrasound features may be suspicious and should guide biopsy/surgical planning.");
+      }
+
+      if(containsAny(tshText, ["low", "suppressed"])){
+        impressionParts.push("Low TSH should prompt correlation with radionuclide scan to evaluate for autonomous/hyperfunctioning nodule.");
+      }
+
+      if(impressionParts.length === 0){
+        impressionParts.push("Thyroid nodule under evaluation; correlate TSH, ultrasound, and FNA findings.");
+      }
+    }
+
+    else if(categoryValue === "cancer"){
+      const symptoms = getCheckedLabels("section-cancer");
+      const exam = extractSectionExamFindings("section-cancer");
+
+      const status = getValueByLabelInSection("section-cancer", "Status");
+      const histology = getValueByLabelInSection("section-cancer", "Histology");
+      const diagnosisDate = getValueByLabelInSection("section-cancer", "Diagnosis Date");
+      const stage = getValueByLabelInSection("section-cancer", "TNM / Stage");
+
+      const us = getRowDataInSection("section-cancer", "Neck Ultrasound");
+      const fna = getRowDataInSection("section-cancer", "FNA / Cytology");
+      const molecular = getRowDataInSection("section-cancer", "Molecular Testing");
+      const ct = getRowDataInSection("section-cancer", "CT / MRI");
+      const tg = getRowDataInSection("section-cancer", "Thyroglobulin");
+      const atg = getRowDataInSection("section-cancer", "Anti-Tg");
+      const tsh = getRowDataInSection("section-cancer", "TSH");
+      const calcium = getRowDataInSection("section-cancer", "Calcium");
+      const pth = getRowDataInSection("section-cancer", "PTH");
+      const calcitonin = getRowDataInSection("section-cancer", "Calcitonin");
+      const cea = getRowDataInSection("section-cancer", "CEA");
+
+      let cancerLine = "Cancer status";
+      if(status) cancerLine += ": " + status;
+      if(histology) cancerLine += ", histology: " + histology;
+      if(stage) cancerLine += ", stage/TNM: " + stage;
+      if(diagnosisDate) cancerLine += ", diagnosis date: " + diagnosisDate;
+      cancerLine += ".";
+      summaryParts.push(cancerLine);
+
+      if(symptoms.length){
+        summaryParts.push("Positive cancer-related features: " + prettyList(symptoms, 12) + ".");
+      }
+      if(exam.length){
+        summaryParts.push("Cancer-specific examination findings: " + prettyList(exam, 10) + ".");
+      }
+
+      const labs = [
+        formatLab(us,"Neck Ultrasound"),
+        formatLab(fna,"FNA / Cytology"),
+        formatLab(molecular,"Molecular Testing"),
+        formatLab(ct,"CT / MRI"),
+        formatLab(tg,"Thyroglobulin"),
+        formatLab(atg,"Anti-Tg Antibody"),
+        formatLab(tsh,"TSH"),
+        formatLab(calcium,"Calcium"),
+        formatLab(pth,"PTH"),
+        formatLab(calcitonin,"Calcitonin"),
+        formatLab(cea,"CEA")
+      ].filter(Boolean);
+
+      if(labs.length){
+        summaryParts.push("Relevant investigations/surveillance markers: " + labs.join("; ") + ".");
+      }
+
+      if(status){
+        impressionParts.push("Known/suspected thyroid malignancy status documented as: " + status + ".");
+      }
+      if(histology){
+        impressionParts.push("Histology entered as " + histology + ".");
+      }
+      if(stage){
+        impressionParts.push("Stage/TNM recorded as " + stage + ".");
+      }
+
+      const combined = (symptoms.join(" ") + " " + exam.join(" ") + " " + (us?.result || "") + " " + (us?.note || "") + " " + (ct?.result || "") + " " + (ct?.note || "")).toLowerCase();
+
+      if(containsAny(combined, ["gross extrathyroidal extension", "extrathyroidal extension", "central neck nodes suspicious", "lateral neck nodes suspicious", "cervical nodes"])) {
+        impressionParts.push("Features concerning for nodal disease and/or extrathyroidal extension should be incorporated into operative planning and staging.");
+      }
+
+      if(tg?.result || atg?.result){
+        impressionParts.push("Serum thyroglobulin and anti-thyroglobulin antibody trends should be interpreted together during surveillance.");
+      }
+
+      if(calcitonin?.result || cea?.result){
+        impressionParts.push("Calcitonin/CEA values are relevant if medullary thyroid cancer is suspected or confirmed.");
+      }
+    }
+
+    else {
+      const allSections = [
+        {id:"section-hypo", name:"hypothyroid"},
+        {id:"section-hyper", name:"hyperthyroid"},
+        {id:"section-nodule", name:"thyroid nodule"},
+        {id:"section-cancer", name:"thyroid cancer"}
+      ];
+
+      const filled = allSections.filter(sec => {
+        return getCheckedLabels(sec.id).length > 0 || extractSectionExamFindings(sec.id).length > 0;
+      });
+
+      if(filled.length){
+        summaryParts.push("Form contains entries in: " + filled.map(f => f.name).join(", ") + ".");
+      } else {
+        summaryParts.push("No category-specific section appears substantially filled yet.");
+      }
+
+      impressionParts.push("Review the section-specific entries and select one category from the dropdown for a more focused auto-generated impression.");
+    }
+
+    if(clinician){
+      summaryParts.push("Clinician: " + clinician + ".");
+    }
+
+    if(impressionParts.length === 0){
+      impressionParts.push("Clinical correlation advised based on entered history, examination, and investigation details.");
+    }
+
+    document.getElementById("generatedSummary").value = summaryParts.join("\n\n");
+    document.getElementById("generatedImpression").value = impressionParts.join(" ");
+
+    document.getElementById("summaryOutputCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function copyGeneratedSummary(){
+    const summary = document.getElementById("generatedSummary")?.value || "";
+    const impression = document.getElementById("generatedImpression")?.value || "";
+    const text = "CLINICAL SUMMARY\n" + summary + "\n\nIMPRESSION\n" + impression;
+
+    if(!summary && !impression){
+      alert("No generated summary found. Please click 'Submit & Generate Summary' first.");
+      return;
+    }
+
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Summary and impression copied to clipboard."))
+      .catch(() => alert("Copy failed. Please copy manually."));
+  }
+
+  window.onload = showSection;
+  </script>
+</body>
+</html>
+
+

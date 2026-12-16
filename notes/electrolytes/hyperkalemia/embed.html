@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperkalemia — Emergency Clinical Protocol</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap');
+
+      :root {
+        --bg:        #0a0e1a;
+        --surface:   #111827;
+        --surface2:  #1a2236;
+        --surface3:  #1e2d45;
+        --border:    #243047;
+        --text:      #e2e8f0;
+        --muted:     #8da0b5;
+        --accent:    #38bdf8;
+        --accent2:   #818cf8;
+        --danger:    #f87171;
+        --warn:      #fb923c;
+        --ok:        #34d399;
+        --yellow:    #fbbf24;
+        --purple:    #c084fc;
+        --teal:      #2dd4bf;
+        --red-dark:  #dc2626;
+        --radius:    10px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      /* HEADER */
+      .header {
+        background: linear-gradient(135deg, #1a0a0a 0%, #2d0a1f 50%, #0d1a2f 100%);
+        border-bottom: 1px solid var(--border);
+        padding: 28px 40px 24px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .header-left h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        background: linear-gradient(90deg, #f87171, #fb923c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .header-left .subtitle {
+        color: var(--muted);
+        font-size: 12px;
+        font-family: 'IBM Plex Mono', monospace;
+        letter-spacing: 0.08em;
+        margin-top: 4px;
+      }
+      .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+      .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        border: 1px solid;
+      }
+      .badge-red   { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.35); color: var(--danger); }
+      .badge-orange{ background: rgba(251,146,60,0.1); border-color: rgba(251,146,60,0.35); color: var(--warn); }
+      .badge-teal  { background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.35); color: var(--teal); }
+
+      /* TAB NAV */
+      .tab-nav {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0 40px;
+        display: flex;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tab-nav::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        background: none;
+        border: none;
+        border-bottom: 3px solid transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 14px 20px 11px;
+        white-space: nowrap;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .tab-btn:hover { color: var(--text); }
+      .tab-btn.active { color: var(--danger); border-bottom-color: var(--danger); }
+      .tab-icon { font-size: 16px; }
+
+      /* CONTENT */
+      .tab-content { display: none; padding: 30px 40px; max-width: 1400px; margin: 0 auto; }
+      .tab-content.active { display: block; }
+
+      /* SECTION HEADERS */
+      .section-label {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        color: var(--danger);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+
+      /* CARDS */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .card-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-title .dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* SEVERITY GRID */
+      .severity-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; margin-bottom: 24px; }
+      .sev-card {
+        border-radius: var(--radius);
+        padding: 16px;
+        border: 1px solid;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .sev-card:hover { transform: translateY(-2px); }
+      .sev-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; margin-bottom: 6px; }
+      .sev-value { font-size: 22px; font-weight: 700; font-family: 'Playfair Display', serif; }
+      .sev-desc { font-size: 11px; margin-top: 4px; }
+      .sev-mild    { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); }
+      .sev-mild    .sev-label, .sev-mild .sev-value { color: var(--ok); }
+      .sev-mod     { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); }
+      .sev-mod     .sev-label, .sev-mod .sev-value { color: var(--yellow); }
+      .sev-sev     { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.3); }
+      .sev-sev     .sev-label, .sev-sev .sev-value { color: var(--warn); }
+      .sev-crit    { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.3); }
+      .sev-crit    .sev-label, .sev-crit .sev-value { color: var(--danger); }
+
+      /* ALGORITHM FLOW */
+      .algo-step {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 4px;
+        position: relative;
+      }
+      .algo-step::before {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 40px;
+        bottom: -4px;
+        width: 2px;
+        background: var(--border);
+      }
+      .algo-step:last-child::before { display: none; }
+      .step-num {
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 13px;
+        font-weight: 600;
+        flex-shrink: 0;
+        border: 2px solid;
+        background: var(--bg);
+        position: relative;
+        z-index: 1;
+      }
+      .step-body { flex: 1; padding-bottom: 20px; }
+      .step-heading {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 8px;
+      }
+      .step-content { color: var(--muted); font-size: 13px; }
+
+      .s1 .step-num { border-color: var(--danger); color: var(--danger); }
+      .s2 .step-num { border-color: var(--warn); color: var(--warn); }
+      .s3 .step-num { border-color: var(--accent); color: var(--accent); }
+      .s4 .step-num { border-color: var(--accent2); color: var(--accent2); }
+      .s5 .step-num { border-color: var(--ok); color: var(--ok); }
+
+      /* DECISION TREE INTERACTIVE */
+      .dt-node {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin-bottom: 10px;
+        animation: slideIn 0.3s ease;
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .dt-question {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .dt-q-icon { font-size: 18px; flex-shrink: 0; }
+      .dt-options { display: flex; flex-wrap: wrap; gap: 8px; }
+      .dt-btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface3);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 12px;
+        font-family: 'IBM Plex Sans', sans-serif;
+        transition: all 0.18s;
+        font-weight: 500;
+      }
+      .dt-btn:hover { background: var(--danger); border-color: var(--danger); color: #000; }
+      .dt-btn.selected { background: var(--danger); border-color: var(--danger); color: #000; }
+
+      .dt-diagnosis {
+        background: linear-gradient(135deg, rgba(248,113,113,0.12), rgba(251,146,60,0.08));
+        border: 1px solid rgba(248,113,113,0.35);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 10px;
+        animation: slideIn 0.3s ease;
+      }
+      .dt-diag-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--danger);
+        margin-bottom: 10px;
+      }
+      .dt-diag-body { color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .dt-diag-actions {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .action-tag {
+        padding: 3px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-family: 'IBM Plex Mono', monospace;
+        background: rgba(248,113,113,0.1);
+        border: 1px solid rgba(248,113,113,0.25);
+        color: var(--danger);
+      }
+      .action-tag.urgent { background: rgba(248,113,113,0.2); border-color: rgba(248,113,113,0.5); }
+      .action-tag.med { background: rgba(251,146,60,0.1); border-color: rgba(251,146,60,0.25); color: var(--warn); }
+
+      .reset-btn {
+        padding: 8px 16px;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        font-family: 'IBM Plex Sans', sans-serif;
+        margin-top: 12px;
+        transition: all 0.18s;
+      }
+      .reset-btn:hover { color: var(--text); border-color: var(--danger); }
+
+      /* DOSE CALCULATOR */
+      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      @media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+      .input-group { margin-bottom: 14px; }
+      .input-label {
+        display: block;
+        font-size: 11px;
+        font-family: 'IBM Plex Mono', monospace;
+        color: var(--muted);
+        margin-bottom: 5px;
+        letter-spacing: 0.06em;
+      }
+      .inp {
+        width: 100%;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 14px;
+        font-family: 'IBM Plex Sans', sans-serif;
+        padding: 9px 12px;
+        outline: none;
+        transition: border-color 0.18s;
+      }
+      .inp:focus { border-color: var(--danger); }
+      .inp option { background: var(--surface3); }
+
+      .calc-btn {
+        width: 100%;
+        padding: 11px;
+        background: linear-gradient(90deg, var(--danger), var(--warn));
+        border: none;
+        border-radius: 6px;
+        color: #000;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        font-family: 'IBM Plex Sans', sans-serif;
+        margin-top: 4px;
+        transition: opacity 0.18s;
+      }
+      .calc-btn:hover { opacity: 0.88; }
+
+      .calc-result {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: none;
+      }
+      .calc-result.show { display: block; animation: slideIn 0.3s ease; }
+      .result-header {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .rx-block {
+        background: var(--surface3);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        border-left: 3px solid;
+      }
+      .rx-block.urgent { border-color: var(--danger); }
+      .rx-block.iv    { border-color: var(--warn); }
+      .rx-block.oral  { border-color: var(--ok); }
+      .rx-block.monitor { border-color: var(--accent); }
+      .rx-route {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        margin-bottom: 5px;
+      }
+      .rx-block.urgent .rx-route  { color: var(--danger); }
+      .rx-block.iv .rx-route      { color: var(--warn); }
+      .rx-block.oral .rx-route    { color: var(--ok); }
+      .rx-block.monitor .rx-route { color: var(--accent); }
+      .rx-dose { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+      .rx-note { font-size: 12px; color: var(--muted); }
+
+      .warning-box {
+        background: rgba(248,113,113,0.08);
+        border: 1px solid rgba(248,113,113,0.3);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 12px;
+        color: var(--danger);
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .info-box {
+        background: rgba(251,146,60,0.07);
+        border: 1px solid rgba(251,146,60,0.2);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 12px;
+        color: var(--warn);
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .path-tracker {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        font-size: 11px;
+        color: var(--muted);
+        font-family: 'IBM Plex Mono', monospace;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+      }
+      .path-tracker span { color: var(--danger); }
+      .path-sep { color: var(--border); margin: 0 2px; }
+
+      /* GRID 2 */
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+
+      /* MONITORING PROTOCOL */
+      .monitor-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+      .monitor-card {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .monitor-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+      .monitor-items { list-style: none; }
+      .monitor-items li {
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(36,48,71,0.5);
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .monitor-items li:last-child { border-bottom: none; }
+      .monitor-items li::before { content: '›'; color: var(--danger); flex-shrink: 0; }
+
+      /* FORMULA BOX */
+      .formula-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12px;
+        color: var(--warn);
+        margin: 8px 0;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 500;
+      }
+      .pill-red    { background: rgba(248,113,113,0.15);  color: var(--danger); }
+      .pill-orange { background: rgba(251,146,60,0.15);  color: var(--warn); }
+      .pill-blue   { background: rgba(56,189,248,0.15);  color: var(--accent); }
+
+      /* FOOTER */
+      .footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 16px 40px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+        font-family: 'IBM Plex Mono', monospace;
+      }
+      .footer a { color: var(--danger); text-decoration: none; }
+
+      /* scrollbar */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>🚨 Hyperkalemia</h1>
+    <div class="subtitle">EMERGENCY CLINICAL PROTOCOL · ACEP 2025 · KDIGO 2024</div>
+  </div>
+  <div class="header-badges">
+    <span class="badge badge-red">Life-Threatening Emergency</span>
+    <span class="badge badge-orange">Cardiac Monitoring Required</span>
+    <span class="badge badge-teal">ICU/ED Protocol</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview',this)">
+    <span class="tab-icon">⚡</span> Overview & Severity
+  </button>
+  <button class="tab-btn" onclick="showTab('algorithm',this)">
+    <span class="tab-icon">🔬</span> Diagnostic Algorithm
+  </button>
+  <button class="tab-btn" onclick="showTab('interactive',this)">
+    <span class="tab-icon">🧩</span> Interactive Pathway
+  </button>
+  <button class="tab-btn" onclick="showTab('treatment',this)">
+    <span class="tab-icon">💊</span> Emergency Treatment
+  </button>
+  <button class="tab-btn" onclick="showTab('calculator',this)">
+    <span class="tab-icon">🧮</span> Dose Calculator
+  </button>
+  <button class="tab-btn" onclick="showTab('monitoring',this)">
+    <span class="tab-icon">📊</span> ECG & Monitoring
+  </button>
+</div>
+
+<!-- ==================== TAB 1: OVERVIEW ==================== -->
+<div class="tab-content active" id="tab-overview">
+  <div class="section-label">⚠️ EMERGENCY ALERT</div>
+  <div class="section-title">Hyperkalemia: Severity Classification & Cardiac Risk</div>
+
+  <div class="warning-box" style="margin-bottom: 20px;">
+    <span>🚨</span>
+    <span><b>CRITICAL:</b> Hyperkalemia is a medical EMERGENCY. Serum K+ >6.5 mEq/L with ECG changes requires IMMEDIATE treatment — potential for sudden cardiac arrest. Initiate treatment BEFORE confirmatory labs if symptomatic or K+ >7.0.</span>
+  </div>
+
+  <div class="severity-grid">
+    <div class="sev-card sev-mild">
+      <div class="sev-label">MILD</div>
+      <div class="sev-value">5.5–6.0</div>
+      <div class="sev-desc">mEq/L · Asymptomatic, no ECG changes. Outpatient management possible. Oral management + diuretics.</div>
+    </div>
+    <div class="sev-card sev-mod">
+      <div class="sev-label">MODERATE</div>
+      <div class="sev-value">6.0–6.5</div>
+      <div class="sev-desc">mEq/L · Peaked T waves. Mild symptoms (palpitations, weakness). Urgent IV treatment + cardiac monitoring.</div>
+    </div>
+    <div class="sev-card sev-sev">
+      <div class="sev-label">SEVERE</div>
+      <div class="sev-value">6.5–7.0</div>
+      <div class="sev-desc">mEq/L · PR prolongation, QRS widening. Muscle paralysis risk. ICU admission + IMMEDIATE treatment.</div>
+    </div>
+    <div class="sev-card sev-crit">
+      <div class="sev-label">CRITICAL / ARREST RISK</div>
+      <div class="sev-value">&gt;7.0</div>
+      <div class="sev-desc">mEq/L · Sine wave pattern, VF/VT risk, asystole. RESUSCITATION team, continuous ECG, dialysis standby.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--danger)"></span> Physiology of K⁺ Toxicity</div>
+        <div style="color:var(--muted);font-size:12.5px;line-height:1.8;">
+          <b style="color:var(--text)">Normal serum K⁺:</b> 3.5–5.0 mEq/L<br>
+          <b style="color:var(--text)">Total body K⁺:</b> ~3500 mEq; <98% intracellular<br>
+          <b style="color:var(--text)">Cardiac effect:</b> Reduces resting membrane potential → increased excitability → spontaneous depolarization → arrhythmias<br>
+          <b style="color:var(--text)">ECG progression:</b> Peaked T waves → PR ↑ → QRS ↑ → P loss → Sine wave (pre-arrest)<br>
+          <b style="color:var(--text)">Critical concept:</b> ECG changes DO NOT correlate linearly with K+ level. Some patients have >7.0 without ECG changes; others arrest at 6.5.<br>
+          <b style="color:var(--text)">Risk amplified by:</b> Acidosis (shifts K+ OUT of cells), hypocalcemia, hypomagnesaemia, digitalis toxicity
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--warn)"></span> Clinical Features by Severity</div>
+        <div style="font-size:12.5px; color:var(--muted);">
+          <div style="margin-bottom:8px;"><span class="pill pill-blue">Mild 5.5–6.0</span> &nbsp; Often asymptomatic · Palpitations · Constipation</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-orange">Moderate 6.0–6.5</span> &nbsp; Muscle weakness · Flaccid paralysis risk · Peaked T waves</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-red">Severe 6.5–7.0</span> &nbsp; PR ↑, QRS ↑ · Respiratory failure · ECG abnormalities</div>
+          <div><span class="pill pill-red">Critical >7.0</span> &nbsp; Sine wave · Cardiac arrest · Asystole/VF/VT · Death without immediate treatment</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--ok)"></span> 3-Step Treatment Approach</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.9;">
+          <div><b style="color:var(--text)">STEP 1: Stabilize</b> Cardiac membrane (Calcium) — Onset 1–3 min, duration ~30 min</div>
+          <div><b style="color:var(--text)">STEP 2: Shift K⁺ into Cells</b> (Insulin + Glucose, Albuterol, Bicarbonate) — Onset 15–30 min, duration 2–6 hours</div>
+          <div><b style="color:var(--text)">STEP 3: Eliminate K⁺ from Body</b> (Diuretics, Exchange resins, Dialysis) — Onset 1–4 hours or EMERGENT via dialysis</div>
+          <div style="margin-top:6px; padding: 8px; background:rgba(248,113,113,0.1); border-radius:4px; border-left:3px solid var(--danger);">⚠️ All 3 steps address DIFFERENT mechanisms. Use combinations for maximum efficacy in acute setting.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent2)"></span> Key Etiologies — Remember</div>
+        <div style="font-size:12.5px; color:var(--muted);">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            <span class="pill pill-red">Renal failure (CKD/AKI)</span>
+            <span class="pill pill-red">ACEi/ARB use</span>
+            <span class="pill pill-red">NSAIDs</span>
+            <span class="pill pill-orange">Rhabdomyolysis</span>
+            <span class="pill pill-orange">Tumor lysis syndrome</span>
+            <span class="pill pill-blue">Acidosis</span>
+            <span class="pill pill-blue">Succinylcholine</span>
+            <span class="pill pill-blue">Beta-blockers</span>
+          </div>
+          <div style="margin-top:8px; padding: 8px; background:rgba(251,146,60,0.1); border-radius:4px; border-left:3px solid var(--warn);">Note: Pseudohyperkalemia (hemolysis, thrombocytosis, leukocytosis during blood draw) — always repeat serum K+ or draw plasma.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: ALGORITHM ==================== -->
+<div class="tab-content" id="tab-algorithm">
+  <div class="section-label">Step-by-step Assessment</div>
+  <div class="section-title">Diagnostic Algorithm for Hyperkalemia</div>
+
+  <div class="algo-step s1">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--danger)">🚨 CONFIRM & ASSESS SEVERITY — ECG IMMEDIATELY</div>
+      <div class="step-content">
+        Obtain STAT serum K⁺ (repeat if >6.5 or unexpected). Draw simultaneous electrolytes: Na⁺, K⁺, Cl⁻, HCO₃⁻, creatinine, glucose, Mg²⁺, Ca²⁺, PO₄. 12-lead ECG in ALL cases — look for peaked T waves (V2–V3), PR prolongation, QRS widening, P wave flattening, sine wave pattern. Continuous cardiac telemetry if K⁺ >6.0 or ECG changes. If life-threatening (K⁺ >7 or arrhythmia) → initiate empirical treatment immediately WITHOUT waiting for labs.
+        <div class="formula-box" style="margin-top:10px;">Severity: Mild 5.5–6.0 | Moderate 6.0–6.5 | Severe 6.5–7.0 | Critical >7.0 mEq/L</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s2">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--warn)">🔄 RULE OUT PSEUDOHYPERKALEMIA (False Elevation)</div>
+      <div class="step-content">
+        Risk factors: Hemolysis during blood draw, tourniquet too long, fist clenching, thrombocytosis (>400K), extreme leukocytosis (>100K WBC). If suspected → repeat serum K⁺ from careful venipuncture OR draw plasma K⁺ (gold standard). Pseudohyperkalemia requires NO treatment and treating it causes iatrogenic hypokalemia. Clue: Patient asymptomatic, no ECG changes, baseline K⁺ normal.
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="action-tag">Repeat labs carefully</span>
+          <span class="action-tag">Check platelet count</span>
+          <span class="action-tag">Request plasma K+</span>
+          <span class="action-tag">Ask about fist clenching</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s3">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--accent)">📊 CLASSIFY BY MECHANISM — Renal vs Transcellular</div>
+      <div class="step-content">
+        <b>Renal insufficiency:</b> eGFR <30 → impaired K⁺ excretion (most common cause, ~60% of cases)<br>
+        <b>Medications blocking K⁺ excretion:</b> ACEi/ARB, NSAIDs, K⁺-sparing diuretics, trimethoprim, heparin → block aldosterone or distal secretion<br>
+        <b>Transcellular shift (K⁺ OUT of cells):</b> Acidosis, succinylcholine, beta-blockers, rhabdomyolysis, tumor lysis, DKA, exercise
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="action-tag">Estimate eGFR</span>
+          <span class="action-tag">Review medication list</span>
+          <span class="action-tag">Check pH / ABG</span>
+          <span class="action-tag">Serum Mg2+, Ca2+, PO4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s4">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--accent2)">🔬 ASSESS CARDIAC STABILITY — ECG Changes?</div>
+      <div class="step-content">
+        <b>NO ECG changes:</b> Peaked T waves only → borderline/stable → aggressive IV therapy may not be needed; consider oral/conservative<br>
+        <b>YES — Depolarization abnormalities:</b> PR ↑, P wave loss, QRS >120ms, conduction blocks, arrhythmia → IMMEDIATE myocardial stabilization with CALCIUM required (life-saving). Risk of sudden cardiac arrest<br>
+        <b>YES — Sine wave:</b> Pre-arrest pattern. This is a TRUE EMERGENCY. Resuscitation team present, external pacing standby, dialysis emergent consult
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="action-tag urgent">CALCIUM IV if ECG changes</span>
+          <span class="action-tag urgent">Continuous telemetry</span>
+          <span class="action-tag urgent">Notify cardiology</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s5">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--ok)">✅ FORMULATE TREATMENT PLAN — Initiate All 3 Steps SIMULTANEOUSLY</div>
+      <div class="step-content">
+        Do NOT treat hyperkalemia sequentially. Combine all mechanisms for fastest K⁺ reduction. Typical regimen: (1) Calcium 1–2 g IV (if ECG changes); (2) Insulin 10 U + D50W 25 mL IV; (3) Albuterol 10–20 mg neb; (4) Sodium bicarb if pH <7.2; (5) Loop diuretic + NS if eGFR >45; (6) Oral/rectal exchange resin; (7) Prepare dialysis if K⁺ not responding or >7.0 + renal failure.
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="action-tag med">→ Next Step: Emergency Treatment Tab</span>
+          <span class="action-tag med">→ Continuous ECG monitoring mandatory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: INTERACTIVE PATHWAY ==================== -->
+<div class="tab-content" id="tab-interactive">
+  <div class="section-label">Decision Support — NEXT BUTTON NAVIGATION</div>
+  <div class="section-title">Interactive Emergency Pathway for Hyperkalemia</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:20px;">Click NEXT to advance through each clinical decision point. Each question guides you toward the correct diagnosis and treatment strategy.</div>
+
+  <div id="path-tracker" class="path-tracker" style="display:none;">
+    <span style="color:var(--muted)">Clinical Path:</span>
+    <span id="path-text"></span>
+  </div>
+
+  <div id="decision-tree"></div>
+  <button class="reset-btn" onclick="resetTree()">↺ Restart Pathway</button>
+</div>
+
+<!-- ==================== TAB 4: EMERGENCY TREATMENT ==================== -->
+<div class="tab-content" id="tab-treatment">
+  <div class="section-label">🚨 EMERGENCY MANAGEMENT</div>
+  <div class="section-title">Step-by-Step Treatment Protocol (SIMULTANEOUS)</div>
+
+  <div class="warning-box" style="margin-bottom:20px;">
+    <span>⚡</span>
+    <span><b>KEY:</b> All treatments are TEMPORIZING measures except dialysis (only definitive method). Combination therapy is essential. Start ALL simultaneously if K+ >6.5 + ECG changes.</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--danger)"></span> STEP 1: STABILIZE CARDIAC MEMBRANE (1–3 min onset)</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8;">
+      <div class="rx-block urgent">
+        <div class="rx-route">CALCIUM GLUCONATE 10%</div>
+        <div class="rx-dose">10 mL (1 gram) IV push over 2–3 minutes</div>
+        <div class="rx-note">Mechanism: Raises threshold potential, stabilizes myocyte membrane. Do NOT give as IV bolus <2min (risk hyperkalemia paradox). REPEAT in 5–10min if no ECG improvement. Duration: ~30 minutes. Caution: Extravasation causes necrosis — use central line if possible or dilute 1:1 in D5W/NS.</div>
+      </div>
+      <div style="margin-top:10px; padding:10px; background:rgba(248,113,113,0.1); border-radius:6px; border-left:3px solid var(--danger);">
+        <b style="color:var(--danger)">⚠️ CONTRAINDICATION:</b> If digoxin toxicity suspected → use MgSO₄ 2g IV over 5min instead (can cause digoxin-Ca²⁺ toxicity synergy)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--warn)"></span> STEP 2: SHIFT K⁺ INTO CELLS (15–30 min onset, 2–6 hr duration)</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8;">
+      <div class="rx-block iv">
+        <div class="rx-route">INSULIN + DEXTROSE (MOST EFFECTIVE)</div>
+        <div class="rx-dose">Regular Insulin 10 U IV + D50W 25 mL IV push</div>
+        <div class="rx-note">Onset 15–30min, Peak 60min, Duration 2–6hrs. K+ drops 1.0–1.2 mEq/L. Mechanism: Insulin activates Na⁺/K⁺-ATPase → K⁺ shifts intracellularly. MANDATORY: Dextrose prevents hypoglycemia (11–75% risk). Check glucose baseline, then q30–60min × 6hrs. If glucose >250 mg/dL, reduce dextrose or omit. If glucose <70 mg/dL → give additional dextrose immediately.</div>
+      </div>
+      <div class="rx-block iv" style="margin-top:10px;">
+        <div class="rx-route">OR BETA-2 AGONIST (If insulin contraindicated)</div>
+        <div class="rx-dose">Albuterol nebulized 10–20 mg over 10 minutes</div>
+        <div class="rx-note">Onset 30min, Peak 90min, Duration 2–4hrs. K+ drops ~0.5–1.0 mEq/L (less potent than insulin). Mechanism: β₂-agonist → ↑ intracellular cAMP → K⁺ shift. Side effects: Tremor, palpitations, anxiety. Use lower doses in elderly/cardiac patients. Preferred in hypoglycemic patients.</div>
+      </div>
+      <div class="rx-block iv" style="margin-top:10px;">
+        <div class="rx-route">SODIUM BICARBONATE (If metabolic acidosis pH <7.2)</div>
+        <div class="rx-dose">8.4% NaHCO₃: 1–3 mL/kg IV bolus over 5 minutes</div>
+        <div class="rx-note">Mechanism: Corrects acidosis → K⁺ shifts into cells (only effective if acidotic). Less predictable than insulin in non-acidotic hyperkalemia. Duration 2–3hrs. Onset 30–60min. Effect is minimal in renal failure (cannot buffer effectively).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--accent)"></span> STEP 3: ELIMINATE K⁺ FROM BODY (1–4 hrs or EMERGENT)</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8;">
+      <div class="rx-block monitor">
+        <div class="rx-route">LOOP DIURETIC (If eGFR >45)</div>
+        <div class="rx-dose">Furosemide 40–80 mg IV push + 0.9% NaCl</div>
+        <div class="rx-note">Enhances renal K⁺ excretion by increasing distal tubular sodium delivery. Onset 30–60min. REQUIRES functioning kidneys. Monitor volume status — risk of dehydration. Max effect in 1–2 hrs. Not effective if oliguria/anuria.</div>
+      </div>
+      <div class="rx-block oral" style="margin-top:10px;">
+        <div class="rx-route">CATION EXCHANGE RESIN (Adjunctive, NOT acute)</div>
+        <div class="rx-dose">Sodium Polystyrene Sulfonate (SPS): 15–30g OR Patiromer 8.4g daily</div>
+        <div class="rx-note"><b>SPS:</b> Oral or rectal (enema). Onset 2–4hrs (too slow for emergency). Can bind other drugs — give 3hrs apart. GI necrosis risk if combined with sorbitol — AVOID sorbitol. <b>Patiromer:</b> Newer, safer, slower onset (12–24hrs) — NOT for acute emergency. Use for chronic management.</div>
+      </div>
+      <div class="rx-block urgent" style="margin-top:10px;">
+        <div class="rx-route">HEMODIALYSIS (DEFINITIVE — Most rapid K⁺ removal)</div>
+        <div class="rx-dose">EMERGENT if K⁺ >7.0 OR K⁺ 6.5–7.0 + refractory to meds OR eGFR <15</div>
+        <div class="rx-note">Removes 25–50 mEq/hr depending on dialysate. Only method that REMOVES K⁺ from body (not redistribution). Onset immediate, continue until K⁺ <5.5. Use low-K+ dialysate. Vascular access required (fistula, temporary catheter). Prepare NOW if K⁺ trending up or renal failure.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--ok)"></span> Treatment Summary by Severity</div>
+    <div style="font-size:12px;color:var(--muted);">
+      <div style="margin-bottom:12px;"><b style="color:var(--warn);">K+ 5.5–6.0 (Mild):</b> Discontinue K+ sources + low-K diet + loop diuretic. If asymptomatic + no ECG changes → oral management. Consider exchange resin.</div>
+      <div style="margin-bottom:12px;"><b style="color:var(--yellow);">K+ 6.0–6.5 (Moderate):</b> Insulin + D50W + Albuterol ± Bicarb (if acidotic). Diuretic + saline. NO calcium unless ECG changes. Repeat K+ q2–4h. Prepare dialysis if no response in 2–3hrs.</div>
+      <div style="margin-bottom:12px;"><b style="color:var(--warn);">K+ 6.5–7.0 (Severe):</b> CALCIUM 1g IV + Insulin/glucose + Albuterol + Bicarbonate (if pH <7.2). Loop diuretic + saline. Continuous ECG. Dialysis standby.</div>
+      <div><b style="color:var(--danger);">K+ >7.0 (Critical):</b> RESUSCITATION team. CALCIUM + Insulin/glucose + Albuterol + Bicarbonate + Dialysis EMERGENT. Assume >50% will require dialysis. External pacing standby. Continuous resuscitation protocol.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: CALCULATOR ==================== -->
+<div class="tab-content" id="tab-calculator">
+  <div class="section-label">Treatment Dosing</div>
+  <div class="section-title">Hyperkalemia — Emergency Medication Dosing Calculator</div>
+
+  <div class="calc-grid">
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--danger)"></span> Patient Parameters</div>
+
+        <div class="input-group">
+          <label class="input-label">SERUM POTASSIUM (mEq/L)</label>
+          <input class="inp" type="number" id="serum-k" min="4" max="10" step="0.1" placeholder="e.g. 6.8" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">BODY WEIGHT (kg)</label>
+          <input class="inp" type="number" id="weight" min="20" max="200" placeholder="e.g. 70" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">BLOOD GLUCOSE (mg/dL)</label>
+          <input class="inp" type="number" id="glucose" min="40" max="500" placeholder="e.g. 120" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">eGFR (mL/min)</label>
+          <input class="inp" type="number" id="egfr" min="5" max="120" placeholder="e.g. 30" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">pH (ABG)</label>
+          <input class="inp" type="number" id="ph" min="6.8" max="7.8" step="0.01" placeholder="e.g. 7.25" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">ECG CHANGES PRESENT?</label>
+          <select class="inp" id="ecg-changes">
+            <option value="no">No (Only peaked T waves)</option>
+            <option value="depol">Yes - Depolarization abnormalities (PR ↑, QRS ↑, P loss)</option>
+            <option value="arrest">Yes - Sine wave / Arrest risk</option>
+          </select>
+        </div>
+
+        <button class="calc-btn" onclick="calculateEmergencyDose()">→ NEXT: Calculate Treatment Protocol</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="calc-result" id="calc-result">
+        <div class="result-header">EMERGENCY TREATMENT REGIMEN</div>
+        <div id="result-body"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 6: ECG & MONITORING ==================== -->
+<div class="tab-content" id="tab-monitoring">
+  <div class="section-label">Cardiac Assessment</div>
+  <div class="section-title">ECG Manifestations & Monitoring Protocol</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--danger)"></span> ECG Changes in Hyperkalemia (Progression by Severity)</div>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:12px;">
+      <div style="margin-bottom:10px;padding:8px;background:rgba(52,211,153,0.1);border-left:3px solid var(--ok);border-radius:4px;">
+        <b style="color:var(--ok);">K+ 5.5–6.0: EARLY REPOLARIZATION</b><br>Peaked/Tented T waves (best seen V2–V3) · Shortest PR interval phase · Preserved P wave
+      </div>
+      <div style="margin-bottom:10px;padding:8px;background:rgba(251,191,36,0.1);border-left:3px solid var(--yellow);border-radius:4px;">
+        <b style="color:var(--yellow);">K+ 6.0–6.5: MID-RANGE</b><br>T wave amplitude ↑ (>5mm) · QT interval ↓ (shortened) · Apparent QU prolongation
+      </div>
+      <div style="margin-bottom:10px;padding:8px;background:rgba(251,146,60,0.1);border-left:3px solid var(--warn);border-radius:4px;">
+        <b style="color:var(--warn);">K+ 6.5–7.0: DEPOLARIZATION (URGENT — Arrhythmia Risk)</b><br>P wave flattening/disappearance · PR interval ↑ (>200ms) · QRS widening (>120ms) · ST depression
+      </div>
+      <div style="padding:8px;background:rgba(248,113,113,0.1);border-left:3px solid var(--danger);border-radius:4px;">
+        <b style="color:var(--danger);">K+ >7.0: SINE WAVE (PRE-ARREST)</b><br>Fusion of QRS-ST-T → smooth sine wave · Loss of all normal intervals · Extreme bradycardia · Imminent VF/VT/asystole
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:12px;">
+      <span>⚠️</span>
+      <span><b>CRITICAL:</b> ECG severity does NOT correlate with serum K+ linearly. Some patients with K+ 7.5 have minimal changes; others arrest at 6.5. ABSENCE of ECG changes does NOT rule out dangerous hyperkalemia. ANY depolarization abnormality = EMERGENCY.</span>
+    </div>
+  </div>
+
+  <div class="monitor-grid" style="margin-top:20px;">
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--danger);">🚨 ACUTE PHASE MONITORING (During Active Treatment)</div>
+      <ul class="monitor-items">
+        <li>Continuous cardiac telemetry (mandatory if K+ >6.0 or ECG changes)</li>
+        <li>Serum K+ every 1–2 hours until stable, then q4h × 24h</li>
+        <li>12-lead ECG at baseline, after each 40–80 mEq K+ shift, PRN</li>
+        <li>Blood glucose check: baseline, then q30–60min × 6hrs if insulin given</li>
+        <li>Urine output monitoring (goal >0.5 mL/kg/hr before diuretics)</li>
+        <li>Heart rate, BP, O₂ sat, RR every 15–30min if critical</li>
+        <li>Serum Mg²⁺, Ca²⁺ at baseline + 4hrs (hypomagnesaemia worsens arrhythmia risk)</li>
+        <li>Arterial blood gas if pH abnormal or Q wave changes</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--ok);">✅ TARGET ENDPOINTS</div>
+      <ul class="monitor-items">
+        <li>Serum K+ <5.5 mEq/L (safe range)</li>
+        <li>ECG changes resolve (peaked T waves may persist)</li>
+        <li>Resolution of symptoms (muscle weakness, palpitations)</li>
+        <li>Heart rate normal sinus rhythm</li>
+        <li>No further rise in K+ over 2–4h</li>
+        <li>If dialyzed: K+ <5.0 mEq/L at end of session</li>
+        <li>Identify + treat underlying cause to prevent recurrence</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--yellow);">⚠️ RED FLAGS — Escalate Care</div>
+      <ul class="monitor-items">
+        <li>Worsening ECG despite treatment (PR ↑, QRS ↑, sine wave appearance)</li>
+        <li>New arrhythmia (PVCs, bradycardia, heart block)</li>
+        <li>K+ not decreasing or continues to rise after treatments</li>
+        <li>Hypoglycemia during insulin therapy (<70 mg/dL)</li>
+        <li>Hypotension or shock (suggests sepsis, rhabdo)</li>
+        <li>Anuria/oliguria despite diuretics</li>
+        <li>Altered mental status or weakness progressing to paralysis</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--accent);">📋 LONG-TERM FOLLOW-UP</div>
+      <ul class="monitor-items">
+        <li>Renal function testing daily × 3 days, then weekly until stable</li>
+        <li>Serum K+ daily until normal × 3 days, then TID during hospitalization</li>
+        <li>Identify underlying cause: eGFR, PRA/aldosterone if suspected, medication review</li>
+        <li>Discontinue K+ sources: salt substitutes, K+ supplements, high-K diet</li>
+        <li>Restart/adjust medications: ACEi/ARB if needed (balance risk-benefit with close monitoring)</li>
+        <li>Outpatient monitoring: monthly K+ for high-risk (CKD, DM, on RAASi)</li>
+        <li>Patient education: dietary K+ restriction, medication compliance, avoid NSAIDs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Endocrinology & Emergency Medicine Protocol · ACEP 2025 · KDIGO 2024 · Medscape eMedicine 2025<br>
+  <b style="color:var(--danger);">⚠️ For EMERGENCY USE ONLY. All clinical decisions require physician judgment and specialist consultation.</b><br>
+  This tool is NOT a substitute for clinical assessment. Verify all calculations and follow institutional protocols.
+</div>
+
+<script>
+// ===================== TAB SWITCHING =====================
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== INTERACTIVE DECISION TREE =====================
+const tree = {
+  q1: {
+    question: "What is the confirmed serum potassium level?",
+    icon: "🧪",
+    options: [
+      { label: "5.5–6.0 mEq/L (Mild)", next: "q2" },
+      { label: "6.0–6.5 mEq/L (Moderate)", next: "q2" },
+      { label: "6.5–7.0 mEq/L (Severe)", next: "q2_severe" },
+      { label: ">7.0 mEq/L (CRITICAL)", next: "d_emergency" },
+    ]
+  },
+  q2_severe: {
+    question: "SEVERE HK: Are there ECG changes (PR ↑, QRS ↑, sine wave)?",
+    icon: "📈",
+    options: [
+      { label: "YES — ECG changes present (URGENT)", next: "d_severe_tx" },
+      { label: "NO — Only peaked T waves, stable", next: "q2" },
+    ]
+  },
+  q2: {
+    question: "Are there ECG depolarization changes OR symptoms (paralysis, arrhythmia)?",
+    icon: "⚠️",
+    options: [
+      { label: "YES — ECG changes or symptomatic", next: "d_moderate_tx" },
+      { label: "NO — Asymptomatic, normal ECG", next: "q3" },
+    ]
+  },
+  q3: {
+    question: "What is the estimated eGFR?",
+    icon: "🫘",
+    options: [
+      { label: "<30 (Renal failure)", next: "d_ckd_tx" },
+      { label: "30–60 (Moderate CKD)", next: "q4" },
+      { label: ">60 (Normal/mild renal impairment)", next: "q4" },
+    ]
+  },
+  q4: {
+    question: "What is the likely CAUSE of hyperkalemia?",
+    icon: "🔍",
+    options: [
+      { label: "Renal failure (CKD/AKI)", next: "d_renal" },
+      { label: "On ACEi/ARB or NSAIDs", next: "d_meds" },
+      { label: "Rhabdomyolysis / Tumor lysis syndrome", next: "d_rhabdo" },
+      { label: "Acidosis or Succinylcholine", next: "d_acidosis" },
+      { label: "Unknown / Multiple factors", next: "d_multi" },
+    ]
+  },
+
+  // === DIAGNOSES ===
+  d_emergency: {
+    isDiagnosis: true,
+    title: "🚨 CRITICAL HYPERKALEMIA — K+ >7.0 mEq/L",
+    body: "LIFE-THREATENING emergency. Imminent cardiac arrest risk (sine wave pattern, VF/VT). Activate RESUSCITATION protocol immediately. Do NOT wait for confirmatory labs. Initiate ALL 3 treatment steps simultaneously. Continuous ECG, prepare external pacing, dialysis STAT.",
+    actions: ["CALCIUM 1g IV IMMEDIATELY","Insulin 10U + D50W 25mL","Albuterol 10-20mg neb","Sodium bicarb if pH <7.2","Loop diuretic + NS","EMERGENT DIALYSIS","Continuous ECG+telemetry","ICU admission","Notify nephrology STAT"]
+  },
+  d_severe_tx: {
+    isDiagnosis: true,
+    title: "🔴 SEVERE HYPERKALEMIA — K+ 6.5–7.0 + ECG Changes",
+    body: "URGENT emergency. ECG shows PR prolongation, QRS widening, or P wave changes. Risk of arrhythmia/sudden cardiac arrest. Requires immediate myocardial stabilization (CALCIUM) + intracellular shift (insulin/albuterol) + elimination therapy.",
+    actions: ["CALCIUM 1g IV over 2-3min (FIRST)","Insulin 10U + D50W 25mL (SECOND)","Albuterol 20mg nebulized","Bicarb 1-3mL/kg if pH <7.2","Loop diuretic 40-80mg IV","Continuous ECG monitoring","Prepare dialysis (likely needed)","Check K+ q1-2h","ICU-level monitoring"]
+  },
+  d_moderate_tx: {
+    isDiagnosis: true,
+    title: "⚠️ MODERATE-SEVERE HYPERKALEMIA — K+ 6.0–6.5 + Symptoms/ECG Changes",
+    body: "Symptomatic or ECG abnormalities present. Peaked T waves, possible PR ↑ or QRS ↑. Treatment required urgently but not as emergent as K+ >6.5. Initiate insulin/glucose + albuterol ± calcium + diuretics.",
+    actions: ["Insulin 10U + D50W if K+ >6.0 OR symptomatic","Albuterol 10mg nebulized","Calcium only if ECG depolarization changes","Loop diuretic + saline (if eGFR >45)","Continuous ECG x 2-4 hours","Serum K+ q2-4h until <5.5","Consider ED vs ICU admission","Prepare for possible dialysis referral"]
+  },
+  d_ckd_tx: {
+    isDiagnosis: true,
+    title: "🫘 HYPERKALEMIA + RENAL FAILURE (eGFR <30)",
+    body: "Renal insufficiency is PRIMARY cause (reduced K+ excretion). Diuretics less effective. High risk of recurrence. Requires combination therapy + definitive dialysis consideration.",
+    actions: ["Initiate insulin/glucose + albuterol (primary)","Calcium if K+ >6.5 or ECG changes","Loop diuretic dose-adjust to renal function","Exchange resin (SPS) for chronic control","Discontinue K-sparing drugs","Restrict K+ intake + salt substitutes","Prepare for hemodialysis if K+ >6.5 or refractory","Nephrology consult STAT","Consider peritoneal dialysis if urgent access needed"]
+  },
+  d_renal: {
+    isDiagnosis: true,
+    title: "Renal Impairment-Driven Hyperkalemia",
+    body: "CKD/AKI is primary etiology. eGFR <60 = significant K+ retention risk. May coexist with acidosis (AKI) which worsens hyperkalemia by shifting K+ out of cells.",
+    actions: ["Estimate true GFR","Correct any metabolic acidosis","Avoid K-elevating drugs (ACEi/ARB may need adjustment)","Low-K diet (2g/day target)","Dialysis if K+ not responsive or eGFR <15","Monitor K+ closely (baseline high risk)"]
+  },
+  d_meds: {
+    isDiagnosis: true,
+    title: "Medication-Induced Hyperkalemia (ACEi/ARB/NSAIDs)",
+    body: "Drugs blocking aldosterone or renal K+ secretion. Often seen in CKD or combined therapy (ACEi + ARB + NSAID = triple whammy). May respond to medication adjustment + diuretics.",
+    actions: ["HOLD offending drug immediately","Review for triple-whammy combination","Consider alternative classes if possible","Add loop diuretic for K+ excretion","Recheck K+ in 24-48 hours","May restart at lower dose after K+ normalized + close monitoring"]
+  },
+  d_rhabdo: {
+    isDiagnosis: true,
+    title: "Rhabdomyolysis / Tumor Lysis Syndrome (TLS)",
+    body: "Massive cell breakdown → K+ release + uric acid/phosphate load → AKI. Hyperkalemia severe due to transcellular shift + concurrent renal failure. Requires aggressive volume resuscitation + K+ management.",
+    actions: ["IV fluids: aggressive hydration (target urine >200mL/hr)","Treat hyperkalemia (insulin/albuterol priority)","Monitor creatinine kinase (CK) serial","Urine myoglobin monitoring","Prophylactic rasburicase (NOT allopurinol) for TLS","Consider early dialysis if K+ >6.5 + oliguria","Calcium gluconate if ionized Ca²⁺ <6 (risk tetany)"]
+  },
+  d_acidosis: {
+    isDiagnosis: true,
+    title: "Transcellular Shift (Acidosis, Succinylcholine, β-blockers)",
+    body: "Hyperkalemia from K+ efflux out of cells, NOT total body deficit. Correct underlying process (treat acidosis, stop succinylcholine exposure). K+ often normalizes as condition improves.",
+    actions: ["Treat underlying acidosis (bicarbonate if pH <7.2)","Insulin + glucose still effective (shift back in)","Albuterol if acidotic + K+ >6.0","Avoid additional triggers (repeat succinylcholine)","Monitor K+ as acidosis corrects (may drop rapidly)","Risk of rebound hypokalemia — avoid over-treatment"]
+  },
+  d_multi: {
+    isDiagnosis: true,
+    title: "Multifactorial Hyperkalemia (CKD + Meds + Acidosis)",
+    body: "Combined contributors: renal impairment + ACEi/ARB + diarrhea/GI loss (mixed). Treatment must address ALL mechanisms simultaneously for efficacy.",
+    actions: ["Comprehensive cause workup (renal, meds, GI, transcellular)","Treat renal function if AKI","Adjust medications appropriately","Initiate combination pharmacotherapy","Long-term management: diet + meds + monitoring"]
+  }
+};
+
+let currentNode = 'q1';
+let pathHistory = [];
+let selections = [];
+
+function renderTree() {
+  const container = document.getElementById('decision-tree');
+  container.innerHTML = '';
+
+  if (pathHistory.length === 0) {
+    renderQuestion('q1');
+  } else {
+    pathHistory.forEach((nodeId, i) => {
+      const node = tree[nodeId];
+      if (!node) return;
+      
+      if (node.isDiagnosis) {
+        const diagDiv = document.createElement('div');
+        diagDiv.className = 'dt-diagnosis';
+        
+        let actionsHTML = node.actions.map(a => `<span class="action-tag urgent">${a}</span>`).join('');
+        
+        diagDiv.innerHTML = `
+          <div class="dt-diag-title">${node.title}</div>
+          <div class="dt-diag-body">${node.body}</div>
+          <div class="dt-diag-actions">${actionsHTML}</div>
+        `;
+        container.appendChild(diagDiv);
+      } else {
+        renderQuestion(nodeId, i);
+      }
+    });
+  }
+
+  // Update path tracker
+  const tracker = document.getElementById('path-tracker');
+  const pathText = document.getElementById('path-text');
+  if (selections.length > 0) {
+    tracker.style.display = 'flex';
+    const parts = selections.map((sel, i) => {
+      const nodeId = pathHistory[i];
+      const node = tree[nodeId];
+      if (!node || node.isDiagnosis) return null;
+      return `<span>${node.options[sel]?.label?.substring(0,35)}</span>`;
+    }).filter(Boolean);
+    pathText.innerHTML = parts.join('<span class="path-sep"> → </span>');
+  } else {
+    tracker.style.display = 'none';
+  }
+}
+
+function renderQuestion(nodeId, historyIndex) {
+  const node = tree[nodeId];
+  if (!node || node.isDiagnosis) return;
+
+  const container = document.getElementById('decision-tree');
+  const nodeDiv = document.createElement('div');
+  nodeDiv.className = 'dt-node';
+  
+  const sel = historyIndex !== undefined ? selections[historyIndex] : undefined;
+  
+  const optsHTML = node.options.map((opt, j) => {
+    const isSelected = sel !== undefined && sel === j;
+    const isDisabled = historyIndex !== undefined && historyIndex < pathHistory.length - 1;
+    return `<button class="dt-btn ${isSelected ? 'selected' : ''}" ${isDisabled ? 'disabled style="opacity:0.5;cursor:default"' : ''} onclick="selectOption(${j},'${opt.next}')">${opt.label}</button>`;
+  }).join('');
+  
+  nodeDiv.innerHTML = `
+    <div class="dt-question"><span class="dt-q-icon">${node.icon}</span>${node.question}</div>
+    <div class="dt-options">${optsHTML}</div>
+  `;
+  container.appendChild(nodeDiv);
+}
+
+function selectOption(optionIdx, nextNodeId) {
+  selections.push(optionIdx);
+  
+  if (tree[nextNodeId]) {
+    pathHistory.push(nextNodeId);
+  }
+  
+  renderTree();
+  
+  // Scroll to latest node
+  setTimeout(() => {
+    const nodes = document.querySelectorAll('.dt-node, .dt-diagnosis');
+    if (nodes.length > 0) {
+      nodes[nodes.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, 100);
+}
+
+function resetTree() {
+  pathHistory = [];
+  selections = [];
+  document.getElementById('decision-tree').innerHTML = '';
+  renderTree();
+}
+
+// Initialize
+renderTree();
+
+
+// ===================== EMERGENCY DOSE CALCULATOR =====================
+function calculateEmergencyDose() {
+  const k = parseFloat(document.getElementById('serum-k').value);
+  const wt = parseFloat(document.getElementById('weight').value);
+  const glucose = parseFloat(document.getElementById('glucose').value);
+  const egfr = parseFloat(document.getElementById('egfr').value);
+  const ph = parseFloat(document.getElementById('ph').value);
+  const ecg = document.getElementById('ecg-changes').value;
+
+  if (!k || !wt || k < 5 || k > 10 || wt < 20) {
+    alert('Please enter valid serum K+ (5–10 mEq/L) and weight (≥20kg).');
+    return;
+  }
+
+  let severity = '';
+  let sevColor = '';
+  let urgency = '';
+  
+  if (k >= 7.0) { severity = 'CRITICAL'; sevColor = 'var(--danger)'; urgency = '🚨 ARREST RISK — TREAT IMMEDIATELY'; }
+  else if (k >= 6.5) { severity = 'SEVERE'; sevColor = 'var(--warn)'; urgency = '⚠️ URGENT — Start all treatments NOW'; }
+  else if (k >= 6.0) { severity = 'MODERATE'; sevColor = 'var(--yellow)'; urgency = '📋 URGENT — Rapid treatment needed'; }
+  else { severity = 'MILD'; sevColor = 'var(--ok)'; urgency = '✓ Treatment required'; }
+
+  // Build HTML
+  let html = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:${sevColor}">${k} mEq/L</div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)">SEVERITY</div>
+        <div style="font-weight:600;color:${sevColor}">${severity}</div>
+      </div>
+      <div style="margin-left:auto;padding:8px 12px;background:${sevColor}20;border-radius:6px;border-left:3px solid ${sevColor};">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)">STATUS</div>
+        <div style="font-weight:700;color:${sevColor}">${urgency}</div>
+      </div>
+    </div>
+  `;
+
+  html += `
+    <div style="padding:10px;background:rgba(248,113,113,0.1);border-radius:6px;border-left:3px solid var(--danger);margin-bottom:12px;">
+      <b style="color:var(--danger);">⚠️ REMEMBER:</b> Treat ALL 3 mechanisms simultaneously — do NOT treat sequentially.
+    </div>
+  `;
+
+  // ECG-based recommendations
+  if (ecg === 'arrest') {
+    html += `
+      <div class="warning-box">
+        <span>🚨</span>
+        <span><b>SINE WAVE / PRE-ARREST:</b> This is a TRUE EMERGENCY. RESUSCITATION team, external pacing standby, ICU level care, dialysis EMERGENT.</span>
+      </div>
+    `;
+  } else if (ecg === 'depol') {
+    html += `
+      <div class="warning-box">
+        <span>⚠️</span>
+        <span><b>Depolarization abnormalities detected:</b> Administer CALCIUM immediately (1g IV over 2–3 min). Do NOT delay — myocardial stabilization is life-saving.</span>
+      </div>
+    `;
+  }
+
+  // STEP 1: CALCIUM
+  if (ecg !== 'no' || k > 6.5) {
+    html += `
+      <div class="rx-block urgent">
+        <div class="rx-route">STEP 1: CALCIUM GLUCONATE 10% (1–3 min onset)</div>
+        <div class="rx-dose">10 mL (1 gram) IV push over 2–3 minutes</div>
+        <div class="rx-note">Stabilizes cardiac membrane. REPEAT in 5–10min if no ECG improvement. Duration ~30min. Use central line if available or dilute 1:1 in D5W/NS to prevent necrosis. Caution: Contraindicated in digoxin toxicity (use MgSO4 2g instead).</div>
+      </div>
+    `;
+  }
+
+  // STEP 2: INSULIN + GLUCOSE
+  html += `
+    <div class="rx-block iv">
+      <div class="rx-route">STEP 2: INSULIN + DEXTROSE (15–30 min onset, 2–6 hr duration)</div>
+      <div class="rx-dose">Regular Insulin <b>10 U IV</b> + D50W <b>25 mL IV</b> push simultaneously</div>
+      <div class="rx-note">K+ drops 1.0–1.2 mEq/L. MANDATORY: Dextrose prevents hypoglycemia (11–75% risk). Check glucose baseline, then EVERY 30–60 MINUTES × 6 HOURS. If glucose >250 mg/dL → reduce dextrose or omit. If glucose <70 → treat immediately with dextrose.</div>
+    </div>
+  `;
+
+  if (glucose < 70) {
+    html += `
+      <div class="info-box">
+        <span>⚠️</span>
+        <span>Patient already hypoglycemic (glucose ${glucose} mg/dL) — CAREFUL with insulin. Consider albuterol alone or reduced insulin dose (5U) + full dextrose.</span>
+      </div>
+    `;
+  }
+
+  // STEP 2B: ALBUTEROL
+  html += `
+    <div class="rx-block iv" style="margin-top:10px;">
+      <div class="rx-route">STEP 2B: BETA-2 AGONIST (If insulin contraindicated or for synergy)</div>
+      <div class="rx-dose">Albuterol nebulized <b>10–20 mg</b> over 10 minutes</div>
+      <div class="rx-note">K+ drops ~0.5–1.0 mEq/L. Peak effect 90min. Side effects: Tremor, palpitations. Combine with insulin for additive effect.</div>
+    </div>
+  `;
+
+  // STEP 2C: BICARBONATE (if acidotic)
+  if (ph < 7.2) {
+    html += `
+      <div class="rx-block iv" style="margin-top:10px;">
+        <div class="rx-route">STEP 2C: SODIUM BICARBONATE (pH <7.2)</div>
+        <div class="rx-dose">8.4% NaHCO₃ <b>1–3 mL/kg</b> IV bolus over 5 minutes</div>
+        <div class="rx-note">Correct acidosis → K+ shift into cells. Only effective if acidotic. AVOID in renal failure (less effective). Onset 30–60min, duration 2–3hrs.</div>
+      </div>
+    `;
+  }
+
+  // STEP 3: ELIMINATE K+
+  html += `
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+      <b style="color:var(--text);font-size:13px;">STEP 3: ELIMINATE K⁺ FROM BODY (1–4 hrs)</b>
+    </div>
+  `;
+
+  if (egfr > 45) {
+    html += `
+      <div class="rx-block monitor">
+        <div class="rx-route">LOOP DIURETIC (eGFR >45)</div>
+        <div class="rx-dose">Furosemide <b>40–80 mg IV</b> push + 0.9% NaCl</div>
+        <div class="rx-note">Enhances renal K+ excretion. Monitor volume status — risk dehydration. NOT effective if oliguria/anuria.</div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="warning-box">
+        <span>⚠️</span>
+        <span>eGFR <45 → Diuretics less effective. Depends on dialysis for K+ removal. Prepare dialysis NOW.</span>
+      </div>
+    `;
+  }
+
+  // DIALYSIS TRIGGER
+  if (k > 6.5 || egfr < 30) {
+    html += `
+      <div class="rx-block urgent" style="margin-top:10px;">
+        <div class="rx-route">PREPARE EMERGENT HEMODIALYSIS</div>
+        <div class="rx-dose">K+ >6.5 mEq/L OR eGFR <30 OR K+ not responding to meds in 2–3hrs</div>
+        <div class="rx-note">MOST RAPID K+ REMOVAL (25–50 mEq/hr). ONLY definitive method. Contact nephrology STAT. Establish vascular access (STAT catheter if no fistula). Use low-K+ dialysate.</div>
+      </div>
+    `;
+  }
+
+  // MONITORING CHECKLIST
+  html += `
+    <div style="margin-top:14px;padding:12px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-bottom:8px;">MONITORING CHECKLIST</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--muted);">
+        <div>✓ Continuous cardiac telemetry</div>
+        <div>✓ Serum K+ q1–2h until <5.5</div>
+        <div>✓ Blood glucose q30–60min × 6h (if insulin given)</div>
+        <div>✓ 12-lead ECG at baseline + PRN</div>
+        <div>✓ Urine output monitoring</div>
+        <div>✓ Vital signs: HR, BP, O₂, RR q15–30min if critical</div>
+        <div>✓ Serum Mg²⁺ + Ca²⁺ at 0 and 4 hours</div>
+        <div>✓ Notify nephrology for dialysis consult</div>
+      </div>
+    </div>
+  `;
+
+  const resultDiv = document.getElementById('calc-result');
+  const resultBody = document.getElementById('result-body');
+  resultBody.innerHTML = html;
+  resultDiv.classList.add('show');
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
+

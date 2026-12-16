@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPSS Procedure Suite — AIMS Endocrinology</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    --purple: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e2d45 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #e2e8f0 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .patient-bar {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .patient-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .patient-field label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .patient-field input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .patient-field input:focus { border-color: var(--accent); }
+
+  /* ── TABS ── */
+  .tabs-nav {
+    display: flex;
+    gap: 2px;
+    padding: 16px 24px 0;
+    background: var(--bg);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 8px 8px 0 0;
+    border: none;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn .tab-icon { font-size: 14px; }
+  .tab-btn:hover { color: var(--text); background: var(--surface2); }
+  .tab-btn.active {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: var(--border);
+    border-bottom: none;
+  }
+  .tab-btn .count {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-family: var(--mono);
+  }
+
+  /* ── CONTENT ── */
+  .tab-content {
+    display: none;
+    padding: 24px;
+    min-height: calc(100vh - 200px);
+  }
+  .tab-content.active { display: block; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex: 1;
+  }
+  .section-icon { font-size: 16px; }
+  .section-progress {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+  }
+  .section-chevron {
+    transition: transform 0.2s;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section-body {
+    padding: 16px 18px;
+  }
+  .section.collapsed .section-body { display: none; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 6px;
+    padding: 9px 8px;
+    margin: 2px 0;
+  }
+  .checklist li:hover { background: rgba(255,255,255,0.03); }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--muted);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .checklist li.done .check-box {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .checklist li.done .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .checklist li.done .check-text { text-decoration: line-through; color: var(--muted); }
+  .check-text { font-size: 13px; line-height: 1.5; flex: 1; }
+  .check-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .check-critical .check-box { border-color: var(--danger); }
+  .check-critical:not(.done) .check-text { color: #fca5a5; }
+  .check-warning .check-box { border-color: var(--warning); }
+
+  /* ── TUBE GRID ── */
+  .tube-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .tube-col-header {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+  }
+  .tube-row {
+    display: contents;
+  }
+  .tube-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+  }
+  .tube-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .tube-item:hover { background: rgba(255,255,255,0.08); }
+  .tube-item.checked {
+    border-color: var(--success);
+    background: rgba(16,185,129,0.1);
+  }
+  .tube-item.lavender { border-top: 3px solid #a78bfa; }
+  .tube-item.green { border-top: 3px solid #34d399; }
+  .tube-item .tube-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tube-item .tube-type { font-size: 9px; color: var(--muted); }
+  .tube-item .tube-check {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-size: 10px;
+    color: var(--success);
+  }
+  .tube-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  /* ── TIMER ── */
+  .timer-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1a2235 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .timer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .timer-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .timer-card.active-timer {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(59,130,246,0.2);
+  }
+  .timer-card.past-timer {
+    border-color: var(--success);
+    background: rgba(16,185,129,0.05);
+  }
+  .timer-card.future-timer {
+    opacity: 0.5;
+  }
+  .timer-timepoint {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .timer-card.past-timer .timer-timepoint {
+    background: linear-gradient(135deg, var(--success) 0%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .timer-desc {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 4px 0;
+    line-height: 1.4;
+  }
+  .timer-countdown {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--warning);
+    margin-top: 6px;
+  }
+  .timer-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* ── MASTER TIMER ── */
+  .master-timer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .master-timer-display {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .master-timer-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-danger {
+    background: rgba(239,68,68,0.15);
+    color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .btn-danger:hover { background: rgba(239,68,68,0.25); }
+  .btn-success {
+    background: rgba(16,185,129,0.15);
+    color: var(--success);
+    border: 1px solid rgba(16,185,129,0.3);
+  }
+  .btn-success:hover { background: rgba(16,185,129,0.25); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--surface2); }
+
+  /* ── VASO GUIDE ── */
+  .vaso-card {
+    background: linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(59,130,246,0.05) 100%);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .vaso-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .vaso-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .vaso-option {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .vaso-option.selected {
+    border-color: var(--purple);
+    background: rgba(139,92,246,0.1);
+  }
+  .vaso-bp { font-size: 13px; font-weight: 600; color: var(--text); }
+  .vaso-dose { font-size: 20px; font-weight: 800; color: var(--purple); font-family: 'Syne', sans-serif; }
+  .vaso-detail { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .bp-selector { display: flex; gap: 8px; margin-bottom: 8px; }
+  .bp-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bp-btn.active { border-color: var(--purple); color: var(--purple); background: rgba(139,92,246,0.1); }
+
+  /* ── ALERT BANNER ── */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  .alert-warning { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; }
+  .alert-danger { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+  .alert-info { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+  .alert-success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; }
+  .alert-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* ── SAMPLE LOG ── */
+  .sample-log {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .sample-entry {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .sample-tp {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .sample-tp.tp-neg { color: var(--warning); }
+  .sample-tp.tp-pos { color: var(--success); }
+  .sample-checks { display: flex; flex-direction: column; gap: 4px; }
+  .sample-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .sample-check input[type="checkbox"] { accent-color: var(--success); }
+  .sample-check.lavender-check { color: #c4b5fd; }
+  .sample-check.green-check { color: #6ee7b7; }
+
+  /* ── RESULTS TABLE ── */
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 12px 0;
+  }
+  .results-table th {
+    background: var(--surface2);
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .results-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .results-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .results-table input[type="number"], .results-table input[type="text"] {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 8px;
+    width: 80px;
+    outline: none;
+  }
+  .results-table input:focus { border-color: var(--accent); }
+  .ratio-cell { font-family: var(--mono); font-weight: 600; }
+  .ratio-positive { color: var(--success); }
+  .ratio-negative { color: var(--danger); }
+
+  /* ── SUMMARY ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .summary-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .summary-card-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .summary-stat {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .summary-stat.positive { color: var(--success); }
+  .summary-stat.negative { color: var(--danger); }
+  .summary-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .conclusion-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(6,182,212,0.05) 100%);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .conclusion-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--success);
+    margin-bottom: 10px;
+  }
+  .conclusion-negative {
+    background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(245,158,11,0.05) 100%);
+    border-color: rgba(239,68,68,0.3);
+  }
+  .conclusion-negative .conclusion-title { color: var(--danger); }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 12px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -23px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+  }
+  .timeline-item.active .timeline-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(59,130,246,0.5);
+  }
+  .timeline-item.done .timeline-dot { background: var(--success); border-color: var(--success); }
+  .timeline-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    margin-bottom: 2px;
+  }
+  .timeline-title { font-size: 13px; font-weight: 600; }
+  .timeline-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── NOTIFY ── */
+  #notify-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .notify {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .notify.urgent { border-color: var(--danger); }
+  .notify.warn { border-color: var(--warning); }
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .footer strong { color: var(--accent2); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+  }
+
+  /* ── PATIENT SECTION COLLAPSE ── */
+  .patient-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .patient-toggle:hover { color: var(--text); background: var(--surface2); }
+  .patient-toggle .chev { transition: transform 0.2s; }
+  .patient-bar-wrap.collapsed .patient-bar { display: none; }
+  .patient-bar-wrap.collapsed .patient-toggle .chev { transform: rotate(-90deg); }
+  .patient-summary-line {
+    display: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .patient-bar-wrap.collapsed .patient-summary-line { display: block; }
+
+  /* ── DUAL TIMER DISPLAY ── */
+  .dual-timer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .dual-timer-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .dual-timer-card.due-card { border-color: var(--warning); }
+  .dual-timer-card.due-card.overdue { border-color: var(--danger); box-shadow: 0 0 16px rgba(239,68,68,0.25); }
+  .dual-timer-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .dual-timer-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .dual-timer-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── PENDING PANEL ── */
+  .pending-panel {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .pending-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--warning);
+    margin-bottom: 8px;
+  }
+  .pending-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    padding: 4px 0;
+    color: #fcd34d;
+  }
+  .pending-item.due-now {
+    color: var(--danger);
+    font-weight: 700;
+  }
+  .pending-item .pending-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .pending-empty { font-size: 12px; color: var(--success); }
+
+  /* ── CONFIRM GATE ── */
+  .run-gate {
+    text-align: center;
+    padding: 18px;
+  }
+  .run-gate .btn { font-size: 14px; padding: 14px 32px; }
+  .btn-run-disabled {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: not-allowed;
+  }
+  .btn-run-ready {
+    background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+    color: #062e22;
+    box-shadow: 0 0 24px rgba(16,185,129,0.35);
+  }
+  .gate-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ── BP / UNITS ROW ── */
+  .bp-units-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .bp-units-row .bp-input-group { display: flex; flex-direction: column; gap: 3px; }
+  .bp-units-row label.field-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .bp-units-row input[type="text"] {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 6px 10px;
+    width: 100px;
+    outline: none;
+  }
+  .bp-units-row input[type="text"]:focus { border-color: var(--accent); }
+  .unit-check-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .unit-check-option input[type="checkbox"] { accent-color: var(--purple); width: 16px; height: 16px; }
+  .unit-check-option.checked { border-color: var(--purple); background: rgba(139,92,246,0.1); }
+
+  /* ── DESMO SUB-TIMER ── */
+  .desmo-timer-card {
+    background: linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(59,130,246,0.05) 100%);
+    border: 1px solid rgba(139,92,246,0.35);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .desmo-timer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .desmo-timer-display {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--purple);
+  }
+  .desmo-progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .desmo-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--purple), var(--accent2));
+    border-radius: 4px;
+    transition: width 0.5s linear;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,8,16,0.75);
+    backdrop-filter: blur(3px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: modalPop 0.2s ease;
+  }
+  @keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.08));
+  }
+  .modal-header-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .modal-header-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .modal-body { padding: 16px 20px; }
+  .modal-footer {
+    padding: 14px 20px 18px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .tube-grid { grid-template-columns: repeat(4, 1fr); }
+    .master-timer-display { font-size: 36px; }
+    .vaso-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .tabs-nav, .timer-controls, .btn { display: none !important; }
+    .tab-content { display: block !important; padding: 0; }
+    body { background: white; color: black; }
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">@thesugardoc · AIMS Endocrinology</div>
+      <div class="title">IPSS Procedure Suite</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="badge">CUSHING'S WORKUP</span>
+      <span class="badge" id="live-clock">--:--:--</span>
+      <button class="patient-toggle" onclick="togglePatientBar()"><span>👤 Patient Details</span><span class="chev" id="patient-chev">▼</span></button>
+    </div>
+  </div>
+  <div class="patient-bar-wrap" id="patient-bar-wrap">
+    <div class="patient-bar">
+      <div class="patient-field"><label>Patient Name</label><input type="text" id="pt-name" placeholder="Enter name" oninput="updatePatientSummary()"></div>
+      <div class="patient-field"><label>MRD No.</label><input type="text" id="pt-mrd" placeholder="MRD" oninput="updatePatientSummary()"></div>
+      <div class="patient-field"><label>Date</label><input type="date" id="pt-date" oninput="updatePatientSummary()"></div>
+      <div class="patient-field"><label>Ward</label><input type="text" id="pt-ward" placeholder="Ward/Bed" oninput="updatePatientSummary()"></div>
+      <div class="patient-field"><label>Cath Lab</label><input type="text" id="pt-cath" placeholder="Cath Lab No." oninput="updatePatientSummary()"></div>
+    </div>
+    <div class="patient-summary-line" id="patient-summary-line">No patient details entered</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="switchTab('preop')"><span class="tab-icon">📋</span> Pre-Op <span class="count" id="cnt-preop">0</span></button>
+  <button class="tab-btn" onclick="switchTab('intra')"><span class="tab-icon">⏱️</span> Intra-Procedure</button>
+  <button class="tab-btn" onclick="switchTab('samples')"><span class="tab-icon">🧪</span> Sample Tracker</button>
+  <button class="tab-btn" onclick="switchTab('results')"><span class="tab-icon">📊</span> Results</button>
+  <button class="tab-btn" onclick="switchTab('postop')"><span class="tab-icon">✅</span> Post-Procedure</button>
+  <button class="tab-btn" onclick="switchTab('summary')"><span class="tab-icon">📄</span> Summary</button>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 1: PRE-OP -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-preop">
+
+  <div class="alert alert-warning">
+    <span class="alert-icon">⚠️</span>
+    <span>IPSS requires overnight fasting. Midnight cortisol, 6 AM cortisol, and pre-chilled EDTA tubes are mandatory before procedure start.</span>
+  </div>
+
+  <!-- SECTION: Investigations -->
+  <div class="section" id="sec-investigations">
+    <div class="section-header" onclick="toggleSection('sec-investigations')">
+      <span class="section-icon">🔬</span>
+      <h3>1 · Investigations & Orders</h3>
+      <span class="section-progress" id="prog-investigations">0/3</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-investigations">
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">Midnight Cortisol + Creatinine + Na + K → Send</div><div class="check-sub">Send the previous night. Confirm receipt in HIS.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">6 AM Cortisol → Send & Confirm in HIS</div><div class="check-sub">Team should confirm result is received before procedure.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">ACTH ×15 + Prolactin ×15 Orders in HIS</div><div class="check-sub">Orders only — do NOT send samples yet. Sister to pre-enter 30 lab entries (cancel remaining later).</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: Tube Preparation -->
+  <div class="section" id="sec-tubes">
+    <div class="section-header" onclick="toggleSection('sec-tubes')">
+      <span class="section-icon">🧫</span>
+      <h3>2 · Tube Preparation & Labelling</h3>
+      <span class="section-progress" id="prog-tubes">0/4</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-tubes">
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">15 Lavender/Purple vacutainers (EDTA) — for ACTH</div><div class="check-sub">Pre-chill all 15 tubes. Keep on ice until use.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">15 Green vacutainers — for Prolactin</div><div class="check-sub">Do not pre-chill. Separate tray.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">6 Green vacutainers for Prolactin (backup set)</div><div class="check-sub">1 set processing + 1 set backup</div></div>
+        </li>
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">Label ALL tubes with Name + MRD</div><div class="check-sub">Both lavender and green sets must be labelled as per grid below.</div></div>
+        </li>
+      </ul>
+
+      <div class="divider"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Tube Labelling Grid — tap to mark as labelled</div>
+      <div class="tube-legend" style="margin-bottom:12px;">
+        <div class="legend-item"><div class="legend-dot" style="background:#a78bfa;"></div> Lavender (ACTH)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#34d399;"></div> Green (PRL)</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;align-items:center;">
+        <div style="font-size:10px;color:var(--muted);font-weight:700;padding:4px 0;">TIME</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;">RIGHT IPS</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;">LEFT IPS</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700;">PERIPHERAL</div>
+
+        <script>
+          const timepoints = ['-5','-2','+2','+5','+10'];
+          const positions = ['R','L','P'];
+          document.write(timepoints.map(tp => `
+            <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:${tp.startsWith('+') ? '#6ee7b7' : '#fcd34d'};padding:2px 0;">${tp} min</div>
+            ${positions.map(pos => `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <div class="tube-item lavender" onclick="toggleTube(this)">
+                  <div class="tube-id">${tp}${pos}</div>
+                  <div class="tube-type">ACTH</div>
+                </div>
+                <div class="tube-item green" onclick="toggleTube(this)">
+                  <div class="tube-id">${tp}${pos}</div>
+                  <div class="tube-type">PRL</div>
+                </div>
+              </div>
+            `).join('')}
+          `).join(''));
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Medications -->
+  <div class="section" id="sec-meds">
+    <div class="section-header" onclick="toggleSection('sec-meds')">
+      <span class="section-icon">💉</span>
+      <h3>3 · Medications & Consumables</h3>
+      <span class="section-progress" id="prog-meds">0/4</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-meds">
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">Desmopressin/Vasopressin 1 vial (20 U or 40 U) — arrange</div><div class="check-sub">Dose depends on BP (5 or 10 units). See Dosing guide in Intra-Procedure tab.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">Insulin syringes ×2</div><div class="check-sub">Used to draw desmopressin/vasopressin (10 units = 0.25 ml)</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">10 cc syringes ×2</div><div class="check-sub">For dilution of desmopressin/vasopressin before slow IV</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">serum Cortisol (am/mn) confirmed sent</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: Logistics -->
+  <div class="section" id="sec-logistics">
+    <div class="section-header" onclick="toggleSection('sec-logistics')">
+      <span class="section-icon">🧊</span>
+      <h3>4 · Ice-Chain & Lab Logistics</h3>
+      <span class="section-progress" id="prog-logistics">0/5</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-danger" style="margin-bottom:10px;">
+        <span class="alert-icon">🧊</span>
+        <span><strong>ACTH is cold-labile.</strong> Lavender tubes MUST be kept on ice at all times. Transport to lab immediately after collection in pre-chilled carriers.</span>
+      </div>
+      <ul class="checklist" id="cl-logistics">
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">Biochemistry Lab — Informed in advance</div><div class="check-sub">Confirm ACTH sample handling protocol with lab technician.</div></div>
+        </li>
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">3 Carry boxes + ice packs ready</div><div class="check-sub">One box per timepoint batch for cold-chain transport</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">2–3 Thermocol boxes arranged</div><div class="check-sub">External insulation for transport</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">Vacutainer holders inside carry boxes</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">External notes on ALL carry boxes for lab</div><div class="check-sub">Inform lab that morning IPSS samples will arrive — tell to put external notes.</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: Patient & Team -->
+  <div class="section" id="sec-patient">
+    <div class="section-header" onclick="toggleSection('sec-patient')">
+      <span class="section-icon">🏥</span>
+      <h3>5 · Patient & Team Logistics</h3>
+      <span class="section-progress" id="prog-patient">0/7</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-patient">
+        <li onclick="toggleCheck(this)" class="check-critical">
+          <div class="check-box"></div>
+          <div><div class="check-text">Patient consent/documentation verified</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">Patient and ward team informed previous night</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">6:30 AM — Team reaches ward</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">6:45 AM — Team in Cath Lab</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">6:55 AM — Patient on Cath Table</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">Responsibilities assigned to team</div></div>
+	  <div class="check-sub">2 people inside (cath lab) + 1 outside (sample transport) Assign roles</div></div>
+        </li>
+        <li onclick="toggleCheck(this)">
+           <div class="check-box"></div>
+          <div>
+          <div class="check-text">Procedure morning shift arranged for patient </div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: Night Before Summary -->
+  <div class="section" id="sec-night">
+    <div class="section-header" onclick="toggleSection('sec-night')">
+      <span class="section-icon">🌙</span>
+      <h3>Final Check — Previous Night</h3>
+      <span class="section-progress" id="prog-night">0/8</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-night">
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div class="check-text">Investigations & HIS orders done</div></li>
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div class="check-text">15 lavender + 15 green tubes labelled</div></li>
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div class="check-text">Lavender (ACTH) tubes pre-chilled</div></li>
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div class="check-text">Desmopressin/Vasopressin + syringes ready</div></li>
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div class="check-text">3 carry boxes + ice packs ready</div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Biochemistry Lab informed</div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Patient and ward informed</div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Team responsibilities assigned</div></li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /tab-preop -->
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 2: INTRA-PROCEDURE -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-intra">
+
+  <!-- PRE-RUN CONFIRMATION GATE -->
+  <div class="section" id="sec-confirm">
+    <div class="section-header" onclick="toggleSection('sec-confirm')">
+      <span class="section-icon">✅</span>
+      <h3>Pre-Run Confirmation</h3>
+      <span class="section-progress" id="prog-confirm">0/5</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-info" style="margin-bottom:10px;">
+        <span class="alert-icon">👥</span>
+        <span><strong>Staffing during procedure:</strong> 2 people inside Cath Lab + 1 person outside for immediate sample transport</span>
+      </div>
+      <ul class="checklist" id="cl-confirm">
+        <li onclick="toggleConfirmCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">All containers checked & labelling rechecked</div></div></li>
+        <li onclick="toggleConfirmCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">Tube volumes confirmed — up to 3ml in Blue (lavender), 4ml in Green per tube</div></div></li>
+        <li onclick="toggleConfirmCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">Team roles assigned — 2 inside Cath Lab + 1 outside for transport</div></div></li>
+        <li onclick="toggleConfirmCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">BP recorded and Desmopressin units selected</div><div class="check-sub">Enter this in the Dosing Guide below</div></div></li>
+        <li onclick="toggleConfirmCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">Ice carriers ready for immediate ACTH dispatch</div></div></li>
+      </ul>
+
+      <div class="run-gate">
+        <button class="btn btn-run-disabled" id="btn-run" onclick="startMasterTimer()" disabled>▶ RUN PROCEDURE (Start at T−5)</button>
+        <div class="gate-hint" id="run-hint">Confirm all items above to enable the run button.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER TIMER -->
+  <div class="timer-section" id="timer-section-main" style="display:none;">
+    <div class="master-timer">
+      <div>
+        <div class="master-timer-label">Procedure timer — running from T−5</div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn btn-success" id="btn-pause" onclick="pauseTimer()">⏸ Pause</button>
+        <button class="btn btn-ghost" onclick="resetMasterTimer()">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- TWO TIMERS: ELAPSED + DUE -->
+    <div class="dual-timer-grid">
+      <div class="dual-timer-card">
+        <div class="dual-timer-label">⏱️ Total Time Elapsed</div>
+        <div class="dual-timer-value" id="master-display">00:00</div>
+        <div class="dual-timer-sub" id="master-sub">Since T−5 baseline</div>
+      </div>
+      <div class="dual-timer-card due-card" id="due-card">
+        <div class="dual-timer-label">⏳ Due Time</div>
+        <div class="dual-timer-value" id="due-display">—:—</div>
+        <div class="dual-timer-sub" id="due-sub">Next pending step</div>
+      </div>
+    </div>
+
+    <!-- PENDING ALERTS -->
+    <div class="pending-panel" id="pending-panel">
+      <div class="pending-panel-title">📋 Pending Right Now</div>
+      <div id="pending-list"><div class="pending-empty">Not started</div></div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" style="margin-top:16px;">
+      <div class="timeline-item" id="tl-neg5">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = −5 min (Baseline)</div>
+        <div class="timeline-title">Collect −5 samples</div>
+        <div class="timeline-sub">3 Blue (ACTH) + 3 Green (PRL) — Right IPS, Left IPS, Peripheral</div>
+      </div>
+      <div class="timeline-item" id="tl-neg2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = −2 min (Backup Baseline)</div>
+        <div class="timeline-title">Collect −2 samples</div>
+        <div class="timeline-sub">3 Blue + 3 Green — Right IPS, Left IPS, Peripheral</div>
+      </div>
+      <div class="timeline-item" id="tl-zero">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = 0 min — DESMOPRESSIN</div>
+        <div class="timeline-title">🔴 Inject Desmopressin/Vasopressin (slow IV over 6 minutes)</div>
+        <div class="timeline-sub">Dose: 5 or 10 units depending on BP. Draw in insulin syringe, dilute in 10 ml NS. A dedicated 6-min infusion timer starts here.</div>
+      </div>
+      <div class="timeline-item" id="tl-pos2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = +2 to +3 min (Backup Post-stim)</div>
+        <div class="timeline-title">Collect +2 samples</div>
+        <div class="timeline-sub">3 Blue + 3 Green — Right IPS, Left IPS, Peripheral</div>
+      </div>
+      <div class="timeline-item" id="tl-pos5">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = +5 min</div>
+        <div class="timeline-title">Collect +5 samples (ACTH + PRL)</div>
+        <div class="timeline-sub">3 Blue + 3 Green — Right IPS, Left IPS, Peripheral</div>
+      </div>
+      <div class="timeline-item" id="tl-pos10">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">T = +10 min</div>
+        <div class="timeline-title">Collect +10 samples</div>
+        <div class="timeline-sub">3 Blue + 3 Green — Right IPS, Left IPS, Peripheral</div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN CARDS -->
+    <div class="timer-grid" id="timer-cards" style="margin-top:16px;">
+      <div class="timer-card future-timer" id="tc-2">
+        <div class="timer-timepoint">+2 min</div>
+        <div class="timer-desc">Backup post-stim<br>ACTH + PRL</div>
+        <div class="timer-countdown" id="cd-2">—</div>
+      </div>
+      <div class="timer-card future-timer" id="tc-5">
+        <div class="timer-timepoint">+5 min</div>
+        <div class="timer-desc">ACTH + PRL<br>Both required</div>
+        <div class="timer-countdown" id="cd-5">—</div>
+      </div>
+      <div class="timer-card future-timer" id="tc-10">
+        <div class="timer-timepoint">+10 min</div>
+        <div class="timer-desc">ACTH + PRL<br>Final timepoint</div>
+        <div class="timer-countdown" id="cd-10">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESMOPRESSIN 6-MIN INFUSION TIMER -->
+  <div class="desmo-timer-card" id="desmo-timer-card" style="display:none;">
+    <div class="desmo-timer-top">
+      <div>
+        <div class="master-timer-label">💜 Desmopressin (Vasopressin) Infusion — give over 6 minutes</div>
+        <div class="desmo-timer-display" id="desmo-display">06:00</div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="btn-desmo-start" onclick="startDesmoTimer()">▶ Start Infusion Timer</button>
+      </div>
+    </div>
+    <div class="desmo-progress-track"><div class="desmo-progress-fill" id="desmo-progress-fill"></div></div>
+    <div class="dual-timer-sub" id="desmo-status" style="margin-top:8px;">Not started — press Start the moment the injection begins.</div>
+  </div>
+
+  <!-- DESMOPRESSIN / VASOPRESSIN DOSING -->
+  <div class="section" id="sec-vaso">
+    <div class="section-header" onclick="toggleSection('sec-vaso')">
+      <span class="section-icon">💊</span>
+      <h3>Desmopressin (Vasopressin) Dosing Guide</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-warning" style="margin-bottom:12px;">
+        <span class="alert-icon">⚠️</span>
+        <span>Confirm exact units with consultant after informing morning BP. Dose selection below is a guide only. Give slow IV over 6 minutes.</span>
+      </div>
+
+      <div class="vaso-card">
+        <div class="vaso-title">BP-Guided Dose Selection</div>
+        <div class="bp-selector">
+          <button class="bp-btn" id="bp-high" onclick="selectBP('high')">BP High ≥140/90</button>
+          <button class="bp-btn" id="bp-normal" onclick="selectBP('normal')">BP Normal &lt;140/80</button>
+        </div>
+        <div class="vaso-grid">
+          <div class="vaso-option" id="vaso-high">
+            <div class="vaso-bp">High BP (≥140/90)</div>
+            <div class="vaso-dose">5 units</div>
+            <div class="vaso-detail">In insulin syringe → 5 units = 0.125 ml<br>Dilute in 10 ml NS, give over 6 min</div>
+          </div>
+          <div class="vaso-option" id="vaso-normal">
+            <div class="vaso-bp">Normal BP (&lt;140/80)</div>
+            <div class="vaso-dose">10 units</div>
+            <div class="vaso-detail">In insulin syringe → 10 units = 0.25 ml<br>Dilute in 10 ml NS, give over 6 min</div>
+          </div>
+        </div>
+
+        <div class="bp-units-row">
+          <div class="bp-input-group">
+            <label class="field-label">Recorded BP</label>
+            <input type="text" id="bp-value" placeholder="e.g. 130/84" oninput="updateDoseRecordStatus()">
+          </div>
+          <label class="unit-check-option" id="unit-5-wrap">
+            <input type="checkbox" id="unit-5" onchange="selectUnits('5')"> 5 Units given
+          </label>
+          <label class="unit-check-option" id="unit-10-wrap">
+            <input type="checkbox" id="unit-10" onchange="selectUnits('10')"> 10 Units given
+          </label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Preparation Steps:</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Draw desmopressin/vasopressin in insulin syringe</div>
+          <div class="timeline-sub">10 units = 0.25 ml (up to 10-mark of insulin syringe)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Mix with 10 ml normal saline in 10 cc syringe</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Give slowly over 6 minutes IV</div>
+          <div class="timeline-sub">Monitor BP throughout infusion. Use the dedicated infusion timer above.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRA PROCEDURE LIVE CHECKLIST -->
+  <div class="section" id="sec-intra-cl">
+    <div class="section-header" onclick="toggleSection('sec-intra-cl')">
+      <span class="section-icon">⚡</span>
+      <h3>Intra-Procedure Live Checklist</h3>
+      <span class="section-progress" id="prog-intra">0/8</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+<button class="btn btn-ghost" style="margin-bottom:10px;" onclick="revealDesmoTimer()">💜 Show Desmopressin Timer</button>
+
+      <div class="alert alert-info" style="margin-bottom:10px;">
+        <span class="alert-icon">ℹ️</span>
+        <span>Items below auto-tick as timer checkpoints and sample pop-ups are confirmed — you can also tick manually.</span>
+      </div>
+      <ul class="checklist" id="cl-intra">
+        <li onclick="toggleCheck(this)" data-auto="neg5"><div class="check-box"></div><div><div class="check-text">−5 min samples collected (3 Blue + 3 Green)</div><div class="check-sub">Right IPS, Left IPS, Peripheral</div></div></li>
+        <li onclick="toggleCheck(this)" data-auto="neg2"><div class="check-box"></div><div><div class="check-text">−2 min samples collected (backup)</div></div></li>
+        <li onclick="toggleCheck(this)" class="check-critical" data-auto="desmo"><div class="check-box"></div><div><div class="check-text">Desmopressin/Vasopressin administered over 6 min (0 min mark)</div><div class="check-sub">Auto-confirmed when the infusion timer completes. Monitor BP during infusion.</div></div></li>
+        <li onclick="toggleCheck(this)" data-auto="pos2"><div class="check-box"></div><div><div class="check-text">+2 min samples collected (3 Blue + 3 Green)</div></div></li>
+        <li onclick="toggleCheck(this)" data-auto="pos5"><div class="check-box"></div><div><div class="check-text">+5 min samples collected (3 Blue + 3 Green)</div></div></li>
+        <li onclick="toggleCheck(this)" data-auto="pos10"><div class="check-box"></div><div><div class="check-text">+10 min samples collected (3 Blue + 3 Green)</div></div></li>
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">All ACTH (Blue) tubes dispatched on ice IMMEDIATELY</div><div class="check-sub">Cold chain must not break. Person outside takes tubes to lab at each timepoint.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Ask consultant if cortisol during IPSS is needed</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /tab-intra -->
+
+<!-- SAMPLE / ACTION POP-UP MODAL -->
+<div class="modal-overlay" id="sample-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-title" id="modal-title">—</div>
+      <div class="modal-header-sub" id="modal-sub">—</div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeSampleModal()">Dismiss</button>
+      <button class="btn btn-success" id="modal-confirm-btn" onclick="confirmSampleModal()">✓ Confirm Collected</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 3: SAMPLE TRACKER -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-samples">
+
+  <div class="alert alert-danger" style="margin-bottom:16px;">
+    <span class="alert-icon">🧊</span>
+    <span>ACTH (Purple/Lavender) tubes must be kept on ice at all times. PRL (Green) tubes at room temperature. Transport Purple tubes to lab immediately after each timepoint.</span>
+  </div>
+
+  <div class="sample-log" id="sample-log">
+    <!-- dynamically built -->
+  </div>
+
+  <div style="margin-top:16px;">
+    <button class="btn btn-primary" onclick="generateSampleLog()">🔄 Refresh Sample Log</button>
+    <button class="btn btn-ghost" style="margin-left:8px;" onclick="markAllSent()">✅ Mark All as Sent to Lab</button>
+  </div>
+</div><!-- /tab-samples -->
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 4: RESULTS -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-results">
+
+  <div class="alert alert-info" style="margin-bottom:16px;">
+    <span class="alert-icon">📊</span>
+    <span>Enter ACTH and Prolactin values per side, then press <strong>Calculate All</strong>. Baseline ACTH IPS:P ≥2 or post-stim ≥3 = central. PRL-adjusted rescues false negatives.</span>
+  </div>
+
+  <div class="section" id="sec-results-entry">
+    <div class="section-header" onclick="toggleSection('sec-results-entry')">
+      <span class="section-icon">📥</span>
+      <h3>Combined ACTH + Prolactin Entry</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" style="overflow-x:auto;">
+           <table class="results-table" style="min-width:1000px;">
+                <thead>
+          <tr>
+            <th rowspan="2">Timepoint</th>
+            <th colspan="2" style="text-align:center;border-left:1px solid var(--border);">RIGHT — raw values</th>
+            <th colspan="2" style="text-align:center;border-left:1px solid var(--border);">LEFT — raw values</th>
+            <th colspan="2" style="text-align:center;border-left:1px solid var(--border);">PERIPHERAL — raw</th>
+            <th style="text-align:center;border-left:1px solid var(--border);">RIGHT result</th>
+            <th style="text-align:center;border-left:1px solid var(--border);">LEFT result</th>
+          </tr>
+          <tr>
+            <th style="border-left:1px solid var(--border);">R ACTH</th><th>R PRL</th>
+            <th style="border-left:1px solid var(--border);">L ACTH</th><th>L PRL</th>
+            <th style="border-left:1px solid var(--border);">P ACTH</th><th>P PRL</th>
+            <th style="border-left:1px solid var(--border);">ACTH:P / PRL:P / adj</th>
+            <th style="border-left:1px solid var(--border);">ACTH:P / PRL:P / adj</th>
+          </tr>
+        </thead>
+
+        <tbody id="combined-tbody"></tbody>
+      </table>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="calcAll()">🔢 Calculate All</button>
+        <button class="btn btn-ghost" style="margin-left:8px;" onclick="printResults()">🖨️ Print Results</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-ipss-interp">
+    <div class="section-header" onclick="toggleSection('sec-ipss-interp')">
+      <span class="section-icon">🧠</span>
+      <h3>Interpretation & Conclusion</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div id="interp-conclusion"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-formula">
+    <div class="section-header" onclick="toggleSection('sec-formula')">
+      <span class="section-icon">📐</span>
+      <h3>Formulae & Thresholds</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" style="font-size:13px;line-height:1.9;">
+      <div style="font-family:var(--mono);background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div>ACTH IPS:P&nbsp;&nbsp;= ACTH(side) ÷ ACTH(peripheral)</div>
+        <div>PRL IPS:P&nbsp;&nbsp;&nbsp;= PRL(side) ÷ PRL(peripheral)</div>
+        <div style="color:var(--purple);">PRL-adjusted = ACTH IPS:P(this row) ÷ baseline PRL IPS:P(same side)</div>
+        <div style="color:var(--accent2);">Headline&nbsp;&nbsp;&nbsp;&nbsp;= peak post-stim ACTH IPS:P ÷ baseline PRL IPS:P</div>
+      </div>
+      <div style="margin-top:12px;">
+        <strong>Thresholds:</strong><br>
+        · ACTH IPS:P ≥ 2.0 (baseline) or ≥ 3.0 (post-stim) → central source (CD)<br>
+        · Lateralisation: higher:lower ≥ 1.4<br>
+        · Catheter validity: baseline PRL IPS:P ≥ 1.8 (same side as peak ACTH)<br>
+        · PRL-adjusted: ≥ 1.3 → CD · ≤ 0.7 → ectopic · 0.7–1.3 → indeterminate
+      </div>
+      <div class="alert alert-warning" style="margin-top:10px;">
+        <span class="alert-icon">⚠️</span>
+        <span>Cutoffs derive from small series and vary by centre and stimulus (CRH vs desmopressin/vasopressin). Consultant's local criteria override.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 5: POST-PROCEDURE -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-postop">
+
+  <div class="section" id="sec-post-immediate">
+    <div class="section-header" onclick="toggleSection('sec-post-immediate')">
+      <span class="section-icon">🩺</span>
+      <h3>Immediate Post-Procedure</h3>
+      <span class="section-progress" id="prog-post-immediate">0/5</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-post-immediate">
+        <li onclick="toggleCheck(this)" class="check-critical"><div class="check-box"></div><div><div class="check-text">All samples dispatched to lab on ice</div><div class="check-sub">Verify lab has received all 15 ACTH tubes + PRL tubes</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Cancel unused HIS entries (sister)</div><div class="check-sub">Only 5 ACTH + 5 PRL entries needed per side. Cancel remaining.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Monitor patient BP and neurology — 30 min post-procedure</div><div class="check-sub">Watch for vaso side effects: headache, hypertension, angina, abdominal cramps</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Patient transferred back to ward — stable condition confirmed</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Procedural note written in HIS by senior</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="sec-post-lab">
+    <div class="section-header" onclick="toggleSection('sec-post-lab')">
+      <span class="section-icon">🔬</span>
+      <h3>Lab Follow-up</h3>
+      <span class="section-progress" id="prog-post-lab">0/3</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-post-lab">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Confirm lab receipt of all 30 tubes (15 ACTH + 15 PRL)</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Expected ACTH TAT — confirm with biochemistry</div><div class="check-sub">ACTH results typically 4–6 hours, PRL faster</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Results received and reviewed by team</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="sec-post-counsel">
+    <div class="section-header" onclick="toggleSection('sec-post-counsel')">
+      <span class="section-icon">💬</span>
+      <h3>Patient Counselling & Next Steps</h3>
+      <span class="section-progress" id="prog-post-counsel">0/3</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="cl-post-counsel">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Patient informed results will take time — counselled</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Next review date communicated to patient/family</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">IPSS results discussed in team meeting / MDT</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /tab-postop -->
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB 6: SUMMARY -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-summary">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <div class="brand" style="margin-bottom:4px;">Procedure Summary Report</div>
+      <div style="font-size:20px;font-weight:700;" id="sum-patient-name">Patient: —</div>
+    </div>
+    <button class="btn btn-ghost" onclick="window.print()">🖨️ Print Summary</button>
+  </div>
+
+  <div class="summary-grid" id="summary-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <div id="sum-conclusion"></div>
+
+  <div class="section" id="sec-sum-timeline" style="margin-top:16px;">
+    <div class="section-header" onclick="toggleSection('sec-sum-timeline')">
+      <span class="section-icon">📅</span>
+      <h3>Procedure Timeline Log</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" id="sum-timeline-body">
+      <div style="color:var(--muted);font-size:12px;">Timeline events will be logged as procedure progresses...</div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-sum-checklist-status">
+    <div class="section-header" onclick="toggleSection('sec-sum-checklist-status')">
+      <span class="section-icon">✅</span>
+      <h3>Checklist Completion Status</h3>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" id="sum-checklist-body">
+      <!-- populated -->
+    </div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <button class="btn btn-primary" onclick="generateSummary()">🔄 Refresh Summary</button>
+  </div>
+
+  <div class="footer" style="margin-top:24px;">
+    <div>Made with ❤️ by <strong>@thesugardoc</strong> — Dr. Rohil Jain</div>
+    <div style="margin-top:4px;">DM Endocrinology · AIMS, Kochi</div>
+    <div style="margin-top:4px;font-size:10px;">knowyourhormones.in · IPSS Procedure Suite v2.0</div>
+  </div>
+</div><!-- /tab-summary -->
+
+
+<!-- NOTIFICATION CONTAINER -->
+<div id="notify-container"></div>
+
+
+<script>
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let masterInterval = null;
+let masterSeconds = 0;
+let baseSeconds = 0;
+let timerRunning = false;
+let runStartTs = null;
+const events = [];
+
+let desmoInterval = null;
+let desmoStartTs = null;
+let desmoRunning = false;
+let desmoDone = false;
+let activeCheckpointKey = null;
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmt(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+
+// −5 and −2 are fixed seconds from procedure start. T=0 is NOT fixed — it is set
+// dynamically to the moment the 6-min Desmopressin/Vasopressin infusion finishes.
+// +2 / +5 / +10 are then computed as offsets from that dynamic T=0.
+const CHECKPOINTS = [
+  {key: 'neg5',  sec: 0,   tlId: 'tl-neg5',  type: 'sample', hasPRL: true, title: 'T −5 min — Baseline Samples',   label: 'Collect −5 min baseline samples (ACTH + PRL)'},
+  {key: 'neg2',  sec: 180, tlId: 'tl-neg2',  type: 'sample', hasPRL: true, title: 'T −2 min — Backup Baseline',    label: 'Collect −2 min backup samples (ACTH + PRL)'},
+  {key: 'zero',            tlId: 'tl-zero',  type: 'inject',               title: 'T = 0 min — Infusion Complete', label: 'Desmopressin/Vasopressin infusion complete — T=0 begins'},
+  {key: 'pos2',  offset: 120, tlId: 'tl-pos2',  tcId: '2',  type: 'sample', hasPRL: true, title: 'T +2 min — Backup Post-Stim',  label: 'Collect +2 min samples (ACTH + PRL)'},
+  {key: 'pos5',  offset: 300, tlId: 'tl-pos5',  tcId: '5',  type: 'sample', hasPRL: true, title: 'T +5 min',                    label: 'Collect +5 min samples (ACTH + PRL)'},
+  {key: 'pos10', offset: 600, tlId: 'tl-pos10', tcId: '10', type: 'sample', hasPRL: true, title: 'T +10 min — Final Timepoint',  label: 'Collect +10 min samples (final)'},
+];
+let checkpointState = {};
+CHECKPOINTS.forEach(c => checkpointState[c.key] = {due: false, done: false, warned: false});
+let zeroAnchor = null; // masterSeconds value at the instant the infusion finishes (dynamic T=0)
+
+function targetSecFor(cp) {
+  if (cp.sec !== undefined) return cp.sec;
+  if (zeroAnchor === null) return null;
+  return zeroAnchor + cp.offset;
+}
+
+function desmoRemainingSeconds() {
+  if (!desmoRunning) return 360;
+  const elapsed = Math.floor((Date.now() - desmoStartTs) / 1000);
+  return Math.max(0, 360 - elapsed);
+}
+
+const checklistGroups = [
+  {id: 'cl-investigations', progId: 'prog-investigations'},
+  {id: 'cl-tubes', progId: 'prog-tubes'},
+  {id: 'cl-meds', progId: 'prog-meds'},
+  {id: 'cl-logistics', progId: 'prog-logistics'},
+  {id: 'cl-patient', progId: 'prog-patient'},
+  {id: 'cl-night', progId: 'prog-night'},
+  {id: 'cl-confirm', progId: 'prog-confirm'},
+  {id: 'cl-intra', progId: 'prog-intra'},
+  {id: 'cl-post-immediate', progId: 'prog-post-immediate'},
+  {id: 'cl-post-lab', progId: 'prog-post-lab'},
+  {id: 'cl-post-counsel', progId: 'prog-post-counsel'},
+];
+
+// ═══════════════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════════════
+function updateClock() {
+  const now = new Date();
+  document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ═══════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'samples') generateSampleLog();
+  if (name === 'results') buildResultsTables();
+  if (name === 'summary') generateSummary();
+}
+
+// ═══════════════════════════════════════════════════
+// SECTIONS
+// ═══════════════════════════════════════════════════
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+// ═══════════════════════════════════════════════════
+// PATIENT BAR COLLAPSE
+// ═══════════════════════════════════════════════════
+function togglePatientBar() {
+  document.getElementById('patient-bar-wrap').classList.toggle('collapsed');
+  updatePatientSummary();
+}
+function updatePatientSummary() {
+  const line = document.getElementById('patient-summary-line');
+  if (!line) return;
+  const name = document.getElementById('pt-name').value;
+  const mrd = document.getElementById('pt-mrd').value;
+  const date = document.getElementById('pt-date').value;
+  line.textContent = (name || mrd || date) ? `${name || '—'} · MRD ${mrd || '—'} · ${date || '—'}` : 'No patient details entered';
+}
+
+// ═══════════════════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════════════════
+function toggleCheck(el) {
+  el.classList.toggle('done');
+  updateProgress();
+  updatePreopCount();
+}
+
+function toggleConfirmCheck(el) {
+  el.classList.toggle('done');
+  updateProgress();
+  updateRunGate();
+}
+
+function updateRunGate() {
+  const items = document.querySelectorAll('#cl-confirm li');
+  const done = document.querySelectorAll('#cl-confirm li.done');
+  const btn = document.getElementById('btn-run');
+  const hint = document.getElementById('run-hint');
+  if (!btn) return;
+  if (items.length && done.length === items.length) {
+    btn.disabled = false;
+    btn.className = 'btn btn-run-ready';
+    hint.textContent = 'All checks confirmed — ready to run.';
+  } else {
+    btn.disabled = true;
+    btn.className = 'btn btn-run-disabled';
+    hint.textContent = `Confirm all items above to enable the run button (${done.length}/${items.length}).`;
+  }
+}
+
+function updateProgress() {
+  checklistGroups.forEach(g => {
+    const cl = document.getElementById(g.id);
+    if (!cl || !g.progId) return;
+    const items = cl.querySelectorAll('li');
+    const done = cl.querySelectorAll('li.done');
+    const prog = document.getElementById(g.progId);
+    if (prog) prog.textContent = `${done.length}/${items.length}`;
+  });
+}
+
+function updatePreopCount() {
+  const preop = document.getElementById('tab-preop');
+  const done = preop.querySelectorAll('li.done').length;
+  const total = preop.querySelectorAll('li').length;
+  const cnt = document.getElementById('cnt-preop');
+  if (cnt) cnt.textContent = `${done}/${total}`;
+}
+
+// ═══════════════════════════════════════════════════
+// TUBE TOGGLE
+// ═══════════════════════════════════════════════════
+function toggleTube(el) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.tube-check');
+  if (el.classList.contains('checked')) {
+    if (!check) {
+      const span = document.createElement('span');
+      span.className = 'tube-check';
+      span.textContent = '✓';
+      el.appendChild(span);
+    }
+  } else {
+    if (check) check.remove();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// DESMOPRESSIN / VASOPRESSIN — BP & DOSE
+// ═══════════════════════════════════════════════════
+function selectBP(type) {
+  document.getElementById('bp-high').classList.toggle('active', type === 'high');
+  document.getElementById('bp-normal').classList.toggle('active', type === 'normal');
+  document.getElementById('vaso-high').classList.toggle('selected', type === 'high');
+  document.getElementById('vaso-normal').classList.toggle('selected', type === 'normal');
+  // convenience: pre-tick the matching unit checkbox per the BP-guided dose
+  if (type === 'high') { document.getElementById('unit-5').checked = true; document.getElementById('unit-10').checked = false; selectUnits('5'); }
+  if (type === 'normal') { document.getElementById('unit-10').checked = true; document.getElementById('unit-5').checked = false; selectUnits('10'); }
+}
+
+function selectUnits(which) {
+  const u5 = document.getElementById('unit-5'), u10 = document.getElementById('unit-10');
+  if (which === '5' && u5.checked) u10.checked = false;
+  if (which === '10' && u10.checked) u5.checked = false;
+  document.getElementById('unit-5-wrap').classList.toggle('checked', u5.checked);
+  document.getElementById('unit-10-wrap').classList.toggle('checked', u10.checked);
+  updateDoseRecordStatus();
+}
+
+function updateDoseRecordStatus() {
+  // hook for future validation; BP + units are read directly when needed (e.g. summary)
+}
+
+// ═══════════════════════════════════════════════════
+// PRE-RUN GATE → MASTER TIMER (starts at T−5)
+// ═══════════════════════════════════════════════════
+function startMasterTimer() {
+  const btn = document.getElementById('btn-run');
+  if (btn && btn.disabled) return;
+  if (timerRunning) return;
+  timerRunning = true;
+  baseSeconds = 0;
+  masterSeconds = 0;
+  runStartTs = Date.now();
+
+  document.getElementById('sec-confirm').classList.add('collapsed');
+  document.getElementById('timer-section-main').style.display = 'block';
+
+  logEvent('Procedure timer started — T−5 baseline');
+  notify('⏱️ Timer started at T−5 — begin baseline collection', 'info');
+
+  masterInterval = setInterval(tickTimer, 500);
+  tickTimer();
+}
+
+function pauseTimer() {
+  const btn = document.getElementById('btn-pause');
+  if (timerRunning) {
+    clearInterval(masterInterval);
+    baseSeconds = masterSeconds;
+    timerRunning = false;
+    btn.innerHTML = '▶ Resume';
+    btn.className = 'btn btn-primary';
+  } else {
+    runStartTs = Date.now();
+    timerRunning = true;
+    masterInterval = setInterval(tickTimer, 500);
+    btn.innerHTML = '⏸ Pause';
+    btn.className = 'btn btn-success';
+  }
+}
+
+function resetMasterTimer() {
+  if (masterInterval) clearInterval(masterInterval);
+  if (desmoInterval) clearInterval(desmoInterval);
+  timerRunning = false;
+  masterSeconds = 0;
+  baseSeconds = 0;
+  desmoRunning = false;
+  desmoDone = false;
+  zeroAnchor = null;
+
+  CHECKPOINTS.forEach(c => checkpointState[c.key] = {due: false, done: false, warned: false});
+
+  document.getElementById('master-display').textContent = '00:00';
+  document.getElementById('due-display').textContent = '—:—';
+  document.getElementById('due-sub').textContent = 'Next pending step';
+  document.getElementById('due-card').classList.remove('overdue');
+  document.getElementById('pending-list').innerHTML = '<div class="pending-empty">Not started</div>';
+
+  document.getElementById('timer-section-main').style.display = 'none';
+  document.getElementById('sec-confirm').classList.remove('collapsed');
+
+  const desmoCard = document.getElementById('desmo-timer-card');
+  desmoCard.style.display = 'none';
+  desmoCard.style.borderColor = '';
+  document.getElementById('desmo-display').textContent = '06:00';
+  document.getElementById('desmo-progress-fill').style.width = '0%';
+  document.getElementById('desmo-status').textContent = 'Unlocks once −2 min samples are confirmed collected.';
+  const dBtn = document.getElementById('btn-desmo-start');
+  dBtn.style.display = 'flex';
+
+  const pBtn = document.getElementById('btn-pause');
+  pBtn.innerHTML = '⏸ Pause';
+  pBtn.className = 'btn btn-success';
+
+  ['2', '5', '10'].forEach(t => {
+    document.getElementById('tc-' + t).className = 'timer-card future-timer';
+    document.getElementById('cd-' + t).textContent = '—';
+  });
+  ['tl-neg5', 'tl-neg2', 'tl-zero', 'tl-pos2', 'tl-pos5', 'tl-pos10'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active', 'done');
+  });
+  document.querySelectorAll('#cl-intra li[data-auto]').forEach(li => li.classList.remove('done'));
+  updateProgress();
+}
+
+function tickTimer() {
+  masterSeconds = baseSeconds + Math.floor((Date.now() - runStartTs) / 1000);
+  document.getElementById('master-display').textContent = fmt(masterSeconds);
+
+  CHECKPOINTS.forEach(cp => {
+    if (cp.key === 'zero') return; // driven by the desmo infusion completing, not by elapsed time
+
+    const state = checkpointState[cp.key];
+    const target = targetSecFor(cp);
+
+    if (target === null) {
+      // pos2/pos5/pos10 before T=0 is known — nothing to count down to yet
+      if (cp.tcId) {
+        const el = document.getElementById('tc-' + cp.tcId);
+        const cd = document.getElementById('cd-' + cp.tcId);
+        el.className = 'timer-card future-timer';
+        cd.textContent = 'after infusion';
+      }
+      return;
+    }
+
+    const remaining = target - masterSeconds;
+
+    if (!state.due && remaining <= 0) {
+      state.due = true;
+      onCheckpointDue(cp);
+    }
+    if (!state.warned && remaining > 0 && remaining <= 30) {
+      state.warned = true;
+      notify(`⚠️ 30s to ${cp.title} — get ready!`, 'warn');
+    }
+
+    if (cp.tcId) {
+      const el = document.getElementById('tc-' + cp.tcId);
+      const cd = document.getElementById('cd-' + cp.tcId);
+      if (state.done) {
+        el.className = 'timer-card past-timer';
+        cd.textContent = '✓ Done';
+      } else if (remaining <= 0) {
+        el.className = 'timer-card active-timer';
+        cd.textContent = '⚡ COLLECT NOW';
+      } else {
+        el.className = 'timer-card future-timer';
+        cd.textContent = `in ${fmt(remaining)}`;
+      }
+    }
+  });
+
+  renderDueDisplay();
+  renderPendingPanel();
+}
+
+function onCheckpointDue(cp) {
+  const tl = document.getElementById(cp.tlId);
+  if (tl) tl.classList.add('active');
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+
+  if (cp.type === 'sample') {
+    notify(`🔔 ${cp.label}`, 'urgent');
+    logEvent(cp.label);
+    openSampleModal(cp);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// TWO TIMERS: ELAPSED + DUE, PENDING PANEL
+// ═══════════════════════════════════════════════════
+function renderDueDisplay() {
+  const dueEl = document.getElementById('due-display');
+  const dueSub = document.getElementById('due-sub');
+  const card = document.getElementById('due-card');
+  const next = CHECKPOINTS.find(c => !checkpointState[c.key].done);
+  if (!next) {
+    dueEl.textContent = '✓ Done';
+    dueSub.textContent = 'All timepoints complete';
+    card.classList.remove('overdue');
+    return;
+  }
+
+  if (next.key === 'zero') {
+    if (desmoRunning) {
+      dueEl.textContent = fmt(desmoRemainingSeconds());
+      dueSub.textContent = 'Desmopressin infusion running — T=0 at completion';
+      card.classList.remove('overdue');
+    } else if (checkpointState.neg2.done) {
+      dueEl.textContent = 'READY';
+      dueSub.textContent = 'Awaiting staff confirmation to start infusion';
+      card.classList.add('overdue');
+    } else {
+      dueEl.textContent = '—:—';
+      dueSub.textContent = 'Awaiting −2 min samples first';
+      card.classList.remove('overdue');
+    }
+    return;
+  }
+
+  const target = targetSecFor(next);
+  if (target === null) {
+    dueEl.textContent = '—:—';
+    dueSub.textContent = 'Waiting on Desmopressin infusion to complete (sets T=0)';
+    card.classList.remove('overdue');
+    return;
+  }
+  const remaining = target - masterSeconds;
+  if (remaining > 0) {
+    dueEl.textContent = fmt(remaining);
+    dueSub.textContent = next.label;
+    card.classList.remove('overdue');
+  } else {
+    dueEl.textContent = 'NOW';
+    dueSub.textContent = next.label;
+    card.classList.add('overdue');
+  }
+}
+
+function renderPendingPanel() {
+  const list = document.getElementById('pending-list');
+  const items = [];
+
+  CHECKPOINTS.forEach(c => {
+    if (c.key === 'zero') {
+      if (checkpointState.neg2.done && !checkpointState.zero.done) {
+        items.push(desmoRunning ? 'Desmopressin infusion running — T=0 will be set on completion' : 'Desmopressin infusion — start when staff confirms ready');
+      }
+      return;
+    }
+    if (checkpointState[c.key].due && !checkpointState[c.key].done) items.push(c.label);
+  });
+
+  if (!items.length) {
+    list.innerHTML = '<div class="pending-empty">✅ All caught up — nothing pending</div>';
+    return;
+  }
+  list.innerHTML = items.map(t => `<div class="pending-item due-now"><span class="pending-dot"></span>${t}</div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// DESMOPRESSIN 6-MIN INFUSION SUB-TIMER
+// ═══════════════════════════════════════════════════
+
+function revealDesmoTimer() {
+  const card = document.getElementById('desmo-timer-card');
+  const dBtn = document.getElementById('btn-desmo-start');
+  if (!card || !dBtn) return;
+  if (desmoDone) return;
+
+  card.style.display = 'block';
+  dBtn.style.display = 'flex';
+  dBtn.disabled = false;
+
+  document.getElementById('desmo-status').textContent =
+    '−2 min samples done — press Start the moment the injection begins.';
+  card.scrollIntoView({behavior: 'smooth', block: 'center'});
+  notify('💜 Desmopressin infusion timer unlocked — press Start', 'warn');
+}
+
+
+function startDesmoTimer() {
+  if (desmoRunning || desmoDone) return;
+  desmoRunning = true;
+  desmoStartTs = Date.now();
+  document.getElementById('btn-desmo-start').style.display = 'none';
+  document.getElementById('desmo-status').textContent = '💉 Infusion running — give slowly, monitor BP';
+  logEvent('Desmopressin/Vasopressin infusion started (6 min)');
+  notify('💜 Desmopressin infusion timer started — 6:00', 'info');
+  desmoInterval = setInterval(tickDesmo, 500);
+  tickDesmo();
+}
+
+function tickDesmo() {
+  const elapsed = Math.floor((Date.now() - desmoStartTs) / 1000);
+  const remaining = Math.max(0, 360 - elapsed);
+  document.getElementById('desmo-display').textContent = fmt(remaining);
+  document.getElementById('desmo-progress-fill').style.width = Math.min(100, (elapsed / 360) * 100) + '%';
+
+  if (remaining <= 0) {
+    clearInterval(desmoInterval);
+    desmoRunning = false;
+    desmoDone = true;
+
+    zeroAnchor = masterSeconds;   // ← ADD THIS: T=0 = the moment infusion finished
+
+    checkpointState.zero.done = true;
+    checkpointState.zero.due = true;
+    const li = document.querySelector('#cl-intra li[data-auto="desmo"]');
+    if (li) li.classList.add('done');
+    const tl = document.getElementById('tl-zero');
+    if (tl) tl.classList.add('done');
+    document.getElementById('desmo-status').textContent = '✅ Infusion complete — 6:00 elapsed';
+    document.getElementById('desmo-timer-card').style.borderColor = 'var(--success)';
+    logEvent('Desmopressin/Vasopressin infusion completed (6 min, over IV)');
+    notify('✅ Desmopressin infusion complete', 'info');
+    updateProgress();
+    renderPendingPanel();
+    renderDueDisplay();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// SAMPLE POP-UP MODAL
+// ═══════════════════════════════════════════════════
+function openSampleModal(cp) {
+  activeCheckpointKey = cp.key;
+  document.getElementById('modal-title').textContent = cp.title;
+  document.getElementById('modal-sub').textContent = cp.label;
+
+  const positions = [{id: 'R', label: 'Right IPS'}, {id: 'L', label: 'Left IPS'}, {id: 'P', label: 'Peripheral'}];
+  let html = '<div class="sample-checks">';
+  positions.forEach(pos => {
+    html += `<label class="sample-check lavender-check"><input type="checkbox"> ${pos.label} ACTH (Purple)</label>`;
+    if (cp.hasPRL) html += `<label class="sample-check green-check"><input type="checkbox"> ${pos.label} PRL (Green)</label>`;
+  });
+  html += `<label class="sample-check" style="margin-top:8px;color:var(--warning);"><input type="checkbox"> 🚀 Dispatched to lab on ice</label>`;
+  html += '</div>';
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('sample-modal').classList.add('open');
+}
+
+function closeSampleModal() {
+  document.getElementById('sample-modal').classList.remove('open');
+}
+
+function confirmSampleModal() {
+  if (!activeCheckpointKey) { closeSampleModal(); return; }
+  const cp = CHECKPOINTS.find(c => c.key === activeCheckpointKey);
+  checkpointState[activeCheckpointKey].done = true;
+
+  if (activeCheckpointKey === 'neg2') revealDesmoTimer();
+
+  const li = document.querySelector(`#cl-intra li[data-auto="${activeCheckpointKey}"]`);
+  if (li) li.classList.add('done');
+  if (cp) {
+    const tl = document.getElementById(cp.tlId);
+    if (tl) tl.classList.add('done');
+    logEvent(cp.label + ' — confirmed collected');
+  }
+  notify('✅ Samples confirmed collected', 'info');
+  updateProgress();
+  renderPendingPanel();
+  renderDueDisplay();
+  closeSampleModal();
+  activeCheckpointKey = null;
+}
+
+// ═══════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════
+function notify(msg, type='info') {
+  const container = document.getElementById('notify-container');
+  const n = document.createElement('div');
+  n.className = 'notify ' + (type === 'urgent' ? 'urgent' : type === 'warn' ? 'warn' : '');
+  const icons = {urgent:'🚨', warn:'⚠️', info:'ℹ️'};
+  n.innerHTML = `<span style="font-size:18px;">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  container.appendChild(n);
+  setTimeout(() => { n.style.opacity = '0'; n.style.transition = 'opacity 0.5s'; setTimeout(() => n.remove(), 500); }, 5000);
+}
+
+// ═══════════════════════════════════════════════════
+// EVENT LOG
+// ═══════════════════════════════════════════════════
+function logEvent(text) {
+  const now = new Date();
+  const time = now.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  events.push({time, text});
+}
+
+// ═══════════════════════════════════════════════════
+// SAMPLE LOG
+// ═══════════════════════════════════════════════════
+function generateSampleLog() {
+  const timepoints = [
+    {tp: '-5', label: '−5 min', cls: 'tp-neg', hasPRL: true},
+    {tp: '-2', label: '−2 min', cls: 'tp-neg', hasPRL: true},
+    {tp: '+2', label: '+2 min', cls: 'tp-pos', hasPRL: true},
+    {tp: '+5', label: '+5 min', cls: 'tp-pos', hasPRL: true},
+    {tp: '+10', label: '+10 min', cls: 'tp-pos', hasPRL: true},
+  ];
+  const positions = [
+    {id: 'R', label: 'Right IPS'},
+    {id: 'L', label: 'Left IPS'},
+    {id: 'P', label: 'Peripheral'},
+  ];
+
+  const log = document.getElementById('sample-log');
+  log.innerHTML = '';
+
+  timepoints.forEach(tp => {
+    const card = document.createElement('div');
+    card.className = 'sample-entry';
+    const tpDiv = document.createElement('div');
+    tpDiv.className = `sample-tp ${tp.cls}`;
+    tpDiv.textContent = tp.label;
+    card.appendChild(tpDiv);
+
+    const checks = document.createElement('div');
+    checks.className = 'sample-checks';
+    positions.forEach(pos => {
+      // ACTH
+      const c1 = document.createElement('label');
+      c1.className = 'sample-check lavender-check';
+      c1.innerHTML = `<input type="checkbox"> ${pos.label} ACTH (Purple)`;
+      checks.appendChild(c1);
+      // PRL
+      if (tp.hasPRL) {
+        const c2 = document.createElement('label');
+        c2.className = 'sample-check green-check';
+        c2.innerHTML = `<input type="checkbox"> ${pos.label} PRL (Green)`;
+        checks.appendChild(c2);
+      }
+    });
+
+    const dispatchLabel = document.createElement('label');
+    dispatchLabel.className = 'sample-check';
+    dispatchLabel.style.marginTop = '8px';
+    dispatchLabel.style.color = 'var(--warning)';
+    dispatchLabel.innerHTML = `<input type="checkbox"> 🚀 Dispatched to lab on ice`;
+    checks.appendChild(dispatchLabel);
+
+    card.appendChild(checks);
+    log.appendChild(card);
+  });
+}
+
+function markAllSent() {
+  document.querySelectorAll('#sample-log input[type="checkbox"]').forEach(cb => cb.checked = true);
+  notify('✅ All samples marked as sent to lab', 'info');
+}
+
+// ═══════════════════════════════════════════════════
+// RESULTS TABLES
+// ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+// COMBINED RESULTS TABLE — build, calc, print
+// ═══════════════════════════════════════════════════
+(function(){ if(document.getElementById('zone-css'))return;
+  const s=document.createElement('style'); s.id='zone-css';
+  s.textContent='.ratio-indeterminate{color:#f59e0b;}'; document.head.appendChild(s);
+})();
+
+function zoneClass(v){
+  if(v===null||v===undefined||isNaN(v))return'';
+  if(v>=1.3)return'ratio-positive';
+  if(v<=0.7)return'ratio-negative';
+  return'ratio-indeterminate';
+}
+
+// build combined table: per row -> R ACTH,R PRL,L ACTH,L PRL,P ACTH,P PRL inputs + computed cells
+function buildResultsTables(){
+  const tps=['-5','-2','+2','+5','+10'];
+  const tbody=document.getElementById('combined-tbody');
+  if(!tbody||tbody.children.length>0)return;
+  tps.forEach(tp=>{
+    const post=tp.startsWith('+');
+    const tr=document.createElement('tr');
+    tr.dataset.tp=tp;
+    tr.innerHTML=`
+      <td style="font-family:var(--mono);font-weight:600;color:${post?'var(--success)':'var(--warning)'};">${tp} min</td>
+      <td style="border-left:1px solid var(--border);"><input type="number" class="ra" placeholder="R ACTH"></td>
+      <td><input type="number" class="rp" placeholder="R PRL"></td>
+      <td style="border-left:1px solid var(--border);"><input type="number" class="la" placeholder="L ACTH"></td>
+      <td><input type="number" class="lp" placeholder="L PRL"></td>
+      <td style="border-left:1px solid var(--border);"><input type="number" class="pa" placeholder="P ACTH"></td>
+      <td><input type="number" class="pp" placeholder="P PRL"></td>
+      <td class="ratio-cell r-adj" style="border-left:1px solid var(--border);">—</td>
+      <td class="ratio-cell l-adj" style="border-left:1px solid var(--border);">—</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function rows(){ return document.querySelectorAll('#combined-tbody tr'); }
+function num(row,cls){ return parseFloat(row.querySelector('.'+cls).value)||0; }
+
+// baseline PRL IPS:P per side; −5 first, fall back to −2. sideCls: 'rp'/'lp'
+function baselinePRL(sideCls){
+  for(const tp of ['-5','-2']){
+    const row=Array.from(rows()).find(r=>r.dataset.tp===tp);
+    if(!row)continue;
+    const side=num(row,sideCls), p=num(row,'pp');
+    if(side>0&&p>0)return side/p;
+  }
+  return 0;
+}
+
+function calcAll(){
+  buildResultsTables();
+  const basePRL_R=baselinePRL('rp'), basePRL_L=baselinePRL('lp');
+  let peakPostR=0,peakPostL=0,peakPostP=0,maxBaseR=0,maxBaseL=0,maxBaseP=0;
+
+  rows().forEach(row=>{
+    const tp=row.dataset.tp;
+    const ra=num(row,'ra'), rp=num(row,'rp');
+    const la=num(row,'la'), lp=num(row,'lp');
+    const pa=num(row,'pa'), pp=num(row,'pp');
+
+    const rActhRatio = pa>0?ra/pa:null;
+    const lActhRatio = pa>0?la/pa:null;
+    const rPrlRatio  = pp>0?rp/pp:null;
+    const lPrlRatio  = pp>0?lp/pp:null;
+
+    const rAdj=(rActhRatio!==null&&basePRL_R>0)?rActhRatio/basePRL_R:null;
+    const lAdj=(lActhRatio!==null&&basePRL_L>0)?lActhRatio/basePRL_L:null;
+
+    const rC=row.querySelector('.r-adj'), lC=row.querySelector('.l-adj');
+    rC.innerHTML = fmtCell(rActhRatio,rPrlRatio,rAdj);
+    lC.innerHTML = fmtCell(lActhRatio,lPrlRatio,lAdj);
+    rC.className='ratio-cell r-adj '+zoneClass(rAdj);
+    lC.className='ratio-cell l-adj '+zoneClass(lAdj);
+
+    if(tp==='-5'||tp==='-2'){maxBaseR=Math.max(maxBaseR,ra);maxBaseL=Math.max(maxBaseL,la);maxBaseP=Math.max(maxBaseP,pa);}
+    if(tp==='+2'||tp==='+5'||tp==='+10'){peakPostR=Math.max(peakPostR,ra);peakPostL=Math.max(peakPostL,la);peakPostP=Math.max(peakPostP,pa);}
+  });
+
+  const baseRatio=maxBaseP>0?Math.max(maxBaseR,maxBaseL)/maxBaseP:0;
+  const postRatio=peakPostP>0?Math.max(peakPostR,peakPostL)/peakPostP:0;
+  const central=baseRatio>=2.0||postRatio>=3.0;
+  const lateralR=peakPostR>peakPostL;
+  const lateralGrad=peakPostR>0&&peakPostL>0?Math.max(peakPostR,peakPostL)/Math.min(peakPostR,peakPostL):0;
+  const pR=peakPostP>0?peakPostR/peakPostP:0, pL=peakPostP>0?peakPostL/peakPostP:0;
+  const normR=basePRL_R>0?pR/basePRL_R:null, normL=basePRL_L>0?pL/basePRL_L:null;
+  const domSide=pR>=pL?'R':'L', domNorm=domSide==='R'?normR:normL;
+
+  // ---- PRL-corrected lateralisation ----
+  const rawLatGrad = (pR>0 && pL>0) ? Math.max(pR,pL)/Math.min(pR,pL) : 0;
+  const rawLatSide = pR>=pL ? 'R' : 'L';
+  const corrR = basePRL_R>0 ? pR/basePRL_R : null;   // = normR, kept explicit for clarity
+  const corrL = basePRL_L>0 ? pL/basePRL_L : null;   // = normL
+  const corrLatGrad = (corrR && corrL) ? Math.max(corrR,corrL)/Math.min(corrR,corrL) : 0;
+  const corrLatSide = (corrR && corrL) ? (corrR>=corrL ? 'R' : 'L') : null;
+  const prlAsym = (basePRL_R>0 && basePRL_L>0) ? Math.max(basePRL_R,basePRL_L)/Math.min(basePRL_R,basePRL_L) : 0;
+
+  renderConclusion({central,baseRatio,postRatio,lateralR,lateralGrad,normR,normL,domSide,domNorm,
+                    catheterR:basePRL_R,catheterL:basePRL_L,
+                    rawLatGrad,rawLatSide,corrR,corrL,corrLatGrad,corrLatSide,prlAsym});
+}
+
+// renders "ACTH:P · PRL:P → adj" stacked inside one side cell
+function fmtCell(acth,prl,adj){
+  const a=acth!==null?acth.toFixed(2):'—';
+  const p=prl!==null?prl.toFixed(2):'—';
+  const ad=adj!==null?adj.toFixed(2):'—';
+  return `<div style="font-size:11px;line-height:1.4;">
+    <div>ACTH:P <strong>${a}</strong></div>
+    <div>PRL:P <strong>${p}</strong></div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);margin-top:2px;padding-top:2px;">adj <strong>${ad}</strong></div>
+  </div>`;
+}
+
+function renderConclusion(d){
+  const el=document.getElementById('interp-conclusion');
+  const zoneLabel=v=>v===null?'—':(v>=1.3?'Consistent with CENTRAL (CD)':v<=0.7?'Consistent with ECTOPIC':'Indeterminate (0.7–1.3)');
+  const flag=(val,side)=>val===0?`<div style="color:var(--muted);">${side} PRL baseline missing — cannot verify catheter</div>`
+    :val>=1.8?`<div style="color:var(--success);">✓ ${side} catheter adequate (baseline PRL IPS:P ${val.toFixed(2)} ≥ 1.8)</div>`
+    :`<div style="color:#fca5a5;">⚠ ${side} catheter may be inadequate (${val.toFixed(2)} < 1.8) — false-negative risk</div>`;
+  const latSideName = s => s==='R' ? 'RIGHT' : s==='L' ? 'LEFT' : '—';
+
+  let html=`<div class="conclusion-box ${!d.central?'conclusion-negative':''}">
+    <div class="conclusion-title">${d.central?'✅ Standard ACTH criteria: CENTRAL (Cushing\'s Disease)':'⛔ Standard ACTH criteria: NOT met'}</div>
+    <div style="font-size:13px;line-height:1.7;">
+      <div>Peak baseline IPS:P = <strong>${d.baseRatio?d.baseRatio.toFixed(2):'—'}</strong> (≥2.0)</div>
+      <div>Peak post-stim IPS:P = <strong>${d.postRatio?d.postRatio.toFixed(2):'—'}</strong> (≥3.0)</div>
+      ${d.central&&d.lateralGrad>=1.4?`<div style="margin-top:8px;color:var(--accent2);">Raw lateralises to <strong>${d.lateralR?'RIGHT':'LEFT'} IPS</strong> (gradient ${d.lateralGrad.toFixed(2)}:1, ≥1.4)</div>`:''}
+    </div></div>`;
+
+  // ---- PRL-corrected lateralisation panel (shown for positive/central studies) ----
+  if(d.central){
+    const asymHigh = d.prlAsym >= 2.0;
+    html+=`<div class="conclusion-box" style="border-color:rgba(6,182,212,0.4);background:linear-gradient(135deg,rgba(6,182,212,0.1),rgba(59,130,246,0.05));">
+      <div class="conclusion-title" style="color:var(--accent2);">🎯 Lateralisation — Raw vs PRL-Corrected</div>
+      <div style="font-size:13px;line-height:1.7;">
+        <div>Raw lateralisation: ${d.rawLatGrad>=1.4
+          ? `<strong>${latSideName(d.rawLatSide)}</strong> (gradient ${d.rawLatGrad.toFixed(2)}:1 ≥1.4)`
+          : `<strong>none</strong> (gradient ${d.rawLatGrad?d.rawLatGrad.toFixed(2):'—'}:1, below 1.4)`}</div>
+        <div style="margin-top:6px;">PRL-corrected (ACTH:P ÷ own baseline PRL:P): R = <strong>${d.corrR!==null?d.corrR.toFixed(2):'—'}</strong>, L = <strong>${d.corrL!==null?d.corrL.toFixed(2):'—'}</strong></div>
+        <div>Corrected lateralisation: ${d.corrLatGrad>=1.4
+          ? `<strong>${latSideName(d.corrLatSide)}</strong> (gradient ${d.corrLatGrad.toFixed(2)}:1 ≥1.4)`
+          : `<strong>none / non-lateralising</strong> (gradient ${d.corrLatGrad?d.corrLatGrad.toFixed(2):'—'}:1, below 1.4)`}</div>
+        ${asymHigh
+          ? `<div style="margin-top:8px;color:#fca5a5;">⚠ Asymmetric cannulation: baseline PRL gradients differ ${d.prlAsym.toFixed(2)}-fold (>2×). Raw ACTH lateralisation may be an over-cannulation artifact — trust the corrected value and correlate with MRI.</div>`
+          : `<div style="margin-top:8px;color:var(--success);">✓ Symmetric sampling (PRL gradients within ${d.prlAsym?d.prlAsym.toFixed(2):'—'}×) — raw and corrected agree.</div>`}
+        ${d.rawLatGrad>=1.4 && d.corrLatGrad<1.4 ? `<div style="margin-top:6px;color:var(--warning);">Note: raw lateralised but correction abolishes it — likely a sampling artifact, not true tumour dominance.</div>` : ''}
+      </div></div>`;
+  }
+
+  if(!d.central){
+    html+=`<div class="conclusion-box" style="border-color:rgba(139,92,246,0.4);background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(59,130,246,0.05));">
+      <div class="conclusion-title" style="color:var(--purple);">🧪 Prolactin-Normalized Rescue Analysis</div>
+      <div style="font-size:13px;line-height:1.7;">
+        <div style="margin-bottom:6px;">Standard criteria negative — normalization applied to catch false negatives.</div>
+        ${flag(d.catheterR,'Right')}${flag(d.catheterL,'Left')}
+        <div style="margin-top:8px;">Normalized (peak post-stim ACTH IPS:P ÷ baseline PRL IPS:P):</div>
+        <div>Right = <strong class="${zoneClass(d.normR)}">${d.normR!==null?d.normR.toFixed(2):'—'}</strong></div>
+        <div>Left = <strong class="${zoneClass(d.normL)}">${d.normL!==null?d.normL.toFixed(2):'—'}</strong></div>
+        <div style="margin-top:8px;font-weight:600;">Dominant (${d.domSide==='R'?'Right':'Left'}): <span class="${zoneClass(d.domNorm)}">${d.domNorm!==null?d.domNorm.toFixed(2):'—'} → ${zoneLabel(d.domNorm)}</span></div>
+      </div></div>`;
+  } else {
+    html+=`<div class="alert alert-info" style="margin-top:10px;"><span class="alert-icon">ℹ️</span><span>Standard criteria already positive — PRL normalization not required for central-vs-ectopic (rescue tool only). Correction is applied above only to check lateralisation.</span></div>`;
+  }
+
+  html+=`<div class="alert alert-warning" style="margin-top:10px;"><span class="alert-icon">⚠️</span><span>Cutoffs (≥1.3 CD, ≤0.7 ectopic, 1.8 catheter) come from small series and vary by centre and stimulus. PRL-corrected lateralisation is a supportive flag only and is less validated than the central-vs-ectopic use. Consultant's local criteria and MRI override.</span></div>`;
+  el.innerHTML=html;
+}
+
+function printResults(){
+  try { calcAll(); } catch(e){ console.warn('calcAll failed before print:', e.message); }
+
+  const g = id => (document.getElementById(id) || {}).value || '—';
+
+  // Find the combined table via its tbody, then climb to the <table>
+  const tbody = document.getElementById('combined-tbody');
+  const tableEl = tbody ? tbody.closest('table') : document.querySelector('.results-table');
+  const table = tableEl ? tableEl.outerHTML : '<p>(results table not found)</p>';
+
+  const concEl = document.getElementById('interp-conclusion');
+  const conc = concEl ? concEl.innerHTML : '<p>(no interpretation — press Calculate All first)</p>';
+
+  const formulaEl = document.querySelector('#sec-formula .section-body');
+  const formula = formulaEl ? formulaEl.innerHTML : '';
+
+  const html = `<!DOCTYPE html><html><head><title>IPSS Results — ${g('pt-name')}</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;padding:24px;color:#111;}
+      h1{font-size:20px;margin:0 0 4px;} h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc;padding-bottom:3px;}
+      .meta{font-size:13px;color:#444;margin-bottom:12px;}
+      table{border-collapse:collapse;width:100%;font-size:12px;} th,td{border:1px solid #999;padding:4px 6px;text-align:center;}
+      input{border:none;width:60px;text-align:center;font-size:12px;}
+      .footer{margin-top:24px;font-size:11px;color:#777;}
+      @media print{@page{margin:12mm;}}
+    </style></head><body>
+    <h1>IPSS Procedure — Results Report</h1>
+    <div class="meta">Patient: <strong>${g('pt-name')}</strong> · MRD: ${g('pt-mrd')} · Date: ${g('pt-date')}</div>
+    <h2>Combined ACTH + Prolactin</h2>${table}
+    <h2>Interpretation</h2>${conc}
+    ${formula ? `<h2>Formulae & Thresholds</h2>${formula}` : ''}
+    <div class="footer">IPSS Procedure Suite · @thesugardoc · Generated ${new Date().toLocaleString()}</div>
+  </body></html>`;
+
+  const old = document.getElementById('print-frame'); if(old) old.remove();
+  const iframe = document.createElement('iframe');
+  iframe.id = 'print-frame';
+  Object.assign(iframe.style,{position:'fixed',right:'0',bottom:'0',width:'0',height:'0',border:'0'});
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open(); doc.write(html); doc.close();
+
+  // Copy live input values into the printed copy so numbers actually show
+  if(tableEl){
+    const src = tableEl.querySelectorAll('input');
+    const dst = doc.querySelectorAll('input');
+    src.forEach((el,i)=>{ if(dst[i]) dst[i].setAttribute('value', el.value); });
+  }
+
+  setTimeout(()=>{ iframe.contentWindow.focus(); iframe.contentWindow.print(); }, 400);
+}
+
+// ═══════════════════════════════════════════════════
+// SUMMARY
+// ═══════════════════════════════════════════════════
+function generateSummary() {
+  const ptName = document.getElementById('pt-name').value || '—';
+  const ptMrd = document.getElementById('pt-mrd').value || '—';
+  const ptDate = document.getElementById('pt-date').value || '—';
+
+  document.getElementById('sum-patient-name').textContent = `Patient: ${ptName} · MRD: ${ptMrd} · ${ptDate}`;
+
+  // Count all checklists
+  let totalDone = 0, totalItems = 0;
+  checklistGroups.forEach(g => {
+    const cl = document.getElementById(g.id);
+    if (!cl) return;
+    totalItems += cl.querySelectorAll('li').length;
+    totalDone += cl.querySelectorAll('li.done').length;
+  });
+
+  const grid = document.getElementById('summary-grid');
+  grid.innerHTML = `
+    <div class="summary-card">
+      <div class="summary-card-title">Overall Completion</div>
+      <div class="summary-stat ${totalDone === totalItems ? 'positive' : ''}">${totalDone}/${totalItems}</div>
+      <div class="summary-sub">checklist items completed</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">Total Time Elapsed</div>
+      <div class="summary-stat">${masterSeconds > 0 ? Math.floor(masterSeconds/60) + 'm ' + (masterSeconds%60) + 's' : '—'}</div>
+      <div class="summary-sub">since T−5 baseline</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">Desmopressin Dose</div>
+      <div class="summary-stat" style="font-size:18px;">${document.getElementById('unit-5') && document.getElementById('unit-5').checked ? '5 units' : (document.getElementById('unit-10') && document.getElementById('unit-10').checked ? '10 units' : '—')}</div>
+      <div class="summary-sub">BP: ${(document.getElementById('bp-value') && document.getElementById('bp-value').value) || '—'} · infusion ${desmoDone ? '✅ complete' : desmoRunning ? '⏳ running' : 'not started'}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">Timer Status</div>
+      <div class="summary-stat ${timerRunning ? '' : 'positive'}" style="font-size:18px;">${timerRunning ? '⏱️ Running' : masterSeconds > 0 ? '✅ Complete' : '⏸ Not Started'}</div>
+      <div class="summary-sub">master procedure timer</div>
+    </div>
+  `;
+
+  // Timeline
+  const tlBody = document.getElementById('sum-timeline-body');
+  if (events.length > 0) {
+    tlBody.innerHTML = `<div class="timeline">${events.map(e => `
+      <div class="timeline-item done">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">${e.time}</div>
+        <div class="timeline-title">${e.text}</div>
+      </div>
+    `).join('')}</div>`;
+  } else {
+    tlBody.innerHTML = '<div style="color:var(--muted);font-size:12px;">No events logged yet. Start the procedure timer to begin logging.</div>';
+  }
+
+  // Checklist status
+  const clBody = document.getElementById('sum-checklist-body');
+  const sections = [
+    {name: 'Investigations & Orders', id: 'cl-investigations'},
+    {name: 'Tube Preparation', id: 'cl-tubes'},
+    {name: 'Medications', id: 'cl-meds'},
+    {name: 'Lab Logistics', id: 'cl-logistics'},
+    {name: 'Patient Logistics', id: 'cl-patient'},
+    {name: 'Night-Before Final Check', id: 'cl-night'},
+    {name: 'Pre-Run Confirmation', id: 'cl-confirm'},
+    {name: 'Intra-Procedure', id: 'cl-intra'},
+    {name: 'Post-Procedure Immediate', id: 'cl-post-immediate'},
+    {name: 'Lab Follow-up', id: 'cl-post-lab'},
+    {name: 'Patient Counselling', id: 'cl-post-counsel'},
+  ];
+  clBody.innerHTML = sections.map(s => {
+    const cl = document.getElementById(s.id);
+    if (!cl) return '';
+    const done = cl.querySelectorAll('li.done').length;
+    const total = cl.querySelectorAll('li').length;
+    const pct = total > 0 ? Math.round(done/total*100) : 0;
+    return `
+      <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <div style="flex:1;font-size:12px;">${s.name}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);">${done}/${total}</div>
+        <div style="width:100px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:${pct===100?'var(--success)':pct>50?'var(--accent)':'var(--warning)'};border-radius:3px;transition:width 0.5s;"></div>
+        </div>
+        <div style="font-size:11px;color:${pct===100?'var(--success)':'var(--muted)'};">${pct}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  updateProgress();
+  updatePreopCount();
+  updateRunGate();
+  updatePatientSummary();
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('pt-date').value = today;
+  generateSampleLog();
+});
+
+// ═══════════════════════════════════════════════════
+// PROLACTIN-ADJUSTED ACTH — COMBINED CALC + PRINT
+// (paste at end of <script>; self-patching, no HTML edits needed)
+// ═══════════════════════════════════════════════════
+
+// amber zone colour (in case CSS class not added)
+(function ensureZoneCSS(){
+  if (document.getElementById('zone-css')) return;
+  const s = document.createElement('style');
+  s.id = 'zone-css';
+  s.textContent = '.ratio-indeterminate{color:#f59e0b;}';
+  document.head.appendChild(s);
+})();
+
+function zoneClass(v){
+  if (v === null || v === undefined || isNaN(v)) return '';
+  if (v >= 1.3) return 'ratio-positive';
+  if (v <= 0.7) return 'ratio-negative';
+  return 'ratio-indeterminate';
+}
+
+// add R/L PRL-adj header + cells if missing
+function ensureAdjColumns(){
+  const headRow = document.querySelector('#sec-results-entry thead tr');
+  if (headRow && !headRow.querySelector('.adj-th')){
+    ['R PRL-adj','L PRL-adj'].forEach(t=>{
+      const th=document.createElement('th'); th.className='adj-th'; th.textContent=t; headRow.appendChild(th);
+    });
+  }
+  document.querySelectorAll('#results-tbody tr').forEach(row=>{
+    if (!row.querySelector('.r-adj')){
+      const c1=document.createElement('td'); c1.className='ratio-cell r-adj'; c1.textContent='—';
+      const c2=document.createElement('td'); c2.className='ratio-cell l-adj'; c2.textContent='—';
+      row.appendChild(c1); row.appendChild(c2);
+    }
+  });
+}
+
+</script>
+</body>
+</html>

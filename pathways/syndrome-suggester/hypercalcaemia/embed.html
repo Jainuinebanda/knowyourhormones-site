@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetic Causes of Hypercalcemia — Interactive Comparison & Syndrome Suggester</title>
+<style>
+  :root{
+    --bg:#0e1220;--panel:#161c2c;--panel2:#1e2638;--line:#2a3550;
+    --text:#e7edf6;--muted:#95a4bd;--accent:#4a9eff;--accent2:#38c172;
+    --warn:#f6ad55;--danger:#f56565;--violet:#a78bfa;--radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:14.5px}
+  a{color:var(--accent)}
+  header{background:linear-gradient(135deg,#12203a,#1a2f52);padding:26px 20px;border-bottom:3px solid var(--accent)}
+  header .in{max-width:1120px;margin:0 auto}
+  header h1{margin:0;font-size:1.45rem}
+  header p{color:var(--muted);margin:6px 0 0;font-size:.86rem;max-width:860px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px}
+  .disc{background:#2a2214;border:1px solid var(--warn);color:#ffd8a8;padding:11px 15px;border-radius:10px;font-size:.8rem;margin-bottom:18px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tab{padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--muted);user-select:none;transition:.15s}
+  .tab:hover{background:var(--panel2);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{display:none;animation:fade .2s}.panel.active{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  h2.sec{font-size:1.2rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:7px}
+  h3{color:var(--accent2);font-size:1.02rem;margin:20px 0 8px}
+  .tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:760px}
+  caption{caption-side:top;text-align:left;font-weight:600;color:var(--warn);padding:9px 12px;background:var(--panel2)}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#22304a;font-weight:600;position:sticky;top:0}
+  tbody tr:nth-child(even){background:#141a29}
+  tbody tr:hover{background:#1c2740}
+  td.c,th.c{text-align:center}
+  .gene{color:var(--violet);font-style:italic;font-weight:600}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:4px solid var(--accent);background:var(--panel)}
+  .box.key{border-color:var(--accent2);background:#12261b}
+  .box.warn{border-color:var(--warn);background:#2a2214}
+  .box.tip{border-color:var(--violet);background:#20193a}
+  .fs{border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:14px;background:var(--panel)}
+  .fs legend{color:var(--accent2);font-size:.86rem;font-weight:600;padding:0 8px}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}
+  .chk{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;cursor:pointer;padding:4px 6px;border-radius:6px}
+  .chk:hover{background:var(--panel2)}
+  .chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.78rem;color:var(--muted)}
+  .field input,.field select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font-size:.9rem}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .btnrow{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;border:none;padding:11px 24px;border-radius:9px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{background:#3a8ae0}
+  .btn.sec{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  .results{margin-top:20px;display:none}.results.show{display:block}
+  .rank{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:10px 0;border-left:5px solid var(--muted)}
+  .rank.top{border-left-color:var(--accent2);background:#12261b}
+  .rank.second{border-left-color:var(--accent)}
+  .rank h4{margin:0 0 4px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .rank .gtag{font-size:.78rem;color:var(--violet);font-style:italic}
+  .scorebar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;margin:6px 0}
+  .scorebar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .rank .why{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .rank .why b{color:var(--accent2)}
+  .rank .nexttest{font-size:.8rem;color:var(--warn);margin-top:5px}
+  .badge{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:12px;background:#22304a;margin-left:6px}
+  footer{color:var(--muted);font-size:.76rem;border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+  .backtop{position:fixed;bottom:20px;right:20px;background:var(--accent);color:#fff;padding:9px 13px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 10px #0008}
+  @media print{.backtop,.tabs,.btn{display:none}.panel{display:block!important}body{background:#fff;color:#000}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Genetic Causes of Hypercalcemia — Comparison &amp; Syndrome Suggester</h1>
+  <p>Compiled comparative tables (PTH-driven &amp; PTH-independent disorders) plus a feature/lab-driven algorithm that ranks likely genetic causes. Data: Gorvin CM 2022 (Pediatr Nephrol); Simonds 2017; Wasserman 2017 (Clin Cancer Res); Marx 2020; GeneReviews.</p>
+</div></header>
+
+<div class="wrap">
+<div class="disc"><b>⚠ Educational decision-support only.</b> The suggester ranks differentials from entered features — it is a teaching aid, not a diagnosis. Genetic/biochemical confirmation is essential. Verify against current references and involve genetics/endocrinology.</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="sugg">🧬 Syndrome Suggester</div>
+  <div class="tab" data-tab="fhh">FHH / CaSR axis</div>
+  <div class="tab" data-tab="hpt">Hereditary HPT</div>
+  <div class="tab" data-tab="ptind">PTH-independent</div>
+  <div class="tab" data-tab="disc">Discriminators</div>
+</div>
+
+<!-- ============ SUGGESTER ============ -->
+<div class="panel active" id="sugg">
+  <h2 class="sec">🧬 Syndrome Suggester — mark features &amp; enter labs</h2>
+
+  <fieldset class="fs"><legend>Core biochemistry</legend>
+    <div class="grid">
+      <div class="field"><label>Serum PTH</label><select id="q_pth">
+        <option value="unk">Unknown</option>
+        <option value="high">High / inappropriately normal</option>
+        <option value="low">Low / suppressed</option>
+      </select></div>
+      <div class="field"><label>Urine calcium (UCCR)</label><select id="q_uca">
+        <option value="unk">Unknown</option>
+        <option value="low">Low (hypocalciuric, UCCR &lt;0.01)</option>
+        <option value="normalhigh">Normal / high (UCCR &gt;0.02)</option>
+      </select></div>
+      <div class="field"><label>Serum phosphate</label><select id="q_po4">
+        <option value="unk">Unknown</option>
+        <option value="low">Low</option>
+        <option value="normalhigh">Normal / high</option>
+      </select></div>
+      <div class="field"><label>25-OH / 1,25 Vit D</label><select id="q_vitd">
+        <option value="unk">Unknown</option>
+        <option value="high125">↑ 1,25-D with normal 25-D</option>
+        <option value="normal">Normal</option>
+      </select></div>
+      <div class="field"><label>Alkaline phosphatase</label><select id="q_alp">
+        <option value="unk">Unknown</option>
+        <option value="low">Very LOW</option>
+        <option value="normalhigh">Normal / high</option>
+      </select></div>
+      <div class="field"><label>Age of onset</label><select id="q_age">
+        <option value="unk">Unknown</option>
+        <option value="neonate">Neonate (&lt;6 mo)</option>
+        <option value="infant">Infant / young child</option>
+        <option value="adult">Adolescent / adult</option>
+      </select></div>
+      <div class="field"><label>Calcium severity</label><select id="q_sev">
+        <option value="unk">Unknown</option>
+        <option value="severe">Very high (&gt;14 / &gt;4.5 mmol/L)</option>
+        <option value="mild">Mild / moderate</option>
+      </select></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Family history / genetics</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_familial"> Family history of hypercalcemia</label>
+      <label class="chk"><input type="checkbox" id="f_ad"> AD inheritance pattern</label>
+      <label class="chk"><input type="checkbox" id="f_ar"> AR / consanguinity</label>
+      <label class="chk"><input type="checkbox" id="f_denovo"> De novo / sporadic</label>
+      <label class="chk"><input type="checkbox" id="f_consangparent"> Parent with mild FHH-like hypercalcemia</label>
+      <label class="chk"><input type="checkbox" id="f_asymptomatic"> Long-standing &amp; asymptomatic</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Parathyroid / endocrine tumours</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_multigland"> Multigland parathyroid disease / recurrence</label>
+      <label class="chk"><input type="checkbox" id="f_pituitary"> Pituitary adenoma</label>
+      <label class="chk"><input type="checkbox" id="f_pancreatic"> Pancreatic / GI neuroendocrine tumour</label>
+      <label class="chk"><input type="checkbox" id="f_mtc"> Medullary thyroid carcinoma</label>
+      <label class="chk"><input type="checkbox" id="f_pheo"> Pheochromocytoma</label>
+      <label class="chk"><input type="checkbox" id="f_ptcarcinoma"> Parathyroid carcinoma / atypical adenoma</label>
+      <label class="chk"><input type="checkbox" id="f_jawtumor"> Ossifying jaw (fibro-osseous) tumour</label>
+      <label class="chk"><input type="checkbox" id="f_renalcyst"> Renal cysts / tumours / uterine tumours</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs"><legend>Skeletal / dysmorphic / systemic</legend>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="f_shortlimb"> Short-limb short stature / metaphyseal flaring</label>
+      <label class="chk"><input type="checkbox" id="f_bonedemin"> Skeletal demineralisation / fractures</label>
+      <label class="chk"><input type="checkbox" id="f_elfin"> Elfin facies / stellate iris</label>
+      <label class="chk"><input type="checkbox" id="f_svas"> Supravalvular aortic stenosis / arteriopathy</label>
+      <label class="chk"><input type="checkbox" id="f_cognitive"> Intellectual disability + hypersociable personality</label>
+      <label class="chk"><input type="checkbox" id="f_ricketsteeth"> Rickets-like bones / premature tooth loss</label>
+      <label class="chk"><input type="checkbox" id="f_b6seizure"> Vitamin-B6-dependent seizures</label>
+      <label class="chk"><input type="checkbox" id="f_nephrocalc"> Nephrocalcinosis / nephrolithiasis</label>
+      <label class="chk"><input type="checkbox" id="f_ftt"> Failure to thrive / feeding difficulty</label>
+      <label class="chk"><input type="checkbox" id="f_pancreatitis"> Recurrent pancreatitis</label>
+    </div>
+  </fieldset>
+
+  <div class="btnrow">
+    <button class="btn" onclick="generate()">Generate ranked suggestions</button>
+    <button class="btn sec" onclick="resetForm()">Reset</button>
+  </div>
+  <div class="results" id="results"></div>
+</div>
+
+<!-- ============ FHH / CaSR ============ -->
+<div class="panel" id="fhh">
+  <h2 class="sec">CaSR-axis Disorders — FHH types &amp; Neonatal Severe HPT (high/normal PTH, hypocalciuric)</h2>
+  <div class="tblwrap"><table>
+    <caption>Familial hypocalciuric hypercalcemia &amp; NSHPT</caption>
+    <thead><tr><th>Disorder</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Mechanism</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>FHH type 1 (commonest)</td><td class="gene">CASR (inactivating, heterozygous)</td><td>3q21.1</td><td>#145980</td><td>AD</td><td>Loss-of-function CaSR → set-point for Ca sensing raised → PTH not suppressed; ↑ renal Ca reabsorption</td><td>Lifelong mild hypercalcemia; PTH high/normal; <b>UCCR &lt;0.01</b>; ~71% asymptomatic; hypercalcemia <b>persists after parathyroidectomy</b> — avoid surgery</td></tr>
+      <tr><td>FHH type 2</td><td class="gene">GNA11 (inactivating)</td><td>19p13.3</td><td>#145981</td><td>AD</td><td>LOF Gα11 (CaSR signal transducer) → impaired downstream signalling</td><td>FHH-like; may be milder; responds to cinacalcet</td></tr>
+      <tr><td>FHH type 3</td><td class="gene">AP2S1 (Arg15 mutations)</td><td>19q13.32</td><td>#600740</td><td>AD</td><td>Adaptor protein-2 σ subunit defect → impaired CaSR endocytosis/signalling</td><td><b>More severe</b> than FHH1: higher Ca, symptomatic, <b>recurrent pancreatitis</b>, ↓ BMD, cognitive issues; responds to cinacalcet</td></tr>
+      <tr><td>Neonatal severe HPT (NSHPT)</td><td class="gene">CASR (homozygous / compound het inactivating)</td><td>3q21.1</td><td>#239200</td><td>AR (or severe de novo het)</td><td>Near-complete CaSR loss → massive PTH-driven hypercalcemia</td><td>Presents &lt;2 wks; Ca <b>&gt;4.5 mmol/L</b>, ↑↑ PTH; skeletal demineralisation, failure to thrive, hypotonia, respiratory distress. <b>Life-threatening → urgent parathyroidectomy</b>; cinacalcet/bisphosphonate as bridge</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box warn"><b>Critical trap:</b> FHH mimics primary hyperparathyroidism but must NOT be sent to surgery. Distinguish with <b>urinary Ca/creatinine clearance ratio</b> (FHH &lt;0.01; PHPT usually &gt;0.02) + genetic testing.</div>
+  <div class="box tip"><b>CaSR duality:</b> <span class="gene">inactivating</span> CASR → FHH1 / NSHPT (hypercalcemia); <span class="gene">activating</span> CASR → ADH1 (hypocalcemia). Same for <span class="gene">GNA11</span> (inactivating→FHH2; activating→ADH2) and <span class="gene">AP2S1</span> (FHH3).</div>
+</div>
+
+<!-- ============ HEREDITARY HPT ============ -->
+<div class="panel" id="hpt">
+  <h2 class="sec">Hereditary Primary Hyperparathyroidism Syndromes (high PTH, normal/high urine Ca)</h2>
+  <div class="tblwrap"><table>
+    <caption>MEN &amp; familial hyperparathyroidism syndromes</caption>
+    <thead><tr><th>Syndrome</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Parathyroid</th><th>Key associated features</th></tr></thead>
+    <tbody>
+      <tr><td>MEN1 (Wermer)</td><td class="gene">MEN1 (menin)</td><td>11q13</td><td>#131100</td><td>AD</td><td>Multigland hyperplasia (~95%, earliest &amp; commonest feature)</td><td>"3 Ps": <b>P</b>arathyroid, <b>P</b>ituitary adenoma, <b>P</b>ancreatic/GI NET (gastrinoma, insulinoma)</td></tr>
+      <tr><td>MEN2A (Sipple)</td><td class="gene">RET (activating)</td><td>10q11.21</td><td>#171400</td><td>AD</td><td>Mild HPT (~20–30%), benign, sporadic-like</td><td><b>Medullary thyroid carcinoma</b> (~100%), <b>pheochromocytoma</b> (~50%)</td></tr>
+      <tr><td>MEN4</td><td class="gene">CDKN1B (p27)</td><td>12p13.1</td><td>#610755</td><td>AD</td><td>Primary HPT (commonest feature)</td><td>Pituitary adenoma; MEN1-like phenotype without MEN1 mutation</td></tr>
+      <tr><td>HPT-JT (hyperparathyroidism–jaw tumor)</td><td class="gene">CDC73 (HRPT2, parafibromin)</td><td>1q31.2</td><td>#145001</td><td>AD</td><td>Often single, cystic; <b>~15–20% parathyroid carcinoma</b></td><td>Ossifying <b>fibromas of jaw</b> (maxilla/mandible), renal cysts/tumours, uterine tumours</td></tr>
+      <tr><td>Familial isolated hyperparathyroidism (FIHP)</td><td class="gene">MEN1 / CDC73 / CASR / GCM2</td><td>varies</td><td>#145000</td><td>AD</td><td>Isolated multigland or single</td><td>HPT only, no syndromic tumours; diagnosis of exclusion; may be occult MEN1/HPT-JT</td></tr>
+      <tr><td>Familial hyperparathyroidism (GCM2)</td><td class="gene">GCM2 (activating / GOF)</td><td>6p24.2</td><td>—</td><td>AD</td><td>Multigland; higher parathyroid-carcinoma risk reported</td><td>Isolated HPT (GOF is mirror of LOF causing hypoparathyroidism)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box key"><b>Test any parathyroid carcinoma / atypical adenoma for CDC73</b> (HPT-JT). MEN1 testing indicated for multigland disease, young age, or the 3-P tumour pattern. RET testing if MTC/pheochromocytoma coexist.</div>
+</div>
+
+<!-- ============ PTH-INDEPENDENT ============ -->
+<div class="panel" id="ptind">
+  <h2 class="sec">PTH-Independent (low/suppressed PTH) Genetic Hypercalcemia</h2>
+  <div class="tblwrap"><table>
+    <caption>Vitamin-D / phosphate / bone-mineralisation &amp; PTH1R disorders</caption>
+    <thead><tr><th>Disorder</th><th>Gene</th><th>Locus</th><th>OMIM</th><th>Inheritance</th><th>Mechanism</th><th>Distinguishing features</th></tr></thead>
+    <tbody>
+      <tr><td>Idiopathic infantile hypercalcemia type 1</td><td class="gene">CYP24A1 (inactivating)</td><td>20q13.2</td><td>#143880</td><td>AR</td><td>Loss of 24-hydroxylase → impaired inactivation of 1,25-D → vitamin D excess</td><td>Infantile hypercalcemia, <b>suppressed PTH, ↑ 1,25-D with normal 25-D</b>, nephrocalcinosis, low phosphate; triggered by vit D supplementation. May present as adult stones</td></tr>
+      <tr><td>Idiopathic infantile hypercalcemia type 2</td><td class="gene">SLC34A1 (NaPi-IIa)</td><td>5q35.3</td><td>#616963</td><td>AR</td><td>Renal phosphate wasting → ↑ 1,25-D → hypercalcemia/hypercalciuria</td><td>Infantile hypercalcemia + <b>hypophosphatemia</b>, ↑1,25-D, suppressed PTH, nephrocalcinosis, phosphaturia</td></tr>
+      <tr><td>Williams-Beuren syndrome</td><td class="gene">ELN + contiguous genes (7q11.23 del)</td><td>7q11.23</td><td>#194050</td><td>AD (usually de novo)</td><td>Contiguous gene deletion; hypercalcemia mechanism not fully defined</td><td><b>Elfin facies, stellate iris</b>, supravalvular aortic stenosis, intellectual disability + <b>hypersociable</b> personality, <b>transient infantile hypercalcemia</b> (usually resolves)</td></tr>
+      <tr><td>Jansen metaphyseal chondrodysplasia</td><td class="gene">PTH1R (activating / GOF)</td><td>3p21.31</td><td>#156400</td><td>AD (mostly de novo)</td><td>Constitutively active PTH/PTHrP receptor → PTH-like effect without PTH</td><td><b>Short-limb dwarfism + metaphyseal flaring</b>, hypercalcemia with <b>low/undetectable PTH</b>, hypophosphatemia, ↑ bone-turnover markers; usually asymptomatic hyperCa</td></tr>
+      <tr><td>Hypophosphatasia (infantile)</td><td class="gene">ALPL (tissue-nonspecific ALP)</td><td>1p36.12</td><td>#241500</td><td>AR (severe) / AD (milder)</td><td>Deficient alkaline phosphatase → ↑ substrate (PPi) → defective bone mineralisation; Ca not deposited in bone</td><td><b>Very LOW serum ALP</b> (hallmark), defective mineralisation, rickets-like bones, refractory hypercalcemia, premature tooth loss, <b>vitamin-B6-dependent seizures</b>, respiratory insufficiency</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Pattern clues:</b> ↑1,25-D + suppressed PTH → CYP24A1 (normal phosphate) or SLC34A1 (low phosphate) · elfin facies + SVAS → Williams · short-limb dwarfism + low PTH → Jansen · very low ALP + poor mineralisation → hypophosphatasia.</div>
+</div>
+
+<!-- ============ DISCRIMINATORS ============ -->
+<div class="panel" id="disc">
+  <h2 class="sec">Key Discriminators</h2>
+  <div class="box key"><b>Step 1 — Serum PTH.</b> High/inappropriately normal → CaSR-axis disorders (FHH/NSHPT) or hereditary hyperparathyroidism. Low/suppressed → PTH-independent (vitamin D / phosphate / bone / PTH1R disorders).</div>
+  <div class="box"><b>Step 2 (high PTH) — Urine calcium (UCCR).</b> Hypocalciuric (UCCR &lt;0.01) → FHH1/2/3 or NSHPT (severity + age separate NSHPT). Normal/high urine Ca → hereditary primary hyperparathyroidism (MEN1, MEN2A, MEN4, HPT-JT, FIHP).</div>
+  <div class="box"><b>Step 3 (high PTH, PHPT) — Associated tumours.</b> 3-P pattern (pituitary+pancreatic)→MEN1 · MTC+pheo→MEN2A · pituitary without MEN1 mutation→MEN4 · jaw tumour + parathyroid carcinoma→HPT-JT.</div>
+  <div class="box"><b>Step 4 (low PTH) — Ancillary labs / phenotype.</b> ↑1,25-D→CYP24A1 (normal PO₄) vs SLC34A1 (low PO₄) · elfin facies/SVAS→Williams · short-limb dwarfism→Jansen (PTH1R) · very low ALP→hypophosphatasia.</div>
+  <div class="box warn"><b>Gene duality reminder:</b> CASR, GNA11, AP2S1, GCM2, and PTH1R each cause opposite calcium phenotypes depending on activating vs inactivating direction (e.g. inactivating CASR→FHH; activating CASR→ADH1).</div>
+</div>
+
+<footer>
+  <p><b>References:</b> Gorvin CM. "Genetic causes of neonatal and infantile hypercalcaemia." Pediatr Nephrol 2022;37:289–301. · Simonds WF. "Genetics of Hyperparathyroidism Including Parathyroid Cancer." Endocrinol Metab Clin 2017. · Wasserman JD et al. "MEN &amp; HPT-JT Surveillance." Clin Cancer Res 2017;23:e123. · Marx SJ. JCEM 2020 (NSHPT). · Nesbit/Hannan (GNA11, AP2S1). · GeneReviews (Jansen, Williams, Hypophosphatasia). Educational tool — confirm with genetic/biochemical testing.</p>
+</footer>
+</div>
+
+<div class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+}));
+const c=id=>document.getElementById(id).checked;
+const v=id=>document.getElementById(id).value;
+
+const CONDS=[
+  {name:"FHH type 1",gene:"CASR (inactivating het)",group:"CaSR axis",test:"CASR sequencing + 24-h urine Ca/Cr ratio",
+    rules:[["q_pth","high",3],["q_uca","low",4],["f_familial",1],["f_ad",1],["f_asymptomatic",2],["f_consangparent",1]],
+    neg:[["q_pth","low",99]],
+    note:"Lifelong mild hypercalcemia, hypocalciuric, mostly asymptomatic. Do NOT operate — hyperCa persists after parathyroidectomy."},
+  {name:"FHH type 2",gene:"GNA11 (inactivating)",group:"CaSR axis",test:"GNA11 sequencing",
+    rules:[["q_pth","high",3],["q_uca","low",3],["f_familial",1],["f_ad",1],["f_asymptomatic",1]],
+    neg:[["q_pth","low",99]],
+    note:"FHH-like, often milder; cinacalcet-responsive."},
+  {name:"FHH type 3",gene:"AP2S1 (Arg15)",group:"CaSR axis",test:"AP2S1 sequencing",
+    rules:[["q_pth","high",3],["q_uca","low",3],["f_pancreatitis",3],["f_familial",1],["f_ad",1],["q_sev","severe",1]],
+    neg:[["q_pth","low",99]],
+    note:"More severe FHH: symptomatic, recurrent pancreatitis, reduced BMD; cinacalcet-responsive."},
+  {name:"Neonatal severe HPT (NSHPT)",gene:"CASR (homozygous/compound het)",group:"CaSR axis",test:"CASR sequencing (biallelic); urgent",
+    rules:[["q_pth","high",3],["q_uca","low",2],["q_age","neonate",4],["q_sev","severe",4],["f_bonedemin",3],["f_ftt",2],["f_ar",2],["f_consangparent",2]],
+    neg:[["q_pth","low",99]],
+    note:"Life-threatening: Ca >4.5 mmol/L, ↑↑PTH, skeletal demineralisation <2 wks. Urgent parathyroidectomy; cinacalcet/bisphosphonate bridge."},
+  {name:"MEN1 (Wermer)",gene:"MEN1 (menin)",group:"Hereditary HPT",test:"MEN1 sequencing/MLPA",
+    rules:[["q_pth","high",3],["q_uca","normalhigh",2],["f_multigland",3],["f_pituitary",4],["f_pancreatic",4],["f_familial",1],["f_ad",1]],
+    neg:[["q_pth","low",99]],
+    note:"3 Ps — Parathyroid (multigland, earliest), Pituitary, Pancreatic/GI NET."},
+  {name:"MEN2A (Sipple)",gene:"RET (activating)",group:"Hereditary HPT",test:"RET sequencing",
+    rules:[["q_pth","high",2],["q_uca","normalhigh",1],["f_mtc",4],["f_pheo",4],["f_ad",1],["f_familial",1]],
+    neg:[["q_pth","low",99]],
+    note:"MTC (~100%) + pheochromocytoma; HPT usually mild and benign."},
+  {name:"MEN4",gene:"CDKN1B (p27)",group:"Hereditary HPT",test:"CDKN1B sequencing (if MEN1-negative)",
+    rules:[["q_pth","high",3],["q_uca","normalhigh",2],["f_pituitary",3],["f_multigland",2],["f_ad",1]],
+    neg:[["q_pth","low",99],["f_pancreatic",1]],
+    note:"MEN1-like (HPT + pituitary) but MEN1-mutation negative."},
+  {name:"HPT-JT (hyperparathyroidism–jaw tumor)",gene:"CDC73 (parafibromin)",group:"Hereditary HPT",test:"CDC73 sequencing/deletion analysis",
+    rules:[["q_pth","high",3],["q_uca","normalhigh",1],["f_jawtumor",5],["f_ptcarcinoma",4],["f_renalcyst",2],["f_ad",1]],
+    neg:[["q_pth","low",99]],
+    note:"Cystic single-gland disease, ~15–20% parathyroid carcinoma, ossifying jaw fibromas, renal/uterine tumours."},
+  {name:"Familial isolated hyperparathyroidism (FIHP)",gene:"MEN1/CDC73/CASR/GCM2",group:"Hereditary HPT",test:"Panel (MEN1, CDC73, CASR, GCM2)",
+    rules:[["q_pth","high",3],["q_uca","normalhigh",1],["f_familial",3],["f_ad",1],["f_multigland",1]],
+    neg:[["q_pth","low",99],["f_pituitary",2],["f_pancreatic",2],["f_jawtumor",2]],
+    note:"Isolated familial HPT with no syndromic tumours — diagnosis of exclusion."},
+  {name:"Familial HPT (GCM2 GOF)",gene:"GCM2 (activating)",group:"Hereditary HPT",test:"GCM2 sequencing",
+    rules:[["q_pth","high",2],["q_uca","normalhigh",1],["f_multigland",2],["f_ptcarcinoma",2],["f_familial",2],["f_ad",1]],
+    neg:[["q_pth","low",99]],
+    note:"GOF GCM2 (mirror of LOF causing hypoparathyroidism); multigland HPT, carcinoma risk."},
+  {name:"Idiopathic infantile hypercalcemia type 1",gene:"CYP24A1",group:"PTH-independent",test:"CYP24A1 sequencing; 24,25-D/25-D ratio",
+    rules:[["q_pth","low",3],["q_vitd","high125",4],["q_age","infant",2],["q_age","neonate",2],["f_nephrocalc",3],["f_ar",2],["f_ftt",1]],
+    neg:[["q_pth","high",99],["q_po4","low",1]],
+    note:"Suppressed PTH, ↑1,25-D with normal 25-D, nephrocalcinosis; often triggered by vit D supplementation."},
+  {name:"Idiopathic infantile hypercalcemia type 2",gene:"SLC34A1 (NaPi-IIa)",group:"PTH-independent",test:"SLC34A1 sequencing",
+    rules:[["q_pth","low",3],["q_vitd","high125",2],["q_po4","low",4],["q_age","infant",2],["f_nephrocalc",3],["f_ar",2]],
+    neg:[["q_pth","high",99]],
+    note:"Renal phosphate wasting → ↑1,25-D → hypercalcemia; hypophosphatemia + phosphaturia."},
+  {name:"Williams-Beuren syndrome",gene:"7q11.23 del (ELN)",group:"PTH-independent",test:"FISH / microarray for 7q11.23 deletion",
+    rules:[["q_pth","low",2],["f_elfin",5],["f_svas",4],["f_cognitive",4],["q_age","infant",1],["f_denovo",1]],
+    neg:[["q_pth","high",99]],
+    note:"Elfin facies, stellate iris, SVAS, hypersociable personality, transient infantile hypercalcemia."},
+  {name:"Jansen metaphyseal chondrodysplasia",gene:"PTH1R (activating)",group:"PTH-independent",test:"PTH1R sequencing",
+    rules:[["q_pth","low",4],["f_shortlimb",5],["q_po4","low",2],["f_asymptomatic",1],["f_denovo",1],["f_ad",1]],
+    neg:[["q_pth","high",99]],
+    note:"Short-limb dwarfism + metaphyseal flaring, hypercalcemia with low/undetectable PTH, hypophosphatemia."},
+  {name:"Hypophosphatasia (infantile)",gene:"ALPL",group:"PTH-independent",test:"Serum ALP (low) + ALPL sequencing; ↑ PLP/PEA",
+    rules:[["q_pth","low",2],["q_alp","low",5],["f_ricketsteeth",3],["f_b6seizure",3],["f_bonedemin",2],["q_age","neonate",1],["q_age","infant",1],["f_ar",1]],
+    neg:[["q_pth","high",99],["q_alp","normalhigh",4]],
+    note:"Very LOW ALP is the hallmark; defective mineralisation, rickets-like bones, refractory hyperCa, B6-dependent seizures."}
+];
+
+function generate(){
+  const results=[];
+  CONDS.forEach(c0=>{
+    let score=0,hits=[],blocked=false;
+    c0.rules.forEach(([id,want,w])=>{
+      let met,label;
+      if(typeof want==='number'){ // checkbox: [id, weight]
+        met=c(id); w=want; label=labelFor(id);
+      } else { met = v(id)===want; label=labelFor(id,want); }
+      if(met){score+=w;hits.push(label);}
+    });
+    (c0.neg||[]).forEach(([id,want,w])=>{
+      let met = (typeof want==='string')? v(id)===want : c(id);
+      let weight = (typeof want==='string')? w : want;
+      if(met){ if(weight>=90){blocked=true;} else {score-=weight;} }
+    });
+    results.push({...c0,score:blocked?-1:score,hits,blocked});
+  });
+  const valid=results.filter(r=>!r.blocked && r.score>0).sort((a,b)=>b.score-a.score);
+  const el=document.getElementById('results');
+  if(!valid.length){
+    el.innerHTML='<div class="box warn">No supportive features entered, or PTH direction excludes all conditions. Set serum PTH plus at least one feature.</div>';
+    el.classList.add('show');return;
+  }
+  const top=valid[0].score;
+  let html='<h3>Ranked differential ('+valid.length+' candidates)</h3>';
+  valid.slice(0,8).forEach((r,i)=>{
+    const pct=Math.round(r.score/top*100);
+    const cls=i===0?'top':(i===1?'second':'');
+    html+=`<div class="rank ${cls}">
+      <h4><span>${i+1}. ${r.name} <span class="badge">${r.group}</span></span>
+        <span class="gtag">${r.gene} · score ${r.score}</span></h4>
+      <div class="scorebar"><span style="width:${pct}%"></span></div>
+      <div class="why"><b>Supported by:</b> ${r.hits.join(' · ')||'—'}</div>
+      <div class="why">${r.note}</div>
+      <div class="nexttest">➤ Next test: ${r.test}</div></div>`;
+  });
+  html+='<div class="box tip">Relative scores rank likelihood from the entered profile only. Confirm with the suggested test (see comparison tabs).</div>';
+  el.innerHTML=html;el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+function labelFor(id,want){
+  const m={
+    q_pth:{high:'PTH high/normal',low:'PTH low'},
+    q_uca:{low:'hypocalciuric (UCCR<0.01)',normalhigh:'normal/high urine Ca'},
+    q_po4:{low:'hypophosphatemia',normalhigh:'normal/high PO₄'},
+    q_vitd:{high125:'↑1,25-D (normal 25-D)'},
+    q_alp:{low:'very low ALP'},
+    q_age:{neonate:'neonatal onset',infant:'infant onset'},
+    q_sev:{severe:'very high calcium'}
+  };
+  if(want&&m[id]&&m[id][want])return m[id][want];
+  const t={f_familial:'family history',f_ad:'AD pattern',f_ar:'AR/consanguinity',f_denovo:'de novo',
+    f_consangparent:'parent mild hyperCa',f_asymptomatic:'asymptomatic/long-standing',
+    f_multigland:'multigland disease',f_pituitary:'pituitary adenoma',f_pancreatic:'pancreatic NET',
+    f_mtc:'medullary thyroid ca',f_pheo:'pheochromocytoma',f_ptcarcinoma:'parathyroid carcinoma',
+    f_jawtumor:'jaw tumour',f_renalcyst:'renal/uterine tumours',
+    f_shortlimb:'short-limb/metaphyseal flaring',f_bonedemin:'skeletal demineralisation',
+    f_elfin:'elfin facies',f_svas:'supravalvular AS',f_cognitive:'ID + hypersociable',
+    f_ricketsteeth:'rickets/tooth loss',f_b6seizure:'B6-dependent seizures',
+    f_nephrocalc:'nephrocalcinosis',f_ftt:'failure to thrive',f_pancreatitis:'recurrent pancreatitis'};
+  return t[id]||id;
+}
+
+function resetForm(){
+  document.querySelectorAll('#sugg input[type=checkbox]').forEach(x=>x.checked=false);
+  document.querySelectorAll('#sugg select').forEach(x=>x.selectedIndex=0);
+  const el=document.getElementById('results');el.innerHTML='';el.classList.remove('show');
+}
+</script>
+</body>
+</html>
+

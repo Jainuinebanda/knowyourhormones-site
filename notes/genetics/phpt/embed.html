@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHPT: Molecular & Clinical Spectrum | Jha & Simonds, Endocrine Reviews 2023</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:        #0C1A27;
+  --bg-sb:     #08111C;
+  --bg-card:   #132030;
+  --bg-elev:   #1A3048;
+  --teal:      #2DD4BF;
+  --teal-d:    #0D6B60;
+  --coral:     #F87171;
+  --coral-d:   #6B1A1A;
+  --amber:     #FBBF24;
+  --amber-d:   #7A4F08;
+  --violet:    #A78BFA;
+  --violet-d:  #3D2278;
+  --mint:      #34D399;
+  --text:      #DFF0FF;
+  --text-m:    #7AAEC8;
+  --text-d:    #3D6A88;
+  --border:    #1A3448;
+  --border-s:  #112030;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+
+/* ─── PROGRESS ─── */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--violet));z-index:1000;width:0%;transition:width .08s}
+
+/* ─── LAYOUT ─── */
+.layout{display:flex;min-height:100vh}
+
+/* ─── SIDEBAR ─── */
+.sb{position:fixed;top:0;left:0;bottom:0;width:252px;background:var(--bg-sb);border-right:1px solid var(--border);overflow-y:auto;z-index:200;padding-bottom:40px}
+.sb::-webkit-scrollbar{width:4px}
+.sb::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid var(--border)}
+.sb-journal{font-size:9.5px;text-transform:uppercase;letter-spacing:2.5px;color:var(--teal);font-weight:700}
+.sb-title{font-family:'Playfair Display',serif;font-size:12.5px;line-height:1.4;color:var(--text);margin-top:5px}
+.sb-group{padding:16px 20px 4px;font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:var(--text-d);font-weight:700}
+.sb-item{display:block;padding:5.5px 20px;font-size:12.5px;color:var(--text-m);cursor:pointer;border-left:2px solid transparent;transition:all .15s;line-height:1.35}
+.sb-item:hover{color:var(--text);background:rgba(45,212,191,.05);border-left-color:var(--teal-d)}
+.sb-item.active{color:var(--teal);background:rgba(45,212,191,.08);border-left-color:var(--teal);font-weight:600}
+.sb-sub{padding-left:32px;font-size:12px}
+
+/* ─── MAIN ─── */
+.main{margin-left:252px;max-width:840px;padding:56px 52px 120px}
+
+/* ─── HERO ─── */
+.hero{padding:40px 0 60px;border-bottom:1px solid var(--border);margin-bottom:60px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.18);border-radius:20px;font-size:11px;color:var(--teal);letter-spacing:.5px;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:38px;line-height:1.18;font-weight:700;margin-bottom:14px;background:linear-gradient(130deg,#E0F8FF 0%,var(--teal) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-authors{font-size:13.5px;color:var(--text-m);margin-bottom:7px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--text-d);margin-bottom:28px}
+.abstract-box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:26px 28px;position:relative;overflow:hidden}
+.abstract-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--teal),var(--violet))}
+.abstract-box h3{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--teal);margin-bottom:10px;font-weight:700}
+.abstract-box p{font-size:13.5px;line-height:1.85;color:var(--text-m)}
+
+/* ─── STATS STRIP ─── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.stat-card .icon{font-size:18px;margin-bottom:8px}
+.stat-card .val{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--teal);display:block;line-height:1}
+.stat-card .lbl{font-size:11.5px;color:var(--text-m);margin-top:4px;line-height:1.4}
+
+/* ─── SECTION ─── */
+.section{margin-bottom:68px;scroll-margin-top:20px}
+.eyebrow{font-size:9.5px;text-transform:uppercase;letter-spacing:3px;color:var(--teal);font-weight:700;margin-bottom:9px}
+.section h2{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;margin-bottom:22px;line-height:1.22}
+.section h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;margin:28px 0 14px;color:var(--text)}
+.section h4{font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px}
+.section p{margin-bottom:15px;color:#C0DCF0;line-height:1.82}
+hr.div{border:none;border-top:1px solid var(--border);margin:54px 0}
+
+/* ─── GENE BADGE ─── */
+.g{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;padding:1px 7px;border-radius:4px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.22);color:var(--violet);cursor:default;white-space:nowrap;transition:all .15s;vertical-align:middle;position:relative}
+.g:hover{background:rgba(167,139,250,.2);border-color:var(--violet)}
+
+/* ─── TOOLTIP ─── */
+.gtt{position:fixed;z-index:2000;background:#060F18;border:1px solid rgba(167,139,250,.4);border-radius:10px;padding:16px;max-width:285px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.gtt.on{opacity:1}
+.gtt-name{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--violet);font-weight:600;margin-bottom:3px}
+.gtt-locus{font-size:10.5px;color:var(--text-d);margin-bottom:9px}
+.gtt-desc{font-size:11.5px;color:var(--text-m);line-height:1.6}
+.gtt-freq{margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-size:11px;color:var(--teal)}
+
+/* ─── CALLOUT BOXES ─── */
+.pearl,.alert,.pcbox{border-radius:10px;padding:18px 22px 18px 50px;margin:22px 0;position:relative}
+.pearl{background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18)}
+.pearl::before{content:'💎';position:absolute;left:17px;top:19px;font-size:17px}
+.pearl h5{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--amber);font-weight:700;margin-bottom:6px}
+.pearl p{font-size:13px;color:#CDB96A;margin-bottom:0}
+.alert{background:rgba(248,113,113,.05);border:1px solid rgba(248,113,113,.18)}
+.alert::before{content:'⚠️';position:absolute;left:17px;top:19px;font-size:16px}
+.alert h5{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--coral);font-weight:700;margin-bottom:6px}
+.alert p{font-size:13px;color:#CC9090;margin-bottom:0}
+.pcbox{background:rgba(248,113,113,.04);border:1px solid rgba(248,113,113,.18);padding:18px 22px}
+.pcbox h5{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--coral);font-weight:700;margin-bottom:10px}
+.pcbox ul{list-style:none;padding:0}
+.pcbox ul li{font-size:13px;color:#CC9090;padding:3px 0 3px 14px;position:relative;line-height:1.55}
+.pcbox ul li::before{content:'•';position:absolute;left:0;color:var(--coral)}
+
+/* ─── CHART ─── */
+.chart{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:26px;margin:28px 0}
+.chart-ttl{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.chart-sub{font-size:11px;color:var(--text-d);margin-bottom:22px}
+.bar-item{margin-bottom:15px}
+.bar-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.bar-gene{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--violet);font-weight:500}
+.bar-note{font-size:11px;color:var(--text-d);margin-left:6px}
+.bar-pct{font-size:11.5px;font-weight:600;color:var(--text)}
+.bar-track{height:7px;background:var(--bg-elev);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.chart-note{font-size:11px;color:var(--text-d);margin-top:14px;line-height:1.6;border-top:1px solid var(--border-s);padding-top:12px}
+
+/* ─── GENERATION CARDS ─── */
+.gen-row{display:flex;gap:12px;margin:20px 0}
+.gen{flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center}
+.gen-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--teal)}
+.gen-name{font-size:10.5px;color:var(--text-m);margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.gen-desc{font-size:11px;color:var(--text-d);margin-top:8px;line-height:1.55}
+
+/* ─── FLOW DIAGRAM ─── */
+.flow-box-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:20px 0;text-align:center}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.fbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:7px;padding:8px 13px;font-size:11.5px;font-weight:500;color:var(--text)}
+.fbox.t{border-color:var(--teal-d);color:var(--teal)}
+.fbox.r{border-color:rgba(248,113,113,.3);color:var(--coral)}
+.farrow{color:var(--text-d);font-size:16px}
+.flow-cap{font-size:11px;color:var(--text-d);font-style:italic;margin-top:10px}
+
+/* ─── TWO COL ─── */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.icard{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px}
+.icard h5{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-weight:700;margin-bottom:11px}
+.icard ul{list-style:none;padding:0}
+.icard li{font-size:12.5px;color:var(--text-m);padding:3.5px 0 3.5px 13px;position:relative;line-height:1.5}
+.icard li::before{content:'›';position:absolute;left:0;color:var(--teal-d)}
+
+/* ─── SYNDROME CARDS ─── */
+.syn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.syn{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
+.syn:hover{border-color:var(--teal-d);transform:translateY(-1px)}
+.syn.wide{grid-column:span 2}
+.syn-hdr{padding:15px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.syn-ttl{font-size:13.5px;font-weight:600;color:var(--text)}
+.syn-sub{font-size:11px;color:var(--text-d);margin-top:2px}
+.syn-badges{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.syn-gbadge{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--violet);background:rgba(167,139,250,.08);padding:2px 7px;border-radius:4px}
+.syn-arr{color:var(--text-d);font-size:11px;transition:transform .2s;margin-top:1px}
+.syn-arr.open{transform:rotate(180deg)}
+.syn-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border-s)}
+.syn-body.show{display:block}
+.syn-row{display:flex;gap:8px;margin-top:10px;font-size:12.5px;line-height:1.5}
+.syn-lbl{color:var(--text-d);min-width:92px;flex-shrink:0;font-weight:500}
+.syn-val{color:var(--text-m)}
+.tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.5px;margin-right:3px}
+.tag.hi{background:rgba(52,211,153,.1);color:var(--mint);border:1px solid rgba(52,211,153,.2)}
+.tag.lo{background:rgba(248,113,113,.1);color:var(--coral);border:1px solid rgba(248,113,113,.2)}
+.tag.md{background:rgba(251,191,36,.1);color:var(--amber);border:1px solid rgba(251,191,36,.2)}
+
+/* ─── TABLES ─── */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin:22px 0}
+.tbl th{background:var(--bg-elev);color:var(--text-m);font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;padding:10px 13px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl th:first-child{border-radius:8px 0 0 0}
+.tbl th:last-child{border-radius:0 8px 0 0}
+.tbl td{padding:9px 13px;border-bottom:1px solid var(--border-s);color:var(--text-m);vertical-align:top;line-height:1.5}
+.tbl tr:hover td{background:rgba(45,212,191,.03)}
+.mname{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--violet);font-weight:500}
+.sbadge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600}
+.sbadge.hi{background:rgba(52,211,153,.1);color:var(--mint)}
+.sbadge.md{background:rgba(251,191,36,.1);color:var(--amber)}
+.sbadge.lo{background:rgba(248,113,113,.1);color:var(--coral)}
+
+/* ─── GENETIC TESTING LIST ─── */
+.gtest-list{list-style:none;margin:14px 0}
+.gtest-list li{display:flex;gap:11px;padding:11px 15px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin-bottom:7px;font-size:13px;color:var(--text-m);align-items:flex-start;line-height:1.55}
+.gtest-list li .ck{color:var(--teal);font-size:15px;flex-shrink:0;margin-top:1px}
+
+/* ─── HIGHLIGHT UTILITIES ─── */
+.ht{color:var(--amber);font-weight:600}
+.htl{color:var(--teal);font-weight:600}
+.htr{color:var(--coral);font-weight:600}
+
+/* ─── CHIPS ─── */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:10.5px;font-weight:500}
+.chip.g{background:rgba(167,139,250,.08);color:var(--violet);border:1px solid rgba(167,139,250,.18)}
+.chip.c{background:rgba(45,212,191,.08);color:var(--teal);border:1px solid rgba(45,212,191,.18)}
+.chip.o{background:rgba(248,113,113,.08);color:var(--coral);border:1px solid rgba(248,113,113,.18)}
+.chip.p{background:rgba(52,211,153,.08);color:var(--mint);border:1px solid rgba(52,211,153,.18)}
+
+/* ─── FOOTER ─── */
+.footer{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:26px;margin-top:80px;font-size:12.5px;color:var(--text-m);line-height:1.7}
+.footer h4{color:var(--text);font-size:13px;font-weight:600;margin-bottom:6px}
+.footer a{color:var(--teal);text-decoration:none}
+.footer .disc{margin-top:12px;font-size:11px;color:var(--text-d)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){.sb{display:none}.main{margin-left:0;padding:30px 22px 80px}.stats{grid-template-columns:repeat(2,1fr)}.syn-grid{grid-template-columns:1fr}.twocol{grid-template-columns:1fr}.syn.wide{grid-column:1}}
+@media(max-width:560px){.hero h1{font-size:26px}.stats{grid-template-columns:1fr}.main{padding:20px 14px 60px}.gen-row{flex-direction:column}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- Gene Tooltip -->
+<div class="gtt" id="gtt">
+  <div class="gtt-name" id="gttn"></div>
+  <div class="gtt-locus" id="gttl"></div>
+  <div class="gtt-desc" id="gttd"></div>
+  <div class="gtt-freq" id="gttf"></div>
+</div>
+
+<!-- Sidebar -->
+<nav class="sb">
+  <div class="sb-logo">
+    <div class="sb-journal">Endocrine Reviews · 2023 · Vol 44</div>
+    <div class="sb-title">Molecular & Clinical Spectrum of Primary Hyperparathyroidism</div>
+  </div>
+  <div class="sb-group">Overview</div>
+  <a class="sb-item" data-sec="abstract" onclick="navTo('abstract')">Abstract & Key Points</a>
+  <a class="sb-item" data-sec="background" onclick="navTo('background')">Background & Anatomy</a>
+  <a class="sb-item" data-sec="physiology" onclick="navTo('physiology')">PTH & Calcium Physiology</a>
+  <a class="sb-item" data-sec="epi" onclick="navTo('epi')">Epidemiology</a>
+  <div class="sb-group">Sporadic PHPT</div>
+  <a class="sb-item" data-sec="spa" onclick="navTo('spa')">Parathyroid Adenoma</a>
+  <a class="sb-item sb-sub" data-sec="genes" onclick="navTo('genes')">→ Genomic Landscape</a>
+  <a class="sb-item" data-sec="spc" onclick="navTo('spc')">Parathyroid Carcinoma</a>
+  <a class="sb-item sb-sub" data-sec="biomark" onclick="navTo('biomark')">→ Diagnostic Biomarkers</a>
+  <a class="sb-item" data-sec="ptosis" onclick="navTo('ptosis')">Parathyromatosis</a>
+  <div class="sb-group">Heritable PHPT</div>
+  <a class="sb-item" data-sec="syndromic" onclick="navTo('syndromic')">Syndromic Forms Overview</a>
+  <a class="sb-item sb-sub" data-sec="men1" onclick="navTo('men1')">→ MEN1</a>
+  <a class="sb-item sb-sub" data-sec="men2" onclick="navTo('men2')">→ MEN2 / MEN3</a>
+  <a class="sb-item sb-sub" data-sec="men4" onclick="navTo('men4')">→ MEN4 & MEN5</a>
+  <a class="sb-item sb-sub" data-sec="hptjt" onclick="navTo('hptjt')">→ HPT-JT</a>
+  <a class="sb-item" data-sec="nonsyn" onclick="navTo('nonsyn')">Non-Syndromic Forms</a>
+  <a class="sb-item sb-sub" data-sec="fhh" onclick="navTo('fhh')">→ FHH & NSHPT</a>
+  <a class="sb-item sb-sub" data-sec="gcm2" onclick="navTo('gcm2')">→ GCM2-FIHP</a>
+  <div class="sb-group">Practice</div>
+  <a class="sb-item" data-sec="testing" onclick="navTo('testing')">Genetic Testing Indications</a>
+  <a class="sb-item" data-sec="future" onclick="navTo('future')">Future Directions</a>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+<!-- ══════════════════════════════════════
+     HERO / ABSTRACT
+══════════════════════════════════════ -->
+<div class="hero" id="abstract">
+  <div class="hero-badge">🔬 Review Article &nbsp;·&nbsp; Open Access</div>
+  <h1>Molecular &amp; Clinical Spectrum of Primary Hyperparathyroidism</h1>
+  <div class="hero-authors">Smita Jha &amp; William F. Simonds — Metabolic Diseases Branch, NIDDK / NIH, Bethesda, MD</div>
+  <div class="hero-meta">
+    <span>📰 Endocrine Reviews 2023; 44(5): 779–818</span>
+    <span>🔗 DOI 10.1210/endrev/bnad009</span>
+    <span>📅 Published March 24, 2023</span>
+  </div>
+
+  <div class="abstract-box">
+    <h3>Abstract</h3>
+    <p>Primary hyperparathyroidism (PHPT) is the most prevalent parathyroid disorder and is associated with fractures, nephrolithiasis, chronic kidney disease, and increased mortality. Symptoms are frequently nonspecific, often delaying diagnosis. Approximately <strong style="color:#E0F8FF">15% of PHPT cases</strong> have an underlying heritable etiology with potential extraparathyroidal manifestations requiring active surveillance. Distinction between sporadic and heritable disease shapes surgical planning and carries family implications. Genes presently known to drive parathyroid tumorigenesis account for roughly half of sporadic adenomas; the remaining molecular landscape is incompletely characterized. There is no systemic therapy for parathyroid carcinoma, a rare but potentially fatal PHPT cause.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="icon">👩‍⚕️</div><span class="val">23/10k</span><div class="lbl">Prevalence in women (8.5 per 10,000 in men)</div></div>
+    <div class="stat-card"><div class="icon">🧬</div><span class="val">~15%</span><div class="lbl">PHPT cases harbor a heritable genetic form</div></div>
+    <div class="stat-card"><div class="icon">🔎</div><span class="val">80%</span><div class="lbl">Diagnosed incidentally (asymptomatic) in the Western world</div></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip g">🧬 Genetics</span>
+    <span class="chip o">🔴 Oncology</span>
+    <span class="chip c">🏥 Clinical Endocrinology</span>
+    <span class="chip p">⚗️ Physiology</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BACKGROUND
+══════════════════════════════════════ -->
+<section class="section" id="background">
+  <div class="eyebrow">Section 01</div>
+  <h2>Background: History, Embryology &amp; Anatomy</h2>
+
+  <p>The parathyroid glands were first noted by Richard Owen while dissecting an Indian rhinoceros in 1850, and identified in humans by Ivar Sandstrom in 1877. PTH was extracted approximately five decades later, and its full amino acid sequence established another fifty years after that.</p>
+
+  <h3>Embryology &amp; Ectopic Location</h3>
+  <p>All four parathyroid glands originate from the endoderm of the 3rd and 4th pharyngeal pouches. The <span class="htl">superior glands</span> arise from the 4th pouch, typically lodging at the posterolateral thyroid. The <span class="htl">inferior glands</span> originate from the 3rd pouch alongside the thymus. Their longer descent makes them far more susceptible to ectopic positions — descending into the thymus (intra-thymic) or lower chest. This anatomical variability significantly complicates surgical localization in persistent/recurrent PHPT.</p>
+
+  <div class="twocol">
+    <div class="icard">
+      <h5>Normal Gland Dimensions</h5>
+      <ul>
+        <li>Length 2–7 mm; Width 2–4 mm</li>
+        <li>Height 0.5–2 mm; Weight 35–55 mg</li>
+        <li>Stromal fat ~50% of adult gland mass</li>
+        <li>Most individuals have 4 glands</li>
+        <li>Supernumerary glands: 2.5–15%</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <h5>Parenchymal Cell Types</h5>
+      <ul>
+        <li>Chief cells — primary PTH secretors</li>
+        <li>Oxyphil cells — high mitochondrial density</li>
+        <li>Transitional oxyphil cells</li>
+        <li>Clear cells — abundant glycogen; decrease with age</li>
+        <li>IHC confirmation: GATA-3, GCM2, PTH, CASR</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pearl">
+    <h5>Clinical Pearl — Sestamibi Basis</h5>
+    <p>Oxyphil cells contain abundant large mitochondria — this is the mechanistic basis for their localization with <strong>⁹⁹ᵐTc-sestamibi</strong>, which preferentially accumulates in mitochondria-rich tissue. Hyperfunctioning adenomas are often oxyphil-enriched, enabling scintigraphy-based parathyroid localization.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     PHYSIOLOGY
+══════════════════════════════════════ -->
+<section class="section" id="physiology">
+  <div class="eyebrow">Section 02</div>
+  <h2>PTH, CASR &amp; Calcium Homeostasis</h2>
+
+  <h3>PTH Structure &amp; Receptor Signaling</h3>
+  <p>Chief cells secrete pre-pro-PTH (115 aa) → processed to mature <span class="htl">PTH(1–84)</span>. Biological activity resides in the first 7 residues; the first 34 amino acids are as potent as the full hormone. PTH binds <span class="g" data-gene="PTHR1">PTHR1</span>, a family B G-protein–coupled receptor, activating Gαs → adenylate cyclase → cAMP → PKA → CREB-mediated transcription of target genes.</p>
+  <p>PTHrP, encoded by <span class="g" data-gene="PTHLH">PTHLH</span>, shares the first 13 residues with PTH and binds PTHR1 with comparable affinity. It has autocrine, paracrine, and intracrine functions in many tissues and is the cause of humoral hypercalcemia of malignancy.</p>
+
+  <div class="gen-row">
+    <div class="gen"><div class="gen-n">1ˢᵗ</div><div class="gen-name">Generation</div><div class="gen-desc">Competitive immunoassay; single polyclonal antibody; measures PTH + all fragments</div></div>
+    <div class="gen"><div class="gen-n">2ⁿᵈ</div><div class="gen-name">Generation</div><div class="gen-desc">"Sandwich" IRMA; 2 monoclonal antibodies — C-terminal capture + N-terminal (aa 20–25); also detects PTH(7-84)</div></div>
+    <div class="gen"><div class="gen-n">3ʳᵈ</div><div class="gen-name">Generation</div><div class="gen-desc">N-terminal antibody targets aa 1–4; detects only intact PTH(1-84); equivalent clinical utility to 2nd gen for PHPT diagnosis</div></div>
+  </div>
+
+  <div class="pearl">
+    <h5>Clinical Pearl — Nontruncated PTH</h5>
+    <p>A 3rd-generation/2nd-generation PTH ratio &gt;0.8 suggests elevated nontruncated amino-terminal PTH — a post-translationally modified PTH(1-84) isoform. A rising ratio may have clinical utility in monitoring <strong>parathyroid cancer recurrence</strong>.</p>
+  </div>
+
+  <h3>CASR Signaling</h3>
+  <p>The calcium-sensing receptor (<span class="g" data-gene="CASR">CASR</span>) is a family C GPCR expressed maximally in parathyroid glands and kidney tubules. It senses extracellular Ca²⁺ and regulates PTH secretion through dual G-protein pathways:</p>
+
+  <div class="flow-box-wrap">
+    <div class="flow-row">
+      <div class="fbox t">↑ Ca²⁺</div><div class="farrow">→</div>
+      <div class="fbox">CASR activation</div><div class="farrow">→</div>
+      <div class="fbox">Gq/11 → PLCβ → IP₃ + DAG</div><div class="farrow">→</div>
+      <div class="fbox r">↓ PTH secretion</div>
+    </div>
+    <div class="flow-row">
+      <div class="fbox">Gᵢ/ₒ pathway</div><div class="farrow">→</div>
+      <div class="fbox r">↓ cAMP / PKA</div><div class="farrow">→</div>
+      <div class="fbox t">↑ urinary Ca²⁺ excretion</div>
+    </div>
+    <div class="flow-cap">Simplified CASR signaling in parathyroid chief cells. Also activates MAPK via β-arrestin (G-protein–independent).</div>
+  </div>
+
+  <p>Mutations in <span class="g" data-gene="CASR">CASR</span>, <span class="g" data-gene="GNA11">GNA11</span> (Gα₁₁), and <span class="g" data-gene="AP2S1">AP2S1</span> (AP2σ) cause FHH types 1–3 respectively. Homozygous/compound heterozygous CASR mutations → neonatal severe hyperparathyroidism (NSHPT).</p>
+
+  <h3>Vitamin D Signaling</h3>
+  <p>Vitamin D₃ is 25-hydroxylated in liver (CYP2R1/CYP27A1) then 1α-hydroxylated in kidney (CYP27B1 — stimulated by PTH) to yield <span class="htl">1,25(OH)₂D₃</span>. VDR heterodimerizes with RXR → binds vitamin D response elements (VDREs) → upregulates intestinal calcium absorption, suppresses PTH transcription, and upregulates CASR expression. CYP24A1 (24,25-hydroxylase) catabolizes 1,25(OH)₂D₃ — inactivating mutations cause idiopathic infantile hypercalcemia with nephrolithiasis.</p>
+
+  <h3>Calcium Distribution</h3>
+  <div class="twocol">
+    <div class="icard">
+      <h5>Total Body Calcium</h5>
+      <ul>
+        <li>Total body: ~1,000–1,200 g</li>
+        <li>99% skeletal (slowly exchangeable pool)</li>
+        <li>~0.9% intracellular</li>
+        <li>~0.1% extracellular fluid</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <h5>Serum Calcium Fractions</h5>
+      <ul>
+        <li>Ionized (biologically active): 48%</li>
+        <li>Protein-bound (mainly albumin): 46%</li>
+        <li>Complexed (citrate, phosphate): 7%</li>
+        <li>Ileum: ~65% of total intestinal Ca²⁺ absorption</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     EPIDEMIOLOGY
+══════════════════════════════════════ -->
+<section class="section" id="epi">
+  <div class="eyebrow">Section 03</div>
+  <h2>Epidemiology of PHPT</h2>
+
+  <p>The incidence of PHPT has risen over recent decades with the expansion of biochemical screening. Women are disproportionately affected — a disparity potentially mediated by estrogen signaling through ERβ1 and ERβ2, widely expressed in parathyroid tumors and epigenetically regulated. PHPT carries significant morbidity: fractures, nephrolithiasis, CKD, and elevated risk of premature death.</p>
+
+  <div class="stats">
+    <div class="stat-card"><span class="val">66</span><div class="lbl">Incident cases/100,000 person-years in women</div></div>
+    <div class="stat-card"><span class="val">25</span><div class="lbl">Incident cases/100,000 person-years in men</div></div>
+    <div class="stat-card"><span class="val">10–15%</span><div class="lbl">PHPT cases that are heritable; MEN1 accounts for 2–4%</div></div>
+  </div>
+
+  <p>PHPT results from: (1) single-gland adenoma, (2) multigland disease, or (3) parathyroid carcinoma. Multigland disease is particularly associated with heritable forms (10–15%). The 2022 WHO classification terms germline susceptibility-driven multiglandular disease as <em>"PHPT-related multiglandular parathyroid neoplasia"</em>, reserving "parathyroid hyperplasia" for secondary (CKD-related) disease.</p>
+
+  <div class="pearl">
+    <h5>Pathogenesis</h5>
+    <p>Approximately 75% of parathyroid tumors were initially believed monoclonal in origin, but current evidence supports heterogeneity — affected glands are typically composed of multiple distinct clonal neoplastic proliferations. Tumor development involves either primary parathyroid cell proliferation or altered calcium sensing leading to inappropriate PTH excess and secondary proliferation.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     SPORADIC PA
+══════════════════════════════════════ -->
+<section class="section" id="spa">
+  <div class="eyebrow">Section 04</div>
+  <h2>Sporadic Parathyroid Adenoma</h2>
+
+  <p>Sporadic PHPT arises from accumulation of somatic mutations in parathyroid cells, in the absence of a family history of parathyroid tumors. While <span class="g" data-gene="MEN1">MEN1</span> and <span class="g" data-gene="CCND1">CCND1</span> are the only genes with in vivo evidence establishing them as drivers of parathyroid tumorigenesis, next-generation sequencing has uncovered additional candidate genes.</p>
+
+  <!-- Genomic Landscape Chart -->
+  <div class="chart" id="genes">
+    <div class="chart-ttl">Genomic Landscape — Sporadic Parathyroid Adenoma</div>
+    <div class="chart-sub">Approximate frequency of somatic mutations / molecular alterations · hover gene names for details</div>
+
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="MEN1">MEN1</span><span class="bar-note">— Menin (tumor suppressor)</span></div><div class="bar-pct">30–40%</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="38" style="background:linear-gradient(90deg,#A78BFA,#6D28D9)"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="CCND1">CCND1</span><span class="bar-note">— Cyclin D1 protein overexpression</span></div><div class="bar-pct">18–40%</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="29" style="background:linear-gradient(90deg,#2DD4BF,#0891B2)"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="CCND1">CCND1</span><span class="bar-note">— PTH-CCND1 chromosomal rearrangement</span></div><div class="bar-pct">~8%</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="8" style="background:linear-gradient(90deg,#2DD4BF,#0891B2)"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="ZFX">ZFX</span><span class="bar-note">— Zinc finger X-linked</span></div><div class="bar-pct">~5%</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="5" style="background:linear-gradient(90deg,#34D399,#059669)"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="EZH2">EZH1/2</span><span class="bar-note">— Chromatin modifiers</span></div><div class="bar-pct">Rare (&lt;5%)</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="3" style="background:linear-gradient(90deg,#FBBF24,#D97706)"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-hdr"><div><span class="bar-gene g" data-gene="CTNNB1">CTNNB1</span><span class="bar-note">— β-catenin / WNT pathway</span></div><div class="bar-pct">&lt;1%</div></div>
+      <div class="bar-track"><div class="bar-fill" data-w="1" style="background:linear-gradient(90deg,#F87171,#E11D48)"></div></div>
+    </div>
+
+    <div class="chart-note">▲ Genetic cause remains <strong>unknown in ~50%</strong> of sporadic PAs. CASR expression is reduced in most sporadic PHPT tumors, but CASR coding mutations are absent — epigenetic silencing via promoter hypermethylation and histone modification is proposed. Somatic MEN1 mutations remain the most frequently identified genetic change.</div>
+  </div>
+
+  <h3>Key Driver Genes — Detail</h3>
+
+  <h4><span class="g" data-gene="MEN1">MEN1</span> — Menin</h4>
+  <p>Somatic biallelic inactivation of <span class="g" data-gene="MEN1">MEN1</span> accounts for 30–40% of sporadic PAs. Loss-of-heterozygosity (LOH) at 11q13 is the predominant mechanism (~50% of cases). Menin is a multifunctional tumor suppressor: regulates transcription (interacts with MLL histone methyltransferase complex), DNA repair, epigenetic modification, cytoskeletal organization, and epithelial-to-mesenchymal transition. Its 3D crystal structure resembles a "curved left hand" — a central protein-binding pocket but no direct DNA-binding domain, making it dependent on transcriptional machinery interactions.</p>
+
+  <h4><span class="g" data-gene="CCND1">CCND1</span> — Cyclin D1</h4>
+  <p>Pericentromeric inversion of chromosome 11 juxtaposes the PTH promoter upstream of <span class="g" data-gene="CCND1">CCND1</span> at 11q13, driving parathyroid-specific overexpression. Cyclin D1 binds CDK4/CDK6 to drive the G1→S cell cycle transition. While protein overexpression is found in 18–40% of PAs, chromosomal rearrangements account for only ~8% — implying additional unidentified mechanisms of upregulation (epigenetic or post-translational). PTH-CCND1 transgenic mice develop parathyroid cell proliferation and biochemical PHPT, confirming this as a true driver.</p>
+
+  <h4>CDK Inhibitors (CDKIs)</h4>
+  <p>Low mRNA expression of <span class="g" data-gene="CDKN1B">CDKN1B</span> (p27), <span class="g" data-gene="CDKN1A">CDKN1A</span> (p21 — 53%), and <span class="g" data-gene="CDKN2C">CDKN2C</span> (p18 — 42%) is found in significant proportions of parathyroid tumors. Promoter hypermethylation silences <span class="g" data-gene="CDKN2A">CDKN2A</span> (p16) and <span class="g" data-gene="CDKN2B">CDKN2B</span> (p15). Germline <span class="g" data-gene="CDKN1B">CDKN1B</span> mutations cause MEN4. Somatic CDKI coding mutations are rare in sporadic PAs but CDKIs may act as rare predisposition alleles.</p>
+
+  <h4>WNT / β-Catenin Pathway</h4>
+  <p>Somatic mutations in <span class="g" data-gene="CTNNB1">CTNNB1</span> (β-catenin, exon 3) are now established to be rare (&lt;1%) in sporadic PAs — earlier reports of higher frequency were not replicated in larger series. Indirect WNT activation via promoter hypermethylation of negative regulators (APC, RASSF1A, secreted frizzled-related proteins) with nuclear β-catenin accumulation has been described.</p>
+
+  <h4><span class="g" data-gene="ZFX">ZFX</span>, <span class="g" data-gene="EZH2">EZH1/EZH2</span>, and Other Candidates</h4>
+  <p>ZFX mutations in the DNA-binding domain are found in ~5% of sporadic PAs and appear to function as direct-acting oncogenes. EZH2 overexpression is common but somatic EZH2 mutations are rare — likely a downstream effect of MEN1 loss or WNT activation. GCM2 somatic mutations are rare in sporadic PAs but activating germline mutations cause FIHP. CASR somatic mutations are absent in sporadic PAs despite marked epigenetic downregulation.</p>
+
+  <div class="pearl">
+    <h5>Key Take-Home — Sporadic PA</h5>
+    <p>Somatic <strong>MEN1</strong> mutations are the single most common identified event in sporadic PAs (30–40%), yet the molecular signature of ~50% of sporadic PAs remains unknown. Absence of parathyroid cell lines severely limits mechanistic in vitro investigation — CASR expression drops precipitously in primary parathyroid culture within 24 hours.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     PARATHYROID CARCINOMA
+══════════════════════════════════════ -->
+<section class="section" id="spc">
+  <div class="eyebrow">Section 05</div>
+  <h2>Parathyroid Carcinoma</h2>
+
+  <p>First described by Fritz de Quervain in 1909, PC is rare but potentially fatal. Its incidence rose 60% between 1988 and 2003. Ten-year all-cause mortality is 33.2%; cancer-related mortality 12.4% — underscoring its overall indolent but unpredictable biology. Recurrence rates are high (50–100%), predominantly locoregional, often requiring multiple reoperations. <span class="ht">Most PCs arise de novo</span> and are molecularly distinct from PAs.</p>
+
+  <p>An unequivocal PC diagnosis requires evidence of invasion (capsular, lymphovascular, perineural, adjacent structures) or documented distant metastases. Fine needle aspiration cytology is <span class="htr">contraindicated</span> — cannot distinguish benign from malignant and risks tumor seeding.</p>
+
+  <div class="pcbox">
+    <h5>⚠️ Preoperative Suspicion Criteria for Parathyroid Carcinoma</h5>
+    <ul>
+      <li>Serum calcium &gt;12 mg/dL</li>
+      <li>iPTH &gt;3× upper limit of normal</li>
+      <li>Parathyroid lesion size &gt;3 cm on imaging</li>
+      <li>Palpable neck mass with hoarseness or dysphagia</li>
+      <li>All patients with seemingly sporadic PC should undergo germline <span class="g" data-gene="CDC73">CDC73</span> testing (incomplete penetrance)</li>
+    </ul>
+  </div>
+
+  <h3>Molecular Drivers of Parathyroid Carcinoma</h3>
+
+  <h4><span class="g" data-gene="CDC73">CDC73</span> / Parafibromin</h4>
+  <p>The predominant molecular driver of PC. Somatic inactivating mutations in <span class="g" data-gene="CDC73">CDC73</span> are found in <span class="htr">40–75%</span> of sporadic PCs (vs. rare in sporadic PAs). CDC73 encodes parafibromin — a predominantly nuclear, evolutionarily conserved 531-aa protein that is a component of the PAF1 transcriptional regulatory complex, involved in RNA Pol II elongation. Biallelic inactivation follows Knudson's two-hit model. Germline mutations cause HPT-JT syndrome (see below).</p>
+  <p>Parafibromin's tumor suppressor function depends on its nucleolar localization. Upon SHP2-mediated tyrosine dephosphorylation, parafibromin can acquire an oncogenic role by stabilizing β-catenin — illustrating context-dependent dual functionality.</p>
+
+  <h4>PI3K / AKT / mTOR Pathway</h4>
+  <p>Mutations in PIK3CA, PTEN, AKT1, mTOR, and TSC1 are identified in 20–30% of CDC73-wildtype PCs. Whole-genome sequencing data suggests PI3K/AKT/mTOR pathway alterations (somatic or germline) may be present in up to ~80% of PC samples, positioning this pathway as a major oncogenic axis in PC and a potential therapeutic target.</p>
+
+  <h4>WNT, CCND1, RB1</h4>
+  <p>Nuclear accumulation of non-phosphorylated β-catenin is a hallmark of PC, driven primarily by APC promoter hypermethylation rather than CTNNB1 coding mutations. CCND1 mRNA and protein overexpression occurs in ~70% of PCs (vs. ~20% PAs). Allelic loss of RB1 occurs in 30–100% of PCs (vs. &lt;5% of PAs); decreased RB1 protein expression is seen in &gt;85% of PCs, but RB1 coding mutations are absent — suggesting epigenetic or post-transcriptional regulation.</p>
+
+  <!-- Biomarkers Table -->
+  <div id="biomark" style="scroll-margin-top:20px">
+    <h3>Diagnostic Biomarkers for Parathyroid Carcinoma</h3>
+    <p style="font-size:12.5px;color:var(--text-d);margin-bottom:4px">Abridged from Table 1, Jha &amp; Simonds 2023 · Endocrine Reviews</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Marker</th><th>Type</th><th>Sensitivity</th><th>Specificity</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="mname">Parafibromin</span></td><td>IHC</td><td><span class="sbadge md">~70%</span></td><td><span class="sbadge hi">~95%</span></td><td>Loss = biallelic CDC73 inactivation; nucleolar staining most sensitive; loss also predicts lower OS in PC</td></tr>
+        <tr><td><span class="mname">PGP9.5</span></td><td>IHC</td><td><span class="sbadge hi">78%</span></td><td><span class="sbadge hi">100%</span></td><td>Strong staining in PC; stains 22–35% APTs and &lt;22% PAs; predictor of recurrent hypercalcemia</td></tr>
+        <tr><td><span class="mname">Galectin-3</span></td><td>IHC</td><td><span class="sbadge lo">Low</span></td><td><span class="sbadge md">—</span></td><td>Strong staining ~95% PCs; useful adjunct to parafibromin; low sensitivity limits standalone use</td></tr>
+        <tr><td><span class="mname">Ki-67</span></td><td>IHC</td><td><span class="sbadge lo">Low</span></td><td><span class="sbadge md">—</span></td><td>Higher proliferative index suspicious for malignancy; useful in multi-marker panels</td></tr>
+        <tr><td><span class="mname">miR-126</span></td><td>RNA</td><td><span class="sbadge md">71%</span></td><td><span class="sbadge hi">82%</span></td><td>Most accurate microRNA differentiator between PC and PA reported to date</td></tr>
+        <tr><td><span class="mname">RB1 (protein)</span></td><td>IHC</td><td><span class="sbadge md">Variable</span></td><td><span class="sbadge md">—</span></td><td>Loss in &gt;85% PCs (protein); allelic loss in 30–100%; no RB1 coding mutations found</td></tr>
+        <tr><td><span class="mname">CASR</span></td><td>IHC</td><td><span class="sbadge md">—</span></td><td><span class="sbadge md">—</span></td><td>Downregulation strongly associated with increased malignant potential; useful adjunct</td></tr>
+        <tr><td><span class="mname">Cyclin D1</span></td><td>IHC</td><td><span class="sbadge lo">—</span></td><td><span class="sbadge lo">—</span></td><td>No significant difference between PC, APT, and PA — not useful as standalone diagnostic</td></tr>
+        <tr><td><span class="mname">PD-L1</span></td><td>IHC</td><td><span class="sbadge lo">—</span></td><td><span class="sbadge lo">—</span></td><td>Deficient expression in most parathyroid tumors; suggests limited immunotherapy effectiveness</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert">
+    <h5>Atypical Parathyroid Tumors (APTs)</h5>
+    <p>APTs lack unequivocal histologic malignancy but share features with PC (fibrous bands, solid growth, cellular atypia). Initial APT diagnoses may be reclassified to PC on emergence of distant metastases. Most APT patients have good prognosis. Loss of parafibromin staining in APTs predicts behavior and guides clinical management.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     PARATHYROMATOSIS
+══════════════════════════════════════ -->
+<section class="section" id="ptosis">
+  <div class="eyebrow">Section 06</div>
+  <h2>Parathyromatosis</h2>
+
+  <p>A rare cause of recurrent PHPT characterized by scattered nodules of benign hyperfunctioning parathyroid tissue outside the gland, typically in the neck and mediastinum. First described in 1975. Considered a low-grade locally invasive condition. Classified into two forms:</p>
+
+  <div class="twocol">
+    <div class="icard">
+      <h5>Type 1 — Primary</h5>
+      <ul>
+        <li>Proliferation of embryological parathyroid rests during descent</li>
+        <li>Not related to prior surgery</li>
+        <li>Less common</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <h5>Type 2 — Secondary</h5>
+      <ul>
+        <li>Iatrogenic seeding during PTX or percutaneous ablation</li>
+        <li>More common; predominantly in CKD patients</li>
+        <li>CKD metabolic milieu sustains PTH secretory drive</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Tissue stains positive for chromogranin, synaptophysin, PTH, and cytokeratin (CAM 5.2). Management is challenging with high failure rates for both surgical and medical approaches. Cinacalcet, bisphosphonates, and denosumab are medical options. The distinction from APTs and PC rarely changes the management as surgery is first-line for all three.</p>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     HERITABLE — SYNDROMIC
+══════════════════════════════════════ -->
+<section class="section" id="syndromic">
+  <div class="eyebrow">Section 07</div>
+  <h2>Heritable Hyperparathyroid Disorders</h2>
+
+  <p>Approximately <span class="ht">10–15%</span> of PHPT cases are heritable, with <strong>MEN1 being the most common heritable form</strong> (2–4% of all PHPT). Hyperparathyroidism is often the <em>first and most penetrant</em> manifestation of the syndromic forms. Distinguishing sporadic from heritable PHPT can be difficult due to: (1) incomplete penetrance, (2) de novo germline mutations in patients with no family history, and (3) occult PHPT in family members limiting the utility of family history.</p>
+
+  <p style="font-size:12px;color:var(--text-d);margin-bottom:6px">Click any syndrome card to expand · Hover gene badges for molecular details</p>
+
+  <!-- Syndrome cards -->
+  <div id="men1" style="scroll-margin-top:20px"></div>
+  <div class="syn-grid">
+
+    <div class="syn" onclick="toggleSyn(this)">
+      <div class="syn-hdr">
+        <div><div class="syn-ttl">MEN1 — Wermer Syndrome</div><div class="syn-sub">Multiple Endocrine Neoplasia Type 1</div></div>
+        <div class="syn-badges"><span class="syn-gbadge">MEN1 / 11q13</span><span class="syn-arr">▼</span></div>
+      </div>
+      <div class="syn-body">
+        <div class="syn-row"><div class="syn-lbl">Mutation</div><div class="syn-val">Germline inactivating (tumor suppressor); menin protein; AD inheritance; prevalence 3–20 per 100,000</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT penetrance</div><div class="syn-val"><span class="tag lo">~100% by age 50</span> — most penetrant MEN1 feature; earliest reported: age 4 years</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT vs. sporadic</div><div class="syn-val">Earlier onset (20–25 yr vs. 55 yr), multigland disease, equal gender ratio, greater BMD reduction, higher recurrence</div></div>
+        <div class="syn-row"><div class="syn-lbl">Key associations</div><div class="syn-val">GEP-NETs (30–80%), Pituitary adenomas (15–50%), Adrenal nodules (20–73%), Skin: angiofibromas (85%), collagenomas (70%), lipomas (33%)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Mortality driver</div><div class="syn-val">GEP-NETs (especially nonfunctioning PNETs) — NOT PHPT. PC rare (~2%)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Surgery</div><div class="syn-val">Subtotal PTX (~3.5 glands) + bilateral transcervical thymectomy; open bilateral exploration; preop localization of limited value for index operation</div></div>
+        <div class="syn-row"><div class="syn-lbl">Genetic testing</div><div class="syn-val">Mutation identified in 70–90% of MEN1 families; no genotype-phenotype correlation; entire coding region screened</div></div>
+      </div>
+    </div>
+
+    <div class="syn" id="men2" onclick="toggleSyn(this)" style="scroll-margin-top:20px">
+      <div class="syn-hdr">
+        <div><div class="syn-ttl">MEN2 / MEN3</div><div class="syn-sub">Multiple Endocrine Neoplasia Type 2A / 2B</div></div>
+        <div class="syn-badges"><span class="syn-gbadge">RET / 10q11.21</span><span class="syn-arr">▼</span></div>
+      </div>
+      <div class="syn-body">
+        <div class="syn-row"><div class="syn-lbl">Mutation</div><div class="syn-val">Germline gain-of-function in RET proto-oncogene (tyrosine kinase receptor); AD; prevalence 1:30,000</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT penetrance</div><div class="syn-val"><span class="tag md">~30%</span> (low). Codon 634 mutation → highest PHPT penetrance. Codons 609/611/618/620 → 2–12% penetrance</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT features</div><div class="syn-val">Typically mild; usually single-gland adenoma or hyperplasia; often presents after MTC and pheochromocytoma</div></div>
+        <div class="syn-row"><div class="syn-lbl">Key associations</div><div class="syn-val">Medullary thyroid cancer (90%), Pheochromocytoma (10–50%), Cutaneous lichen amyloidosis, Hirschsprung disease (paradoxically loss-of-function RET)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Surgery</div><div class="syn-val">Resect only visibly enlarged glands + intraoperative PTH monitoring; prophylactic PTX at time of thyroidectomy is NOT advised</div></div>
+        <div class="syn-row"><div class="syn-lbl">MEN3 (prev. MEN2B)</div><div class="syn-val">NO PHPT; more aggressive MTC (often presents in first year of life); mucosal neuromas; RET M918T mutation in ~95%</div></div>
+      </div>
+    </div>
+
+    <div class="syn" id="men4" onclick="toggleSyn(this)" style="scroll-margin-top:20px">
+      <div class="syn-hdr">
+        <div><div class="syn-ttl">MEN4</div><div class="syn-sub">Multiple Endocrine Neoplasia Type 4</div></div>
+        <div class="syn-badges"><span class="syn-gbadge">CDKN1B / 12p13.1</span><span class="syn-arr">▼</span></div>
+      </div>
+      <div class="syn-body">
+        <div class="syn-row"><div class="syn-lbl">Mutation</div><div class="syn-val">Germline inactivating mutations in CDKN1B (p27Kip1 — CDK inhibitor); haploinsufficiency sufficient for tumorigenicity</div></div>
+        <div class="syn-row"><div class="syn-lbl">Prevalence</div><div class="syn-val">1.5–3.7% of MEN1-like presentations; earliest onset ~15 years</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT vs. MEN1</div><div class="syn-val">Later onset (~56 yr vs. 25 yr); milder with lower recurrence; single-gland disease more common; indels → higher PHPT risk than point mutations</div></div>
+        <div class="syn-row"><div class="syn-lbl">Overlapping features</div><div class="syn-val">Pituitary adenomas (less aggressive than MEN1), GEP-NETs (lower penetrance); broadly "MEN1-like"</div></div>
+        <div class="syn-row"><div class="syn-lbl">Note</div><div class="syn-val">Should be considered when MEN1 testing is negative in a patient with MEN1-like clinical phenotype</div></div>
+      </div>
+    </div>
+
+    <div class="syn" onclick="toggleSyn(this)">
+      <div class="syn-hdr">
+        <div><div class="syn-ttl">MEN5 — Novel Syndrome</div><div class="syn-sub">Multiple Endocrine Neoplasia Type 5 (evolving)</div></div>
+        <div class="syn-badges"><span class="syn-gbadge">MAX / 14q23.3</span><span class="syn-arr">▼</span></div>
+      </div>
+      <div class="syn-body">
+        <div class="syn-row"><div class="syn-lbl">Mutation</div><div class="syn-val">Germline inactivating mutations in MAX (MYC-associated factor X); transcription factor regulating proliferation, differentiation, apoptosis, angiogenesis; classic tumor suppressor (somatic LOH of 2nd allele)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Core features</div><div class="syn-val">Paragangliomas, pheochromocytomas (bilateral/metastatic), pituitary adenomas</div></div>
+        <div class="syn-row"><div class="syn-lbl">Parathyroid</div><div class="syn-val">Parathyroid adenomas reported; ganglioneuromas, ganglioneuroblastomas, adrenomedullary hyperplasia, PNETs also described</div></div>
+        <div class="syn-row"><div class="syn-lbl">Status</div><div class="syn-val">Rare; comprehensive phenotyping still evolving — consider in familial paraganglioma/pheo with additional endocrine tumors</div></div>
+      </div>
+    </div>
+
+    <div class="syn wide" id="hptjt" onclick="toggleSyn(this)" style="scroll-margin-top:20px">
+      <div class="syn-hdr">
+        <div><div class="syn-ttl">HPT-JT — Hyperparathyroidism-Jaw Tumor Syndrome</div><div class="syn-sub">OMIM #145001 · Autosomal Dominant · Variable & Incomplete Penetrance</div></div>
+        <div class="syn-badges"><span class="syn-gbadge">CDC73 / 1q31.2</span><span class="syn-arr">▼</span></div>
+      </div>
+      <div class="syn-body">
+        <div class="syn-row"><div class="syn-lbl">Mutation</div><div class="syn-val">Germline heterozygous inactivating CDC73 mutations; de novo mutations possible; ~20% of obligate carriers show no obvious clinical expression</div></div>
+        <div class="syn-row"><div class="syn-lbl">PHPT</div><div class="syn-val">Most common, earliest, sometimes sole feature. Median onset 28.5 yr (range 16–58). Penetrance: 65% by age 50, 83% by age 70. Single-gland disease predominates (86% vs. 14% multigland)</div></div>
+        <div class="syn-row"><div class="syn-lbl">PC risk</div><div class="syn-val"><span class="tag lo">~20% risk</span> High-impact mutations (truncation/frameshift/deletion) → 6.6× higher PC risk than low-impact mutations. Recurrence rate ~25% (median DFI 8.5 yr)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Jaw tumors</div><div class="syn-val">Ossifying fibromas in 10–30% of patients; involve maxilla/mandible; may precede PHPT onset; distinct from "brown tumors" of PHPT (appear or enlarge after PTX, lack giant cells, have sclerotic rim)</div></div>
+        <div class="syn-row"><div class="syn-lbl">Kidney tumors</div><div class="syn-val">Wilms' tumors, cysts, hamartomas, mixed epithelial/stromal tumors, adenocarcinomas in 25–30%. Earliest reported case: age 8 years</div></div>
+        <div class="syn-row"><div class="syn-lbl">Uterine tumors</div><div class="syn-val">Adenosarcoma, leiomyomas, adenomyosis, endometrial hyperplasia; high frequency in female carriers; often presents with menorrhagia in 2nd–4th decade; may lead to hysterectomy reducing fecundity</div></div>
+        <div class="syn-row"><div class="syn-lbl">Surgery</div><div class="syn-val">Targeted unilateral exploration if single-gland preop localization; bilateral reserved for discordant/negative preop imaging</div></div>
+        <div class="syn-row"><div class="syn-lbl">Surveillance</div><div class="syn-val">Annual serum calcium testing; jaw and abdomen-pelvis imaging every 4–5 years for germline CDC73-positive carriers</div></div>
+        <div class="syn-row"><div class="syn-lbl">IHC pearls</div><div class="syn-val">Parafibromin-deficient tumors show distinctive morphology: sheet-like growth, eosinophilic cytoplasm, nuclear enlargement with coarse chromatin, prominent arborizing vasculature, thick capsule</div></div>
+      </div>
+    </div>
+
+  </div><!-- end syn-grid -->
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     NON-SYNDROMIC
+══════════════════════════════════════ -->
+<section class="section" id="nonsyn">
+  <div class="eyebrow">Section 08</div>
+  <h2>Non-Syndromic Heritable Forms</h2>
+
+  <!-- FHH -->
+  <div id="fhh" style="scroll-margin-top:20px">
+    <h3>Familial Hypocalciuric Hypercalcemia (FHH) &amp; NSHPT</h3>
+    <p>FHH is a genetically heterogeneous group of autosomal dominant disorders caused by mutations in calcium-signaling genes, leading to an elevated calcium-PTH secretory "set-point" — the extracellular calcium concentration at which PTH secretion is half-maximally suppressed. All three forms are clinically characterized by mild-to-moderate hypercalcemia with <span class="htl">hypocalciuria</span> (Ca:Cr clearance ratio &lt;0.01 in 80–95%). Parathyroidectomy does NOT correct hypercalcemia in FHH.</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Type</th><th>Gene</th><th>Locus</th><th>Protein</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FHH1</td><td><span class="mname">CASR</span></td><td>3q13.3-q21.1</td><td>Calcium-sensing receptor</td><td>Most common (~65%); &gt;85% missense mutations; impairs CASR biosynthesis or biased signaling</td></tr>
+        <tr><td>FHH2</td><td><span class="mname">GNA11</span></td><td>19p13.3</td><td>Gα₁₁ protein</td><td>Rare; inactivating mutations impair CASR-mediated Gα₁₁ signaling; revealed key Gα₁₁ residues</td></tr>
+        <tr><td>FHH3</td><td><span class="mname">AP2S1</span></td><td>19q13.32</td><td>AP2σ (endocytosis adaptor)</td><td>Most severe form; significant hypercalcemia and hypermagnesemia; near-all mutations affect Arg15 residue</td></tr>
+        <tr><td>NSHPT</td><td><span class="mname">CASR</span></td><td>3q13.3-q21.1</td><td>CASR (homozygous / compound het.)</td><td>Life-threatening; first week of life; severe hypercalcemia, respiratory distress, bone demineralization; urgent PTX often required</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert">
+      <h5>Diagnostic Pitfall — FHH vs. PHPT</h5>
+      <p>Up to 10% of sporadic PHPT patients can have Ca:Cr clearance ratio &lt;0.01 — directly overlapping with FHH. Genetic testing is essential when FHH is clinically suspected before committing to parathyroidectomy. The "pro-FHH" tool (incorporating PTH, osteocalcin, serum calcium, and Ca:Cr ratio) has been proposed to improve diagnostic reliability.</p>
+    </div>
+  </div>
+
+  <!-- GCM2-FIHP -->
+  <div id="gcm2" style="scroll-margin-top:20px;margin-top:36px">
+    <h3>GCM2-Mediated PHPT &amp; Familial Isolated Hyperparathyroidism (FIHP)</h3>
+    <p><span class="g" data-gene="GCM2">GCM2</span> is the master regulator of parathyroid gland development — GCM2-null mice lack parathyroid glands entirely. Germline activating mutations in its C-terminal inhibitory domain are found in approximately 18% of FIHP patients. These variants are enriched in patients of Ashkenazi Jewish descent. GCM2-mediated FIHP is associated with higher preoperative PTH levels, more frequent multigland disease, more frequent persistent hyperparathyroidism, and elevated PC risk. However, <span class="ht">penetrance is low</span> — the majority of individuals with such variants will not develop a sporadic PA.</p>
+
+    <p>FIHP as a diagnostic category encompasses three groups: (1) incomplete expression of MEN1, CDC73, or CASR mutations; (2) germline activating GCM2 mutations; and (3) an <span class="ht">unknown heritable cause</span> — which constitutes the majority. Among FIHP kindreds pre-screened negative for MEN1, CASR, CDC73, and GCM2, <span class="htr">80–90% still have no identified genetic risk factor</span>, representing one of the most significant unresolved questions in parathyroid genetics.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     GENETIC TESTING
+══════════════════════════════════════ -->
+<section class="section" id="testing">
+  <div class="eyebrow">Section 09</div>
+  <h2>Indications for Genetic Testing in PHPT</h2>
+
+  <p>Despite a 10–15% prevalence of heritable PHPT, germline testing remains underutilized in clinical practice. The following constitute indications for single-gene or panel-based germline testing:</p>
+
+  <ul class="gtest-list">
+    <li><span class="ck">✓</span> <strong>Positive family history</strong> of PHPT or its manifestations — strongest predictor of a positive genetic test result</li>
+    <li><span class="ck">✓</span> <strong>Synchronous or asynchronous multigland disease</strong></li>
+    <li><span class="ck">✓</span> <strong>Recurrent or persistent PHPT</strong> despite resection of histologically abnormal gland</li>
+    <li><span class="ck">✓</span> <strong>Age ≤ 45 years</strong> — yields heritable form in ~10% (threshold varies across guidelines: 30–45 yr)</li>
+    <li><span class="ck">✓</span> <strong>Parathyroid carcinoma</strong> — all patients with seemingly sporadic PC should be offered CDC73 germline testing</li>
+    <li><span class="ck">✓</span> <strong>Suspected FHH</strong> — genetic confirmation essential before undertaking parathyroidectomy</li>
+    <li><span class="ck">✓</span> <strong>Gastrinoma or multifocal PNETs</strong> — ACMG recommends MEN1 testing for all such patients</li>
+    <li><span class="ck">✓</span> <strong>Two or more classical MEN1-associated tumors</strong> at any age</li>
+    <li><span class="ck">✓</span> <strong>First-degree relative of a known MEN1 mutation carrier</strong> with at least one MEN1-associated tumor</li>
+  </ul>
+
+  <h3>Clinical Utility of Germline Results</h3>
+  <div class="twocol">
+    <div class="icard">
+      <h5>Guides Surgical Strategy</h5>
+      <ul>
+        <li>FHH → avoid parathyroidectomy entirely</li>
+        <li>MEN1 → subtotal PTX (3.5 glands) + thymectomy</li>
+        <li>HPT-JT → targeted unilateral vs. bilateral exploration</li>
+        <li>MEN2 → resect only visibly enlarged glands</li>
+        <li>CDC73 high-impact → anticipate higher PC and recurrence risk</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <h5>Broader Benefits</h5>
+      <ul>
+        <li>Cascade screening of at-risk family members</li>
+        <li>Triggers surveillance for extraparathyroidal manifestations (NETs, pituitary, jaw, kidneys, uterus)</li>
+        <li>Access to preimplantation and prenatal genetic testing</li>
+        <li>Relieves chronic surveillance burden and anxiety in mutation-negative relatives</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════
+     FUTURE DIRECTIONS
+══════════════════════════════════════ -->
+<section class="section" id="future">
+  <div class="eyebrow">Section 10</div>
+  <h2>Future Directions &amp; Unmet Needs</h2>
+
+  <div class="stats">
+    <div class="stat-card"><div class="icon">🔍</div><span class="val">80–90%</span><div class="lbl">of prescreened FIHP kindreds have no currently identified genetic etiology</div></div>
+    <div class="stat-card"><div class="icon">💊</div><span class="val">0</span><div class="lbl">Effective systemic therapies established for inoperable parathyroid carcinoma</div></div>
+    <div class="stat-card"><div class="icon">🧫</div><span class="val">⚠️</span><div class="lbl">No stable parathyroid cell lines exist — a critical barrier to mechanistic research</div></div>
+  </div>
+
+  <div class="pearl">
+    <h5>1. Unknown Genetics of Heritable PHPT</h5>
+    <p>Among FIHP kindreds pre-screened negative for MEN1, CASR, CDC73/HRPT2, and GCM2, an estimated 80–90% harbor yet-to-be-discovered genetic risk factors. Somatic mutation in the PTH gene has been detected in one PA; deeper molecular understanding of the parathyroid gland awaits. The absence of stable parathyroid cell lines — with CASR expression dropping precipitously in primary culture within 24 hours — severely limits mechanistic research.</p>
+  </div>
+
+  <div class="pearl">
+    <h5>2. Localization of Small Parathyroid Tumors</h5>
+    <p>Metabolically significant parathyroid tumors can be very small. Beyond ⁹⁹ᵐTc-sestamibi and 4D-CT, <strong>¹⁸F-fluorocholine PET/CT</strong> has shown promise, especially for reoperative cases. <strong>Near-infrared autofluorescence</strong> (label-free or with indocyanine green) is an emerging intraoperative tool for real-time parathyroid identification, potentially reducing post-thyroidectomy hypoparathyroidism. Normocalcemic PHPT and ectopic adenomas remain particularly challenging to localize.</p>
+  </div>
+
+  <div class="pearl">
+    <h5>3. Management of Parathyroid Carcinoma</h5>
+    <p>PC is generally considered radioresistant; conventional cytotoxic chemotherapy shows no survival benefit. Large-scale prospective clinical trials of multitarget tyrosine kinase inhibitors are urgently needed. Case reports of prolonged clinical response following anti-PD1 immunotherapy (pembrolizumab in MSI-high PC) and immunization with PTH fragments raise the possibility of biologic therapies. The role of sorafenib (one case with lung metastasis size reduction) requires further investigation.</p>
+  </div>
+
+  <div class="pearl">
+    <h5>4. PHPT in Pregnancy</h5>
+    <p>Evidence for managing PHPT in pregnancy remains sparse. Conservative management is current standard, with parathyroidectomy reserved for severe/symptomatic cases in the second trimester. Cinacalcet, denosumab, and bisphosphonates are contraindicated. Maternal hypercalcemia can suppress fetal parathyroid glands, resulting in neonatal hypocalcemia.</p>
+  </div>
+
+  <div class="pearl">
+    <h5>5. Polygenic Risk &amp; Population Genetics</h5>
+    <p>GWAS and candidate-gene analyses in a Scottish population have identified loci near <em>SOX9</em>, <em>SLITRK5</em>, <em>LPAR3</em>, and <em>BCDIN3D-AS1</em> in PHPT susceptibility, with carriers of a higher polygenic burden showing increased risk in both sexes. The value of polygenic risk scores in patient management remains uncertain, and generalizability to non-European populations is limited.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h4>Citation</h4>
+  <p>Jha S, Simonds WF. Molecular and Clinical Spectrum of Primary Hyperparathyroidism. <em>Endocrine Reviews</em>. 2023;44(5):779–818. <a href="https://doi.org/10.1210/endrev/bnad009" target="_blank">doi:10.1210/endrev/bnad009</a></p>
+  <p class="disc">This interactive module is an educational summary and paraphrase prepared for DM Endocrinology trainees (Ashok Pillai Unit, AIMS). All content is derived from the original review. Clinical decisions must be based on the original article and current guideline recommendations. The source article is a US Government work and is in the public domain in the US.</p>
+</div>
+
+</main>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// Gene data
+const GDB = {
+  MEN1:  { locus:'11q13',    func:'Menin — Tumor Suppressor',        desc:'Multifunctional nuclear protein: transcriptional regulation (MLL complex), DNA repair, epigenetic modification, cytoskeletal organization, EMT regulation. No direct DNA binding — acts via transcriptional machinery interactions.',   freq:'Somatic: 30–40% sporadic PAs (most common identified driver). Germline inactivating → MEN1 syndrome (most common heritable PHPT).' },
+  CCND1: { locus:'11q13',    func:'Cyclin D1 — Proto-oncogene',      desc:'Drives G1→S cell cycle transition via CDK4/CDK6. PTH-CCND1 chromosomal inversion (pericentromeric) drives parathyroid-specific overexpression. Cyclins fluctuate through cell cycle; D cyclins coordinate extracellular stimulation with cell cycle entry.', freq:'Rearrangement: ~8% sporadic PAs. Protein overexpression: 18–40% PAs. mRNA/protein overexpression: ~70% PCs.' },
+  CDC73: { locus:'1q31.2',   func:'Parafibromin — Tumor Suppressor', desc:'Component of PAF1 transcriptional complex (RNA Pol II elongation). Predominantly nuclear protein. Crystal structure of N-terminal domain solved. Nucleolar localization essential for tumor suppressor function. Context-dependent: upon tyrosine dephosphorylation by SHP2, can switch to β-catenin activator (oncogenic role).', freq:'Somatic: 40–75% sporadic PCs; rare in sporadic PAs. Germline inactivating → HPT-JT syndrome; ~20% PC risk in carriers.' },
+  CASR:  { locus:'3q13.3',   func:'Calcium-Sensing Receptor — GPCR', desc:'Family C GPCR with bilobed Venus flytrap extracellular domain (3 Ca2+ binding sites). Exists as dimer. Signals via Gq/11 (→ PLCβ → IP3/DAG), Gi/o (↓ cAMP), and β-arrestin (MAPK). Interacts with Klotho in parathyroid to regulate PTH secretion.', freq:'Reduced expression in majority of sporadic PHPT tumors (epigenetic silencing). CASR coding mutations ABSENT in sporadic PAs. Germline inactivating → FHH1/NSHPT; activating → AD hypocalcemia type 1.' },
+  CDKN1B:{ locus:'12p13.1',  func:'p27Kip1 — CDK Inhibitor (Cip/Kip family)', desc:'Inhibits multiple cyclin-CDK complexes to block cell cycle progression. Haploinsufficiency is sufficient for tumorigenicity (CDKN1B is NOT a classic tumor suppressor — second allele rarely lost by LOH). Reduced p27 protein expression without somatic mutation in second allele is characteristic.', freq:'Germline inactivating → MEN4. Somatic mutations rare in sporadic PAs. Reduced expression common in parathyroid tumors.' },
+  RET:   { locus:'10q11.21', func:'RET Tyrosine Kinase — Proto-oncogene', desc:'Cell surface receptor involved in signal transduction for cell growth and differentiation. Expressed in neural crest-derived, branchial arch, and urogenital system cells. Gain-of-function activates RAS/MAPK and PI3K/AKT downstream pathways.', freq:'Germline gain-of-function → MEN2 (PHPT penetrance ~30%). Somatic mutations rare in sporadic PA/PC. Hirschsprung-associated RET mutations are paradoxically loss-of-function.' },
+  GNA11: { locus:'19p13.3',  func:'Gα₁₁ — G-protein α subunit',    desc:'Downstream effector of CASR in the parathyroid gland. GNA11 inactivating mutations impair CASR-mediated signal transduction, raising the calcium set-point for PTH suppression. Identified mutations have revealed key residues critical for Gα₁₁ function.', freq:'Germline inactivating → FHH2 (rare). Germline activating → Autosomal Dominant Hypocalcemia type 2.' },
+  AP2S1: { locus:'19q13.32', func:'AP2σ — Adaptor Protein 2 Sigma Subunit', desc:'Mediates clathrin-dependent endocytosis and trafficking of GPCRs including CASR. Mutations at Arg15 disrupt the AP2σ–CASR intracellular domain interaction, reducing CASR endocytosis and impairing receptor recycling.', freq:'Germline inactivating → FHH3 (most severe form; most cases affect Arg15). Germline activating → AD Hypocalcemia type 3.' },
+  GCM2:  { locus:'6p24.2',   func:'GCM2 — Parathyroid Transcription Factor', desc:'Master regulator of parathyroid gland development (GCM2-null mice lack parathyroids). Homolog of Drosophila glial cells missing (gcm). Expression higher in hyperplastic and neoplastic parathyroid vs. normal tissue. C-terminal inhibitory domain is target of activating germline mutations.', freq:'Germline activating → FIHP (~18% of FIHP); enriched in Ashkenazi Jewish patients; low penetrance. Somatic mutations rare in sporadic PA/PC.' },
+  MAX:   { locus:'14q23.3',  func:'MAX — MYC-Associated Factor X',  desc:'Transcription factor regulating cell proliferation, differentiation, angiogenesis, and apoptosis. Classic tumor suppressor — somatic LOH of second allele typical. Germline inactivating mutations cause MEN5 (evolving phenotype).', freq:'Germline inactivating → MEN5 (rare; phenotype evolving). Parathyroid adenomas reported among the manifestations.' },
+  PTHR1: { locus:'3p21.31',  func:'PTHR1 — PTH/PTHrP Receptor Type 1', desc:'Family B G-protein–coupled receptor (7 TM domains). Binds PTH and PTHrP with comparable affinity despite low N-terminal sequence homology. Activates Gαs → cAMP → PKA → CREB. cDNA cloned in 1991; 3D cryo-EM structure solved.', freq:'NOT a parathyroid tumor driver gene. Gain-of-function mutations → Jansen metaphyseal chondrodysplasia; loss-of-function → Bloomstrand chondrodysplasia.' },
+  PTHLH: { locus:'12p11-p12',func:'PTHLH — PTHrP (PTH-related peptide)', desc:'Encoded by PTHLH gene; first 13 amino acid residues identical to PTH. Binds PTHR1 with comparable affinity. Wide physiological functions: chondrocyte maturation, bone, mammary gland branching morphogenesis, keratinocyte differentiation, tooth eruption, vascular smooth muscle, beta cell proliferation, placental calcium transport. Autocrine/paracrine/intracrine.', freq:'Cause of humoral hypercalcemia of malignancy (first described 1987). Not a parathyroid tumor driver gene per se; important differential in hypercalcemia workup.' },
+  CTNNB1:{ locus:'3p22.1',   func:'β-Catenin — WNT Pathway Effector', desc:'Primary signal propagator of canonical WNT pathway. Phosphorylation at exon 3 serine/threonine residues by GSK3β targets it for ubiquitin-mediated degradation. Nuclear accumulation drives pro-proliferative transcription. Mutations at phosphorylation sites prevent degradation.', freq:'Somatic mutations: NOW ESTABLISHED AS RARE (<1%) in sporadic PAs — earlier reports of higher frequency not replicated. Nuclear accumulation more common in PC via APC promoter hypermethylation.' },
+  CDKN1A:{ locus:'6p21.2',   func:'p21Cip1 — CDK Inhibitor',        desc:'Broad-spectrum CDK inhibitor; inhibits multiple cyclin-CDK complexes; key mediator of p53-induced cell cycle arrest. Also has non-cell cycle functions in DNA repair and apoptosis.', freq:'Low mRNA expression in ~53% of parathyroid tumors. Promoter hypermethylation described.' },
+  CDKN2A:{ locus:'9p21.3',   func:'p16INK4A — CDK4/6 Inhibitor',    desc:'Inhibits CDK4 and CDK6, preventing Rb phosphorylation and cell cycle entry. Among the most frequently inactivated tumor suppressor genes in human cancer. Encoded on same locus as ARF (p14), which regulates p53.', freq:'Promoter hypermethylation described in parathyroid tumors.' },
+  CDKN2B:{ locus:'9p21.3',   func:'p15INK4B — CDK4/6 Inhibitor',    desc:'Closely related to p16INK4A; inhibits CDK4 and CDK6. Often co-deleted with CDKN2A in tumors. TGF-β-inducible cell cycle arrest mediator.', freq:'Methylation defects and low mRNA/protein expression described in parathyroid tumors.' },
+  CDKN2C:{ locus:'1p32.3',   func:'p18INK4C — CDK4/6 Inhibitor',    desc:'Inhibits CDK4/CDK6; negative regulator of G1 progression. Double knockout mice (Cdkn2c/Cdkn1b) show enhanced parathyroid neoplasia, indicating overlapping tumor suppressive functions.', freq:'Low mRNA expression in ~42% parathyroid tumors. Both somatic and germline mutations described.' },
+  ZFX:   { locus:'Xp22.11',  func:'ZFX — Zinc Finger X-linked TF',  desc:'Transcription factor regulating embryonic stem cell self-renewal. Encodes a nearly identical protein to Y-chromosome ZFY. DNA-binding domain mutations in sporadic PAs appear to function as gain-of-function direct-acting oncogenes — distinct from the tumor suppressor loss mechanism seen for ZFX in other contexts.', freq:'Somatic mutations in DNA-binding domain: ~5% sporadic PAs. Functional validation in parathyroid-specific in vivo models still pending.' },
+  EZH2:  { locus:'7q36.1',   func:'EZH2 — Histone H3K27 Methyltransferase', desc:'Enzymatic subunit of PRC2 (polycomb repressive complex 2); methylates H3K27 → epigenetic gene silencing. Overexpression first noted in prostate cancer; subsequently in many solid tumors. May interact with WNT-β-catenin and MEN1 pathways.', freq:'Somatic mutations rare in sporadic PAs. Gene amplification reported in ~60% PCs. Overexpression common in PC — likely downstream effect of other drivers.' },
+};
+
+// Tooltip
+const TT = document.getElementById('gtt');
+document.querySelectorAll('.g[data-gene]').forEach(el => {
+  el.addEventListener('mouseenter', function(e) {
+    const info = GDB[this.dataset.gene];
+    if (!info) return;
+    document.getElementById('gttn').textContent = this.dataset.gene;
+    document.getElementById('gttl').textContent = 'Chr ' + info.locus + '  ·  ' + info.func;
+    document.getElementById('gttd').textContent = info.desc;
+    document.getElementById('gttf').textContent = info.freq;
+    TT.classList.add('on');
+    moveTT(e);
+  });
+  el.addEventListener('mousemove', moveTT);
+  el.addEventListener('mouseleave', () => TT.classList.remove('on'));
+});
+
+function moveTT(e) {
+  const w=290, x0=e.clientX+14, y0=e.clientY-20;
+  const x = x0+w > window.innerWidth-10 ? e.clientX-w-14 : x0;
+  const y = Math.min(y0, window.innerHeight-200);
+  TT.style.left = x+'px'; TT.style.top = y+'px';
+}
+
+// Progress bar
+const prog = document.getElementById('prog');
+function onScroll() {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (window.scrollY / h * 100) + '%';
+  updateTOC();
+}
+
+// Active TOC
+const allIds = Array.from(document.querySelectorAll('[id]')).map(e => e.id);
+const tocLinks = Array.from(document.querySelectorAll('.sb-item[data-sec]'));
+
+function updateTOC() {
+  let cur = '';
+  allIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 100) cur = id;
+  });
+  tocLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.sec === cur);
+  });
+}
+
+window.addEventListener('scroll', onScroll, { passive:true });
+
+// Bar chart animation
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+const ch = document.querySelector('.chart');
+if (ch) barObs.observe(ch);
+
+// Syndrome card toggle
+function toggleSyn(card) {
+  const body = card.querySelector('.syn-body');
+  const arr  = card.querySelector('.syn-arr');
+  body.classList.toggle('show');
+  arr.classList.toggle('open');
+}
+
+// Nav
+function navTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+</script>
+</body>
+</html>

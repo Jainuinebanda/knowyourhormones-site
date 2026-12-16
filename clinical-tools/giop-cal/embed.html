@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIOP Pathway & Calculator | Glucocorticoid-Induced Osteoporosis</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#273449; --accent:#38bdf8;
+    --green:#22c55e; --yellow:#eab308; --orange:#f97316; --red:#ef4444;
+    --text:#e2e8f0; --muted:#94a3b8; --border:#334155;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:0 0 60px}
+  header{background:linear-gradient(135deg,#0c4a6e,#1e293b);padding:28px 20px;border-bottom:3px solid var(--accent)}
+  header h1{font-size:1.6rem;margin-bottom:6px}
+  header p{color:var(--muted);font-size:.9rem;max-width:900px}
+  .wrap{max-width:1050px;margin:0 auto;padding:0 16px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+  .tab{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 16px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s}
+  .tab.active{background:var(--accent);color:#04252f;font-weight:600;border-color:var(--accent)}
+  .tab:hover{color:var(--text)}
+  .panel{display:none;animation:fade .3s}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+  .card h2{font-size:1.15rem;margin-bottom:14px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:8px}
+  .card h3{font-size:1rem;margin:14px 0 8px;color:#7dd3fc}
+  label{display:block;font-size:.85rem;margin:12px 0 4px;color:var(--muted)}
+  input,select{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:7px;font-size:.9rem}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .chk{display:flex;align-items:flex-start;gap:8px;background:var(--card2);padding:10px;border-radius:7px;margin:6px 0;cursor:pointer}
+  .chk input{width:auto;margin-top:3px}
+  .chk span{font-size:.85rem}
+  button.calc{background:var(--accent);color:#04252f;border:none;padding:12px 28px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:18px}
+  button.calc:hover{background:#7dd3fc}
+  .result{margin-top:20px;padding:0;border-radius:10px;overflow:hidden;display:none}
+  .result.show{display:block}
+  .risk-banner{padding:18px;font-size:1.25rem;font-weight:700;text-align:center;color:#04252f}
+  .r-low{background:var(--green)} .r-mod{background:var(--yellow)}
+  .r-high{background:var(--orange)} .r-vhigh{background:var(--red);color:#fff}
+  .result-body{background:var(--card2);padding:18px}
+  .rec-box{background:var(--card);border-left:4px solid var(--accent);padding:12px 14px;border-radius:6px;margin:10px 0;font-size:.9rem}
+  .rec-box strong{color:#7dd3fc}
+  .tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:600}
+  .tag-strong{background:#16a34a;color:#fff} .tag-cond{background:#ca8a04;color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);color:var(--accent)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .flow{display:flex;flex-direction:column;gap:0}
+  .step{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative}
+  .step h4{color:var(--accent);margin-bottom:6px;font-size:.95rem}
+  .step p{font-size:.85rem;color:var(--text)}
+  .arrow{text-align:center;color:var(--accent);font-size:1.4rem;line-height:1}
+  .note{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:8px}
+  .pill{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.78rem;margin:3px}
+  .warn{background:#7f1d1d;border-left:4px solid var(--red);padding:12px;border-radius:6px;font-size:.85rem;margin:10px 0}
+  .info{background:#0c4a6e;border-left:4px solid var(--accent);padding:12px;border-radius:6px;font-size:.85rem;margin:10px 0}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:30px;padding:20px}
+  .abbr{font-size:.78rem;color:var(--muted);margin-top:14px}
+  details{background:var(--card2);border-radius:8px;padding:10px 14px;margin:8px 0}
+  summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+  details p,details li{font-size:.85rem;margin:8px 0;color:var(--text)}
+  details ul{margin-left:18px}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🦴 Glucocorticoid-Induced Osteoporosis (GIOP) — Pathway & Calculator</h1>
+    <p>Interactive clinical decision-support based on the <b>2022 ACR Guideline</b> (Humphrey et al., Arthritis Rheumatol 2023) and the <b>2025 Lancet Diabetes &amp; Endocrinology Review</b> (Hofbauer et al.). For adults/children on prednisone ≥2.5 mg/day for &gt;3 months. Educational tool — not a substitute for clinical judgement.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab(0)">1 · Risk Calculator</div>
+    <div class="tab" onclick="showTab(1)">2 · Risk Classification</div>
+    <div class="tab" onclick="showTab(2)">3 · Treatment Pathway</div>
+    <div class="tab" onclick="showTab(3)">4 · Drug Reference</div>
+    <div class="tab" onclick="showTab(4)">5 · Sequential / Discontinuation</div>
+    <div class="tab" onclick="showTab(5)">6 · Special Populations</div>
+  </div>
+
+  <!-- ========== TAB 1: CALCULATOR ========== -->
+  <div class="panel active">
+    <div class="card">
+      <h2>Fracture Risk Calculator</h2>
+      <div class="info">Enter available data. The tool applies ACR risk categories (Table 1). FRAX values should be entered <b>after</b> GC adjustment if dose &gt;7.5 mg/day (see auto-adjust below). BMD underestimates risk in GIOP — clinical factors override.</div>
+
+      <div class="grid">
+        <div>
+          <label>Age (years)</label>
+          <input type="number" id="age" placeholder="e.g. 62">
+        </div>
+        <div>
+          <label>Prednisone-equivalent dose (mg/day)</label>
+          <input type="number" id="dose" step="0.5" placeholder="e.g. 10">
+        </div>
+        <div>
+          <label>Cumulative GC dose (g/year)</label>
+          <input type="number" id="cumdose" step="0.1" placeholder="e.g. 4">
+        </div>
+        <div>
+          <label>High-dose duration ≥30 mg/day for &gt;30 days?</label>
+          <select id="highdose"><option value="no">No</option><option value="yes">Yes</option></select>
+        </div>
+        <div>
+          <label>Lowest T-score (spine/hip/femoral neck)</label>
+          <input type="number" id="tscore" step="0.1" placeholder="e.g. -2.8">
+        </div>
+        <div>
+          <label>Z-score (only if age &lt;40)</label>
+          <input type="number" id="zscore" step="0.1" placeholder="e.g. -2.5">
+        </div>
+        <div>
+          <label>FRAX 10-yr Major Osteoporotic Fracture (%) — age ≥40</label>
+          <input type="number" id="fraxmof" step="0.1" placeholder="e.g. 18">
+        </div>
+        <div>
+          <label>FRAX 10-yr Hip Fracture (%) — age ≥40</label>
+          <input type="number" id="fraxhip" step="0.1" placeholder="e.g. 3.2">
+        </div>
+      </div>
+
+      <h3>Clinical Risk Factors / History</h3>
+      <div class="grid">
+        <label class="chk"><input type="checkbox" id="priorfx"><span>Prior osteoporotic / fragility fracture (any site)</span></label>
+        <label class="chk"><input type="checkbox" id="applyfrax"><span>Auto-apply FRAX GC correction (×1.15 MOF, ×1.2 hip) — tick if dose &gt;7.5 mg/day &amp; FRAX not yet adjusted</span></label>
+        <label class="chk"><input type="checkbox" id="sig_bmd_loss"><span>Significant BMD loss (&gt; least significant change) on follow-up</span></label>
+        <label class="chk"><input type="checkbox" id="chronic7"><span>Continuing GC ≥7.5 mg/day for ≥6 months (with Z ≤ −3 if &lt;40)</span></label>
+      </div>
+
+      <button class="calc" onclick="calculate()">Calculate Risk &amp; Recommendations</button>
+
+      <div class="result" id="result">
+        <div class="risk-banner" id="banner"></div>
+        <div class="result-body" id="rbody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TAB 2: CLASSIFICATION ========== -->
+  <div class="panel">
+    <div class="card">
+      <h2>ACR Fracture-Risk Classification (2022 — Table 1)</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:10px">A "very high" category was newly added in 2022, aligning with NOGG/AACE/SBEM guidelines. Any single criterion in a higher tier upgrades the patient.</p>
+      <table>
+        <tr><th>Category</th><th>Adults ≥40 years</th><th>Adults &lt;40 years</th></tr>
+        <tr>
+          <td><span class="pill" style="border-color:var(--red);color:var(--red)">Very High</span></td>
+          <td>Prior OP fracture <b>OR</b> T-score ≤ −3.5 <b>OR</b> FRAX(GC-adj) MOF ≥30% or hip ≥4.5% <b>OR</b> GC ≥30 mg/day &gt;30 days <b>OR</b> cumulative ≥5 g/yr</td>
+          <td>Prior fracture <b>OR</b> GC ≥30 mg/day <b>OR</b> cumulative ≥5 g/yr</td>
+        </tr>
+        <tr>
+          <td><span class="pill" style="border-color:var(--orange);color:var(--orange)">High</span></td>
+          <td>T-score ≤ −2.5 but &gt; −3.5 <b>OR</b> FRAX(GC-adj) MOF ≥20% but &lt;30% or hip ≥3% but &lt;4.5%</td>
+          <td>Continuing GC ≥7.5 mg/day ≥6 months <b>AND</b> Z-score &lt; −3 <b>OR</b> significant BMD loss</td>
+        </tr>
+        <tr>
+          <td><span class="pill" style="border-color:var(--yellow);color:var(--yellow)">Moderate</span></td>
+          <td>FRAX(GC-adj) MOF ≥10% &amp; &lt;20%, hip &gt;1% &amp; &lt;3% <b>OR</b> T-score between −1 and −2.4</td>
+          <td>— (moderate tier defined via above for &lt;40)</td>
+        </tr>
+        <tr>
+          <td><span class="pill" style="border-color:var(--green);color:var(--green)">Low</span></td>
+          <td>FRAX(GC-adj) MOF &lt;10%, hip &lt;1%, BMD &gt; −1.0</td>
+          <td>None of the above factors other than GC treatment</td>
+        </tr>
+      </table>
+
+      <div class="info"><b>FRAX GC correction:</b> If prednisone &gt;7.5 mg/day → multiply 10-yr MOF risk by <b>1.15</b> and hip risk by <b>1.2</b>. Example: hip 2.0% × 1.2 = 2.4%. <i>Even this may under-correct for very high doses (≥30 mg/day).</i></div>
+
+      <h3>Key Definitions</h3>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td>MOF</td><td>Non-traumatic/pathological fracture of spine, hip, wrist, or humerus</td></tr>
+        <tr><td>Clinical fracture risk assessment</td><td>GC history, falls, fractures, frailty, secondary OP causes, FRAX (≥40), BMD with VFA or spinal X-ray</td></tr>
+        <tr><td>Cushing threshold (Lancet 2025)</td><td>Historic ≥7.5 mg/day &gt;3–6 mo — now contradicted; even 2.5–7.5 mg/day raises vertebral fracture risk</td></tr>
+        <tr><td>Z-score (age &lt;40)</td><td>≤ −2.0 indicates "low bone mass for age" (T-scores not used &lt;40)</td></tr>
+      </table>
+      <div class="abbr">FRAX not validated for adults &lt;40 y. TBS (trabecular bone score) gives a more sensitive measure of therapeutic response; captures microarchitecture independent of BMD.</div>
+    </div>
+  </div>
+
+  <!-- ========== TAB 3: PATHWAY ========== -->
+  <div class="panel">
+    <div class="card">
+      <h2>Assessment & Treatment Pathway</h2>
+      <div class="flow">
+        <div class="step"><h4>① Trigger</h4><p>Adult starting/continuing prednisone-equivalent <b>≥2.5 mg/day for &gt;3 months</b>. Assess ASAP — ideally before, or within <b>6 months</b> of GC initiation. Bone loss is fastest in first 3–6 months.</p></div>
+        <div class="arrow">↓</div>
+        <div class="step"><h4>② Universal measures (ALL patients)</h4><p>Optimise dietary + supplemental <b>calcium 1000–1200 mg/day</b> and <b>vitamin D 600–800 IU/day</b> (target 25-OH-D ≥30–50 ng/mL). Lifestyle: smoking cessation, alcohol ≤2/day, weight-bearing/resistance exercise, fall prevention. <span class="tag tag-cond">Conditional</span></p></div>
+        <div class="arrow">↓</div>
+        <div class="step"><h4>③ Fracture-risk assessment</h4><p>Clinical history + <b>BMD (DXA) with VFA or spinal X-ray</b> for all. Add <b>FRAX</b> if ≥40 y (apply GC correction if &gt;7.5 mg/day). <span class="tag tag-strong">Strong</span></p></div>
+        <div class="arrow">↓</div>
+        <div class="step"><h4>④ Classify → Low / Moderate / High / Very High</h4><p>Use Tab 2 criteria. Any higher-tier criterion wins.</p></div>
+        <div class="arrow">↓</div>
+        <div class="step"><h4>⑤ Treat by category (see below)</h4></div>
+      </div>
+
+      <h3>Treatment by Risk Category (Adults ≥40)</h3>
+      <table>
+        <tr><th>Risk</th><th>Recommendation</th><th>Strength</th></tr>
+        <tr><td><b style="color:var(--green)">Low</b></td><td>Ca + Vit D + lifestyle only. <b>Strongly recommend AGAINST</b> OP drugs (harms outweigh benefit)</td><td><span class="tag tag-strong">Strong</span></td></tr>
+        <tr><td><b style="color:var(--yellow)">Moderate</b></td><td>Oral or IV bisphosphonate, denosumab, or PTH/PTHrP — no preferred order. Avoid raloxifene &amp; romosozumab (unless intolerant of others)</td><td><span class="tag tag-cond">Conditional</span></td></tr>
+        <tr><td><b style="color:var(--orange)">High</b></td><td><b>Oral bisphosphonate</b> over no treatment (Strong). Prefer <b>denosumab OR PTH/PTHrP over bisphosphonate</b> (Conditional)</td><td><span class="tag tag-strong">Strong</span> <span class="tag tag-cond">Cond</span></td></tr>
+        <tr><td><b style="color:var(--red)">Very High</b></td><td><b>Oral bisphosphonate</b> over no treatment (Strong). Prefer <b>anabolic (PTH/PTHrP: teriparatide/abaloparatide) over antiresorptives</b> as initial therapy (Conditional)</td><td><span class="tag tag-strong">Strong</span> <span class="tag tag-cond">Cond</span></td></tr>
+      </table>
+      <div class="warn">⚠️ <b>Reserve raloxifene &amp; romosozumab</b> for patients intolerant of other agents. Raloxifene → VTE + fatal stroke risk. Romosozumab → MI, stroke, death risk (do NOT start within 12 months of MI/stroke).</div>
+
+      <h3>Reassessment</h3>
+      <p style="font-size:.85rem">BMD with VFA/spinal X-ray <b>every 1–2 years</b> during and after therapy (Strong). Yearly BMD until stable may be preferred in very-high-risk. FRAX is NOT validated for monitoring on-therapy. If new fracture ≥12 mo after starting therapy OR significant BMD loss → treatment failure pathway (Tab 5).</p>
+    </div>
+  </div>
+
+  <!-- ========== TAB 4: DRUG REFERENCE ========== -->
+  <div class="panel">
+    <div class="card">
+      <h2>Drug Reference & Evidence</h2>
+      <table>
+        <tr><th>Agent</th><th>Route / Dose</th><th>Evidence in GIOP</th><th>Key cautions</th></tr>
+        <tr><td><b>Alendronate</b> (oral BP)</td><td>Oral daily/weekly</td><td>Vertebral fracture reduction (high-certainty). First-line</td><td>GI upset; eGFR &lt;35 contraindicated (oral)</td></tr>
+        <tr><td><b>Risedronate</b> (oral BP)</td><td>Oral daily/weekly</td><td>Vertebral fracture reduction. Shorter skeletal half-life</td><td>GI upset; preferred if pregnancy possible</td></tr>
+        <tr><td><b>Ibandronate</b> (BP)</td><td>Oral / IV</td><td>BMD gains; shorter skeletal half-life</td><td>—</td></tr>
+        <tr><td><b>Zoledronic acid</b> (IV BP)</td><td>IV annual</td><td>Superior LS BMD vs risedronate (HORIZON). Good for short-course GC (e.g. PMR)</td><td>eGFR &lt;30 contraindicated; acute-phase reaction</td></tr>
+        <tr><td><b>Denosumab</b> (anti-RANKL)</td><td>SC 60 mg q6 months</td><td>Superior BMD vs risedronate (12 &amp; 24 mo); fracture data from general OP</td><td><b>MUST</b> sequence to BP on stopping — rebound vertebral fractures. Usable if eGFR &lt;30 (watch hypocalcaemia)</td></tr>
+        <tr><td><b>Teriparatide</b> (PTH 1-34)</td><td>SC daily</td><td>ONLY agent with significant fracture reduction in primary analysis (vs alendronate). Superior BMD</td><td>Anabolism blunted after prior BP; needs antiresorptive after. Avoid open growth plates</td></tr>
+        <tr><td><b>Abaloparatide</b> (PTHrP)</td><td>SC daily</td><td>Considered interchangeable w/ teriparatide; NOT FDA-approved for GIOP</td><td>Same as teriparatide</td></tr>
+        <tr><td><b>Romosozumab</b> (anti-sclerostin)</td><td>SC monthly ×12</td><td>Strong biologic rationale; NOT approved for GIOP; small studies only</td><td>MI/stroke/death risk; avoid ≤12 mo post-MI/stroke; must follow with BP</td></tr>
+        <tr><td><b>Raloxifene</b> (SERM)</td><td>Oral daily</td><td>Reserve agent only</td><td>VTE (PE/DVT), fatal stroke</td></tr>
+      </table>
+
+      <div class="info"><b>Anabolic-first strategy (both guidelines converge):</b> Because GCs directly suppress osteoblasts, an osteoanabolic drug (teriparatide/abaloparatide/romosozumab) followed by an antiresorptive is the rational sequence for very-high-risk patients. 2022 ACR was the first ACR guideline to recommend anabolic first-line for a high-risk subgroup.</div>
+
+      <details><summary>Head-to-head trial highlights (Lancet 2025, Table 2)</summary>
+        <ul>
+          <li><b>Zoledronate vs risedronate (Reid 2009):</b> LS BMD ↑ 4.1% vs 2.7% (treatment arm, p=0.0001)</li>
+          <li><b>Denosumab vs risedronate (Saag 2018/19):</b> LS BMD ↑ 6.4% vs 3.2% at 24 mo (continuing GC); fracture rates similar (not powered)</li>
+          <li><b>Teriparatide vs alendronate (Saag 2007/09):</b> LS BMD ↑ 11.0% vs 5.3% at 36 mo; vertebral fractures 1.7% vs 7.7% (p=0.007)</li>
+        </ul>
+      </details>
+
+      <div class="warn">⚠️ <b>Rare serious antiresorptive risks:</b> atypical femur fracture &amp; osteonecrosis of the jaw (IV BP, DEN, ROM &gt; oral BP). Ensure dental care. AFF risk falls rapidly after BP cessation.</div>
+    </div>
+  </div>
+
+  <!-- ========== TAB 5: SEQUENTIAL ========== -->
+  <div class="panel">
+    <div class="card">
+      <h2>Sequential Therapy & Discontinuation</h2>
+      <div class="warn">🔑 <b>Core principle:</b> Denosumab, PTH/PTHrP, and romosozumab ALL require sequential antiresorptive therapy to prevent rebound bone loss &amp; vertebral fractures. Bisphosphonates &amp; raloxifene can be stopped without sequencing.</div>
+
+      <h3>When GC + OP therapy are stopped (T-score ≥ −2.5, no new fracture)</h3>
+      <div class="rec-box"><strong>Bisphosphonate / Raloxifene:</strong> May discontinue; continue Ca + Vit D. <span class="tag tag-strong">Strong</span></div>
+      <div class="rec-box"><strong>Denosumab:</strong> MUST transition to bisphosphonate. Start BP <b>6–7 months after last denosumab dose</b>; continue ≥1 yr oral BP or 1–2 yr IV BP. Rebound vertebral fractures occur as early as 7–9 months post-dose. <span class="tag tag-strong">Strong</span></div>
+      <div class="rec-box"><strong>PTH/PTHrP:</strong> Follow with bisphosphonate (or denosumab, then BP after). Anti-fracture effect may persist ~18 mo but bone loss follows without sequencing. <span class="tag tag-cond">Conditional</span></div>
+      <div class="rec-box"><strong>Romosozumab:</strong> Follow with denosumab or bisphosphonate. If romosozumab used after denosumab, must still follow with a BP course. <span class="tag tag-strong">Strong</span></div>
+
+      <h3>Treatment "Failure" (new fracture ≥12 mo after start, or significant BMD loss)</h3>
+      <table>
+        <tr><th>Current agent</th><th>Recommended switch</th></tr>
+        <tr><td>Oral BP (suspect poor adherence/absorption)</td><td>→ IV BP, denosumab, romosozumab, or PTH/PTHrP</td></tr>
+        <tr><td>Denosumab</td><td>→ PTH/PTHrP <b>NOT recommended</b> (transient hip/spine loss). Consider other options</td></tr>
+        <tr><td>PTH/PTHrP</td><td>→ Denosumab leads to continued BMD gains (favourable sequence)</td></tr>
+      </table>
+      <div class="note">PTH after long-term BP → blunted anabolic response but still ↑ BMD. PTH/PTHrP → Denosumab = continued gains; Denosumab → PTH/PTHrP = transient loss (avoid).</div>
+
+      <h3>Ongoing high risk after stopping GC (T ≤ −2.5 or fragility fracture)</h3>
+      <div class="rec-box">Continue current OP therapy OR switch class. <span class="tag tag-cond">Conditional</span></div>
+    </div>
+  </div>
+
+  <!-- ========== TAB 6: SPECIAL POPULATIONS ========== -->
+  <div class="panel">
+    <div class="card">
+      <h2>Special Populations</h2>
+
+      <div class="two-col">
+        <div>
+          <h3>Adults &lt;40 years</h3>
+          <p style="font-size:.85rem">Lower baseline risk; significant capacity to regain bone after GC stop. FRAX not validated. Use BMD with VFA/spinal X-ray (Z-scores).</p>
+          <div class="rec-box"><strong>Low risk:</strong> No OP drugs — high potential for harm. <span class="tag tag-strong">Strong AGAINST</span></div>
+          <div class="rec-box"><strong>Moderate/Very-high:</strong> Oral/IV BP, denosumab, or PTH/PTHrP <span class="tag tag-cond">Conditional</span>. Avoid romosozumab (MI/stroke/death).</div>
+          <div class="note">PTH/PTHrP &amp; romosozumab only if growth plates CLOSED. Denosumab cautious if open plates.</div>
+        </div>
+
+        <div>
+          <h3>Children 4–17 years</h3>
+          <div class="rec-box"><strong>Low/moderate risk:</strong> Optimise Ca + Vit D (RDA) + exercise; <b>AGAINST</b> starting OP drugs. <span class="tag tag-cond">Conditional</span></div>
+          <div class="rec-box"><strong>With OP fracture + continuing GC ≥0.1 mg/kg/day &gt;3 mo:</strong> Oral or IV bisphosphonate. <span class="tag tag-cond">Conditional</span></div>
+          <div class="note">Pediatric OP = ≥1 vertebral fracture, ≥2 long-bone fx before age 10, or ≥3 long-bone fx up to age 19. Spine X-ray if back pain.</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>Very-high-dose GC (≥30 mg/day &gt;30 days OR ≥5 g/yr)</h3>
+          <div class="rec-box">Treat regardless of FRAX/BMD. Prefer <b>PTH/PTHrP over antiresorptives</b> (Cond). Oral BP strongly recommended over no Rx. IV BP / DEN / RAL / ROM conditionally over no Rx.</div>
+          <div class="note">RR vertebral fracture ~14, hip ~3 at ≥30 mg/day + ≥5 g cumulative.</div>
+        </div>
+
+        <div>
+          <h3>People who may become pregnant</h3>
+          <div class="rec-box">Moderate/high risk: oral/IV BP, denosumab, or PTH/PTHrP <span class="tag tag-cond">Conditional</span> — with effective contraception if sexually active.</div>
+          <div class="warn">Risedronate/ibandronate preferred (shorter skeletal half-life). Denosumab contraindicated in pregnancy — avoid pregnancy 5 months after last dose. PTH/PTHrP only if growth plates closed.</div>
+        </div>
+      </div>
+
+      <h3>Solid organ transplant (eGFR ≥35, no CKD-MBD)</h3>
+      <div class="rec-box">Considered ↑ risk regardless of BMD. Treat with BP, denosumab, PTH/PTHrP, or raloxifene per individual factors. <b>Against romosozumab.</b> <span class="tag tag-cond">Conditional</span></div>
+
+      <h3>Renal transplant / CKD</h3>
+      <div class="rec-box">Conditionally recommend metabolic-bone-disease expert evaluation for <b>CKD-MBD</b> before treatment. Once renal osteodystrophy &amp; hyperparathyroidism excluded: no dose adjustment for DEN/PTH/PTHrP/ROM, but <b>avoid BP if eGFR &lt;35</b>. Denosumab if eGFR &lt;30 → risk of prolonged severe hypocalcaemia.</div>
+      <div class="note">Stage IV–V CKD: renal osteodystrophy near-universal. Use cholecalciferol/ergocalciferol if eGFR ≥30 &amp; no hyperparathyroidism; active vit D forms if eGFR &lt;30.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built from: Humphrey MB et al. <i>2022 ACR Guideline for the Prevention and Treatment of GIOP.</i> Arthritis Rheumatol 2023;75:2088–2102 · Hofbauer LC et al. <i>Glucocorticoid-induced osteoporosis: novel concepts and clinical implications.</i> Lancet Diabetes Endocrinol 2025;13:964–79.</p>
+    <p style="margin-top:8px">⚕️ Educational decision-support only. Always apply shared decision-making and individual clinical judgement. This tool does not replace formal FRAX computation (use fraxplus.org for falls / fracture recency adjustments).</p>
+  </footer>
+</div>
+
+<script>
+function showTab(i){
+  document.querySelectorAll('.tab').forEach((t,n)=>t.classList.toggle('active',n===i));
+  document.querySelectorAll('.panel').forEach((p,n)=>p.classList.toggle('active',n===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function calculate(){
+  const age = parseFloat(document.getElementById('age').value);
+  const dose = parseFloat(document.getElementById('dose').value);
+  const cum = parseFloat(document.getElementById('cumdose').value);
+  const highdose = document.getElementById('highdose').value === 'yes';
+  const t = parseFloat(document.getElementById('tscore').value);
+  const z = parseFloat(document.getElementById('zscore').value);
+  let fmof = parseFloat(document.getElementById('fraxmof').value);
+  let fhip = parseFloat(document.getElementById('fraxhip').value);
+  const priorfx = document.getElementById('priorfx').checked;
+  const applyfrax = document.getElementById('applyfrax').checked;
+  const bmdloss = document.getElementById('sig_bmd_loss').checked;
+  const chronic7 = document.getElementById('chronic7').checked;
+
+  if(isNaN(age)){ alert('Please enter age.'); return; }
+
+  // Apply FRAX GC correction if requested
+  let fraxNote = '';
+  if(applyfrax){
+    if(!isNaN(fmof)){ fmof = +(fmof*1.15).toFixed(1); }
+    if(!isNaN(fhip)){ fhip = +(fhip*1.2).toFixed(1); }
+    fraxNote = ' (GC-corrected ×1.15 MOF / ×1.2 hip applied)';
+  }
+
+  const veryHighDose = highdose || (!isNaN(cum) && cum>=5) || (!isNaN(dose) && dose>=30);
+  let category='', notes=[];
+
+  if(age>=40){
+    // Very High
+    if(priorfx || (!isNaN(t)&&t<=-3.5) || (!isNaN(fmof)&&fmof>=30) || (!isNaN(fhip)&&fhip>=4.5) || veryHighDose){
+      category='vhigh';
+    } else if((!isNaN(t)&&t<=-2.5) || (!isNaN(fmof)&&fmof>=20) || (!isNaN(fhip)&&fhip>=3)){
+      category='high';
+    } else if((!isNaN(t)&&t>=-2.4&&t<=-1) || (!isNaN(fmof)&&fmof>=10) || (!isNaN(fhip)&&fhip>1)){
+      category='mod';
+    } else if((!isNaN(fmof)&&fmof<10) || (!isNaN(t)&&t>-1)){
+      category='low';
+    } else {
+      category='unclassified';
+    }
+  } else {
+    // Age <40
+    if(priorfx || veryHighDose){
+      category='vhigh';
+    } else if((chronic7 && !isNaN(z) && z<-3) || bmdloss){
+      category='high';
+    } else if(!isNaN(z) && z<=-2.0){
+      category='mod';
+      notes.push('Z-score ≤ −2.0 = low bone mass for age (T-scores not used &lt;40).');
+    } else {
+      category='low';
+    }
+    notes.push('FRAX not validated &lt;40 y — assessment based on BMD (Z-score), fracture history &amp; GC exposure.');
+  }
+
+  const map = {
+    low:{cls:'r-low',label:'LOW RISK',rec:lowRec()},
+    mod:{cls:'r-mod',label:'MODERATE RISK',rec:modRec(age)},
+    high:{cls:'r-high',label:'HIGH RISK',rec:highRec(age)},
+    vhigh:{cls:'r-vhigh',label:'VERY HIGH RISK',rec:vhighRec(age)},
+    unclassified:{cls:'r-mod',label:'INSUFFICIENT DATA',rec:'<div class="rec-box">Enter BMD T-score and/or FRAX values to classify. Meanwhile, ensure universal measures (Ca, Vit D, lifestyle) and complete DXA with VFA/spinal X-ray.</div>'}
+  };
+
+  const c = map[category];
+  const banner = document.getElementById('banner');
+  banner.className = 'risk-banner '+c.cls;
+  banner.textContent = c.label;
+
+  let html = '';
+  html += '<div class="rec-box"><strong>Age group:</strong> '+(age>=40?'≥40 years':'&lt;40 years')+
+          (veryHighDose?' · <span style="color:#f87171">Very-high-dose GC exposure detected</span>':'')+'</div>';
+  if(!isNaN(fmof)||!isNaN(fhip)){
+    html += '<div class="rec-box"><strong>FRAX used:</strong> MOF '+(isNaN(fmof)?'—':fmof+'%')+', Hip '+(isNaN(fhip)?'—':fhip+'%')+fraxNote+'</div>';
+  }
+  html += '<h3>Universal Measures (ALL patients)</h3>';
+  html += '<div class="rec-box">Calcium 1000–1200 mg/day + Vitamin D 600–800 IU/day (25-OH-D ≥30–50 ng/mL) · smoking cessation · alcohol ≤2/day · weight-bearing exercise · fall prevention. <span class="tag tag-cond">Conditional</span></div>';
+  html += '<h3>Pharmacologic Recommendation</h3>' + c.rec;
+  if(notes.length){ html += '<div class="note">'+notes.join(' ')+'</div>'; }
+  html += '<h3>Follow-up</h3><div class="rec-box">Reassess BMD with VFA/spinal X-ray every 1–2 years (yearly until stable if very-high-risk). Watch for new fracture ≥12 mo after start or significant BMD loss → treatment-failure pathway.</div>';
+
+  document.getElementById('rbody').innerHTML = html;
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function lowRec(){
+  return '<div class="rec-box"><strong>STRONGLY recommend AGAINST OP medications</strong> — known harms with no proven benefit in this group. Continue calcium, vitamin D &amp; lifestyle only. <span class="tag tag-strong">Strong</span></div>';
+}
+function modRec(age){
+  return '<div class="rec-box"><strong>Offer OP therapy</strong> (conditional): oral or IV bisphosphonate, denosumab, or PTH/PTHrP — <em>no preferred order</em>. <span class="tag tag-cond">Conditional</span></div>'+
+  '<div class="warn">Avoid raloxifene &amp; romosozumab unless intolerant of other agents (thrombosis, fatal stroke, MI, death risks).</div>'+
+  (age<40?'<div class="note">If pregnancy possible: use effective contraception; risedronate/ibandronate preferred; PTH/PTHrP only if growth plates closed.</div>':'');
+}
+function highRec(age){
+  return '<div class="rec-box"><strong>Oral bisphosphonate over no treatment</strong> — <span class="tag tag-strong">Strong</span> (fracture-reduction evidence).</div>'+
+  '<div class="rec-box"><strong>Prefer denosumab OR PTH/PTHrP over bisphosphonate</strong> — <span class="tag tag-cond">Conditional</span> (superior BMD gains in GIOP).</div>'+
+  '<div class="warn">Denosumab, PTH/PTHrP &amp; romosozumab require SEQUENTIAL antiresorptive therapy on discontinuation (see Tab 5). Reserve raloxifene/romosozumab for intolerance to others.</div>';
+}
+function vhighRec(age){
+  return '<div class="rec-box"><strong>Anabolic first-line preferred: PTH/PTHrP (teriparatide / abaloparatide) over antiresorptives</strong> — <span class="tag tag-cond">Conditional</span>. Anabolism is blunted by prior bisphosphonate, so anabolic-first is rational.</div>'+
+  '<div class="rec-box"><strong>Oral bisphosphonate over no treatment</strong> — <span class="tag tag-strong">Strong</span>. IV BP / denosumab / (RAL/ROM if intolerant) — conditional over no treatment.</div>'+
+  '<div class="warn">Plan sequential therapy from the outset: anabolic → antiresorptive. Denosumab stop → BP at 6–7 months. Reserve raloxifene/romosozumab for intolerance. Romosozumab NOT within 12 mo of MI/stroke.</div>'+
+  (age<40?'<div class="note">PTH/PTHrP &amp; romosozumab only if growth plates closed; denosumab cautious if open plates.</div>':'');
+}
+</script>
+</body>
+</html>

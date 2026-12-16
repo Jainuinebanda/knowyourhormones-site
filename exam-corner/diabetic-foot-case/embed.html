@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diabetic Foot — Viva Notes</title>
+<meta name="description" content="Complete diabetic foot history, examination, differentials, classifications and investigations for endocrinology residents — by Dr. Rohil Jain (@thesugardoc).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1220; --bg2:#0e1a2e; --panel:#111f35; --panel2:#152742; --ink:#e6eef7; --muted:#93a6bd;
+  --line:#22395a; --accent:#2dd4bf; --accent2:#5eead4; --accentInk:#04201c;
+  --why:#60a5fa; --whybg:rgba(96,165,250,.10);
+  --dd:#c084fc; --ddbg:rgba(192,132,252,.10);
+  --pearl:#34d399; --pearlbg:rgba(52,211,153,.10);
+  --flag:#fb923c; --flagbg:rgba(251,146,60,.11);
+  --viva:#fbbf24; --vivabg:rgba(251,191,36,.10);
+  --th:#173257; --rowalt:rgba(255,255,255,.025);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fa; --bg2:#e9eff6; --panel:#ffffff; --panel2:#f6f9fc; --ink:#14212f; --muted:#56687c;
+  --line:#d7e1ec; --accent:#0d8a7b; --accent2:#0f766e; --accentInk:#ffffff;
+  --why:#1d4ed8; --whybg:#eef4ff; --dd:#7e22ce; --ddbg:#f6efff; --pearl:#047857; --pearlbg:#ecfdf5;
+  --flag:#c2410c; --flagbg:#fff4ec; --viva:#a16207; --vivabg:#fffbeb;
+  --th:#e3f1ef; --rowalt:#f8fbfd; --shadow:0 6px 20px rgba(20,40,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.62;font-size:15.5px}
+a{color:var(--accent)}
+b,strong{font-weight:650}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;line-height:1.1}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.hide-sm{display:inline-block}
+
+/* hero */
+.hero{max-width:1320px;margin:0 auto;padding:44px 16px 26px}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;background:var(--pearlbg);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:14px 0 10px;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:820px;margin:0;font-size:1.02rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.legend span{font-size:.76rem;padding:4px 10px;border-radius:8px;font-weight:600}
+.l-why{background:var(--whybg);color:var(--why)} .l-dd{background:var(--ddbg);color:var(--dd)}
+.l-pearl{background:var(--pearlbg);color:var(--pearl)} .l-flag{background:var(--flagbg);color:var(--flag)} .l-viva{background:var(--vivabg);color:var(--viva)}
+
+/* layout */
+.layout{max-width:1320px;margin:0 auto;padding:0 16px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px}
+nav.toc h2{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:4px 0 8px}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.86rem;border-left:2px solid transparent}
+nav.toc a:hover{background:var(--panel);color:var(--ink)}
+nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--panel)}
+nav.toc .grp{margin:14px 0 4px;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;padding-left:10px}
+
+/* sections */
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;box-shadow:var(--shadow);overflow:hidden}
+section.card>header{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;background:linear-gradient(90deg,var(--panel2),var(--panel));user-select:none}
+section.card>header .num{min-width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+section.card>header h2{margin:0;font-size:1.12rem;flex:1;letter-spacing:-.2px}
+section.card>header .chev{transition:transform .2s;color:var(--muted)}
+section.card.collapsed>header .chev{transform:rotate(-90deg)}
+section.card.collapsed>.body{display:none}
+.body{padding:6px 22px 22px}
+h3{font-size:1.02rem;color:var(--accent);margin:22px 0 8px;padding-left:10px;border-left:3px solid var(--accent)}
+h4{font-size:.95rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.86em}
+
+/* tables */
+.tw{overflow-x:auto;margin:12px 0;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--th);font-weight:650;font-size:.82rem;letter-spacing:.2px}
+tr:nth-child(even) td{background:var(--rowalt)}
+tr:last-child td{border-bottom:0}
+td.why{color:var(--muted);font-size:.84rem}
+
+/* callouts */
+.co{border-radius:12px;padding:12px 14px 12px 16px;margin:12px 0;font-size:.9rem;border-left:4px solid}
+.co .t{font-weight:700;font-size:.74rem;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:3px}
+.co ul{margin:4px 0}
+.why{} .co.why{background:var(--whybg);border-color:var(--why)} .co.why .t{color:var(--why)}
+.co.dd{background:var(--ddbg);border-color:var(--dd)} .co.dd .t{color:var(--dd)}
+.co.pearl{background:var(--pearlbg);border-color:var(--pearl)} .co.pearl .t{color:var(--pearl)}
+.co.flag{background:var(--flagbg);border-color:var(--flag)} .co.flag .t{color:var(--flag)}
+.co.viva{background:var(--vivabg);border-color:var(--viva)} .co.viva .t{color:var(--viva)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini h4{margin:0 0 6px;color:var(--accent)}
+.chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);padding:2px 9px;border-radius:999px;font-size:.76rem;margin:2px 3px 2px 0}
+.template{background:var(--panel2);border:1px dashed var(--accent);border-radius:12px;padding:14px 16px;font-size:.92rem}
+
+/* viva Q&A */
+details.qa{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";background:var(--viva);color:#1a1300;border-radius:6px;font-size:.72rem;font-weight:800;padding:1px 7px;height:fit-content;margin-top:2px}
+details.qa .a{padding:0 14px 12px 44px;color:var(--ink);font-size:.9rem}
+details.qa[open]{border-color:var(--viva)}
+
+.hidden-by-search{display:none!important}
+mark{background:var(--viva);color:#111;border-radius:3px;padding:0 2px}
+
+footer.site{border-top:1px solid var(--line);padding:30px 16px 40px;text-align:center;color:var(--muted);font-size:.84rem}
+footer.site b{color:var(--ink)}
+.disclaimer{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:14px}
+#toTop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--accentInk);border:0;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  nav.toc .links{display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc a{border:1px solid var(--line);border-left-width:1px;font-size:.8rem;padding:5px 9px}
+  nav.toc .grp{width:100%;padding-left:0}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .hide-sm{display:none}
+  .brand small{display:none}
+  .body{padding:4px 14px 18px}
+  section.card>header{padding:14px}
+}
+@media print{
+  .topbar,nav.toc,#toTop,.legend{display:none!important}
+  .layout{display:block}
+  section.card.collapsed>.body{display:block!important}
+  section.card{box-shadow:none;break-inside:auto}
+  body{background:#fff;color:#000}
+}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="brand" href="#top"><div class="logo">SD</div><div>@thesugardoc<small>Dr. Rohil Jain · Endocrinology</small></div></a>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search e.g. Charcot, ABI, Wagner…" aria-label="Search notes">
+  </div>
+  <button class="btn hide-sm" id="expandAll">Expand all</button>
+  <button class="btn hide-sm" id="collapseAll">Collapse all</button>
+  <button class="btn" id="theme" aria-label="Toggle theme">☀︎</button>
+</div></div>
+
+<div class="hero" id="top">
+  <span class="tag">DM Endocrinology · Viva Series</span>
+  <h1>The Diabetic Foot — <span>Complete History &amp; Examination</span></h1>
+  <p>Head-to-toe, viva-ready: what to ask and <em>why</em>, how to examine, how to describe an ulcer, differentials, every classification you may be quizzed on, investigations with interpretation, and how to present the case.</p>
+  <div class="legend">
+    <span class="l-why">Why we ask</span><span class="l-dd">Differential</span><span class="l-pearl">Pearl</span><span class="l-flag">Red flag</span><span class="l-viva">Viva</span>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <h2>Contents</h2>
+  <div class="links">
+  <div class="grp">Framework</div>
+  <a href="#s1">1 · Approach &amp; pathways</a>
+  <div class="grp">History</div>
+  <a href="#s2">2 · Presenting complaint</a>
+  <a href="#s3">3 · Ulcer history</a>
+  <a href="#s4">4 · Neuropathy symptoms</a>
+  <a href="#s5">5 · Vascular symptoms</a>
+  <a href="#s6">6 · Infection &amp; Charcot</a>
+  <a href="#s7">7 · Diabetes &amp; complications</a>
+  <a href="#s8">8 · Past, drug, personal, social</a>
+  <div class="grp">Examination</div>
+  <a href="#s9">9 · General &amp; systemic</a>
+  <a href="#s10">10 · Local inspection</a>
+  <a href="#s11">11 · Describing the ulcer</a>
+  <a href="#s12">12 · Palpation</a>
+  <a href="#s13">13 · Neurological exam</a>
+  <a href="#s14">14 · Vascular exam</a>
+  <a href="#s15">15 · Musculoskeletal, gait, footwear</a>
+  <div class="grp">Synthesis</div>
+  <a href="#s16">16 · Differential diagnosis</a>
+  <a href="#s17">17 · Classifications</a>
+  <a href="#s18">18 · Investigations &amp; results</a>
+  <a href="#s19">19 · Management snapshot</a>
+  <a href="#s20">20 · Case presentation</a>
+  <a href="#s21">21 · Viva questions</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- 1 -->
+<section class="card" id="s1"><header><span class="num">1</span><h2>Approach — the three pathways to a foot ulcer</h2><span class="chev">▾</span></header><div class="body">
+<p>Every diabetic foot problem is the product of <b>three pathologies</b> acted on by <b>a trigger</b>. Your history and examination should be structured to test each one.</p>
+<div class="grid2">
+  <div class="mini"><h4>Neuropathy</h4>Sensory → loss of protective sensation (LOPS)<br>Motor → intrinsic wasting, claw/hammer toes, prominent MT heads<br>Autonomic → dry fissured skin, AV shunting, bounding veins, Charcot</div>
+  <div class="mini"><h4>Ischaemia</h4>Macrovascular PAD — distal, infrapopliteal, calcified (Mönckeberg)<br>Impaired healing &amp; antibiotic delivery<br>Microcirculatory dysfunction</div>
+  <div class="mini"><h4>Infection</h4>Impaired neutrophil function from hyperglycaemia<br>Blunted inflammatory signs<br>Spread along compartments &amp; tendon sheaths</div>
+  <div class="mini"><h4>Trigger</h4>Ill-fitting footwear, barefoot walking, burns (hot-water fomentation), nail cutting, repetitive plantar pressure, foreign body</div>
+</div>
+<div class="co pearl"><span class="t">Pearl — the causal pathway</span>Neuropathy + deformity + minor trauma accounts for the majority of ulcers. Ischaemia decides whether it heals; infection decides whether the limb survives.</div>
+<div class="co viva"><span class="t">Viva opener</span>“A diabetic foot is any foot of a person with diabetes showing infection, ulceration or destruction of tissue, associated with neuropathy and/or peripheral arterial disease in the lower limb” (IWGDF definition). Start every answer by classifying the problem as <b>neuropathic, ischaemic or neuroischaemic</b>, then <b>infected or not</b>.</div>
+<h3>Sequence to follow in the exam</h3>
+<ol>
+<li>History: presenting complaint → ulcer → neuropathy → vascular → infection/Charcot → diabetes &amp; complications → past/drug/personal/social.</li>
+<li>General examination with vitals (sepsis screen) &amp; systemic examination.</li>
+<li>Local: inspect both feet &amp; footwear → describe ulcer → palpate → neuro → vascular → MSK/gait.</li>
+<li>Summarise: diagnosis in a structured statement + classification + risk category.</li>
+</ol>
+</div></section>
+
+<!-- 2 -->
+<section class="card" id="s2"><header><span class="num">2</span><h2>History — Presenting complaint &amp; demographics</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Ask</th><th>Why we ask</th></tr>
+<tr><td><b>Age, sex, occupation</b></td><td class="why">Occupation determines standing time, footwear, barefoot exposure (farmers, labourers), and how realistic offloading is.</td></tr>
+<tr><td><b>Handedness / mobility / who lives with patient</b></td><td class="why">Self-foot care needs vision, flexibility and someone to inspect the sole.</td></tr>
+<tr><td><b>Chief complaint with duration</b> — ulcer, swelling, discoloration, pain, discharge, blackening of toe, fever</td><td class="why">Frames the problem: ulcer (neuropathic/ischaemic), hot swollen foot (Charcot vs infection), black toe (gangrene).</td></tr>
+<tr><td><b>Side &amp; site</b></td><td class="why">Site predicts cause: plantar MT heads/hallux → neuropathic pressure; tips of toes/heel/lateral border → ischaemic; dorsum of toes → footwear; lateral malleolus → cross-legged sitting/squatting.</td></tr>
+</table></div>
+<div class="co flag"><span class="t">Red flags on first contact</span>Fever with rigors, rapidly spreading redness, blackening, crepitus, pain out of proportion, confusion or vomiting (DKA/sepsis) → limb- and life-threatening infection: needs same-day admission.</div>
+</div></section>
+
+<!-- 3 -->
+<section class="card" id="s3"><header><span class="num">3</span><h2>History of the ulcer — the core</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Question</th><th>What answers mean</th></tr>
+<tr><td><b>Onset</b> — how did it start? Blister, callus, crack, nail injury, burn, foreign body, footwear rub?</td><td class="why">Identifies the trigger to prevent recurrence. “Noticed only when family saw blood on the sock” = LOPS.</td></tr>
+<tr><td><b>Was it painful?</b></td><td class="why">Painless → neuropathic. Painful → ischaemic, infected, or non-diabetic cause (vasculitis, pyoderma). A previously painless ulcer that becomes painful suggests infection.</td></tr>
+<tr><td><b>Duration &amp; progression</b> — size change, new ulcers</td><td class="why">&gt;2 weeks over bone → osteomyelitis risk. Non-healing for &gt;4–6 weeks despite offloading → look for ischaemia, infection, malignancy, non-adherence.</td></tr>
+<tr><td><b>Discharge</b> — colour, quantity, odour</td><td class="why">Purulent = infection. Foul smell → anaerobes. Green-blue → Pseudomonas. Bone chips → osteomyelitis.</td></tr>
+<tr><td><b>Bleeding</b></td><td class="why">Bleeds easily = healthy granulation (or malignancy). Doesn’t bleed on debridement → ischaemia.</td></tr>
+<tr><td><b>Swelling / redness</b> of foot or leg</td><td class="why">Cellulitis, abscess, Charcot, DVT, gout.</td></tr>
+<tr><td><b>Blackening</b> of toes — sudden or gradual, dry or wet</td><td class="why">Dry gangrene = ischaemia; wet = infection on ischaemia (emergency). Sudden → embolic.</td></tr>
+<tr><td><b>Treatment so far</b> — dressings, antibiotics (names, duration), debridement, offloading, local applications, home remedies</td><td class="why">Prior antibiotics change culture yield and resistance; topical caustics (turmeric pastes, herbal plasters) and hot packs cause chemical/thermal injury.</td></tr>
+<tr><td><b>Offloading</b> — does the patient still walk on it?</td><td class="why">Commonest reason a neuropathic ulcer fails to heal. Ask about walking at home barefoot, toilet visits at night.</td></tr>
+</table></div>
+<div class="co pearl"><span class="t">Pearl</span>Ask “What were you wearing on your feet when this started?” — the footwear history often contains the entire cause.</div>
+</div></section>
+
+<!-- 4 -->
+<section class="card" id="s4"><header><span class="num">4</span><h2>Neuropathy symptoms — sensory, motor, autonomic</h2><span class="chev">▾</span></header><div class="body">
+<div class="grid2">
+<div class="mini"><h4>Sensory — positive</h4>Burning, tingling, pins &amp; needles, electric shocks, allodynia (bedsheet pain), worse at night → small-fibre.</div>
+<div class="mini"><h4>Sensory — negative</h4>Numbness, “walking on cotton wool”, slippers falling off unnoticed, unaware of injuries/burns, imbalance in the dark → large-fibre / LOPS.</div>
+<div class="mini"><h4>Motor</h4>Toe deformity, thinning of foot muscles, foot drop, difficulty climbing stairs (proximal → amyotrophy).</div>
+<div class="mini"><h4>Autonomic</h4>Dry cracked feet, absent sweating of feet, gustatory sweating, postural giddiness, early satiety/vomiting, diarrhoea, bladder symptoms, erectile dysfunction, hypoglycaemia unawareness.</div>
+</div>
+<div class="co why"><span class="t">Why we ask</span>
+<ul>
+<li>Painful neuropathy symptoms do <b>not</b> equal protection — a patient can have burning pain and still lack protective sensation (“painful-painless leg”).</li>
+<li>Sudomotor dysfunction → dry skin → fissures → portal of entry.</li>
+<li>Autonomic neuropathy → AV shunting, increased bone blood flow → osteopenia → Charcot.</li>
+<li>Cardiac autonomic neuropathy matters for anaesthesia before debridement/amputation (perioperative instability, silent ischaemia).</li>
+</ul></div>
+<div class="co dd"><span class="t">Ask to exclude other causes of neuropathy</span>Alcohol, metformin (B12), hypothyroidism, CKD, leprosy (patches, thickened nerves — important in India), HIV, chemotherapy, isoniazid without pyridoxine, paraproteinaemia, family history (CMT), rapid or asymmetric progression (CIDP, vasculitis).</div>
+</div></section>
+
+<!-- 5 -->
+<section class="card" id="s5"><header><span class="num">5</span><h2>Vascular symptoms</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Ask</th><th>Interpretation</th></tr>
+<tr><td><b>Intermittent claudication</b> — site, claudication distance, relief with rest</td><td class="why">Calf → femoropopliteal; thigh/buttock + ED → aortoiliac (Leriche). Often absent in diabetes due to neuropathy and distal disease.</td></tr>
+<tr><td><b>Rest pain</b> — night pain in forefoot, relieved by hanging leg down, sleeping in a chair</td><td class="why">Critical limb-threatening ischaemia (CLTI). May be masked by neuropathy.</td></tr>
+<tr><td><b>Coldness, colour change</b> of foot</td><td class="why">Chronic ischaemia; acute white cold leg → acute limb ischaemia (6 Ps).</td></tr>
+<tr><td><b>Non-healing</b> of minor injuries</td><td class="why">Often the only vascular symptom in a diabetic.</td></tr>
+<tr><td><b>Atherosclerotic risk</b> — smoking, HTN, dyslipidaemia, CAD, stroke, CKD</td><td class="why">PAD is a marker of polyvascular disease; cardiovascular death exceeds amputation as the cause of death.</td></tr>
+<tr><td><b>Previous revascularisation</b>, angioplasty, bypass</td><td class="why">Restenosis is common in tibial disease; graft surveillance.</td></tr>
+<tr><td><b>Venous symptoms</b> — varicose veins, DVT, heaviness, evening swelling</td><td class="why">Venous ulcer is a differential; compression is contraindicated if ABI low.</td></tr>
+</table></div>
+<div class="co flag"><span class="t">Red flag</span>Neuropathy silences the alarm — absence of claudication and rest pain does <b>not</b> exclude significant PAD. Every patient with a foot ulcer needs objective vascular assessment.</div>
+</div></section>
+
+<!-- 6 -->
+<section class="card" id="s6"><header><span class="num">6</span><h2>Infection &amp; Charcot history</h2><span class="chev">▾</span></header><div class="body">
+<h3>Infection</h3>
+<ul>
+<li>Fever, chills, rigors, malaise, vomiting, loss of appetite.</li>
+<li><b>Unexplained hyperglycaemia</b> or rising insulin needs — often the earliest sign of deep infection.</li>
+<li>Rapid spread of redness, blisters, crepitus, pain out of proportion → necrotising soft-tissue infection.</li>
+<li>Recent hospitalisation, antibiotic courses, dialysis → MRSA / resistant Gram-negatives.</li>
+</ul>
+<div class="co why"><span class="t">Why we ask</span>Up to half of patients with limb-threatening infection have no fever or leucocytosis. Glycaemic deterioration is the quiet signal.</div>
+<h3>Charcot neuro-osteoarthropathy</h3>
+<ul>
+<li>Unilateral warm, swollen, red foot — often after a minor sprain or unnoticed trauma, or after recent surgery/increased activity.</li>
+<li>Usually little pain (but up to half report some discomfort).</li>
+<li>Change in foot shape, shoe no longer fitting, rocker-bottom sole.</li>
+<li>Renal transplant (steroids), long diabetes duration, dense neuropathy, normal or bounding pulses.</li>
+</ul>
+<div class="co flag"><span class="t">Red flag</span>A hot, swollen foot in a neuropathic patient with intact skin is <b>active Charcot until proven otherwise</b>. Misdiagnosis as “sprain” or “cellulitis” is the commonest error — and leads to deformity.</div>
+</div></section>
+
+<!-- 7 -->
+<section class="card" id="s7"><header><span class="num">7</span><h2>Diabetes history &amp; other complications</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Ask</th><th>Why</th></tr>
+<tr><td><b>Type and duration</b> of diabetes</td><td class="why">Neuropathy and PAD rise with duration; &gt;10 years is a major risk factor.</td></tr>
+<tr><td><b>Glycaemic control</b> — HbA1c trend, SMBG/CGM, hypo frequency</td><td class="why">Healing &amp; neutrophil function; frequent hypos + neuropathy → falls; hypoglycaemia unawareness.</td></tr>
+<tr><td><b>Treatment</b> — OHAs, insulin (who injects?), adherence</td><td class="why">Insulin dose adjustment in sepsis; visual impairment limits self-injection and self-foot care.</td></tr>
+<tr><td><b>Retinopathy</b> — vision, laser, injections</td><td class="why">Microvascular triad clusters; poor vision → cannot inspect feet.</td></tr>
+<tr><td><b>Nephropathy</b> — frothy urine, swelling, dialysis</td><td class="why">ESRD/dialysis is an independent high-risk factor for ulceration and amputation; drug dosing; contrast nephropathy risk.</td></tr>
+<tr><td><b>Macrovascular</b> — angina, MI, stroke, TIA</td><td class="why">Perioperative risk; polyvascular disease.</td></tr>
+<tr><td><b>DKA / HHS episodes</b></td><td class="why">Infection may precipitate a hyperglycaemic emergency.</td></tr>
+</table></div>
+<div class="co pearl"><span class="t">Pearl — triopathy</span>Retinopathy, nephropathy and neuropathy travel together. Find one, screen for all three.</div>
+</div></section>
+
+<!-- 8 -->
+<section class="card" id="s8"><header><span class="num">8</span><h2>Past, drug, personal, family &amp; socioeconomic history</h2><span class="chev">▾</span></header><div class="body">
+<h3>Past history</h3>
+<ul>
+<li><b>Previous ulcer or amputation</b> — single strongest predictor of a new ulcer. Recurrence ≈ 40% within 1 year and ≈ 65% within 5 years of healing.</li>
+<li>Previous foot surgery, Charcot, revascularisation.</li>
+<li>TB (TB ulcer, Poncet’s), leprosy, rheumatoid arthritis, gout, psoriasis, venous disease.</li>
+</ul>
+<h3>Drug history</h3>
+<div class="tw"><table>
+<tr><th>Drug</th><th>Relevance</th></tr>
+<tr><td>SGLT2 inhibitors</td><td class="why">Canagliflozin showed an amputation signal (CANVAS); be cautious in active ulcer/CLTI. Volume depletion, euglycaemic DKA during sepsis.</td></tr>
+<tr><td>Metformin</td><td class="why">B12 deficiency neuropathy; hold in sepsis, AKI, contrast studies.</td></tr>
+<tr><td>Pioglitazone</td><td class="why">Oedema confounds swelling assessment; fracture risk.</td></tr>
+<tr><td>Insulin / sulphonylureas</td><td class="why">Hypoglycaemia during reduced intake post-surgery.</td></tr>
+<tr><td>Steroids, immunosuppressants</td><td class="why">Impaired healing, masked infection, Charcot after transplant.</td></tr>
+<tr><td>Antiplatelets, anticoagulants</td><td class="why">Bleeding during debridement; secondary prevention for PAD.</td></tr>
+<tr><td>Beta-blockers</td><td class="why">Mask hypoglycaemia; cold peripheries.</td></tr>
+<tr><td>Statins</td><td class="why">Should be on high-intensity statin with PAD.</td></tr>
+<tr><td>Previous antibiotics, allergies</td><td class="why">Empirical choice; culture interpretation.</td></tr>
+<tr><td>Neurotoxic drugs</td><td class="why">Isoniazid, vincristine, nitrofurantoin, linezolid (prolonged use for osteomyelitis!).</td></tr>
+</table></div>
+<h3>Personal history</h3>
+<ul>
+<li><b>Smoking</b> (pack-years, beedi), <b>alcohol</b> (neuropathy, non-adherence).</li>
+<li><b>Footwear</b> — type (chappals, rubber slippers, closed shoes), who bought, how old, socks; barefoot walking at home/temple/fields.</li>
+<li><b>Foot care practices</b> — who cuts nails, blade use for corns, hot-water soaks, oil massage, walking on hot sand/tar.</li>
+<li><b>Postures</b> — cross-legged sitting, squatting, kneeling for prayer (lateral malleolus, dorsum of foot ulcers).</li>
+<li>Diet, appetite, weight loss (malnutrition delays healing).</li>
+</ul>
+<h3>Family &amp; socioeconomic</h3>
+<ul>
+<li>Family history of diabetes, amputation.</li>
+<li>Living alone, distance from hospital, cost of footwear, ability to rest the foot, insurance.</li>
+</ul>
+<div class="co why"><span class="t">Why we ask</span>Social determinants decide outcome more than antibiotics: a patient who cannot afford to stop work will not offload, and an ulcer that is not offloaded will not heal.</div>
+</div></section>
+
+<!-- 9 -->
+<section class="card" id="s9"><header><span class="num">9</span><h2>General &amp; systemic examination — head to toe</h2><span class="chev">▾</span></header><div class="body">
+<h3>Vitals — sepsis screen first</h3>
+<div class="tw"><table>
+<tr><th>Look for</th><th>Significance</th></tr>
+<tr><td>Temperature &gt;38 or &lt;36 °C, HR &gt;90, RR &gt;20, WBC &gt;12,000 or &lt;4,000</td><td class="why">≥2 SIRS criteria + foot infection = <b>severe infection</b> (IWGDF/IDSA grade 4).</td></tr>
+<tr><td>BP both arms, postural BP</td><td class="why">Subclavian stenosis; orthostatic hypotension (CAN); shock.</td></tr>
+<tr><td>Capillary blood glucose, ketones</td><td class="why">Hyperglycaemic crisis precipitated by infection.</td></tr>
+<tr><td>Mental status</td><td class="why">Sepsis, hypoglycaemia, uraemia.</td></tr>
+</table></div>
+<h3>General survey (head to toe)</h3>
+<div class="grid2">
+<div class="mini"><h4>Head &amp; face</h4>Pallor (anaemia of CKD/infection), icterus, xanthelasma, arcus, cranial nerve palsy (III/VI), visual acuity, fundus, periodontal disease.</div>
+<div class="mini"><h4>Neck &amp; trunk</h4>Carotid bruits, JVP, acanthosis nigricans, skin tags, lipodystrophy at insulin sites, BMI &amp; waist.</div>
+<div class="mini"><h4>Hands</h4>Diabetic cheiroarthropathy (prayer sign), Dupuytren’s, trigger finger, interossei wasting, nail changes, fingertip prick marks.</div>
+<div class="mini"><h4>Skin markers</h4>Necrobiosis lipoidica, diabetic dermopathy (shin spots), bullosis diabeticorum, leprosy patches, thickened nerves (ulnar, common peroneal, greater auricular).</div>
+<div class="mini"><h4>Lower limbs (general)</h4>Pedal oedema (CKD, CHF, pioglitazone, CCBs), lymphadenopathy (inguinal), varicose veins, muscle wasting.</div>
+<div class="mini"><h4>Nutrition</h4>BMI, sarcopenia, albumin, signs of protein-energy malnutrition — predicts poor healing.</div>
+</div>
+<h3>Systemic examination</h3>
+<ul>
+<li><b>CVS</b> — heart failure, murmurs (embolic source), AF (acute ischaemia).</li>
+<li><b>Abdomen</b> — expansile aortic pulsation (AAA), aorto-iliac bruits, bladder distension (autonomic).</li>
+<li><b>Respiratory</b> — sepsis focus, TB.</li>
+<li><b>CNS</b> — full neurological exam for asymmetry, proximal weakness (amyotrophy), myelopathy, stroke residue.</li>
+<li><b>Fundus</b> — dilated fundoscopy for retinopathy grade.</li>
+</ul>
+</div></section>
+
+<!-- 10 -->
+<section class="card" id="s10"><header><span class="num">10</span><h2>Local examination — Inspection (both feet, always)</h2><span class="chev">▾</span></header><div class="body">
+<p><b>Expose</b> both lower limbs from groin to toes, remove footwear and socks, examine in good light, compare sides, and <b>look between the toes and at the heels</b>. Inspect the shoes too.</p>
+<div class="tw"><table>
+<tr><th>Feature</th><th>Look for</th><th>Interpretation</th></tr>
+<tr><td>Attitude &amp; posture</td><td>Foot drop, external rotation, resting position</td><td class="why">Motor neuropathy, Charcot collapse.</td></tr>
+<tr><td>Skin colour</td><td>Pallor, rubor, cyanosis, mottling, erythema (mark the margin and measure)</td><td class="why">Dependent rubor = ischaemia. Erythema &gt;2 cm from ulcer edge = moderate infection.</td></tr>
+<tr><td>Skin texture</td><td>Dry, scaly, fissured heels; shiny atrophic skin</td><td class="why">Sudomotor dysfunction; trophic ischaemic change.</td></tr>
+<tr><td>Hair</td><td>Loss of hair over dorsum of toes/shin</td><td class="why">Chronic ischaemia (non-specific).</td></tr>
+<tr><td>Nails</td><td>Onychomycosis, onychogryphosis, ingrown, subungual haematoma, paronychia</td><td class="why">Portal of entry; subungual haematoma = pressure from tight shoes.</td></tr>
+<tr><td>Web spaces</td><td>Maceration, tinea, fissures</td><td class="why">Hidden portal for cellulitis.</td></tr>
+<tr><td><b>Callus</b></td><td>Plantar MT heads, hallux, heel; haemorrhage inside callus</td><td class="why">Marker of high pressure; <b>haemorrhagic callus = pre-ulcer</b> (ulcer beneath until proven otherwise).</td></tr>
+<tr><td>Deformity</td><td>Claw/hammer toes, hallux valgus, hallux rigidus, prominent MT heads, pes cavus, rocker-bottom, Charcot, amputations</td><td class="why">Deformity + LOPS = high risk; concentrate plantar pressure.</td></tr>
+<tr><td>Swelling</td><td>Unilateral vs bilateral, pitting, localised over joint</td><td class="why">Charcot, cellulitis, DVT, gout, oedema.</td></tr>
+<tr><td>Veins</td><td>Distended dorsal veins (with neuropathy), varicosities</td><td class="why">Autonomic AV shunting — distended veins in a warm neuropathic foot.</td></tr>
+<tr><td>Gangrene</td><td>Dry (black, mummified, demarcated) vs wet (swollen, moist, foul)</td><td class="why">Wet = surgical emergency.</td></tr>
+<tr><td>Scars, sinuses</td><td>Old ulcers, surgical scars, discharging sinus</td><td class="why">Sinus = osteomyelitis until proven otherwise.</td></tr>
+</table></div>
+<div class="co pearl"><span class="t">Common deformities — mechanism</span>
+<ul>
+<li><b>Claw toe</b> (MTP hyperextension + IP flexion) — intrinsic muscle weakness from motor neuropathy (“intrinsic-minus foot”); exposes MT heads and toe tips.</li>
+<li><b>Hammer toe</b> — PIP flexion, DIP extension; dorsal PIP ulcer from shoe.</li>
+<li><b>Rocker-bottom</b> — midfoot Charcot collapse; ulcer at plantar cuboid/navicular.</li>
+<li><b>Hallux limitus</b> — limited 1st MTP dorsiflexion (glycation of collagen) → plantar IP ulcer of hallux.</li>
+</ul></div>
+</div></section>
+
+<!-- 11 -->
+<section class="card" id="s11"><header><span class="num">11</span><h2>Describing the ulcer — the viva format</h2><span class="chev">▾</span></header><div class="body">
+<p>Remember: <b>S S S E F B D D S</b> — Site, Size, Shape, Edge, Floor, Base, Depth, Discharge, Surrounding skin (+ regional nodes).</p>
+<div class="tw"><table>
+<tr><th>Element</th><th>Describe</th><th>Interpretation</th></tr>
+<tr><td><b>Site</b></td><td>Plantar / dorsal / tip / heel / lateral border / interdigital</td><td class="why">Plantar pressure points → neuropathic. Toe tips, heel, lateral 5th MT → ischaemic.</td></tr>
+<tr><td><b>Size</b></td><td>Length × width (cm), area; serial photographs with ruler</td><td class="why">≥1 cm² scores in SINBAD; &gt;2 cm² raises osteomyelitis probability. Reduction &lt;50% in 4 weeks predicts non-healing.</td></tr>
+<tr><td><b>Shape</b></td><td>Round, oval, irregular</td><td class="why">Round, punched-out — pressure; irregular — trauma/infection/malignancy.</td></tr>
+<tr><td><b>Edge</b></td><td>See edge table below</td><td class="why">Most informative single feature.</td></tr>
+<tr><td><b>Floor</b> (what you see)</td><td>Healthy red granulation, pale granulation, slough (yellow), eschar (black), exposed tendon/bone</td><td class="why">Pale/no granulation → ischaemia. Exposed bone → osteomyelitis.</td></tr>
+<tr><td><b>Base</b> (what you feel)</td><td>Induration, fixity to deeper structures</td><td class="why">Induration = infection/chronicity.</td></tr>
+<tr><td><b>Depth</b></td><td>Superficial / to tendon, capsule / to bone; probe-to-bone</td><td class="why">Drives Wagner, UT, SINBAD grades.</td></tr>
+<tr><td><b>Discharge</b></td><td>Serous, sero-purulent, purulent, haemorrhagic; odour</td><td class="why">Purulence defines infection.</td></tr>
+<tr><td><b>Surrounding skin</b></td><td>Callus rim, maceration, erythema extent (cm), induration, warmth, satellite lesions, lymphangitis</td><td class="why">Callus rim = neuropathic; erythema extent = infection grade.</td></tr>
+<tr><td><b>Regional nodes</b></td><td>Inguinal / popliteal</td><td class="why">Spreading infection; malignant change.</td></tr>
+</table></div>
+<h3>Ulcer edges</h3>
+<div class="tw"><table>
+<tr><th>Edge</th><th>Typical cause</th></tr>
+<tr><td>Sloping</td><td>Healing ulcer, venous ulcer</td></tr>
+<tr><td>Punched-out</td><td>Neuropathic (with callus rim), ischaemic, syphilitic (gumma), leprosy trophic ulcer</td></tr>
+<tr><td>Undermined</td><td>Tuberculous, pressure necrosis, infected with tracking</td></tr>
+<tr><td>Rolled (beaded)</td><td>Basal cell carcinoma</td></tr>
+<tr><td>Everted</td><td>Squamous cell carcinoma — Marjolin ulcer in a long-standing scar/ulcer</td></tr>
+</table></div>
+<h3>Neuropathic vs ischaemic vs neuroischaemic</h3>
+<div class="tw"><table>
+<tr><th>Feature</th><th>Neuropathic</th><th>Ischaemic</th><th>Neuroischaemic</th></tr>
+<tr><td>Site</td><td>Plantar MT heads, hallux, heel (pressure)</td><td>Toe tips, heel, lateral border, between toes</td><td>Margins of foot, toe tips, pressure points</td></tr>
+<tr><td>Pain</td><td>Painless</td><td>Painful</td><td>Variable / reduced</td></tr>
+<tr><td>Callus</td><td>Thick rim</td><td>Absent</td><td>Minimal</td></tr>
+<tr><td>Floor</td><td>Healthy pink granulation, bleeds</td><td>Pale, sloughy, necrotic</td><td>Pale, sloughy</td></tr>
+<tr><td>Foot temperature</td><td>Warm</td><td>Cold</td><td>Cool</td></tr>
+<tr><td>Pulses</td><td>Bounding, veins distended</td><td>Absent / weak</td><td>Reduced</td></tr>
+<tr><td>Sensation</td><td>Lost</td><td>Intact</td><td>Lost</td></tr>
+<tr><td>Deformity</td><td>Common (claw, Charcot)</td><td>Uncommon</td><td>Common</td></tr>
+</table></div>
+<div class="co viva"><span class="t">Viva tip</span>Floor is what you <b>see</b>, base is what you <b>feel</b>, edge is the junction between ulcer and normal skin, margin is the border of normal epithelium. Examiners love asking this.</div>
+</div></section>
+
+<!-- 12 -->
+<section class="card" id="s12"><header><span class="num">12</span><h2>Palpation</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Test</th><th>Technique</th><th>Interpretation</th></tr>
+<tr><td><b>Temperature</b></td><td>Dorsum of hands, proximal → distal, compare sides; infrared thermometer at matched sites</td><td class="why">Difference <b>&gt;2 °C</b> → active Charcot, infection or inflammation. Cold foot → ischaemia; level of temperature change approximates level of disease.</td></tr>
+<tr><td><b>Tenderness</b></td><td>Over ulcer, joints, along tendon sheaths, plantar compartments</td><td class="why">Tenderness in an insensate foot = deep infection. Plantar tenderness/fullness → plantar space abscess.</td></tr>
+<tr><td><b>Capillary refill</b></td><td>Press pulp of toe 5 s</td><td class="why">&gt;2–3 s delayed; non-specific in cold room.</td></tr>
+<tr><td><b>Oedema</b></td><td>Pitting, extent</td><td class="why">Unilateral → Charcot/infection/DVT.</td></tr>
+<tr><td><b>Crepitus</b></td><td>Over swelling</td><td class="why">Gas-forming infection (clostridial, mixed) — emergency; confirm with X-ray.</td></tr>
+<tr><td><b>Fluctuation</b></td><td>Two-finger test</td><td class="why">Abscess → surgical drainage.</td></tr>
+<tr><td><b>Probe-to-bone</b></td><td>Sterile blunt metal probe through the ulcer; hard, gritty bone</td><td class="why">Positive in high-prevalence (infected) ulcer → strongly supports osteomyelitis. Negative in low-prevalence ulcer → helps exclude it.</td></tr>
+<tr><td><b>Sinus tracking</b></td><td>Probe direction</td><td class="why">Tracks along tendon sheaths to midfoot/leg.</td></tr>
+<tr><td><b>Lymph nodes</b></td><td>Inguinal, popliteal</td><td class="why">Ascending infection.</td></tr>
+</table></div>
+<div class="co dd"><span class="t">The elevation test — Charcot vs cellulitis</span>Elevate the leg for about a minute with the patient supine: redness of Charcot (vascular/hyperaemic) fades; erythema of cellulitis persists. A bedside clue, not a diagnosis.</div>
+<div class="co pearl"><span class="t">Signs of infection (IWGDF)</span>Infection is present if ≥2 of: local swelling or induration, erythema &gt;0.5 cm around the wound, local tenderness or pain, local warmth, purulent discharge — with no other cause. Bacterial growth alone (colonisation) is <b>not</b> infection.</div>
+</div></section>
+
+<!-- 13 -->
+<section class="card" id="s13"><header><span class="num">13</span><h2>Neurological examination of the foot</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Test</th><th>Fibre</th><th>Technique</th><th>Abnormal</th></tr>
+<tr><td><b>10 g Semmes–Weinstein monofilament</b></td><td>Large (Aβ, pressure)</td><td>Demonstrate on hand first; eyes closed; apply perpendicular until it buckles for ~2 s; plantar hallux, 1st, 3rd, 5th MT heads; avoid callus/ulcer/scar; include a sham application</td><td>LOPS if ≥2 of 3 responses wrong at a site</td></tr>
+<tr><td><b>128 Hz tuning fork</b></td><td>Large (vibration)</td><td>Bony prominence of dorsal distal phalanx of hallux; “on/off”; move proximally (malleolus, tibial tuberosity) if absent</td><td>≥2 of 3 wrong; Rydel–Seiffer graduated &lt;4/8</td></tr>
+<tr><td><b>Ipswich Touch Test</b></td><td>Light touch</td><td>Index finger lightly touches tips of 1st, 3rd, 5th toes for 1–2 s</td><td>≥2 of 6 sites insensate — useful when no monofilament</td></tr>
+<tr><td><b>VPT (biothesiometer)</b></td><td>Large</td><td>Graded voltage at hallux</td><td>&gt;25 V = high ulcer risk; 15–25 intermediate</td></tr>
+<tr><td><b>Pinprick</b></td><td>Small (Aδ)</td><td>Disposable pin, dorsum of foot proximal to toenail; map level</td><td>Stocking distribution loss</td></tr>
+<tr><td><b>Temperature</b></td><td>Small (C)</td><td>Cold tuning fork / tip therm</td><td>Unable to discriminate</td></tr>
+<tr><td><b>Joint position sense</b></td><td>Large (dorsal column)</td><td>Hallux IP joint, small movements</td><td>Sensory ataxia; Romberg positive</td></tr>
+<tr><td><b>Ankle reflex</b></td><td>Reflex arc</td><td>With reinforcement (Jendrassik)</td><td>Absent/reduced — early sign; age-related loss in elderly</td></tr>
+<tr><td><b>Motor</b></td><td>Motor</td><td>Toe spreading, toe flexion/extension, dorsiflexion power, intrinsic wasting (guttering)</td><td>Intrinsic weakness → claw toes</td></tr>
+<tr><td><b>Autonomic</b></td><td>Sudomotor</td><td>Dry skin, absent sweating; distended veins; postural BP</td><td>Fissures, Charcot risk</td></tr>
+</table></div>
+<div class="co why"><span class="t">Why both fibre types</span>Monofilament tests large fibres and predicts ulcer risk; small-fibre neuropathy (pain, temperature) appears earlier and is missed by the monofilament. Test at least one of each.</div>
+<h3>Composite scores you can name</h3>
+<p><span class="chip">MNSI</span><span class="chip">NDS</span><span class="chip">TCSS</span><span class="chip">NSS</span><span class="chip">UKST</span> for neuropathy; <span class="chip">DN4</span><span class="chip">LANSS</span> for neuropathic pain.</p>
+<div class="tw"><table>
+<tr><th>Score</th><th>Interpretation</th></tr>
+<tr><td>NDS (Neuropathy Disability Score, /10)</td><td>3–5 mild · 6–8 moderate · 9–10 severe; ≥6 = high ulcer risk</td></tr>
+<tr><td>TCSS (Toronto Clinical Scoring, /19)</td><td>0–5 none · 6–8 mild · 9–11 moderate · ≥12 severe</td></tr>
+<tr><td>MNSI examination (/10)</td><td>&gt;2.5 suggests neuropathy (higher cut-offs improve specificity)</td></tr>
+<tr><td>DN4 (/10)</td><td>≥4 = neuropathic pain</td></tr>
+</table></div>
+</div></section>
+
+<!-- 14 -->
+<section class="card" id="s14"><header><span class="num">14</span><h2>Vascular examination</h2><span class="chev">▾</span></header><div class="body">
+<h3>Pulses — where and how</h3>
+<div class="tw"><table>
+<tr><th>Pulse</th><th>Location</th><th>Notes</th></tr>
+<tr><td>Femoral</td><td>Mid-inguinal point (midway ASIS to pubic symphysis)</td><td>Absent → aorto-iliac disease; listen for bruit</td></tr>
+<tr><td>Popliteal</td><td>Knee flexed ~30°, both hands, compress against tibia deep in fossa</td><td>Easily felt/prominent → think popliteal aneurysm</td></tr>
+<tr><td>Posterior tibial</td><td>Behind medial malleolus, one-third from malleolus to heel</td><td>Most reliable foot pulse</td></tr>
+<tr><td>Dorsalis pedis</td><td>Lateral to EHL tendon on dorsum, proximal 1st web space</td><td>Congenitally absent in ~8–10%</td></tr>
+<tr><td>Anterior tibial</td><td>Midway between malleoli at ankle</td><td>Useful if DP absent</td></tr>
+</table></div>
+<p>Grade: 0 absent · 1 diminished · 2 normal · 3 bounding. Compare sides. <b>Palpable pulses do not exclude PAD</b> in diabetes — the interobserver agreement is poor.</p>
+<h3>Special tests</h3>
+<div class="tw"><table>
+<tr><th>Test</th><th>Method</th><th>Result</th></tr>
+<tr><td><b>Buerger’s test</b></td><td>Supine, elevate leg slowly; note angle at which sole becomes pale</td><td>Buerger’s angle &lt;20–30° = severe ischaemia</td></tr>
+<tr><td><b>Reactive hyperaemia</b></td><td>Then sit up and hang legs over the bed</td><td>Slow return of colour and dusky red “sunset foot” = significant ischaemia</td></tr>
+<tr><td><b>Venous filling time</b></td><td>After elevation, time to dorsal vein refilling on dependency</td><td>&gt;20 s = significant arterial disease (invalid with venous incompetence)</td></tr>
+<tr><td><b>Capillary refill</b></td><td>Toe pulp</td><td>&gt;2–3 s</td></tr>
+<tr><td><b>Auscultation</b></td><td>Aorta, iliac, femoral, adductor canal</td><td>Bruit = turbulent flow</td></tr>
+<tr><td><b>Handheld Doppler</b></td><td>Pedal arteries</td><td>Triphasic (normal) → biphasic → monophasic (disease)</td></tr>
+</table></div>
+<h3>Indices &amp; perfusion results</h3>
+<div class="tw"><table>
+<tr><th>Measure</th><th>Values</th><th>Meaning</th></tr>
+<tr><td><b>ABI</b> (ankle SBP / higher brachial SBP)</td><td>&gt;1.40 non-compressible · 1.00–1.40 normal · 0.91–0.99 borderline · ≤0.90 PAD · &lt;0.40 severe</td><td class="why">Falsely high/normal in diabetes &amp; CKD from medial calcification (Mönckeberg).</td></tr>
+<tr><td><b>TBI</b> (toe SBP / brachial SBP)</td><td>≥0.70 normal; &lt;0.70 abnormal</td><td class="why">Digital arteries rarely calcify — preferred in diabetes.</td></tr>
+<tr><td><b>Toe pressure</b></td><td>&lt;30 mmHg poor healing likely; ≥30 mmHg favourable</td><td class="why">IWGDF: toe pressure &lt;30 or TcPO₂ &lt;25 → urgent vascular imaging &amp; revascularisation consideration.</td></tr>
+<tr><td><b>TcPO₂</b></td><td>&gt;40 mmHg normal · &lt;30 impaired healing · &lt;20 severe</td><td class="why">Affected by oedema, infection, cellulitis.</td></tr>
+<tr><td><b>Ankle pressure</b></td><td>&lt;50 mmHg</td><td class="why">Severe ischaemia (WIfI ischaemia grade 3 if ABI &lt;0.4 / AP &lt;50).</td></tr>
+</table></div>
+<div class="co pearl"><span class="t">PAD in diabetes vs non-diabetes</span>Diabetic PAD is distal (tibial–peroneal), bilateral, multisegmental, calcified, progresses faster and presents as tissue loss rather than claudication. Collaterals are poor, and the foot arteries are often spared — making distal bypass feasible.</div>
+</div></section>
+
+<!-- 15 -->
+<section class="card" id="s15"><header><span class="num">15</span><h2>Musculoskeletal, gait &amp; footwear examination</h2><span class="chev">▾</span></header><div class="body">
+<div class="tw"><table>
+<tr><th>Examine</th><th>Finding</th><th>Relevance</th></tr>
+<tr><td>Ankle dorsiflexion</td><td>&lt;10° with knee extended; Silfverskiöld test (gastrocnemius vs Achilles)</td><td class="why">Equinus raises forefoot pressure → recurrent forefoot ulcers; may need Achilles lengthening.</td></tr>
+<tr><td>1st MTP dorsiflexion</td><td>&lt;50–60° (hallux limitus/rigidus)</td><td class="why">Plantar hallux IP ulcer.</td></tr>
+<tr><td>Subtalar &amp; midfoot</td><td>Stiffness, instability, crepitus</td><td class="why">Limited joint mobility (glycation), Charcot instability.</td></tr>
+<tr><td>Arch</td><td>Pes cavus / planus / collapse</td><td class="why">Cavus → MT head &amp; heel overload; collapse → rocker-bottom.</td></tr>
+<tr><td>Bony prominences</td><td>Bunion, bunionette, exostosis, prominent MT heads</td><td class="why">Pressure points to offload.</td></tr>
+<tr><td><b>Gait</b></td><td>High-stepping (foot drop), sensory ataxic, antalgic, Romberg</td><td class="why">Falls; shear forces.</td></tr>
+<tr><td><b>Footwear</b></td><td>Fit (length/width/depth), wear pattern, foreign bodies, internal seams, insole imprints, blood stains inside</td><td class="why">Inspect shoes as part of the exam — they show where pressure and injury occur.</td></tr>
+</table></div>
+<div class="co viva"><span class="t">Viva — ask the examiner</span>“I would like to examine the patient’s footwear and watch them walk.” This single line marks a complete examination.</div>
+</div></section>
+
+<!-- 16 -->
+<section class="card" id="s16"><header><span class="num">16</span><h2>Differential diagnosis</h2><span class="chev">▾</span></header><div class="body">
+<h3>A. Foot ulcer in a person with diabetes</h3>
+<div class="tw"><table>
+<tr><th>Ulcer</th><th>Distinguishing features</th></tr>
+<tr><td>Neuropathic</td><td>Painless, plantar pressure point, callus rim, warm foot, pulses present, LOPS</td></tr>
+<tr><td>Ischaemic</td><td>Painful, toe tips/heel/lateral border, pale floor, cold foot, absent pulses</td></tr>
+<tr><td>Neuroischaemic</td><td>Margins of foot, reduced pain, reduced pulses, LOPS</td></tr>
+<tr><td>Venous</td><td>Gaiter area (medial malleolus), sloping edge, haemosiderin, lipodermatosclerosis, varicose veins</td></tr>
+<tr><td>Pressure ulcer</td><td>Heel/malleolus in bed-bound patients</td></tr>
+<tr><td>Leprosy trophic ulcer</td><td>Thickened nerves, hypopigmented anaesthetic patches, absorption of digits — important differential in India</td></tr>
+<tr><td>Vasculitic</td><td>Painful, multiple, livedo, purpura, systemic features (RA, SLE)</td></tr>
+<tr><td>Pyoderma gangrenosum</td><td>Rapid, violaceous undermined edge, pathergy, IBD/RA</td></tr>
+<tr><td>Calciphylaxis</td><td>ESRD, very painful, livedo, necrotic eschar</td></tr>
+<tr><td>Malignant (Marjolin, melanoma)</td><td>Long-standing non-healing, everted/rolled edge, bleeding — biopsy</td></tr>
+<tr><td>Necrobiosis lipoidica</td><td>Shin, yellow atrophic plaques with telangiectasia; may ulcerate</td></tr>
+<tr><td>Bullosis diabeticorum</td><td>Spontaneous tense non-inflamed blisters on feet/legs</td></tr>
+<tr><td>Infective</td><td>TB (undermined), mycetoma (Madura foot — sinuses with grains, rural barefoot), syphilis</td></tr>
+<tr><td>Traumatic / burn</td><td>Hot-water bottle, fomentation, walking on hot surfaces</td></tr>
+</table></div>
+<h3>B. Hot, red, swollen foot</h3>
+<div class="tw"><table>
+<tr><th>Condition</th><th>Clues</th></tr>
+<tr><td><b>Acute Charcot</b></td><td>Neuropathic, intact skin, warm by &gt;2 °C, little pain, redness fades on elevation, normal/mild CRP, midfoot</td></tr>
+<tr><td>Cellulitis / abscess</td><td>Portal of entry (ulcer, fissure), pain, fever, raised CRP, persistent redness on elevation</td></tr>
+<tr><td>Osteomyelitis</td><td>Ulcer over bone, positive PTB, sausage toe, ESR &gt;70</td></tr>
+<tr><td>Gout / pseudogout</td><td>Acute, very painful, 1st MTP, history of attacks, urate</td></tr>
+<tr><td>DVT</td><td>Calf swelling, tenderness, risk factors; Doppler</td></tr>
+<tr><td>Fracture / sprain</td><td>Trauma history; neuropathic fracture can precede Charcot</td></tr>
+<tr><td>Septic arthritis</td><td>Single joint, severe pain on movement, fever</td></tr>
+<tr><td>Inflammatory arthritis</td><td>Polyarticular, systemic features</td></tr>
+</table></div>
+<h3>C. Neuropathy that may not be diabetic</h3>
+<div class="co dd"><span class="t">Think again if</span>Asymmetric, predominantly motor, rapidly progressive, upper limbs first, proximal weakness, demyelinating NCS, or neuropathy with little retinopathy/nephropathy → check B12, TSH, renal function, SPEP/free light chains, HIV, VDRL, alcohol history, leprosy, vasculitis screen, CIDP.</div>
+<h3>D. Charcot vs osteomyelitis — the toughest call</h3>
+<div class="tw"><table>
+<tr><th>Feature</th><th>Charcot</th><th>Osteomyelitis</th></tr>
+<tr><td>Skin</td><td>Usually intact</td><td>Ulcer/sinus contiguous with bone</td></tr>
+<tr><td>Site</td><td>Midfoot (TMT, Chopart), multiple joints</td><td>Forefoot (toes, MT heads), calcaneus — under ulcer</td></tr>
+<tr><td>Systemic</td><td>Absent</td><td>May be present</td></tr>
+<tr><td>Elevation test</td><td>Redness fades</td><td>Persists</td></tr>
+<tr><td>Inflammatory markers</td><td>Normal or mildly raised</td><td>ESR/CRP raised (ESR &gt;70)</td></tr>
+<tr><td>MRI</td><td>Periarticular, subchondral marrow oedema; preserved fat; joint-centred</td><td>Diffuse marrow replacement; sinus tract, abscess, cortical breach adjacent to ulcer</td></tr>
+<tr><td>Confirm</td><td colspan="2">Bone biopsy (histology + culture) when doubt persists; both can coexist</td></tr>
+</table></div>
+</div></section>
+
+<!-- 17 -->
+<section class="card" id="s17"><header><span class="num">17</span><h2>Classifications — everything you may be asked</h2><span class="chev">▾</span></header><div class="body">
+
+<h3>1. Meggitt–Wagner (depth &amp; gangrene)</h3>
+<div class="tw"><table>
+<tr><th>Grade</th><th>Description</th></tr>
+<tr><td>0</td><td>No open lesion; at-risk foot (callus, deformity), may have healed ulcer</td></tr>
+<tr><td>1</td><td>Superficial ulcer (skin / subcutaneous)</td></tr>
+<tr><td>2</td><td>Deep ulcer to tendon, capsule or bone — no abscess or osteomyelitis</td></tr>
+<tr><td>3</td><td>Deep ulcer with abscess, osteomyelitis or joint sepsis</td></tr>
+<tr><td>4</td><td>Localised gangrene (forefoot / heel)</td></tr>
+<tr><td>5</td><td>Gangrene of whole foot</td></tr>
+</table></div>
+<div class="co viva"><span class="t">Limitation</span>Does not account for ischaemia separately and lumps infection with depth; grades 4–5 are vascular rather than depth. Hence UT and SINBAD.</div>
+
+<h3>2. University of Texas (UT) — Grade × Stage</h3>
+<div class="tw"><table>
+<tr><th>Stage \ Grade</th><th>0 — pre/post-ulcerative, healed</th><th>I — superficial</th><th>II — to tendon/capsule</th><th>III — to bone/joint</th></tr>
+<tr><td>A — clean</td><td>0A</td><td>IA</td><td>IIA</td><td>IIIA</td></tr>
+<tr><td>B — infected</td><td>0B</td><td>IB</td><td>IIB</td><td>IIIB</td></tr>
+<tr><td>C — ischaemic</td><td>0C</td><td>IC</td><td>IIC</td><td>IIIC</td></tr>
+<tr><td>D — infected + ischaemic</td><td>0D</td><td>ID</td><td>IID</td><td>IIID</td></tr>
+</table></div>
+<p>Stage predicts outcome better than grade; amputation risk rises steeply with stage D.</p>
+
+<h3>3. SINBAD (recommended by IWGDF for communication)</h3>
+<div class="tw"><table>
+<tr><th>Parameter</th><th>0</th><th>1</th></tr>
+<tr><td><b>S</b>ite</td><td>Forefoot</td><td>Midfoot / hindfoot</td></tr>
+<tr><td><b>I</b>schaemia</td><td>Pedal flow intact (≥1 palpable pulse)</td><td>Clinical evidence of reduced flow</td></tr>
+<tr><td><b>N</b>europathy</td><td>Protective sensation intact</td><td>Lost</td></tr>
+<tr><td><b>B</b>acterial infection</td><td>None</td><td>Present</td></tr>
+<tr><td><b>A</b>rea</td><td>&lt;1 cm²</td><td>≥1 cm²</td></tr>
+<tr><td><b>D</b>epth</td><td>Skin &amp; subcutaneous tissue</td><td>Muscle, tendon or deeper</td></tr>
+</table></div>
+<p>Total 0–6; <b>≥3</b> predicts slower healing and worse outcome.</p>
+
+<h3>4. IWGDF/IDSA infection classification (2023)</h3>
+<div class="tw"><table>
+<tr><th>Grade</th><th>Clinical</th></tr>
+<tr><td>1 — Uninfected</td><td>No local or systemic signs</td></tr>
+<tr><td>2 — Mild</td><td>≥2 local signs; erythema 0.5–2 cm from wound; skin &amp; subcutaneous only; no systemic signs</td></tr>
+<tr><td>3 — Moderate</td><td>Erythema &gt;2 cm, or deeper structures (abscess, fasciitis, septic arthritis, tenosynovitis), no SIRS</td></tr>
+<tr><td>4 — Severe</td><td>Any foot infection + ≥2 SIRS criteria</td></tr>
+<tr><td>Add <b>(O)</b></td><td>If osteomyelitis present — e.g. 3(O), 4(O)</td></tr>
+</table></div>
+<p>Mild → outpatient oral antibiotics. Moderate with complicating features and severe → admit.</p>
+
+<h3>5. PEDIS (research)</h3>
+<p><b>P</b>erfusion · <b>E</b>xtent (area) · <b>D</b>epth · <b>I</b>nfection · <b>S</b>ensation — the infection component is the basis of the IWGDF/IDSA grades.</p>
+
+<h3>6. WIfI (SVS) — Wound, Ischaemia, foot Infection</h3>
+<div class="tw"><table>
+<tr><th>Grade</th><th>Wound</th><th>Ischaemia (ABI / TP / TcPO₂)</th><th>foot Infection</th></tr>
+<tr><td>0</td><td>No ulcer</td><td>ABI ≥0.80; TP/TcPO₂ ≥60</td><td>None</td></tr>
+<tr><td>1</td><td>Small shallow ulcer, no exposed bone</td><td>ABI 0.6–0.79; TP 40–59</td><td>Mild</td></tr>
+<tr><td>2</td><td>Deeper ulcer with exposed bone/tendon; shallow heel ulcer</td><td>ABI 0.4–0.59; TP 30–39</td><td>Moderate</td></tr>
+<tr><td>3</td><td>Extensive deep ulcer / gangrene</td><td>ABI &lt;0.4; AP &lt;50; TP &lt;30</td><td>Severe (SIRS)</td></tr>
+</table></div>
+<p>Combined into clinical stages 1–4 → estimated 1-year amputation risk and benefit of revascularisation.</p>
+
+<h3>7. IWGDF risk stratification &amp; screening interval (2023)</h3>
+<div class="tw"><table>
+<tr><th>Category</th><th>Risk</th><th>Characteristics</th><th>Screen every</th></tr>
+<tr><td>0</td><td>Very low</td><td>No LOPS and no PAD</td><td>12 months</td></tr>
+<tr><td>1</td><td>Low</td><td>LOPS <b>or</b> PAD</td><td>6–12 months</td></tr>
+<tr><td>2</td><td>Moderate</td><td>LOPS + PAD, or LOPS + deformity, or PAD + deformity</td><td>3–6 months</td></tr>
+<tr><td>3</td><td>High</td><td>LOPS or PAD + one or more of: history of ulcer, amputation (minor/major), end-stage renal disease</td><td>1–3 months</td></tr>
+</table></div>
+
+<h3>8. Peripheral arterial disease</h3>
+<div class="grid2">
+<div class="mini"><h4>Fontaine</h4>I — asymptomatic<br>IIa — claudication &gt;200 m<br>IIb — claudication &lt;200 m<br>III — rest pain<br>IV — ulceration / gangrene</div>
+<div class="mini"><h4>Rutherford</h4>0 — asymptomatic<br>1 — mild claudication<br>2 — moderate<br>3 — severe<br>4 — rest pain<br>5 — minor tissue loss<br>6 — major tissue loss</div>
+</div>
+
+<h3>9. Charcot foot</h3>
+<div class="grid2">
+<div class="mini"><h4>Eichenholtz (clinico-radiological)</h4>Stage 0 — prodromal: warm, swollen, X-ray normal, MRI marrow oedema<br>Stage I — development/fragmentation<br>Stage II — coalescence<br>Stage III — reconstruction/consolidation</div>
+<div class="mini"><h4>Brodsky (anatomical)</h4>Type 1 — midfoot (TMT, naviculocuneiform) — commonest<br>Type 2 — hindfoot (subtalar, Chopart)<br>Type 3A — ankle<br>Type 3B — calcaneal tuberosity fracture</div>
+<div class="mini"><h4>Sanders–Frykberg (pattern)</h4>I — forefoot (IP, MTP)<br>II — tarsometatarsal (Lisfranc)<br>III — naviculocuneiform, talonavicular, calcaneocuboid<br>IV — ankle &amp; subtalar<br>V — calcaneus</div>
+<div class="mini"><h4>Active vs inactive</h4>Active: warm (&gt;2 °C), swollen, MRI oedema → total contact cast / non-removable offloading.<br>Inactive: temperature difference &lt;2 °C on serial readings, X-ray consolidation → transition to custom footwear.</div>
+</div>
+
+<h3>10. Gangrene</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>Features</th><th>Action</th></tr>
+<tr><td>Dry</td><td>Black, shrivelled, line of demarcation, no infection</td><td>Revascularise; allow demarcation</td></tr>
+<tr><td>Wet</td><td>Swollen, moist, foul, spreading, systemic toxicity</td><td>Emergency debridement/amputation + antibiotics</td></tr>
+<tr><td>Gas gangrene</td><td>Crepitus, gas on X-ray, toxicity</td><td>Emergency surgery</td></tr>
+</table></div>
+
+<h3>11. Amputation levels</h3>
+<p><b>Minor</b> (below ankle): toe, ray, transmetatarsal, Lisfranc, Chopart. <b>Major</b> (above ankle): Syme’s, below-knee, through-knee, above-knee.</p>
+</div></section>
+
+<!-- 18 -->
+<section class="card" id="s18"><header><span class="num">18</span><h2>Investigations &amp; interpretation of results</h2><span class="chev">▾</span></header><div class="body">
+<h3>Blood</h3>
+<div class="tw"><table>
+<tr><th>Test</th><th>Why</th><th>Interpretation</th></tr>
+<tr><td>CBC</td><td>Infection, anaemia</td><td>Leucocytosis absent in up to half of severe infections</td></tr>
+<tr><td>ESR</td><td>Osteomyelitis</td><td>&gt;70 mm/h raises probability; falling ESR tracks response</td></tr>
+<tr><td>CRP, procalcitonin</td><td>Soft-tissue infection</td><td>Help distinguish infected vs uninfected; serial monitoring</td></tr>
+<tr><td>Blood glucose, HbA1c, ketones</td><td>Control, crisis</td><td>Hyperglycaemia impairs neutrophils; sepsis → insulin infusion</td></tr>
+<tr><td>Urea, creatinine, eGFR, electrolytes</td><td>Drug dosing, contrast, ESRD risk</td><td>AKI with sepsis/contrast</td></tr>
+<tr><td>Albumin, prealbumin</td><td>Nutrition</td><td>Low albumin predicts poor healing</td></tr>
+<tr><td>Lipids, LFT, TSH, B12</td><td>CV risk; other neuropathy causes</td><td>B12 deficiency on metformin</td></tr>
+<tr><td>Blood cultures</td><td>Severe infection</td><td>Before antibiotics</td></tr>
+<tr><td>Uric acid</td><td>Gout differential</td><td>Normal levels don’t exclude acute gout</td></tr>
+</table></div>
+<h3>Microbiology</h3>
+<ul>
+<li><b>Deep tissue</b> by curettage or biopsy after cleansing and debridement — not superficial swabs (grow colonisers).</li>
+<li>Bone specimen (percutaneous or operative) for osteomyelitis — culture + histology.</li>
+<li>Do <b>not</b> culture clinically uninfected wounds.</li>
+<li>Typical organisms: mild acute infection — Gram-positive cocci (S. aureus, β-haemolytic streptococci); chronic/previously treated — polymicrobial with Gram-negatives; ischaemic/necrotic — add anaerobes; Pseudomonas common in warm humid climates (including India).</li>
+</ul>
+<h3>Imaging</h3>
+<div class="tw"><table>
+<tr><th>Modality</th><th>Role</th><th>Key findings</th></tr>
+<tr><td><b>Plain X-ray</b> (both feet, AP/oblique/lateral weight-bearing)</td><td>First-line for every infected ulcer and hot foot</td><td>Osteomyelitis: periosteal reaction, cortical erosion, lysis, sequestrum (lags 2–3 weeks). Gas, foreign body, Charcot (fragmentation, dislocation), vascular calcification. Repeat in 2–4 weeks if initial normal.</td></tr>
+<tr><td><b>MRI</b></td><td>Best imaging for osteomyelitis and stage-0 Charcot</td><td>Low T1 / high T2-STIR marrow signal contiguous with ulcer; sinus tract, abscess</td></tr>
+<tr><td>Nuclear (labelled WBC SPECT/CT), FDG-PET/CT</td><td>When MRI contraindicated or equivocal</td><td>Higher specificity than bone scan; helps Charcot vs infection</td></tr>
+<tr><td>Arterial duplex</td><td>First anatomical study</td><td>Stenosis, occlusion, waveforms</td></tr>
+<tr><td>CTA / MRA / DSA</td><td>Plan revascularisation</td><td>DSA gold standard for tibial/pedal runoff; contrast nephropathy precautions</td></tr>
+<tr><td>Venous duplex</td><td>DVT, venous ulcer</td><td>—</td></tr>
+</table></div>
+<h3>Neuropathy &amp; pressure</h3>
+<ul>
+<li>NCS — not needed for typical DSPN; indicated for atypical features.</li>
+<li>VPT, sudomotor tests (Sudoscan), heart-rate variability for CAN.</li>
+<li>Plantar pressure mapping (pedobarography) — guides footwear prescription.</li>
+<li>Skin/ulcer edge biopsy — non-healing atypical ulcer (malignancy, vasculitis, pyoderma).</li>
+</ul>
+<h3>Osteomyelitis — diagnostic hierarchy</h3>
+<div class="co pearl"><span class="t">Approach</span>Clinical suspicion (deep ulcer over bone, &gt;2 cm², &gt;2 weeks, sausage toe, visible bone) → <b>PTB + ESR/CRP + X-ray</b> → if uncertain, MRI → if still uncertain or culture needed, bone biopsy. Combination of positive PTB, raised ESR and X-ray changes makes the diagnosis highly likely.</div>
+</div></section>
+
+<!-- 19 -->
+<section class="card" id="s19"><header><span class="num">19</span><h2>Management snapshot — the principles in one place</h2><span class="chev">▾</span></header><div class="body">
+<div class="grid2">
+<div class="mini"><h4>Offloading</h4>Neuropathic plantar forefoot/midfoot ulcer: non-removable knee-high device — <b>total contact cast</b> (gold standard) or locked walker. Avoid TCC with moderate–severe ischaemia or uncontrolled infection.</div>
+<div class="mini"><h4>Debridement</h4>Sharp debridement of callus, slough and necrotic tissue; caution in ischaemic foot (revascularise first; leave dry eschar).</div>
+<div class="mini"><h4>Infection</h4>Mild: oral agents covering Gram-positives, 1–2 weeks. Moderate/severe: IV broad-spectrum, de-escalate by culture. Urgent surgery for abscess, necrotising infection, compartment syndrome, gas, wet gangrene.</div>
+<div class="mini"><h4>Osteomyelitis</h4>Antibiotics ~6 weeks without bone resection; ~3 weeks after minor amputation with residual infected bone; a few days if all infected bone removed with clean margins.</div>
+<div class="mini"><h4>Revascularisation</h4>If toe pressure &lt;30 mmHg or TcPO₂ &lt;25 mmHg, or ulcer not improving in 4–6 weeks — endovascular or bypass by multidisciplinary team.</div>
+<div class="mini"><h4>Metabolic &amp; systemic</h4>Insulin to control glucose, treat oedema, nutrition, smoking cessation, high-intensity statin, antiplatelet for PAD, BP control.</div>
+<div class="mini"><h4>Adjuncts</h4>Sucrose-octasulfate dressing (neuroischaemic ulcers), topical oxygen, autologous leucocyte-platelet-fibrin patch, NPWT post-op — use per IWGDF evidence.</div>
+<div class="mini"><h4>Prevention</h4>Education, daily inspection, skin care, never barefoot, therapeutic footwear with demonstrated pressure relief, home temperature monitoring for high-risk feet, integrated foot care.</div>
+</div>
+<div class="co flag"><span class="t">Avoid in the foot clinic</span>Hot-water soaks, heating pads, chemical corn plasters, blade self-treatment, tight bandages over ischaemic feet, compression stockings without checking ABI.</div>
+</div></section>
+
+<!-- 20 -->
+<section class="card" id="s20"><header><span class="num">20</span><h2>How to present the case</h2><span class="chev">▾</span></header><div class="body">
+<h3>Summary template</h3>
+<div class="template">
+“<b>[Name]</b>, a <b>[age]</b>-year-old <b>[occupation]</b> from <b>[place]</b>, known to have <b>[type]</b> diabetes for <b>[duration]</b> on <b>[treatment]</b>, with <b>[poor/fair]</b> glycaemic control (HbA1c <b>[x]</b>), presented with a <b>[painless]</b> ulcer over the <b>[site]</b> of the <b>[side]</b> foot for <b>[duration]</b>, which started following <b>[trigger]</b>, associated with <b>[discharge/swelling/fever]</b>. There is history suggestive of <b>[sensory/autonomic neuropathy]</b>, <b>[no] claudication or rest pain</b>, and a past history of <b>[previous ulcer/amputation]</b>. He is a <b>[smoker]</b> and habitually walks barefoot.<br><br>
+On examination, he is <b>[febrile/afebrile]</b>, <b>[SIRS criteria]</b>. Locally there is a <b>[size]</b> cm <b>[shape]</b> ulcer with <b>[edge]</b> edge, <b>[floor]</b> floor, <b>[indurated]</b> base, <b>[discharge]</b>, surrounded by <b>[callus / erythema x cm]</b>; probe-to-bone <b>[positive/negative]</b>. There is <b>[loss of protective sensation]</b> on monofilament, <b>[absent]</b> vibration, <b>[absent]</b> ankle reflexes, <b>[deformity]</b>. Foot pulses are <b>[palpable/absent]</b>, ABI <b>[x]</b>, TBI <b>[x]</b>.”
+</div>
+<h3>Diagnosis statement (structured)</h3>
+<div class="template">
+<b>Right foot, plantar 1st metatarsal head, neuropathic ulcer</b> — Wagner 2 / UT IIB / SINBAD 3 — <b>IWGDF/IDSA moderate infection</b>, probable osteomyelitis (PTB positive) — <b>no significant PAD</b> — in a patient with <b>T2DM of 15 years</b>, poorly controlled, with <b>DSPN with LOPS</b>, claw toes, NPDR and CKD G3aA2 — <b>IWGDF risk category 3</b>.
+</div>
+<div class="co viva"><span class="t">Examiner’s favourite follow-up</span>“What is your next step?” → Admit (moderate with deep involvement), deep tissue/bone culture, X-ray both feet, ESR/CRP, vascular assessment (TBI/toe pressure), empiric antibiotic, debridement, offloading, glycaemic control — and a multidisciplinary foot team.</div>
+</div></section>
+
+<!-- 21 -->
+<section class="card" id="s21"><header><span class="num">21</span><h2>Viva questions — with model answers</h2><span class="chev">▾</span></header><div class="body">
+<details class="qa"><summary>What is loss of protective sensation (LOPS)?</summary><div class="a">Inability to feel the 10 g monofilament at the tested plantar sites (or loss of vibration with a 128 Hz fork). It signifies that the patient cannot perceive injury and is the single most important neuropathic risk factor for ulceration.</div></details>
+<details class="qa"><summary>Why is the 1st metatarsal head the commonest ulcer site?</summary><div class="a">Highest plantar pressure during the push-off phase of gait; worsened by claw toes (fat pad displaced distally, MT heads exposed), hallux limitus and equinus. LOPS lets the repetitive stress go unnoticed, producing callus → haemorrhage → ulcer.</div></details>
+<details class="qa"><summary>Why is ABI unreliable in diabetes? What do you use instead?</summary><div class="a">Medial arterial calcification (Mönckeberg sclerosis) makes tibial arteries non-compressible, giving falsely normal or high ABI (&gt;1.4). Digital arteries are spared, so use toe pressure/TBI, TcPO₂ and Doppler waveforms.</div></details>
+<details class="qa"><summary>Why do diabetics with PAD often lack claudication?</summary><div class="a">Neuropathy blunts ischaemic pain; disease is distal (below-knee), so calf muscles may be spared; patients are often less active. They present with tissue loss instead.</div></details>
+<details class="qa"><summary>What is the pathogenesis of Charcot foot?</summary><div class="a">Neuropathy-driven: (1) neurotraumatic — repetitive unperceived trauma to an insensate foot; (2) neurovascular — autonomic AV shunting increases bone blood flow → osteopenia; (3) inflammatory — minor injury triggers uncontrolled release of TNF-α, IL-1β → RANKL activation → osteoclastic bone resorption → fractures, dislocations, collapse.</div></details>
+<details class="qa"><summary>How do you know when active Charcot has become inactive?</summary><div class="a">Skin temperature difference between feet &lt;2 °C on serial readings, resolution of swelling and erythema, radiological consolidation (and resolution of MRI marrow oedema). Then transition gradually from cast to CROW walker to custom footwear.</div></details>
+<details class="qa"><summary>Why take deep tissue rather than a swab?</summary><div class="a">Superficial swabs grow colonising and contaminating flora, leading to unnecessary broad-spectrum therapy. Deep tissue obtained by curettage or biopsy after debridement better reflects the pathogen.</div></details>
+<details class="qa"><summary>What is the probe-to-bone test and how do you interpret it?</summary><div class="a">A sterile blunt metal probe is inserted into the wound; a hard, gritty feel = positive. In a high-pretest-probability (infected) ulcer, a positive test strongly supports osteomyelitis; in a low-probability ulcer, a negative test helps exclude it. Best combined with X-ray and ESR.</div></details>
+<details class="qa"><summary>What is a sausage toe?</summary><div class="a">A red, swollen, diffusely thickened toe losing its normal contour — strongly suggests underlying osteomyelitis of the phalanx. Differential: dactylitis (psoriatic arthritis, gout, sickle cell).</div></details>
+<details class="qa"><summary>Why is a total contact cast the gold standard? When is it contraindicated?</summary><div class="a">It redistributes plantar pressure over the whole sole and leg and is non-removable, enforcing adherence. Contraindications: moderate–severe ischaemia, untreated infection or osteomyelitis with deep abscess, heavily exudative wounds, fragile skin, poor vision or balance where falls are likely.</div></details>
+<details class="qa"><summary>Why is a previous ulcer the strongest risk factor?</summary><div class="a">The underlying causes (LOPS, deformity, pressure, PAD) persist; scar tissue is less resilient; recurrence ≈40% within a year of healing. Hence the concept of “remission” rather than cure.</div></details>
+<details class="qa"><summary>What are the signs of necrotising soft-tissue infection?</summary><div class="a">Pain out of proportion, tense oedema beyond erythema, bullae, skin necrosis, crepitus, grey dishwater discharge, rapid spread, systemic toxicity. LRINEC score is supportive. Treat with immediate surgical exploration.</div></details>
+<details class="qa"><summary>What is the role of SGLT2 inhibitors in a diabetic foot patient?</summary><div class="a">Canagliflozin showed increased amputations in CANVAS (not seen in CREDENCE or with other agents consistently). Reasonable to withhold in active ulceration with CLTI or sepsis (volume depletion, euglycaemic DKA risk) and restart after recovery, given cardiorenal benefits.</div></details>
+<details class="qa"><summary>Why examine footwear?</summary><div class="a">Ill-fitting shoes cause most ulcers; the shoe reveals foreign bodies, internal seams, abnormal wear patterns and blood stains marking the site of trauma.</div></details>
+<details class="qa"><summary>Explain the ‘intrinsic-minus’ foot.</summary><div class="a">Motor neuropathy weakens lumbricals and interossei; long flexors and extensors act unopposed → MTP hyperextension and IP flexion (claw toes) → fat pad migrates distally, exposing MT heads and toe tips to pressure.</div></details>
+<details class="qa"><summary>How long do you treat diabetic foot osteomyelitis?</summary><div class="a">About 6 weeks if treated without surgical resection; about 3 weeks after minor amputation with positive bone margin; shorter (days) if all infected bone is resected. Reassess at the end; recurrence within a year signals relapse.</div></details>
+<details class="qa"><summary>Which neuropathy tests predict ulcer risk best?</summary><div class="a">Monofilament insensitivity, VPT &gt;25 V and NDS ≥6 are validated predictors of ulceration.</div></details>
+<details class="qa"><summary>What is diabetic dermopathy vs necrobiosis lipoidica?</summary><div class="a">Dermopathy (shin spots): small atrophic brown scars on shins, commonest skin marker of microangiopathy. Necrobiosis lipoidica: yellow-brown atrophic plaques with telangiectasia, usually on shins, may ulcerate; seen more in T1D.</div></details>
+<details class="qa"><summary>What are the components of a multidisciplinary foot team?</summary><div class="a">Endocrinologist/diabetologist, podiatrist, vascular surgeon/interventionalist, orthopaedic/foot surgeon, infectious diseases/microbiology, wound nurse, orthotist, physiotherapist, nephrologist when needed — with rapid-access pathways.</div></details>
+<details class="qa"><summary>What is ‘remission’ in diabetic foot care?</summary><div class="a">The period after an ulcer has healed: patients remain at very high risk, so care focuses on ulcer-free days — therapeutic footwear, frequent review, temperature monitoring and education.</div></details>
+</div></section>
+
+<p class="disclaimer">Educational revision aid for residents. Thresholds and recommendations reflect IWGDF 2023, IDSA, ADA and SVS guidance as summarised for teaching; verify against current guidelines and local protocols before clinical use.</p>
+</main>
+</div>
+
+<footer class="site">
+  <b>The Diabetic Foot — Complete History &amp; Examination</b><br>
+  Dr. Rohil Jain · <b>@thesugardoc</b> · DM Endocrinology, AIMS Kochi · <a href="../../">knowyourhormones.in</a><br>
+  Making endocrinology simple &amp; approachable.
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='sd-theme';
+  function setTheme(t){root.setAttribute('data-theme',t);document.getElementById('theme').textContent=t==='light'?'☾':'☀︎';try{localStorage.setItem(KEY,t)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  setTheme(saved||'dark');
+  document.getElementById('theme').onclick=function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light')};
+
+  var cards=[].slice.call(document.querySelectorAll('section.card'));
+  cards.forEach(function(c){c.querySelector('header').addEventListener('click',function(){c.classList.toggle('collapsed')})});
+  document.getElementById('expandAll').onclick=function(){cards.forEach(function(c){c.classList.remove('collapsed')})};
+  document.getElementById('collapseAll').onclick=function(){cards.forEach(function(c){c.classList.add('collapsed')})};
+
+  // open section when clicking TOC
+  document.querySelectorAll('nav.toc a').forEach(function(a){a.addEventListener('click',function(){var s=document.querySelector(a.getAttribute('href'));if(s)s.classList.remove('collapsed')})});
+
+  // active link
+  var links={};document.querySelectorAll('nav.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove('active')});var l=links[e.target.id];if(l)l.classList.add('active')}})},{rootMargin:'-80px 0px -70% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+  }
+
+  // search
+  var q=document.getElementById('q'), originals=new Map();
+  cards.forEach(function(c){originals.set(c,c.querySelector('.body').innerHTML)});
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  q.addEventListener('input',function(){
+    var term=q.value.trim();
+    cards.forEach(function(c){
+      var body=c.querySelector('.body');body.innerHTML=originals.get(c);
+      if(!term){c.classList.remove('hidden-by-search');return}
+      var txt=(c.querySelector('header').textContent+' '+body.textContent).toLowerCase();
+      if(txt.indexOf(term.toLowerCase())===-1){c.classList.add('hidden-by-search');return}
+      c.classList.remove('hidden-by-search','collapsed');
+      var re=new RegExp('('+esc(term)+')','gi');
+      var walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+      while(n=walker.nextNode()){if(re.test(n.nodeValue))nodes.push(n);re.lastIndex=0}
+      nodes.forEach(function(node){var span=document.createElement('span');span.innerHTML=node.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,'<mark>$1</mark>');node.parentNode.replaceChild(span,node)});
+      body.querySelectorAll('details.qa').forEach(function(d){if(d.textContent.toLowerCase().indexOf(term.toLowerCase())>-1)d.open=true});
+    });
+  });
+
+  var tt=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600)});
+  tt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+</body>
+</html>

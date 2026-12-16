@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EndoGenDx — Endocrine Genetics Decision Support</title>
+<style>
+:root{
+  --ink:#0d1b2e;
+  --ink-2:#16273f;
+  --panel:#ffffff;
+  --bg:#eef1f6;
+  --line:#d7dee8;
+  --muted:#5b6b83;
+  --teal:#0891b2;
+  --teal-dark:#066a83;
+  --amber:#b45309;
+  --amber-bg:#fef3c7;
+  --red:#b91c1c;
+  --red-bg:#fee2e2;
+  --green:#15803d;
+  --green-bg:#dcfce7;
+  --mono: 'DNA Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius:10px;
+  --shadow: 0 1px 2px rgba(13,27,46,0.06), 0 4px 14px rgba(13,27,46,0.06);
+}
+[data-theme="dark"]{
+  --ink:#e6ecf5;
+  --ink-2:#c3cee0;
+  --panel:#131f30;
+  --bg:#0a1220;
+  --line:#243349;
+  --muted:#8ca0bd;
+  --teal:#22b8d8;
+  --teal-dark:#67d4ec;
+  --amber-bg:#3a2a0e;
+  --red-bg:#3a1414;
+  --green-bg:#0f2e1c;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal);color:#fff;}
+a{color:var(--teal-dark);text-decoration:none;}
+button{font-family:var(--sans);cursor:pointer;}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+
+/* App shell */
+#app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;}
+@media (max-width:820px){#app{grid-template-columns:1fr;}
+  .sidebar{position:sticky;top:0;z-index:20;display:flex;flex-direction:row;overflow-x:auto;padding:8px;height:auto;}
+  .sidebar .brand{display:none;}
+  .navgroup{display:flex;flex-direction:row;gap:6px;}
+  .navgroup-label{display:none;}
+}
+
+.sidebar{
+  background:var(--ink);
+  color:#cfe0f3;
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  height:100vh;
+  position:sticky;
+  top:0;
+}
+.sidebar .brand{
+  display:flex;align-items:center;gap:10px;padding:0 6px 14px;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand .mark{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--teal),#0b4f63);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:700;color:#fff;font-size:13px;
+  flex-shrink:0;
+}
+.brand .name{font-weight:700;font-size:15px;letter-spacing:0.2px;color:#fff;}
+.brand .sub{font-size:10.5px;color:#8fa7c4;font-family:var(--mono);letter-spacing:0.4px;}
+
+.navgroup-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#5f7996;padding:0 10px;margin-bottom:2px;}
+.navgroup{display:flex;flex-direction:column;gap:2px;}
+.navitem{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:8px;
+  color:#c4d5ea;font-size:13.5px;font-weight:500;
+  background:transparent;border:none;width:100%;text-align:left;
+  white-space:nowrap;
+}
+.navitem:hover{background:rgba(255,255,255,0.06);}
+.navitem.active{background:var(--teal);color:#031218;font-weight:700;}
+.navitem .ic{width:16px;text-align:center;font-family:var(--mono);opacity:0.9;}
+
+.sidebar-footer{margin-top:auto;font-size:11px;color:#5f7996;padding:8px 10px;line-height:1.5;}
+
+/* Main */
+main{padding:22px 30px 60px;max-width:1180px;}
+.crumbs{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.crumbs button{background:none;border:none;color:var(--teal-dark);font-family:var(--mono);font-size:12px;padding:0;}
+.crumbs button:hover{text-decoration:underline;}
+.crumbs .sep{color:var(--line);}
+
+.disclaimer{
+  background:var(--amber-bg);border:1px solid #f0c987;color:#7a4a06;
+  border-radius:var(--radius);padding:10px 14px;font-size:12.5px;margin-bottom:20px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+[data-theme="dark"] .disclaimer{border-color:#5a4212;color:#eec97c;}
+.disclaimer b{white-space:nowrap;}
+
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-0.3px;}
+h2{font-size:16px;margin:0 0 10px;letter-spacing:-0.1px;}
+.page-sub{color:var(--muted);font-size:13.5px;margin-bottom:22px;}
+
+.grid{display:grid;gap:16px;}
+.grid.cols-2{grid-template-columns:1fr 1fr;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+@media (max-width:900px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px;font-size:14px;}
+.card.link{cursor:pointer;transition:transform .12s ease, border-color .12s ease;}
+.card.link:hover{border-color:var(--teal);transform:translateY(-1px);}
+
+.stat{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--teal-dark);}
+.stat-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-top:2px;}
+
+/* search */
+.search-box{position:relative;margin-bottom:20px;}
+.search-box input{
+  width:100%;padding:12px 14px 12px 38px;border-radius:var(--radius);border:1px solid var(--line);
+  font-size:14.5px;background:var(--panel);color:var(--ink);font-family:var(--sans);
+}
+.search-box .glass{position:absolute;left:13px;top:12px;font-family:var(--mono);color:var(--muted);}
+.search-results{display:flex;flex-direction:column;gap:8px;}
+.result-row{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);cursor:pointer;
+}
+.result-row:hover{border-color:var(--teal);}
+.tag{
+  font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;
+  padding:3px 7px;border-radius:5px;background:var(--bg);color:var(--muted);border:1px solid var(--line);flex-shrink:0;
+}
+.tag.disease{color:#7c3aed;border-color:#d8c8fb;background:#f4eeff;}
+.tag.gene{color:var(--teal-dark);border-color:#bfe6ee;background:#e6f7fb;}
+.tag.variant{color:#9d4b0f;border-color:#f4d9b8;background:#fdf1e2;}
+.tag.guideline{color:#0f6b45;border-color:#bfe6cf;background:#e8f8ee;}
+[data-theme="dark"] .tag{background:var(--panel);}
+.result-main{flex:1;min-width:0;}
+.result-title{font-weight:600;font-size:13.5px;}
+.result-sub{font-size:12px;color:var(--muted);}
+
+/* classification pill - shared "signature" element */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.4px;
+}
+.pill.pathogenic,.pill.likely_pathogenic{background:var(--red-bg);color:var(--red);}
+.pill.vus{background:var(--amber-bg);color:var(--amber);}
+.pill.likely_benign,.pill.benign{background:var(--green-bg);color:var(--green);}
+.pill.dot{width:8px;height:8px;border-radius:50%;padding:0;}
+
+.variant-card{border-left:4px solid var(--muted);}
+.variant-card.pathogenic,.variant-card.likely_pathogenic{border-left-color:var(--red);}
+.variant-card.vus{border-left-color:var(--amber);}
+.variant-card.likely_benign,.variant-card.benign{border-left-color:var(--green);}
+.variant-hgvs{font-family:var(--mono);font-size:13px;color:var(--ink);}
+
+/* disease detail */
+.detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--muted);}
+.section-title{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:13.5px;margin-bottom:6px;}
+.kv b{color:var(--muted);font-weight:600;font-size:12.5px;}
+.btn{
+  background:var(--teal);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;
+}
+.btn:hover{background:var(--teal-dark);}
+.btn.ghost{background:transparent;color:var(--teal-dark);border:1px solid var(--teal);}
+.btn.small{padding:5px 10px;font-size:12px;}
+.btn.subtle{background:var(--bg);color:var(--ink);border:1px solid var(--line);}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+
+textarea,select,input[type=text],input[type=number]{
+  font-family:var(--sans);font-size:13.5px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);width:100%;
+}
+label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin:10px 0 4px;}
+.field{margin-bottom:8px;}
+
+/* ACMG checklist */
+.acmg-group{margin-bottom:14px;}
+.acmg-group h4{font-size:12px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin:0 0 6px;}
+.acmg-row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;}
+.acmg-row input{width:auto;}
+.acmg-code{font-family:var(--mono);font-weight:700;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;flex-shrink:0;}
+.result-box{
+  border-radius:var(--radius);padding:16px 18px;margin-top:14px;border:1px solid var(--line);
+}
+
+/* pedigree */
+#pedigreeCanvas{width:100%;height:420px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);}
+.pedigree-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+
+/* misc */
+.empty{color:var(--muted);font-size:13.5px;padding:20px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;}
+@media (max-width:900px){.two-col{grid-template-columns:1fr;}}
+.list-plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+.list-plain li{font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:space-between;align-items:center;background:var(--panel);}
+.muted{color:var(--muted);}
+.right{margin-left:auto;}
+.toast{
+  position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;
+  font-size:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:all .25s ease;pointer-events:none;z-index:100;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+.switch{position:relative;display:inline-block;width:38px;height:20px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.2s;}
+.slider:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+input:checked + .slider{background:var(--teal);}
+input:checked + .slider:before{transform:translateX(18px);}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+.settings-row:last-child{border-bottom:none;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body data-theme="light">
+<div id="app">
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="mark">Eg</div>
+      <div>
+        <div class="name">EndoGenDx</div>
+        <div class="sub">v0.9 integrated core</div>
+      </div>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Overview</div>
+      <button class="navitem" data-route="dashboard"><span class="ic">◆</span>Dashboard</button>
+      <button class="navitem" data-route="search"><span class="ic">⌕</span>Universal Search</button>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Clinical Tools</div>
+      <button class="navitem" data-route="decision"><span class="ic">⌘</span>Decision Engine</button>
+      <button class="navitem" data-route="acmg"><span class="ic">Δ</span>ACMG Engine</button>
+      <button class="navitem" data-route="pedigree"><span class="ic">◇</span>Pedigree Builder</button>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Reference</div>
+      <button class="navitem" data-route="kb"><span class="ic">▤</span>Knowledge Base</button>
+      <button class="navitem" data-route="cases"><span class="ic">▥</span>Case Library</button>
+      <button class="navitem" data-route="saved"><span class="ic">★</span>Saved Items</button>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">System</div>
+      <button class="navitem" data-route="settings"><span class="ic">⚙</span>Settings</button>
+    </div>
+
+    <div class="sidebar-footer">Educational prototype.<br>Not a substitute for clinical genetics review.</div>
+  </nav>
+
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   ENDOGENDX — INTEGRATED MODULAR ARCHITECTURE
+   One shared data model (EndoDB). Every module reads/writes the same store.
+   ========================================================================= */
+
+/* -------------------------- 1. UNIVERSAL DATABASE ------------------------ */
+const EndoDB = {
+  genes: {},
+  diseases: {},
+  variants: {},
+  guidelines: {},
+  cases: {},
+  surveillance: {},
+  calculators: {},
+  pedigree: { members: [], proband: null },
+  reports: {}
+};
+
+/* ---- Genes ---- */
+EndoDB.genes.RET = {
+  id:"RET", name:"RET proto-oncogene", locus:"10q11.21", inheritance:"Autosomal dominant",
+  function:"Receptor tyrosine kinase; gain-of-function mutations drive MEN2 spectrum disorders.",
+  diseases:["MEN2A","MEN2B","FMTC"], guidelines:["ATA_MTC_2015","ACMG_2015"],
+  lofMechanism:false,
+  lofNote:"MEN2 is driven by gain-of-function missense substitutions, not loss-of-function — PVS1 (null variant) generally does not apply to RET/MEN2.",
+  hotspots:[
+    {codon:609,domain:"Cysteine-rich domain (exon 10)"},{codon:611,domain:"Cysteine-rich domain (exon 10)"},
+    {codon:618,domain:"Cysteine-rich domain (exon 10)"},{codon:620,domain:"Cysteine-rich domain (exon 10)"},
+    {codon:630,domain:"Cysteine-rich domain (exon 11)"},{codon:634,domain:"Cysteine-rich domain (exon 11)"},
+    {codon:768,domain:"Intracellular juxtamembrane (exon 13)"},{codon:790,domain:"Intracellular juxtamembrane (exon 13)"},
+    {codon:791,domain:"Intracellular juxtamembrane (exon 13)"},{codon:804,domain:"Tyrosine kinase domain 1 (exon 14)"},
+    {codon:883,domain:"Tyrosine kinase domain 2 (exon 15)"},{codon:891,domain:"Tyrosine kinase domain 2 (exon 15)"},
+    {codon:918,domain:"Tyrosine kinase domain 2 (exon 16)"}
+  ]
+};
+EndoDB.genes.MEN1 = {
+  id:"MEN1", name:"Menin", locus:"11q13.1", inheritance:"Autosomal dominant",
+  function:"Tumor suppressor; loss-of-function causes Multiple Endocrine Neoplasia type 1.",
+  diseases:["MEN1"], guidelines:["ACMG_2015"],
+  lofMechanism:true,
+  lofNote:"MEN1 disease results from loss-of-function — PVS1 is applicable to clearly null variants (nonsense, frameshift, canonical ±1/2 splice) in this gene.",
+  hotspots:[]
+};
+EndoDB.genes.VHL = {
+  id:"VHL", name:"Von Hippel-Lindau tumor suppressor", locus:"3p25.3", inheritance:"Autosomal dominant",
+  function:"Tumor suppressor regulating HIF; loss-of-function causes VHL disease (pheochromocytoma, RCC, hemangioblastoma).",
+  diseases:["VHL_DISEASE"], guidelines:["ACMG_2015"],
+  lofMechanism:true,
+  lofNote:"VHL disease results from loss-of-function — PVS1 is applicable to clearly null variants in this gene.",
+  hotspots:[]
+};
+EndoDB.genes.SDHB = {
+  id:"SDHB", name:"Succinate dehydrogenase subunit B", locus:"1p36.13", inheritance:"Autosomal dominant (parent-of-origin effects debated)",
+  function:"Mitochondrial complex II subunit; loss-of-function causes hereditary paraganglioma-pheochromocytoma, higher metastatic risk.",
+  diseases:["PGL_PCC"], guidelines:["ACMG_2015"],
+  lofMechanism:true,
+  lofNote:"SDHB-related disease results from loss-of-function — PVS1 is applicable to clearly null variants in this gene.",
+  hotspots:[]
+};
+
+/* ---- Short stature genes ---- */
+EndoDB.genes.SHOX = {
+  id:"SHOX", name:"Short stature homeobox", locus:"Xp22.33 / Yp11.2 (pseudoautosomal)", inheritance:"Pseudoautosomal dominant",
+  function:"Transcription factor required for normal limb/skeletal growth; haploinsufficiency (deletion or point mutation) causes short stature.",
+  diseases:["SHOX_DEFICIENCY"], guidelines:["PES_GROWTH_2021"], lofMechanism:true,
+  lofNote:"Disease results from haploinsufficiency — deletions and clearly null point variants are pathogenic via loss-of-function.", hotspots:[]
+};
+EndoDB.genes.GH1 = {
+  id:"GH1", name:"Growth hormone 1", locus:"17q23.3", inheritance:"Autosomal dominant or recessive (subtype-dependent)",
+  function:"Encodes pituitary growth hormone; splice-site mutations causing exon 3 skipping produce a dominant-negative isolated GH deficiency (IGHD type II).",
+  diseases:["IGHD"], guidelines:["PES_GROWTH_2021"], lofMechanism:true,
+  lofNote:"Recessive null alleles cause IGHD type IA/B; specific dominant-negative splice variants cause IGHD type II — mechanism is allele-specific.", hotspots:[]
+};
+EndoDB.genes.GHR = {
+  id:"GHR", name:"Growth hormone receptor", locus:"5p13.1", inheritance:"Autosomal recessive",
+  function:"GH receptor; biallelic loss-of-function causes GH insensitivity (Laron syndrome) with high GH but low IGF-1.",
+  diseases:["LARON_SYNDROME"], guidelines:["PES_GROWTH_2021"], lofMechanism:true,
+  lofNote:"Classic Laron syndrome results from biallelic loss-of-function.", hotspots:[]
+};
+EndoDB.genes.FGFR3 = {
+  id:"FGFR3", name:"Fibroblast growth factor receptor 3", locus:"4p16.3", inheritance:"Autosomal dominant",
+  function:"Negative regulator of endochondral bone growth; recurrent gain-of-function substitutions cause achondroplasia and hypochondroplasia.",
+  diseases:["ACHONDROPLASIA","HYPOCHONDROPLASIA"], guidelines:["PES_GROWTH_2021"], lofMechanism:false,
+  lofNote:"Achondroplasia/hypochondroplasia are gain-of-function disorders — PVS1 (null-variant logic) does not apply; almost all cases are recurrent missense substitutions.",
+  hotspots:[{codon:380,domain:"Transmembrane domain (achondroplasia hotspot)"},{codon:540,domain:"Proximal tyrosine kinase domain (hypochondroplasia hotspot)"}]
+};
+EndoDB.genes.NPR2 = {
+  id:"NPR2", name:"Natriuretic peptide receptor 2", locus:"9p13.3", inheritance:"Autosomal recessive (severe) / dominant (haploinsufficiency, milder)",
+  function:"CNP receptor promoting endochondral growth; biallelic loss-of-function causes acromesomelic dysplasia, Maroteaux type; heterozygous loss-of-function causes milder short stature.",
+  diseases:["NPR2_SHORT_STATURE"], guidelines:["PES_GROWTH_2021"], lofMechanism:true, lofNote:"Dosage-sensitive loss-of-function gene; biallelic LOF is severe, monoallelic LOF causes milder short stature.", hotspots:[]
+};
+
+/* ---- Precocious / delayed puberty genes ---- */
+EndoDB.genes.MKRN3 = {
+  id:"MKRN3", name:"Makorin ring finger protein 3", locus:"15q11.2 (imprinted, paternally expressed)", inheritance:"Autosomal dominant, imprinted — only paternally inherited variants cause disease",
+  function:"Represses GnRH pulsatile secretion prepubertally; loss-of-function removes this brake, causing central precocious puberty.",
+  diseases:["CPP"], guidelines:["PES_PUBERTY_2016"], lofMechanism:true,
+  lofNote:"Loss-of-function is the mechanism, but disease only manifests when the pathogenic variant is inherited from the father, due to maternal imprinting — always confirm parent-of-origin before counselling.", hotspots:[]
+};
+EndoDB.genes.LHCGR = {
+  id:"LHCGR", name:"Luteinizing hormone/choriogonadotropin receptor", locus:"2p16.3", inheritance:"Autosomal dominant (male-limited)",
+  function:"LH receptor; constitutively activating mutations cause familial male-limited precocious puberty (testotoxicosis) independent of gonadotropins.",
+  diseases:["TESTOTOXICOSIS"], guidelines:["PES_PUBERTY_2016"], lofMechanism:false,
+  lofNote:"Testotoxicosis is a gain-of-function receptor disorder — PVS1 logic does not apply.", hotspots:[]
+};
+EndoDB.genes.GNRHR = {
+  id:"GNRHR", name:"Gonadotropin-releasing hormone receptor", locus:"4q13.2", inheritance:"Autosomal recessive",
+  function:"Pituitary GnRH receptor; biallelic loss-of-function causes normosmic idiopathic hypogonadotropic hypogonadism (nIHH).",
+  diseases:["IHH"], guidelines:["PES_PUBERTY_2016"], lofMechanism:true, lofNote:"Classic recessive loss-of-function cause of normosmic IHH.", hotspots:[]
+};
+EndoDB.genes.ANOS1 = {
+  id:"ANOS1", name:"Anosmin-1 (KAL1)", locus:"Xp22.31", inheritance:"X-linked recessive",
+  function:"Guides GnRH neuron and olfactory axon migration; loss-of-function causes X-linked Kallmann syndrome (IHH with anosmia).",
+  diseases:["KALLMANN"], guidelines:["PES_PUBERTY_2016"], lofMechanism:true, lofNote:"X-linked recessive loss-of-function.", hotspots:[]
+};
+EndoDB.genes.FGFR1 = {
+  id:"FGFR1", name:"Fibroblast growth factor receptor 1", locus:"8p11.23", inheritance:"Autosomal dominant, variable/incomplete penetrance",
+  function:"GnRH neuron and olfactory development; haploinsufficiency causes Kallmann syndrome or normosmic IHH.",
+  diseases:["KALLMANN","IHH"], guidelines:["PES_PUBERTY_2016"], lofMechanism:true, lofNote:"Dominant loss-of-function with incomplete penetrance and variable expressivity, including within families.", hotspots:[]
+};
+EndoDB.genes.CHD7 = {
+  id:"CHD7", name:"Chromodomain helicase DNA binding protein 7", locus:"8q12.1", inheritance:"Autosomal dominant, usually de novo",
+  function:"Chromatin remodeler; loss-of-function causes CHARGE syndrome, which includes hypogonadotropic hypogonadism and anosmia.",
+  diseases:["CHARGE_SYNDROME"], guidelines:["PES_PUBERTY_2016"], lofMechanism:true, lofNote:"Haploinsufficiency is the established mechanism for CHARGE syndrome.", hotspots:[]
+};
+
+/* ---- DSD genes ---- */
+EndoDB.genes.SRY = {
+  id:"SRY", name:"Sex-determining region Y", locus:"Yp11.2", inheritance:"Y-linked; typically de novo",
+  function:"Master testis-determining transcription factor; loss-of-function causes 46,XY complete gonadal dysgenesis (Swyer syndrome); translocation to an X chromosome causes 46,XX testicular DSD.",
+  diseases:["XY_GONADAL_DYSGENESIS"], guidelines:["DSD_CONSENSUS_2016"], lofMechanism:true, lofNote:"Loss of SRY function prevents testis determination in a 46,XY individual.", hotspots:[]
+};
+EndoDB.genes.NR5A1 = {
+  id:"NR5A1", name:"Nuclear receptor subfamily 5 group A member 1 (SF-1)", locus:"9q33.3", inheritance:"Autosomal dominant, often de novo",
+  function:"Master regulator of adrenal and gonadal development; variants cause a broad 46,XY DSD spectrum and 46,XX primary ovarian insufficiency.",
+  diseases:["XY_GONADAL_DYSGENESIS"], guidelines:["DSD_CONSENSUS_2016"], lofMechanism:true, lofNote:"Haploinsufficiency causes disease; phenotype severity is highly variable even with the same variant.", hotspots:[]
+};
+EndoDB.genes.AR = {
+  id:"AR", name:"Androgen receptor", locus:"Xq12", inheritance:"X-linked",
+  function:"Mediates androgen action; loss-of-function causes complete or partial androgen insensitivity syndrome (CAIS/PAIS) in 46,XY individuals.",
+  diseases:["AIS"], guidelines:["DSD_CONSENSUS_2016"], lofMechanism:true, lofNote:"CAIS/PAIS result from loss-of-function of the androgen receptor; degree of residual function correlates loosely with phenotype severity.", hotspots:[]
+};
+EndoDB.genes.SRD5A2 = {
+  id:"SRD5A2", name:"Steroid 5-alpha-reductase 2", locus:"2p23.1", inheritance:"Autosomal recessive",
+  function:"Converts testosterone to dihydrotestosterone; biallelic loss-of-function causes 5-alpha-reductase deficiency (46,XY DSD with virilization at puberty).",
+  diseases:["FIVE_ARD"], guidelines:["DSD_CONSENSUS_2016"], lofMechanism:true, lofNote:"Classic recessive enzyme-deficiency disorder.", hotspots:[]
+};
+EndoDB.genes.STAR = {
+  id:"STAR", name:"Steroidogenic acute regulatory protein", locus:"8p11.23", inheritance:"Autosomal recessive",
+  function:"Transports cholesterol into mitochondria for steroidogenesis; biallelic loss-of-function causes congenital lipoid adrenal hyperplasia, the most severe form of CAH.",
+  diseases:["LIPOID_CAH"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Severe recessive loss-of-function disorder affecting all steroidogenesis.", hotspots:[]
+};
+
+/* ---- Adrenal genes ---- */
+EndoDB.genes.CYP21A2 = {
+  id:"CYP21A2", name:"21-hydroxylase", locus:"6p21.33", inheritance:"Autosomal recessive",
+  function:"Converts 17-hydroxyprogesterone to 11-deoxycortisol; deficiency is the most common cause of congenital adrenal hyperplasia (classic salt-wasting, simple-virilizing, and non-classic forms).",
+  diseases:["CAH_21OH"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Recessive enzyme deficiency; frequent gene conversion events with the CYP21A1P pseudogene complicate testing.", hotspots:[]
+};
+EndoDB.genes.CYP11B1 = {
+  id:"CYP11B1", name:"11-beta-hydroxylase", locus:"8q24.3", inheritance:"Autosomal recessive",
+  function:"Converts 11-deoxycortisol to cortisol and deoxycorticosterone to corticosterone; deficiency causes a CAH variant with hypertension from mineralocorticoid excess.",
+  diseases:["CAH_11OH"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Recessive enzyme deficiency.", hotspots:[]
+};
+EndoDB.genes.NR3C1 = {
+  id:"NR3C1", name:"Glucocorticoid receptor", locus:"5q31.3", inheritance:"Autosomal dominant or recessive (variant-dependent)",
+  function:"Mediates cortisol action; loss-of-function causes generalized glucocorticoid resistance with compensatory ACTH/cortisol elevation without Cushingoid features.",
+  diseases:["GC_RESISTANCE"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Loss-of-function reduces glucocorticoid signaling despite elevated cortisol.", hotspots:[]
+};
+EndoDB.genes.MC2R = {
+  id:"MC2R", name:"Melanocortin 2 receptor (ACTH receptor)", locus:"18p11.21", inheritance:"Autosomal recessive",
+  function:"Adrenal ACTH receptor; biallelic loss-of-function causes familial glucocorticoid deficiency type 1 (ACTH resistance) with preserved mineralocorticoid function.",
+  diseases:["FAM_GC_DEFICIENCY"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Recessive receptor loss-of-function.", hotspots:[]
+};
+EndoDB.genes.NR0B1 = {
+  id:"NR0B1", name:"Nuclear receptor subfamily 0 group B member 1 (DAX-1)", locus:"Xp21.2", inheritance:"X-linked recessive",
+  function:"Adrenal and gonadal development regulator; loss-of-function causes X-linked congenital adrenal hypoplasia with hypogonadotropic hypogonadism.",
+  diseases:["XL_AHC"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"X-linked recessive loss-of-function, often a contiguous gene deletion with GK/DMD.", hotspots:[]
+};
+EndoDB.genes.AIRE = {
+  id:"AIRE", name:"Autoimmune regulator", locus:"21q22.3", inheritance:"Autosomal recessive (rare dominant-negative variants reported)",
+  function:"Promotes thymic self-antigen expression and central immune tolerance; loss-of-function causes autoimmune polyendocrine syndrome type 1 (APS-1/APECED).",
+  diseases:["APS1"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Classic recessive loss-of-function causing multi-organ autoimmunity.", hotspots:[]
+};
+EndoDB.genes.ARMC5 = {
+  id:"ARMC5", name:"Armadillo repeat containing 5", locus:"16p11.2", inheritance:"Autosomal dominant (germline) with a somatic second hit",
+  function:"Tumor suppressor; germline loss-of-function plus a somatic second hit in adrenal nodules causes primary bilateral macronodular adrenal hyperplasia (PBMAH) and ACTH-independent Cushing syndrome.",
+  diseases:["PBMAH"], guidelines:["ES_CAH_2018"], lofMechanism:true, lofNote:"Two-hit tumor suppressor mechanism, analogous to other endocrine tumor-predisposition genes.", hotspots:[]
+};
+
+/* ---- Bone and mineral metabolism genes ---- */
+EndoDB.genes.PTH = {
+  id:"PTH", name:"Parathyroid hormone", locus:"11p15.3", inheritance:"Autosomal dominant or recessive (variant-dependent)",
+  function:"Encodes PTH; loss-of-function causes isolated hypoparathyroidism.",
+  diseases:["ISOLATED_HYPOPARA"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Loss-of-function reduces PTH secretion or bioactivity.", hotspots:[]
+};
+EndoDB.genes.CASR = {
+  id:"CASR", name:"Calcium-sensing receptor", locus:"3q13.33", inheritance:"Autosomal dominant",
+  function:"Sets the calcium set-point for PTH secretion and renal calcium handling. Loss-of-function causes familial hypocalciuric hypercalcemia (FHH); gain-of-function causes autosomal dominant hypocalcemia (ADH).",
+  diseases:["FHH","ADH_CASR"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:null,
+  lofNote:"CASR is mechanism-dependent on the variant: loss-of-function variants raise the calcium set-point (FHH), while gain-of-function variants lower it (ADH) — PVS1-type logic only applies to the FHH direction and must be interpreted with the actual phenotype/functional data.", hotspots:[]
+};
+EndoDB.genes.PHEX = {
+  id:"PHEX", name:"Phosphate regulating endopeptidase homolog X-linked", locus:"Xp22.11", inheritance:"X-linked dominant",
+  function:"Regulates FGF23 degradation; loss-of-function causes X-linked hypophosphatemic rickets (XLH) via FGF23 excess and renal phosphate wasting.",
+  diseases:["XLH"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Loss-of-function raises FGF23 indirectly, driving phosphate wasting.", hotspots:[]
+};
+EndoDB.genes.FGF23 = {
+  id:"FGF23", name:"Fibroblast growth factor 23", locus:"12p13.32", inheritance:"Autosomal dominant",
+  function:"Phosphaturic hormone; stabilizing gain-of-function mutations that resist cleavage cause autosomal dominant hypophosphatemic rickets (ADHR).",
+  diseases:["ADHR"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:false, lofNote:"ADHR is a gain-of-function (stabilizing) disorder, not a null-variant disorder.", hotspots:[]
+};
+EndoDB.genes.CYP27B1 = {
+  id:"CYP27B1", name:"25-hydroxyvitamin D 1-alpha-hydroxylase", locus:"12q14.1", inheritance:"Autosomal recessive",
+  function:"Converts 25(OH)D to active 1,25(OH)2D; biallelic loss-of-function causes vitamin D-dependent rickets type 1A.",
+  diseases:["VDDR1A"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Classic recessive enzyme deficiency.", hotspots:[]
+};
+EndoDB.genes.VDR = {
+  id:"VDR", name:"Vitamin D receptor", locus:"12q13.11", inheritance:"Autosomal recessive",
+  function:"Mediates vitamin D action; biallelic loss-of-function causes vitamin D-dependent rickets type 2A, often with alopecia and end-organ vitamin D resistance.",
+  diseases:["VDDR2A"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Classic recessive receptor loss-of-function.", hotspots:[]
+};
+EndoDB.genes.COL1A1 = {
+  id:"COL1A1", name:"Collagen type I alpha 1 chain", locus:"17q21.33", inheritance:"Autosomal dominant",
+  function:"Major bone collagen subunit; quantitative or qualitative defects cause osteogenesis imperfecta with variable severity.",
+  diseases:["OI"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:null,
+  lofNote:"Haploinsufficiency (null alleles) tends to cause milder OI, while structural glycine-substitution variants (not null) often cause more severe disease — mechanism is variant-type dependent.", hotspots:[]
+};
+EndoDB.genes.LRP5 = {
+  id:"LRP5", name:"LDL receptor related protein 5", locus:"11q13.2", inheritance:"Autosomal recessive (low bone mass) / dominant (high bone mass)",
+  function:"Wnt co-receptor regulating bone formation; loss-of-function causes osteoporosis-pseudoglioma syndrome, while gain-of-function causes high bone mass phenotypes.",
+  diseases:["OPPG"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Biallelic loss-of-function causes the classic low bone mass phenotype discussed here; separate activating variants cause the opposite, high bone mass phenotype.", hotspots:[]
+};
+EndoDB.genes.CLCN7 = {
+  id:"CLCN7", name:"Chloride voltage-gated channel 7", locus:"16p13.3", inheritance:"Autosomal dominant (mild) or recessive (severe infantile)",
+  function:"Osteoclast chloride channel required for bone resorption; loss-of-function causes osteopetrosis, ranging from severe infantile (recessive) to milder adult-onset (dominant) forms.",
+  diseases:["OSTEOPETROSIS"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:true, lofNote:"Loss-of-function impairs osteoclast bone resorption; zygosity determines severity.", hotspots:[]
+};
+
+/* ---- Neuroendocrine / pituitary genes ---- */
+EndoDB.genes.AIP = {
+  id:"AIP", name:"Aryl hydrocarbon receptor interacting protein", locus:"11q13.2", inheritance:"Autosomal dominant, low penetrance",
+  function:"Tumor suppressor in somatotroph/lactotroph cells; loss-of-function causes familial isolated pituitary adenoma (FIPA), often somatotropinomas presenting at a young age.",
+  diseases:["FIPA"], guidelines:["ACMG_2015"], lofMechanism:true, lofNote:"Loss-of-function tumor suppressor mechanism with reduced penetrance.", hotspots:[]
+};
+EndoDB.genes.PRKAR1A = {
+  id:"PRKAR1A", name:"Protein kinase cAMP-dependent regulatory type I alpha", locus:"17q24.2", inheritance:"Autosomal dominant",
+  function:"Regulatory subunit of protein kinase A; loss-of-function causes Carney complex (cardiac/skin myxomas, spotty pigmentation, and multiple endocrine tumors).",
+  diseases:["CARNEY_COMPLEX"], guidelines:["ACMG_2015"], lofMechanism:true, lofNote:"Haploinsufficiency is the established mechanism for Carney complex.", hotspots:[]
+};
+EndoDB.genes.CDKN1B = {
+  id:"CDKN1B", name:"Cyclin dependent kinase inhibitor 1B (p27)", locus:"12p13.1", inheritance:"Autosomal dominant",
+  function:"Cell-cycle regulator/tumor suppressor; loss-of-function causes Multiple Endocrine Neoplasia type 4 (MEN4), a MEN1-like phenocopy.",
+  diseases:["MEN4"], guidelines:["ACMG_2015"], lofMechanism:true, lofNote:"Loss-of-function tumor suppressor mechanism, analogous to MEN1.", hotspots:[]
+};
+EndoDB.genes.GNAS = {
+  id:"GNAS", name:"GNAS complex locus (Gs-alpha)", locus:"20q13.32", inheritance:"Imprinted; mechanism and inheritance depend on the specific disease",
+  function:"Encodes the stimulatory G-protein alpha subunit. Post-zygotic mosaic activating mutations (codon 201) cause McCune-Albright syndrome and somatotroph adenomas (gsp oncogene); maternal-allele loss-of-function causes pseudohypoparathyroidism type 1A / Albright hereditary osteodystrophy.",
+  diseases:["MCCUNE_ALBRIGHT","PHP1A"], guidelines:["BONE_MINERAL_CONSENSUS"], lofMechanism:null,
+  lofNote:"GNAS is a textbook example of opposite mechanisms at one locus: post-zygotic gain-of-function mosaicism causes McCune-Albright syndrome, while germline maternal-allele loss-of-function causes pseudohypoparathyroidism 1A — always interpret PVS1/PS3-type logic in light of the specific phenotype and, where relevant, parent-of-origin.",
+  hotspots:[{codon:201,domain:"GTPase (switch II) region — classic McCune-Albright activating hotspot"}]
+};
+
+/* ---- Diabetes / MODY / metabolic genes ---- */
+EndoDB.genes.GCK = {
+  id:"GCK", name:"Glucokinase", locus:"7p13", inheritance:"Autosomal dominant",
+  function:"Pancreatic glucose sensor that sets the glucose threshold for insulin release; heterozygous loss-of-function raises this threshold, causing mild, stable, lifelong fasting hyperglycemia (GCK-MODY / MODY2).",
+  diseases:["MODY2_GCK"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true,
+  lofNote:"Haploinsufficiency resets rather than abolishes glucose sensing — this is usually a benign, non-progressive condition rather than classic progressive diabetes.", hotspots:[]
+};
+EndoDB.genes.HNF1A = {
+  id:"HNF1A", name:"Hepatocyte nuclear factor 1-alpha", locus:"12q24.31", inheritance:"Autosomal dominant",
+  function:"Pancreatic beta-cell transcription factor; haploinsufficiency causes progressive insulin secretory failure — the most common cause of MODY (MODY3), notably sensitive to sulfonylureas.",
+  diseases:["MODY3_HNF1A"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true,
+  lofNote:"Haploinsufficiency is the established mechanism.",
+  hotspots:[{codon:291,domain:"POU-homeodomain/transactivation region — most common recurrent frameshift hotspot"}]
+};
+EndoDB.genes.HNF4A = {
+  id:"HNF4A", name:"Hepatocyte nuclear factor 4-alpha", locus:"20q13.12", inheritance:"Autosomal dominant",
+  function:"Upstream regulator of HNF1A in the beta-cell transcription network; haploinsufficiency causes a MODY1 phenotype similar to HNF1A-MODY, often with neonatal macrosomia and transient hypoglycemia.",
+  diseases:["MODY1_HNF4A"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true, lofNote:"Haploinsufficiency is the established mechanism.", hotspots:[]
+};
+EndoDB.genes.HNF1B = {
+  id:"HNF1B", name:"Hepatocyte nuclear factor 1-beta", locus:"17q12", inheritance:"Autosomal dominant, often de novo (frequently whole-gene deletion)",
+  function:"Developmental transcription factor for pancreas and kidney; haploinsufficiency causes renal cysts and diabetes syndrome (RCAD) with pancreatic hypoplasia and genital tract anomalies.",
+  diseases:["MODY5_HNF1B"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true, lofNote:"Haploinsufficiency, frequently from a 17q12 microdeletion rather than a point variant.", hotspots:[]
+};
+EndoDB.genes.KCNJ11 = {
+  id:"KCNJ11", name:"Potassium inwardly rectifying channel subfamily J member 11 (Kir6.2)", locus:"11p15.1", inheritance:"Autosomal dominant, usually de novo",
+  function:"Pore-forming subunit of the pancreatic KATP channel; activating (gain-of-function) variants keep the channel open and suppress insulin release, causing permanent or transient neonatal diabetes (severe variants cause DEND syndrome with developmental delay and epilepsy).",
+  diseases:["NEONATAL_DIABETES"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:false,
+  lofNote:"Neonatal diabetes results from gain-of-function; the opposite direction — loss-of-function of the same channel — instead causes congenital hyperinsulinism, not modeled here.",
+  hotspots:[{codon:59,domain:"ATP-binding pocket (Kir6.2) — classic PNDM/DEND hotspot"}]
+};
+EndoDB.genes.ABCC8 = {
+  id:"ABCC8", name:"ATP binding cassette subfamily C member 8 (SUR1)", locus:"11p15.1", inheritance:"Autosomal dominant or recessive (variant-dependent)",
+  function:"Regulatory sulfonylurea-receptor subunit of the pancreatic KATP channel, partnering with KCNJ11; activating variants cause neonatal diabetes, while inactivating variants cause the opposite — congenital hyperinsulinism.",
+  diseases:["NEONATAL_DIABETES"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:false,
+  lofNote:"As modeled here (neonatal diabetes), the mechanism is gain-of-function; loss-of-function variants in the same gene instead cause congenital hyperinsulinism, not modeled here.", hotspots:[]
+};
+EndoDB.genes.HLA_DR_DQ = {
+  id:"HLA_DR_DQ", name:"HLA class II region (DR3/DR4-DQ risk haplotypes)", locus:"6p21.32", inheritance:"Complex / polygenic — not a single Mendelian gene",
+  function:"The dominant genetic risk locus for autoimmune type 1 diabetes, acting alongside other risk loci and islet autoantibodies (GAD65, IA-2, ZnT8, insulin) rather than as a single causal variant.",
+  diseases:["TYPE1_DIABETES"], guidelines:["ADA_T1D_STANDARDS"], lofMechanism:false,
+  lofNote:"This is a polygenic risk locus, not a Mendelian gene — the ACMG/AMP single-variant classification framework used elsewhere in this app does not apply here.", hotspots:[]
+};
+EndoDB.genes.FOXP3 = {
+  id:"FOXP3", name:"Forkhead box P3", locus:"Xp11.23", inheritance:"X-linked recessive",
+  function:"Master transcription factor for regulatory T-cell development; loss-of-function causes IPEX syndrome (Immune dysregulation, Polyendocrinopathy, Enteropathy, X-linked), with neonatal autoimmune diabetes as a defining feature.",
+  diseases:["IPEX_SYNDROME"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true, lofNote:"Classic X-linked recessive loss-of-function causing severe, early multi-organ autoimmunity.", hotspots:[]
+};
+EndoDB.genes.WFS1 = {
+  id:"WFS1", name:"Wolframin ER transmembrane glycoprotein", locus:"4p16.1", inheritance:"Autosomal recessive (classic) / dominant (some milder allelic disorders)",
+  function:"ER-stress-response protein needed for beta-cell and neuronal survival; biallelic loss-of-function causes Wolfram syndrome (DIDMOAD: diabetes insipidus, non-autoimmune diabetes mellitus, optic atrophy, and deafness).",
+  diseases:["WOLFRAM_SYNDROME"], guidelines:["MONOGENIC_DIABETES_CONSENSUS"], lofMechanism:true, lofNote:"Classic recessive loss-of-function causing progressive multi-system degeneration.", hotspots:[]
+};
+EndoDB.genes.LEP = {
+  id:"LEP", name:"Leptin", locus:"7q32.1", inheritance:"Autosomal recessive",
+  function:"Adipocyte-derived satiety hormone; biallelic loss-of-function causes severe early-onset hyperphagic obesity with undetectable leptin levels.",
+  diseases:["LEPTIN_DEFICIENCY"], guidelines:["OBESITY_GENETICS_CONSENSUS"], lofMechanism:true, lofNote:"Classic recessive hormone-deficiency disorder, responsive to recombinant leptin replacement.", hotspots:[]
+};
+EndoDB.genes.LEPR = {
+  id:"LEPR", name:"Leptin receptor", locus:"1p31.3", inheritance:"Autosomal recessive",
+  function:"Hypothalamic leptin receptor; biallelic loss-of-function causes severe early-onset obesity similar to leptin deficiency but with normal-to-high circulating leptin.",
+  diseases:["LEPTIN_RECEPTOR_DEFICIENCY"], guidelines:["OBESITY_GENETICS_CONSENSUS"], lofMechanism:true, lofNote:"Classic recessive receptor loss-of-function.", hotspots:[]
+};
+EndoDB.genes.POMC = {
+  id:"POMC", name:"Proopiomelanocortin", locus:"2p23.3", inheritance:"Autosomal recessive",
+  function:"Precursor of ACTH and alpha-MSH; biallelic loss-of-function causes obesity plus ACTH deficiency (adrenal insufficiency) and often red hair from loss of melanocortin signaling.",
+  diseases:["POMC_DEFICIENCY"], guidelines:["OBESITY_GENETICS_CONSENSUS"], lofMechanism:true, lofNote:"Recessive loss-of-function affecting multiple downstream melanocortin peptides.", hotspots:[]
+};
+EndoDB.genes.MC4R = {
+  id:"MC4R", name:"Melanocortin 4 receptor", locus:"18q21.32", inheritance:"Autosomal dominant / co-dominant (dosage-sensitive)",
+  function:"Hypothalamic satiety receptor and the most common monogenic cause of severe early-onset obesity; loss-of-function increases food intake in a dose-dependent manner (heterozygotes are also affected, more severely if biallelic).",
+  diseases:["MC4R_OBESITY"], guidelines:["OBESITY_GENETICS_CONSENSUS"], lofMechanism:true, lofNote:"Dosage-sensitive loss-of-function; the most common identified monogenic obesity cause.", hotspots:[]
+};
+EndoDB.genes.PCSK1 = {
+  id:"PCSK1", name:"Proprotein convertase subtilisin/kexin type 1", locus:"5q15", inheritance:"Autosomal recessive",
+  function:"Processes multiple prohormones (proinsulin, POMC, proglucagon); biallelic loss-of-function causes obesity with malabsorptive diarrhea and variable additional endocrinopathies (adrenal insufficiency, hypogonadotropic hypogonadism).",
+  diseases:["PCSK1_DEFICIENCY"], guidelines:["OBESITY_GENETICS_CONSENSUS"], lofMechanism:true, lofNote:"Recessive loss-of-function affecting prohormone processing broadly, not just one hormone axis.", hotspots:[]
+};
+EndoDB.genes.LDLR = {
+  id:"LDLR", name:"Low-density lipoprotein receptor", locus:"19p13.2", inheritance:"Autosomal dominant (co-dominant)",
+  function:"Clears LDL cholesterol from the circulation via hepatic uptake; loss-of-function causes familial hypercholesterolemia, with markedly elevated LDL-C from birth and early atherosclerotic cardiovascular disease risk.",
+  diseases:["FH_LDLR"], guidelines:["LIPID_FH_GUIDELINE"], lofMechanism:true, lofNote:"Loss-of-function/haploinsufficiency is the classic heterozygous FH mechanism; homozygous or compound heterozygous loss-of-function causes a much more severe phenotype.", hotspots:[]
+};
+
+/* ---- Congenital hypothyroidism / thyroid genes ---- */
+EndoDB.genes.PAX8 = {
+  id:"PAX8", name:"Paired box 8", locus:"2q14.1", inheritance:"Autosomal dominant, often de novo",
+  function:"Thyroid follicular cell transcription factor required for thyroid gland development; loss-of-function causes thyroid dysgenesis (hypoplasia or ectopia) and congenital hypothyroidism.",
+  diseases:["CH_THYROID_DYSGENESIS"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Haploinsufficiency impairs thyroid organogenesis.", hotspots:[]
+};
+EndoDB.genes["NKX2-1"] = {
+  id:"NKX2-1", name:"NK2 homeobox 1 (TTF-1)", locus:"14q13.3", inheritance:"Autosomal dominant, often de novo",
+  function:"Master transcription factor co-expressed in thyroid, lung, and specific brain regions; loss-of-function causes brain-lung-thyroid syndrome (congenital hypothyroidism, neonatal respiratory distress, and benign hereditary chorea).",
+  diseases:["BRAIN_LUNG_THYROID_SYNDROME"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Haploinsufficiency disrupts development across all three co-expressing organ systems.", hotspots:[]
+};
+EndoDB.genes.FOXE1 = {
+  id:"FOXE1", name:"Forkhead box E1 (TTF-2)", locus:"9q22.33", inheritance:"Autosomal recessive",
+  function:"Thyroid and palate developmental transcription factor; biallelic loss-of-function causes Bamforth-Lazarus syndrome (thyroid agenesis, cleft palate, choanal atresia, and spiky hair).",
+  diseases:["BAMFORTH_LAZARUS_SYNDROME"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Rare recessive loss-of-function causing a distinctive multi-organ developmental syndrome.", hotspots:[]
+};
+EndoDB.genes.TPO = {
+  id:"TPO", name:"Thyroid peroxidase", locus:"2p25.3", inheritance:"Autosomal recessive",
+  function:"Catalyzes thyroid hormone synthesis (iodide organification and coupling); biallelic loss-of-function is the most common cause of thyroid dyshormonogenesis, presenting with a goiter and congenital hypothyroidism.",
+  diseases:["CH_DYSHORMONOGENESIS"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Classic recessive enzyme deficiency causing goitrous congenital hypothyroidism.", hotspots:[]
+};
+EndoDB.genes.TG = {
+  id:"TG", name:"Thyroglobulin", locus:"8q24.22", inheritance:"Autosomal recessive",
+  function:"Scaffold protein for thyroid hormone synthesis and storage; biallelic loss-of-function causes goitrous dyshormonogenesis, often with low serum thyroglobulin relative to goiter size.",
+  diseases:["CH_DYSHORMONOGENESIS"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Recessive loss-of-function impairing hormone storage/synthesis.", hotspots:[]
+};
+EndoDB.genes.SLC5A5 = {
+  id:"SLC5A5", name:"Solute carrier family 5 member 5 (sodium-iodide symporter, NIS)", locus:"19p12", inheritance:"Autosomal recessive",
+  function:"Mediates active iodide uptake into thyroid follicular cells; biallelic loss-of-function causes an iodide-trapping defect with goitrous congenital hypothyroidism, correctable with high-dose iodide supplementation.",
+  diseases:["CH_DYSHORMONOGENESIS"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Recessive loss-of-function impairing the first step of thyroid hormone synthesis.", hotspots:[]
+};
+EndoDB.genes.DUOX2 = {
+  id:"DUOX2", name:"Dual oxidase 2", locus:"15q21.1", inheritance:"Autosomal recessive (biallelic) / dominant (monoallelic, often transient/mild)",
+  function:"Generates the hydrogen peroxide required by thyroid peroxidase for hormone synthesis; loss-of-function causes dyshormonogenesis ranging from transient mild hypothyroidism (monoallelic) to permanent congenital hypothyroidism (biallelic).",
+  diseases:["CH_DYSHORMONOGENESIS"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Severity is dosage-dependent — monoallelic variants often cause only transient hypothyroidism.", hotspots:[]
+};
+EndoDB.genes.SLC26A4 = {
+  id:"SLC26A4", name:"Solute carrier family 26 member 4 (pendrin)", locus:"7q22.3", inheritance:"Autosomal recessive",
+  function:"Apical iodide/chloride transporter in the thyroid and inner ear; biallelic loss-of-function causes Pendred syndrome — goiter with mild dyshormonogenesis plus sensorineural hearing loss and enlarged vestibular aqueduct.",
+  diseases:["PENDRED_SYNDROME"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Classic recessive loss-of-function affecting both thyroid and inner-ear ion transport.", hotspots:[]
+};
+EndoDB.genes.TSHB = {
+  id:"TSHB", name:"Thyroid stimulating hormone subunit beta", locus:"1p13.2", inheritance:"Autosomal recessive",
+  function:"Beta subunit conferring TSH's hormonal specificity; biallelic loss-of-function causes isolated central congenital hypothyroidism with low/inappropriately normal TSH despite low free T4.",
+  diseases:["CENTRAL_CH_TSHB"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:true, lofNote:"Recessive loss-of-function; this form is missed by TSH-based newborn screening and requires free T4-based or clinical detection.", hotspots:[]
+};
+EndoDB.genes.TSHR = {
+  id:"TSHR", name:"Thyroid stimulating hormone receptor", locus:"14q31.1", inheritance:"Autosomal recessive (loss-of-function) or dominant/somatic (gain-of-function)",
+  function:"Thyroid follicular cell TSH receptor. Loss-of-function causes TSH resistance (subclinical to overt congenital hypothyroidism without a goiter); gain-of-function instead causes non-autoimmune hyperthyroidism/toxic hyperplasia — opposite mechanisms at the same receptor.",
+  diseases:["TSHR_RESISTANCE"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:null,
+  lofNote:"TSHR is mechanism-dependent on the variant, much like CASR and GNAS: loss-of-function causes TSH resistance/hypothyroidism (modeled here), while gain-of-function instead causes non-autoimmune hyperthyroidism — interpret PVS1-type logic only in light of the actual phenotype.", hotspots:[]
+};
+EndoDB.genes.THRB = {
+  id:"THRB", name:"Thyroid hormone receptor beta", locus:"3p24.2", inheritance:"Autosomal dominant",
+  function:"Nuclear thyroid hormone receptor; dominant-negative variants cause resistance to thyroid hormone beta, with elevated free T4/T3 but non-suppressed (inappropriately normal or high) TSH.",
+  diseases:["RTH_THRB"], guidelines:["CH_SCREENING_GUIDELINE"], lofMechanism:false,
+  lofNote:"Disease-causing variants act through a dominant-negative mechanism on the receptor, not simple loss-of-function/null-variant logic — PVS1 does not apply in the usual sense.", hotspots:[]
+};
+
+/* ---- Diseases ---- */
+EndoDB.diseases.MEN2A = {
+  id:"MEN2A", name:"Multiple Endocrine Neoplasia type 2A", gene:"RET", inheritance:"Autosomal dominant",
+  summary:"Medullary thyroid carcinoma (MTC) with variable pheochromocytoma and primary hyperparathyroidism, driven by RET codon-specific mutations, most classically at codon 634.",
+  features:["Medullary thyroid carcinoma (~95%)","Pheochromocytoma (~50%)","Primary hyperparathyroidism (~20-30%)"],
+  recommendedTest:"RET gene sequencing (targeted exon panel covering exons 10, 11, 13-16)",
+  surveillanceKey:"RET",
+  guidelines:["ATA_MTC_2015"], relatedVariants:["RET_C634Y","RET_A883F"], cases:["CASE_MEN2A_1"]
+};
+EndoDB.diseases.MEN2B = {
+  id:"MEN2B", name:"Multiple Endocrine Neoplasia type 2B", gene:"RET", inheritance:"Autosomal dominant (often de novo)",
+  summary:"Aggressive early-onset MTC, mucosal neuromas, marfanoid habitus and intestinal ganglioneuromatosis, almost always driven by RET p.Met918Thr.",
+  features:["Early, aggressive MTC (highest risk category)","Mucosal neuromas","Marfanoid body habitus","Intestinal ganglioneuromatosis"],
+  recommendedTest:"RET gene sequencing, exon 16 (M918T) targeted first",
+  surveillanceKey:"RET",
+  guidelines:["ATA_MTC_2015"], relatedVariants:["RET_M918T"], cases:["CASE_MEN2B_1"]
+};
+EndoDB.diseases.FMTC = {
+  id:"FMTC", name:"Familial Medullary Thyroid Carcinoma", gene:"RET", inheritance:"Autosomal dominant",
+  summary:"MTC only, without pheochromocytoma or hyperparathyroidism, generally associated with lower-risk RET mutations.",
+  features:["MTC only","No pheochromocytoma","No hyperparathyroidism"],
+  recommendedTest:"RET gene sequencing (full coding region if FMTC suspected clinically)",
+  surveillanceKey:"RET",
+  guidelines:["ATA_MTC_2015"], relatedVariants:["RET_A883F"], cases:[]
+};
+EndoDB.diseases.MEN1 = {
+  id:"MEN1", name:"Multiple Endocrine Neoplasia type 1", gene:"MEN1", inheritance:"Autosomal dominant",
+  summary:"Classic triad of parathyroid, pituitary, and pancreatic/duodenal neuroendocrine tumors due to MEN1 loss-of-function.",
+  features:["Primary hyperparathyroidism (~90-95%)","Pituitary adenomas (~30-40%)","Pancreatic/duodenal NETs (~30-70%)"],
+  recommendedTest:"MEN1 full gene sequencing plus deletion/duplication analysis",
+  surveillanceKey:"MEN1",
+  guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.VHL_DISEASE = {
+  id:"VHL_DISEASE", name:"Von Hippel-Lindau Disease", gene:"VHL", inheritance:"Autosomal dominant",
+  summary:"Multisystem tumor syndrome with retinal and CNS hemangioblastomas, renal cell carcinoma, pheochromocytoma, and pancreatic lesions.",
+  features:["CNS/retinal hemangioblastoma","Clear cell renal cell carcinoma","Pheochromocytoma / paraganglioma","Pancreatic cysts and NETs"],
+  recommendedTest:"VHL full gene sequencing plus deletion/duplication analysis",
+  surveillanceKey:"VHL",
+  guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.PGL_PCC = {
+  id:"PGL_PCC", name:"Hereditary Paraganglioma-Pheochromocytoma Syndrome", gene:"SDHB", inheritance:"Autosomal dominant",
+  summary:"Predisposition to paraganglioma and pheochromocytoma; SDHB-related disease carries the highest metastatic potential among SDHx genes.",
+  features:["Paraganglioma (head/neck or extra-adrenal)","Pheochromocytoma","Higher metastatic risk with SDHB"],
+  recommendedTest:"SDHx gene panel (SDHA/B/C/D, SDHAF2)",
+  surveillanceKey:"SDHB",
+  guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+
+/* ---- Short stature diseases ---- */
+EndoDB.diseases.SHOX_DEFICIENCY = {
+  id:"SHOX_DEFICIENCY", name:"SHOX Deficiency (incl. Léri-Weill dyschondrosteosis)", gene:"SHOX", inheritance:"Pseudoautosomal dominant",
+  summary:"Disproportionate short stature from SHOX haploinsufficiency, ranging from mild idiopathic short stature to Léri-Weill dyschondrosteosis with mesomelic shortening and Madelung deformity.",
+  features:["Disproportionate short stature (short limbs relative to trunk)","Madelung deformity of the wrist","Mesomelia","High-arched palate"],
+  recommendedTest:"SHOX/PAR1 deletion/duplication analysis (MLPA) plus sequencing", surveillanceKey:"SHORT_STATURE_GENERAL",
+  guidelines:["PES_GROWTH_2021"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.IGHD = {
+  id:"IGHD", name:"Isolated Growth Hormone Deficiency", gene:"GH1", inheritance:"Autosomal dominant or recessive (type-dependent)",
+  summary:"Reduced or absent GH secretion causing proportionate short stature with normal birth size but progressive growth failure in infancy/childhood.",
+  features:["Postnatal growth failure","Delayed bone age","Frontal bossing / midface hypoplasia (some cases)","Low IGF-1 and IGFBP-3"],
+  recommendedTest:"GH1 sequencing; GH stimulation testing and pituitary MRI as first-line clinical workup",
+  surveillanceKey:"GHD", guidelines:["PES_GROWTH_2021"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.LARON_SYNDROME = {
+  id:"LARON_SYNDROME", name:"Laron Syndrome (GH insensitivity)", gene:"GHR", inheritance:"Autosomal recessive",
+  summary:"Severe short stature from GH receptor loss-of-function; GH levels are elevated but IGF-1 generation fails, so exogenous GH is ineffective.",
+  features:["Severe proportionate short stature","High GH, low IGF-1/IGFBP-3","Truncal obesity","Characteristic facial features (frontal bossing, saddle nose)"],
+  recommendedTest:"GHR sequencing; IGF-1 generation test", surveillanceKey:"GHD", guidelines:["PES_GROWTH_2021"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.ACHONDROPLASIA = {
+  id:"ACHONDROPLASIA", name:"Achondroplasia", gene:"FGFR3", inheritance:"Autosomal dominant (~80% de novo)",
+  summary:"The most common skeletal dysplasia, caused almost exclusively by a recurrent FGFR3 gain-of-function substitution (p.Gly380Arg), with rhizomelic short stature and characteristic craniofacial features.",
+  features:["Rhizomelic (proximal) limb shortening","Macrocephaly with frontal bossing","Trident hand","Thoracolumbar kyphosis in infancy","Risk of craniocervical junction stenosis"],
+  recommendedTest:"Targeted FGFR3 codon 380 (and 540) sequencing — confirmatory rather than screening in classic cases",
+  surveillanceKey:"ACHONDROPLASIA", guidelines:["PES_GROWTH_2021"], relatedVariants:["FGFR3_G380R"], cases:["CASE_ACHON_1"]
+};
+EndoDB.diseases.HYPOCHONDROPLASIA = {
+  id:"HYPOCHONDROPLASIA", name:"Hypochondroplasia", gene:"FGFR3", inheritance:"Autosomal dominant",
+  summary:"Milder skeletal dysplasia allelic to achondroplasia, usually from FGFR3 p.Asn540Lys, with disproportionate short stature that may not be obvious until early childhood.",
+  features:["Mild rhizomelic short stature","Relative macrocephaly (less pronounced than achondroplasia)","Short, broad hands and feet","Lumbar lordosis"],
+  recommendedTest:"Targeted FGFR3 codon 540 sequencing", surveillanceKey:"ACHONDROPLASIA", guidelines:["PES_GROWTH_2021"], relatedVariants:["FGFR3_N540K"], cases:[]
+};
+EndoDB.diseases.NPR2_SHORT_STATURE = {
+  id:"NPR2_SHORT_STATURE", name:"NPR2-related Short Stature / Acromesomelic Dysplasia, Maroteaux type", gene:"NPR2", inheritance:"Autosomal recessive (severe) / dominant (mild)",
+  summary:"CNP-receptor pathway disorder causing a spectrum from mild idiopathic short stature (heterozygous loss-of-function) to severe acromesomelic dysplasia (biallelic loss-of-function).",
+  features:["Short stature (severity dosage-dependent)","Short middle/distal limb segments in biallelic disease","Normal cognition"],
+  recommendedTest:"NPR2 sequencing", surveillanceKey:"SHORT_STATURE_GENERAL", guidelines:["PES_GROWTH_2021"], relatedVariants:[], cases:[]
+};
+
+/* ---- Precocious / delayed puberty diseases ---- */
+EndoDB.diseases.CPP = {
+  id:"CPP", name:"Central Precocious Puberty", gene:"MKRN3", inheritance:"Autosomal dominant, imprinted (paternal transmission)",
+  summary:"Early activation of the hypothalamic-pituitary-gonadal axis before age 8 (girls) or 9 (boys); MKRN3 loss-of-function is the most common identified monogenic cause of familial CPP.",
+  features:["Breast development/testicular enlargement before expected age","Advanced bone age","Pubertal LH response to GnRH stimulation","Growth acceleration"],
+  recommendedTest:"MKRN3 (and DLK1) sequencing when familial or in males; brain MRI to exclude a CNS lesion",
+  surveillanceKey:"CPP", guidelines:["PES_PUBERTY_2016"], relatedVariants:[], cases:["CASE_CPP_1"]
+};
+EndoDB.diseases.TESTOTOXICOSIS = {
+  id:"TESTOTOXICOSIS", name:"Familial Male-Limited Precocious Puberty (Testotoxicosis)", gene:"LHCGR", inheritance:"Autosomal dominant, male-limited expression",
+  summary:"Gonadotropin-independent precocious puberty in boys from a constitutively activating LHCGR variant, driving Leydig cell testosterone production without pituitary LH drive.",
+  features:["Precocious puberty in boys, typically before age 4","Prepubertal (low) LH with pubertal testosterone","Testes enlarged but less than expected for testosterone level"],
+  recommendedTest:"LHCGR sequencing", surveillanceKey:"CPP", guidelines:["PES_PUBERTY_2016"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.MCCUNE_ALBRIGHT = {
+  id:"MCCUNE_ALBRIGHT", name:"McCune-Albright Syndrome", gene:"GNAS", inheritance:"Post-zygotic mosaic (not heritable in the classic sense)",
+  summary:"Mosaic GNAS activating mutation causing the classic triad of gonadotropin-independent precocious puberty, café-au-lait macules with irregular borders, and polyostotic fibrous dysplasia; may also cause GH excess, hyperthyroidism, or Cushing syndrome.",
+  features:["Irregular ('coast of Maine') café-au-lait macules","Polyostotic fibrous dysplasia","Gonadotropin-independent precocious puberty (classically ovarian cysts in girls)","Variable endocrinopathies (GH excess, hyperthyroidism, Cushing)"],
+  recommendedTest:"GNAS mosaic mutation testing on affected tissue (blood sensitivity is limited due to mosaicism)",
+  surveillanceKey:"CPP", guidelines:["PES_PUBERTY_2016","BONE_MINERAL_CONSENSUS"], relatedVariants:["GNAS_R201C","GNAS_R201H"], cases:["CASE_MAS_1"]
+};
+EndoDB.diseases.IHH = {
+  id:"IHH", name:"Idiopathic Hypogonadotropic Hypogonadism (normosmic)", gene:"GNRHR", inheritance:"Autosomal recessive (GNRHR) or dominant with reduced penetrance (other genes)",
+  summary:"Absent or delayed puberty from deficient GnRH-driven gonadotropin secretion, with a preserved sense of smell (distinguishing it from Kallmann syndrome).",
+  features:["Absent/delayed puberty","Low LH/FSH with low sex steroids","Normal sense of smell","Normal MRI of olfactory bulbs"],
+  recommendedTest:"IHH gene panel (GNRHR, TAC3/TACR3, KISS1R, FGFR1, and others)",
+  surveillanceKey:"IHH", guidelines:["PES_PUBERTY_2016"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.KALLMANN = {
+  id:"KALLMANN", name:"Kallmann Syndrome", gene:"ANOS1", inheritance:"X-linked (ANOS1) or autosomal dominant/oligogenic (FGFR1 and others)",
+  summary:"Hypogonadotropic hypogonadism combined with anosmia or hyposmia due to failed GnRH neuron and olfactory axon migration; may include renal agenesis, cleft lip/palate, or bimanual synkinesis.",
+  features:["Delayed/absent puberty","Anosmia or hyposmia","Renal agenesis (unilateral, in some cases)","Cleft lip/palate or other midline defects (variable)"],
+  recommendedTest:"Kallmann/IHH gene panel (ANOS1, FGFR1, PROKR2, PROK2, CHD7 and others); olfactory MRI",
+  surveillanceKey:"IHH", guidelines:["PES_PUBERTY_2016"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.CHARGE_SYNDROME = {
+  id:"CHARGE_SYNDROME", name:"CHARGE Syndrome", gene:"CHD7", inheritance:"Autosomal dominant, usually de novo",
+  summary:"Multisystem syndrome (Coloboma, Heart defects, Atresia choanae, Retarded growth/development, Genital abnormalities, Ear anomalies) that includes hypogonadotropic hypogonadism and anosmia.",
+  features:["Coloboma","Choanal atresia","Cranial nerve dysfunction (including anosmia)","Hypogonadotropic hypogonadism","Characteristic ear anomalies"],
+  recommendedTest:"CHD7 sequencing plus deletion/duplication analysis", surveillanceKey:"IHH", guidelines:["PES_PUBERTY_2016"], relatedVariants:[], cases:[]
+};
+
+/* ---- DSD diseases ---- */
+EndoDB.diseases.XY_GONADAL_DYSGENESIS = {
+  id:"XY_GONADAL_DYSGENESIS", name:"46,XY Complete/Partial Gonadal Dysgenesis (incl. Swyer syndrome)", gene:"SRY", inheritance:"De novo (SRY) or autosomal dominant, often de novo (NR5A1)",
+  summary:"Failure of normal testis determination in a 46,XY individual, producing streak or dysgenetic gonads with typically female or ambiguous external genitalia; carries an elevated gonadal tumor risk requiring surveillance or gonadectomy discussion.",
+  features:["46,XY karyotype with female or ambiguous external genitalia","Streak or dysgenetic gonads","Absent/delayed puberty if gonads are non-functional","Elevated gonadal germ cell tumor risk, especially with Y material present"],
+  recommendedTest:"Karyotype, SRY analysis, NR5A1/SF-1 sequencing, broader DSD gene panel",
+  surveillanceKey:"DSD_GENERAL", guidelines:["DSD_CONSENSUS_2016"], relatedVariants:[], cases:["CASE_DSD_1"]
+};
+EndoDB.diseases.AIS = {
+  id:"AIS", name:"Androgen Insensitivity Syndrome (Complete/Partial)", gene:"AR", inheritance:"X-linked",
+  summary:"46,XY individuals with androgen receptor loss-of-function; complete AIS (CAIS) presents with typical female external genitalia and absent uterus, while partial AIS (PAIS) spans a spectrum of undervirilized genitalia.",
+  features:["46,XY karyotype","Typical female external genitalia (CAIS) or ambiguous genitalia (PAIS)","Absent uterus (Müllerian regression preserved via normal AMH)","Inguinal or labial testes","Pubertal breast development from peripheral aromatization (CAIS)"],
+  recommendedTest:"AR sequencing; karyotype and hormone profile (testosterone, LH) as first-line workup",
+  surveillanceKey:"DSD_GENERAL", guidelines:["DSD_CONSENSUS_2016"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.FIVE_ARD = {
+  id:"FIVE_ARD", name:"5-Alpha-Reductase Type 2 Deficiency", gene:"SRD5A2", inheritance:"Autosomal recessive",
+  summary:"46,XY individuals with ambiguous genitalia at birth due to impaired DHT production, who often virilize significantly at puberty as testosterone-driven effects proceed even without DHT.",
+  features:["Ambiguous genitalia at birth in a 46,XY infant","Significant virilization at puberty","Normal internal male structures (epididymis, vas deferens, seminal vesicles)","Absent Müllerian structures"],
+  recommendedTest:"SRD5A2 sequencing; testosterone/DHT ratio", surveillanceKey:"DSD_GENERAL", guidelines:["DSD_CONSENSUS_2016"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.LIPOID_CAH = {
+  id:"LIPOID_CAH", name:"Congenital Lipoid Adrenal Hyperplasia", gene:"STAR", inheritance:"Autosomal recessive",
+  summary:"The most severe form of CAH; STAR loss-of-function blocks cholesterol transport into mitochondria, causing near-total steroidogenic failure with severe adrenal insufficiency and 46,XY undervirilization.",
+  features:["Severe salt-wasting adrenal insufficiency in infancy","46,XY individuals with female-appearing external genitalia","Enlarged, lipid-laden adrenal glands on imaging","Life-threatening presentation without early glucocorticoid/mineralocorticoid replacement"],
+  recommendedTest:"STAR sequencing", surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+
+/* ---- Adrenal diseases ---- */
+EndoDB.diseases.CAH_21OH = {
+  id:"CAH_21OH", name:"21-Hydroxylase Deficiency (Congenital Adrenal Hyperplasia)", gene:"CYP21A2", inheritance:"Autosomal recessive",
+  summary:"The most common cause of CAH; ranges from classic salt-wasting (severe) and simple-virilizing forms presenting in infancy/childhood to a milder non-classic form presenting later with androgen excess.",
+  features:["Salt-wasting crisis in infancy (classic salt-wasting form)","Virilized genitalia in 46,XX infants (classic forms)","Elevated 17-hydroxyprogesterone","Precocious pubarche or hirsutism/oligomenorrhea (non-classic form)"],
+  recommendedTest:"17-hydroxyprogesterone (often via newborn screen), CYP21A2 targeted mutation panel accounting for common gene-conversion alleles",
+  surveillanceKey:"CAH", guidelines:["ES_CAH_2018"], relatedVariants:["CYP21A2_I172N","CYP21A2_I2SPLICE"], cases:["CASE_CAH_1"]
+};
+EndoDB.diseases.CAH_11OH = {
+  id:"CAH_11OH", name:"11-Beta-Hydroxylase Deficiency (Congenital Adrenal Hyperplasia)", gene:"CYP11B1", inheritance:"Autosomal recessive",
+  summary:"Second most common cause of CAH; causes androgen excess similar to 21-hydroxylase deficiency but with accumulation of 11-deoxycorticosterone, causing hypertension rather than salt-wasting.",
+  features:["Virilization in 46,XX infants","Hypertension (mineralocorticoid excess from 11-deoxycorticosterone)","Elevated 11-deoxycortisol","No salt-wasting (in contrast to classic 21-OH deficiency)"],
+  recommendedTest:"11-deoxycortisol level; CYP11B1 sequencing", surveillanceKey:"CAH", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.GC_RESISTANCE = {
+  id:"GC_RESISTANCE", name:"Generalized Glucocorticoid Resistance (Chrousos Syndrome)", gene:"NR3C1", inheritance:"Autosomal dominant or recessive (variant-dependent)",
+  summary:"Reduced end-organ glucocorticoid sensitivity causing compensatory ACTH and cortisol elevation, with androgen/mineralocorticoid excess symptoms rather than Cushingoid features.",
+  features:["Fatigue without Cushingoid features despite high cortisol","Hyperandrogenism (hirsutism, acne, menstrual irregularity)","Hypertension / hypokalemia (mineralocorticoid pathway activation)","High cortisol without diurnal suppression on dexamethasone"],
+  recommendedTest:"NR3C1 sequencing; dexamethasone suppression testing showing resistance",
+  surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.FAM_GC_DEFICIENCY = {
+  id:"FAM_GC_DEFICIENCY", name:"Familial Glucocorticoid Deficiency", gene:"MC2R", inheritance:"Autosomal recessive",
+  summary:"Isolated ACTH resistance causing cortisol deficiency with preserved mineralocorticoid (renin-angiotensin-driven) function, distinguishing it from classic Addison's disease.",
+  features:["Hypoglycemia and hyperpigmentation in infancy/childhood","High ACTH with low cortisol","Normal aldosterone/renin axis","Tall stature reported in some series"],
+  recommendedTest:"MC2R/MRAP sequencing", surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.XL_AHC = {
+  id:"XL_AHC", name:"X-Linked Congenital Adrenal Hypoplasia", gene:"NR0B1", inheritance:"X-linked recessive",
+  summary:"Primary adrenal insufficiency from abnormal adrenal cortex development, typically presenting in infancy, associated with hypogonadotropic hypogonadism at expected puberty.",
+  features:["Primary adrenal insufficiency, often presenting neonatally","Hypogonadotropic hypogonadism at puberty","Occasionally part of a contiguous gene deletion with glycerol kinase deficiency/DMD"],
+  recommendedTest:"NR0B1 sequencing plus deletion analysis", surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.APS1 = {
+  id:"APS1", name:"Autoimmune Polyendocrine Syndrome Type 1 (APECED)", gene:"AIRE", inheritance:"Autosomal recessive",
+  summary:"Multi-organ autoimmunity classically presenting with the triad of chronic mucocutaneous candidiasis, hypoparathyroidism, and primary adrenal insufficiency, usually in that chronological order.",
+  features:["Chronic mucocutaneous candidiasis (often the earliest sign)","Hypoparathyroidism","Primary adrenal insufficiency (Addison's disease)","Risk of additional autoimmune endocrinopathies (thyroid, gonadal, type 1 diabetes)"],
+  recommendedTest:"AIRE sequencing; autoantibody panel (anti-interferon antibodies research-use, 21-hydroxylase antibodies)",
+  surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.PBMAH = {
+  id:"PBMAH", name:"Primary Bilateral Macronodular Adrenal Hyperplasia", gene:"ARMC5", inheritance:"Autosomal dominant (germline) with somatic second hit",
+  summary:"Bilateral, often asymmetric, adrenal macronodules causing ACTH-independent Cushing syndrome, usually diagnosed in adulthood; germline ARMC5 variants are found in a substantial minority of cases.",
+  features:["Bilateral adrenal macronodules on imaging","ACTH-independent (suppressed ACTH) Cushing syndrome","Often subclinical/mild hypercortisolism detected incidentally","Family history in ARMC5-positive cases"],
+  recommendedTest:"ARMC5 sequencing when bilateral macronodular disease is confirmed", surveillanceKey:"ADRENAL_INSUFFICIENCY", guidelines:["ES_CAH_2018"], relatedVariants:[], cases:[]
+};
+
+/* ---- Bone and mineral metabolism diseases ---- */
+EndoDB.diseases.ISOLATED_HYPOPARA = {
+  id:"ISOLATED_HYPOPARA", name:"Isolated Hypoparathyroidism", gene:"PTH", inheritance:"Autosomal dominant or recessive (variant-dependent)",
+  summary:"Reduced PTH secretion or bioactivity causing hypocalcemia and hyperphosphatemia without the other features seen in syndromic hypoparathyroidism.",
+  features:["Hypocalcemia with inappropriately low/normal PTH","Hyperphosphatemia","Neuromuscular irritability (tetany, seizures) in severe cases"],
+  recommendedTest:"PTH sequencing after excluding CASR, GNAS, and syndromic causes", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.FHH = {
+  id:"FHH", name:"Familial Hypocalciuric Hypercalcemia", gene:"CASR", inheritance:"Autosomal dominant",
+  summary:"CASR loss-of-function raises the calcium set-point, causing lifelong mild-to-moderate hypercalcemia with inappropriately low urinary calcium excretion — important to distinguish from primary hyperparathyroidism to avoid unnecessary parathyroidectomy.",
+  features:["Mild-to-moderate asymptomatic hypercalcemia, often lifelong","Low urinary calcium-to-creatinine clearance ratio","Normal or mildly elevated PTH","Family history of hypercalcemia without surgical cure"],
+  recommendedTest:"24-hour urine calcium/creatinine clearance ratio; CASR sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:["CASE_FHH_1"]
+};
+EndoDB.diseases.ADH_CASR = {
+  id:"ADH_CASR", name:"Autosomal Dominant Hypocalcemia (CASR gain-of-function)", gene:"CASR", inheritance:"Autosomal dominant",
+  summary:"CASR gain-of-function lowers the calcium set-point, causing hypocalcemia with inappropriately normal/low PTH and a risk of hypercalciuria/nephrocalcinosis if over-corrected with calcium and vitamin D.",
+  features:["Hypocalcemia with low-normal PTH","Risk of hypercalciuria and nephrocalcinosis, especially with vitamin D/calcium treatment","Some patients have coexisting Bartter-like renal salt wasting"],
+  recommendedTest:"CASR sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.XLH = {
+  id:"XLH", name:"X-Linked Hypophosphatemic Rickets", gene:"PHEX", inheritance:"X-linked dominant",
+  summary:"The most common heritable form of rickets; PHEX loss-of-function raises circulating FGF23, driving renal phosphate wasting and impaired vitamin D activation.",
+  features:["Rickets/osteomalacia with bowing of the legs","Short stature","Dental abscesses","Persistent hypophosphatemia with inappropriately normal/low 1,25(OH)2D"],
+  recommendedTest:"Serum phosphate and FGF23; PHEX sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.ADHR = {
+  id:"ADHR", name:"Autosomal Dominant Hypophosphatemic Rickets", gene:"FGF23", inheritance:"Autosomal dominant",
+  summary:"Stabilizing FGF23 gain-of-function variants resist cleavage, causing renal phosphate wasting with variable penetrance and age of onset, sometimes with iron-status-dependent severity.",
+  features:["Hypophosphatemic rickets/osteomalacia","Variable age of onset, including adult presentations","Bone pain and fractures in adult-onset cases"],
+  recommendedTest:"Serum phosphate/FGF23; FGF23 sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.VDDR1A = {
+  id:"VDDR1A", name:"Vitamin D-Dependent Rickets Type 1A", gene:"CYP27B1", inheritance:"Autosomal recessive",
+  summary:"Loss of 1-alpha-hydroxylase activity prevents activation of vitamin D, causing rickets despite normal or high 25(OH)D and normal sun/dietary vitamin D intake.",
+  features:["Early-onset rickets/hypotonia","Hypocalcemia and secondary hyperparathyroidism","Low 1,25(OH)2D with normal 25(OH)D","Responds to treatment with active vitamin D (calcitriol) rather than standard vitamin D"],
+  recommendedTest:"1,25(OH)2D and 25(OH)D levels; CYP27B1 sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.VDDR2A = {
+  id:"VDDR2A", name:"Vitamin D-Dependent Rickets Type 2A", gene:"VDR", inheritance:"Autosomal recessive",
+  summary:"End-organ resistance to active vitamin D from VDR loss-of-function, causing rickets with elevated (rather than low) 1,25(OH)2D; often accompanied by alopecia in more severe variants.",
+  features:["Rickets resistant to standard vitamin D therapy","Alopecia totalis in many affected individuals","Markedly elevated 1,25(OH)2D","Hypocalcemia and secondary hyperparathyroidism"],
+  recommendedTest:"1,25(OH)2D level (elevated); VDR sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.OI = {
+  id:"OI", name:"Osteogenesis Imperfecta", gene:"COL1A1", inheritance:"Autosomal dominant (most common forms)",
+  summary:"A spectrum of bone fragility disorders from type I collagen defects, ranging from mild fracture-prone disease to perinatally lethal forms, with variable blue sclerae, dentinogenesis imperfecta, and hearing loss.",
+  features:["Recurrent fractures with minimal trauma","Blue or grey sclerae (variable by type)","Dentinogenesis imperfecta","Hearing loss (adulthood, in some types)","Short stature/bone deformity in more severe types"],
+  recommendedTest:"COL1A1/COL1A2 sequencing (plus a broader OI panel if collagen genes are negative)",
+  surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.OPPG = {
+  id:"OPPG", name:"Osteoporosis-Pseudoglioma Syndrome", gene:"LRP5", inheritance:"Autosomal recessive",
+  summary:"Biallelic LRP5 loss-of-function causing severe childhood-onset osteoporosis with multiple fractures, combined with congenital or early-onset blindness from a persistent hyperplastic primary vitreous-like eye defect.",
+  features:["Severe early-onset osteoporosis with fractures","Congenital or early blindness (pseudoglioma)","Low bone mineral density on DXA"],
+  recommendedTest:"LRP5 sequencing", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.OSTEOPETROSIS = {
+  id:"OSTEOPETROSIS", name:"Osteopetrosis", gene:"CLCN7", inheritance:"Autosomal dominant (mild) or recessive (severe infantile)",
+  summary:"Defective osteoclast bone resorption causing abnormally dense but fragile bone; severe infantile forms cause marrow failure and cranial nerve compression, while dominant adult forms are often incidental or present with fractures.",
+  features:["Increased bone density on imaging with paradoxically increased fracture risk","Bone marrow failure/pancytopenia (severe infantile form)","Cranial nerve compression (vision/hearing loss) in severe forms","Often incidental in milder dominant forms"],
+  recommendedTest:"CLCN7 sequencing (broader osteopetrosis panel if negative); skeletal survey", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+
+/* ---- Neuroendocrine / pituitary diseases ---- */
+EndoDB.diseases.FIPA = {
+  id:"FIPA", name:"Familial Isolated Pituitary Adenoma", gene:"AIP", inheritance:"Autosomal dominant, low penetrance",
+  summary:"Inherited predisposition to pituitary adenomas (most often somatotropinomas/prolactinomas) outside the MEN1/Carney complex spectrum, with young age of onset and larger, more treatment-resistant tumors.",
+  features:["Pituitary adenoma, often somatotroph or lactotroph","Young age of onset (childhood/adolescence in AIP-positive cases)","Family history of pituitary adenoma","Larger, more invasive tumors than sporadic cases"],
+  recommendedTest:"AIP sequencing, especially for young-onset or familial pituitary adenoma",
+  surveillanceKey:"PITUITARY", guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.CARNEY_COMPLEX = {
+  id:"CARNEY_COMPLEX", name:"Carney Complex", gene:"PRKAR1A", inheritance:"Autosomal dominant",
+  summary:"Multiple neoplasia syndrome with cardiac and cutaneous myxomas, spotty skin pigmentation (lentigines/blue nevi), and endocrine tumors including primary pigmented nodular adrenocortical disease (Cushing syndrome) and pituitary/thyroid/testicular tumors.",
+  features:["Spotty skin pigmentation (lentigines, blue nevi)","Cardiac myxoma (risk of embolism/obstruction)","Primary pigmented nodular adrenocortical disease (ACTH-independent Cushing)","Large-cell calcifying Sertoli cell tumors / thyroid nodules / GH-secreting adenomas"],
+  recommendedTest:"PRKAR1A sequencing", surveillanceKey:"PITUITARY", guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.MEN4 = {
+  id:"MEN4", name:"Multiple Endocrine Neoplasia Type 4", gene:"CDKN1B", inheritance:"Autosomal dominant",
+  summary:"A rare MEN1 phenocopy caused by CDKN1B loss-of-function, presenting with primary hyperparathyroidism and pituitary adenomas, considered in MEN1-negative families with a compatible phenotype.",
+  features:["Primary hyperparathyroidism","Pituitary adenoma","Occasionally other neuroendocrine tumors seen in MEN1"],
+  recommendedTest:"CDKN1B sequencing in MEN1-negative, clinically compatible families", surveillanceKey:"PITUITARY", guidelines:["ACMG_2015"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.PHP1A = {
+  id:"PHP1A", name:"Pseudohypoparathyroidism Type 1A / Albright Hereditary Osteodystrophy", gene:"GNAS", inheritance:"Autosomal dominant, imprinted (disease requires maternal transmission of the pathogenic allele)",
+  summary:"End-organ PTH resistance from maternally-inherited GNAS loss-of-function, causing hypocalcemia with elevated (rather than low) PTH, combined with the Albright hereditary osteodystrophy phenotype.",
+  features:["Short stature","Round face","Brachydactyly (shortened 4th/5th metacarpals)","Subcutaneous ossifications","Hypocalcemia with elevated PTH (PTH resistance)","Resistance may extend to other hormones (TSH, gonadotropins)"],
+  recommendedTest:"GNAS sequencing and methylation analysis; confirm parent-of-origin", surveillanceKey:"BONE_MINERAL_GENERAL", guidelines:["BONE_MINERAL_CONSENSUS"], relatedVariants:[], cases:[]
+};
+
+/* ---- Diabetes / MODY / metabolic diseases ---- */
+EndoDB.diseases.MODY2_GCK = {
+  id:"MODY2_GCK", name:"GCK-MODY (MODY2)", gene:"GCK", inheritance:"Autosomal dominant",
+  summary:"Mild, stable, non-progressive fasting hyperglycemia present from birth due to a reset glucose-sensing threshold; usually does not require pharmacologic treatment and rarely causes microvascular complications.",
+  features:["Mild fasting hyperglycemia (typically 5.5-8 mmol/L), lifelong and stable","Small rise on oral glucose tolerance testing","Usually asymptomatic, often found incidentally or on family screening","Low complication risk without treatment"],
+  recommendedTest:"GCK sequencing, especially when a parent also has mild lifelong fasting hyperglycemia",
+  surveillanceKey:"MODY_GENERAL", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:[], cases:["CASE_MODY_1"]
+};
+EndoDB.diseases.MODY3_HNF1A = {
+  id:"MODY3_HNF1A", name:"HNF1A-MODY (MODY3)", gene:"HNF1A", inheritance:"Autosomal dominant",
+  summary:"The most common form of MODY; progressive beta-cell dysfunction typically presenting in adolescence/young adulthood, characteristically very sensitive to low-dose sulfonylureas rather than requiring insulin.",
+  features:["Progressive hyperglycemia, usually presenting before age 25","Marked sensitivity to sulfonylureas","Glucosuria at a lower-than-typical renal threshold","Family history spanning multiple generations (autosomal dominant)"],
+  recommendedTest:"HNF1A sequencing after excluding type 1 diabetes (autoantibody-negative) and atypical type 2 diabetes",
+  surveillanceKey:"MODY_GENERAL", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:["HNF1A_P291fs"], cases:["CASE_MODY_1"]
+};
+EndoDB.diseases.MODY1_HNF4A = {
+  id:"MODY1_HNF4A", name:"HNF4A-MODY (MODY1)", gene:"HNF4A", inheritance:"Autosomal dominant",
+  summary:"A HNF1A-MODY-like phenotype with progressive beta-cell dysfunction and sulfonylurea sensitivity, distinguished by an association with neonatal macrosomia and transient neonatal hypoglycemia in carriers.",
+  features:["Progressive young-onset diabetes, sulfonylurea-sensitive","Neonatal macrosomia in some gene carriers","Transient neonatal hyperinsulinemic hypoglycemia (some carriers)"],
+  recommendedTest:"HNF4A sequencing", surveillanceKey:"MODY_GENERAL", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.MODY5_HNF1B = {
+  id:"MODY5_HNF1B", name:"HNF1B-MODY / Renal Cysts and Diabetes Syndrome (MODY5)", gene:"HNF1B", inheritance:"Autosomal dominant, often de novo (frequently a 17q12 deletion)",
+  summary:"A multisystem syndrome combining diabetes (from pancreatic hypoplasia, often insulin-requiring rather than sulfonylurea-responsive) with renal cysts/dysplasia and genital tract anomalies.",
+  features:["Renal cysts, dysplasia, or hypoplasia (often noted antenatally)","Diabetes from pancreatic hypoplasia, often insulin-requiring","Genital tract anomalies","Pancreatic exocrine insufficiency in some cases","Hypomagnesemia"],
+  recommendedTest:"HNF1B sequencing plus deletion/duplication analysis (17q12 microdeletion is a common cause)",
+  surveillanceKey:"MODY_GENERAL", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.NEONATAL_DIABETES = {
+  id:"NEONATAL_DIABETES", name:"Permanent/Transient Neonatal Diabetes Mellitus (KATP-channel related)", gene:"KCNJ11", inheritance:"Autosomal dominant, usually de novo",
+  summary:"Diabetes diagnosed within the first 6 months of life due to activating KCNJ11/ABCC8 variants that keep pancreatic KATP channels open; most patients can transition from insulin to sulfonylurea therapy, and severe variants can cause DEND syndrome (developmental delay, epilepsy, neonatal diabetes).",
+  features:["Diabetes onset before 6 months of age","Often low birth weight from prenatal insulin deficiency","High rate of successful transition from insulin to sulfonylurea therapy","Developmental delay/epilepsy in severe (DEND) cases"],
+  recommendedTest:"KCNJ11 and ABCC8 sequencing in any diabetes diagnosed before 6 months of age — genetic result directly changes treatment (sulfonylurea trial)",
+  surveillanceKey:"NEONATAL_DIABETES", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:["KCNJ11_V59M"], cases:["CASE_NDM_1"]
+};
+EndoDB.diseases.TYPE1_DIABETES = {
+  id:"TYPE1_DIABETES", name:"Type 1 Diabetes Mellitus (autoimmune)", gene:"HLA_DR_DQ", inheritance:"Complex/polygenic (HLA class II is the largest single risk locus)",
+  summary:"Autoimmune destruction of pancreatic beta cells leading to absolute insulin deficiency; risk is driven mainly by HLA class II haplotypes (DR3/DR4-DQ) together with other loci and confirmed by islet autoantibodies, not by a single Mendelian gene.",
+  features:["Polyuria, polydipsia, weight loss, possible diabetic ketoacidosis at presentation","Positive islet autoantibodies (GAD65, IA-2, ZnT8, insulin)","Absolute insulin deficiency requiring lifelong insulin therapy","Increased risk of other autoimmune conditions (thyroid, celiac disease)"],
+  recommendedTest:"Islet autoantibody panel (GAD65, IA-2, ZnT8, insulin); C-peptide; HLA typing is a research/risk tool rather than a diagnostic test",
+  surveillanceKey:"T1D_GENERAL", guidelines:["ADA_T1D_STANDARDS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.IPEX_SYNDROME = {
+  id:"IPEX_SYNDROME", name:"IPEX Syndrome", gene:"FOXP3", inheritance:"X-linked recessive",
+  summary:"Severe, early-onset multi-organ autoimmunity in male infants from regulatory T-cell failure, classically presenting with neonatal autoimmune diabetes, autoimmune enteropathy, and dermatitis; often fatal in infancy without treatment.",
+  features:["Neonatal-onset autoimmune (insulin-dependent) diabetes","Severe autoimmune enteropathy with intractable diarrhea","Eczematous dermatitis","Additional autoimmune endocrinopathies (thyroiditis) common"],
+  recommendedTest:"FOXP3 sequencing in male infants with the diabetes-enteropathy-dermatitis triad",
+  surveillanceKey:"T1D_GENERAL", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.WOLFRAM_SYNDROME = {
+  id:"WOLFRAM_SYNDROME", name:"Wolfram Syndrome (DIDMOAD)", gene:"WFS1", inheritance:"Autosomal recessive",
+  summary:"Progressive neurodegenerative and endocrine disorder combining non-autoimmune, insulin-dependent diabetes mellitus, diabetes insipidus, optic atrophy, and deafness (DIDMOAD), typically presenting sequentially over childhood/adolescence.",
+  features:["Insulin-dependent diabetes mellitus, usually the first feature (childhood onset)","Progressive optic atrophy","Central diabetes insipidus","Sensorineural deafness","Additional neurological/psychiatric features can develop over time"],
+  recommendedTest:"WFS1 sequencing in autoantibody-negative childhood diabetes plus optic atrophy",
+  surveillanceKey:"WOLFRAM", guidelines:["MONOGENIC_DIABETES_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.LEPTIN_DEFICIENCY = {
+  id:"LEPTIN_DEFICIENCY", name:"Congenital Leptin Deficiency", gene:"LEP", inheritance:"Autosomal recessive",
+  summary:"Severe hyperphagia and early-onset obesity from birth due to absent leptin signaling; distinctive for its dramatic response to recombinant leptin replacement therapy.",
+  features:["Severe hyperphagia and rapidly progressive obesity from infancy","Hypogonadotropic hypogonadism at expected puberty","Frequent infections (leptin's immune-modulating role)","Undetectable or very low serum leptin"],
+  recommendedTest:"Serum leptin level; LEP sequencing", surveillanceKey:"OBESITY_METABOLIC", guidelines:["OBESITY_GENETICS_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.LEPTIN_RECEPTOR_DEFICIENCY = {
+  id:"LEPTIN_RECEPTOR_DEFICIENCY", name:"Leptin Receptor Deficiency", gene:"LEPR", inheritance:"Autosomal recessive",
+  summary:"A phenotype similar to congenital leptin deficiency but with normal-to-elevated leptin levels, since the defect is in the receptor rather than the hormone itself.",
+  features:["Severe hyperphagia and early-onset obesity","Hypogonadotropic hypogonadism","Normal or elevated (rather than low) serum leptin"],
+  recommendedTest:"LEPR sequencing when leptin level is normal/high despite a leptin-deficiency-like phenotype",
+  surveillanceKey:"OBESITY_METABOLIC", guidelines:["OBESITY_GENETICS_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.POMC_DEFICIENCY = {
+  id:"POMC_DEFICIENCY", name:"POMC Deficiency", gene:"POMC", inheritance:"Autosomal recessive",
+  summary:"Early-onset severe obesity combined with ACTH deficiency (adrenal insufficiency, sometimes presenting with neonatal hypoglycemia/cholestasis) and often pale skin/red hair from loss of alpha-MSH melanocortin signaling.",
+  features:["Severe early-onset hyperphagic obesity","ACTH deficiency / adrenal insufficiency, sometimes presenting neonatally","Red hair and pale skin (variable, population-dependent)"],
+  recommendedTest:"POMC sequencing; cortisol/ACTH axis testing", surveillanceKey:"OBESITY_METABOLIC", guidelines:["OBESITY_GENETICS_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.MC4R_OBESITY = {
+  id:"MC4R_OBESITY", name:"MC4R-Related Obesity", gene:"MC4R", inheritance:"Autosomal dominant / co-dominant",
+  summary:"The most common monogenic cause of severe early-onset obesity; carriers have increased appetite and fat mass in a dose-dependent way, often with tall stature and hyperinsulinemia rather than the endocrinopathies seen in leptin-pathway or POMC/PCSK1 deficiency.",
+  features:["Severe early-onset obesity with marked hyperphagia","Increased linear growth/tall stature in childhood","Hyperinsulinemia often out of proportion to degree of obesity","Family history of obesity following a dominant pattern"],
+  recommendedTest:"MC4R sequencing", surveillanceKey:"OBESITY_METABOLIC", guidelines:["OBESITY_GENETICS_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.PCSK1_DEFICIENCY = {
+  id:"PCSK1_DEFICIENCY", name:"PCSK1 Deficiency", gene:"PCSK1", inheritance:"Autosomal recessive",
+  summary:"A multi-hormone prohormone-processing defect causing early-onset obesity together with malabsorptive diarrhea in infancy and variable additional endocrinopathies (adrenal insufficiency, hypogonadotropic hypogonadism, diabetes insipidus-like polyuria).",
+  features:["Severe malabsorptive diarrhea in infancy","Early-onset obesity emerging after the diarrhea improves","Adrenal insufficiency (partial ACTH deficiency)","Hypogonadotropic hypogonadism","Reactive hypoglycemia (impaired proinsulin processing)"],
+  recommendedTest:"PCSK1 sequencing in an infant with the diarrhea-then-obesity pattern plus other endocrinopathies",
+  surveillanceKey:"OBESITY_METABOLIC", guidelines:["OBESITY_GENETICS_CONSENSUS"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.FH_LDLR = {
+  id:"FH_LDLR", name:"Familial Hypercholesterolemia", gene:"LDLR", inheritance:"Autosomal dominant (co-dominant)",
+  summary:"Markedly elevated LDL cholesterol from birth due to impaired hepatic LDL clearance, causing tendon xanthomas, corneal arcus, and substantially increased risk of premature atherosclerotic cardiovascular disease if untreated.",
+  features:["LDL-C typically >190 mg/dL (heterozygous) or much higher (homozygous)","Tendon xanthomas / xanthelasma / corneal arcus","Premature coronary artery disease, personal or family history","Family history following a dominant inheritance pattern"],
+  recommendedTest:"Fasting lipid panel; LDLR (and APOB/PCSK9) sequencing when clinical criteria for FH are met",
+  surveillanceKey:"LIPID_CARDIOVASCULAR", guidelines:["LIPID_FH_GUIDELINE"], relatedVariants:[], cases:[]
+};
+
+/* ---- Congenital hypothyroidism / thyroid diseases ---- */
+EndoDB.diseases.CH_THYROID_DYSGENESIS = {
+  id:"CH_THYROID_DYSGENESIS", name:"Congenital Hypothyroidism due to Thyroid Dysgenesis", gene:"PAX8", inheritance:"Autosomal dominant, often de novo (most cases are sporadic/non-genetic)",
+  summary:"The most common cause of congenital hypothyroidism overall; the thyroid gland fails to form normally (agenesis, hypoplasia, or an ectopic sublingual gland). Most cases are sporadic, but PAX8 (and other developmental genes) explain a subset of familial cases.",
+  features:["Low or absent thyroid uptake/imaging findings (agenesis, hypoplasia, or ectopic gland)","Low free T4 with elevated TSH, usually detected on newborn screening","Usually isolated, without a goiter","Renal anomalies reported in some PAX8-related cases"],
+  recommendedTest:"Thyroid ultrasound +/- uptake scan; PAX8 sequencing when familial or syndromic features are present",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:["CASE_CH_1"]
+};
+EndoDB.diseases.BRAIN_LUNG_THYROID_SYNDROME = {
+  id:"BRAIN_LUNG_THYROID_SYNDROME", name:"Brain-Lung-Thyroid Syndrome", gene:"NKX2-1", inheritance:"Autosomal dominant, often de novo",
+  summary:"A multisystem developmental disorder combining congenital hypothyroidism (thyroid dysgenesis), neonatal respiratory distress/recurrent lung disease, and benign hereditary chorea, reflecting the gene's shared role across all three organs.",
+  features:["Congenital hypothyroidism","Neonatal respiratory distress or recurrent respiratory infections","Benign hereditary chorea (childhood-onset, typically improves with age)"],
+  recommendedTest:"NKX2-1 sequencing plus deletion/duplication analysis when hypothyroidism is combined with respiratory and movement-disorder features",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.BAMFORTH_LAZARUS_SYNDROME = {
+  id:"BAMFORTH_LAZARUS_SYNDROME", name:"Bamforth-Lazarus Syndrome", gene:"FOXE1", inheritance:"Autosomal recessive",
+  summary:"A rare syndrome combining thyroid agenesis (congenital hypothyroidism) with cleft palate, choanal atresia, bilateral chin pits, and spiky hair.",
+  features:["Congenital hypothyroidism with thyroid agenesis","Cleft palate","Choanal atresia","Spiky/coarse hair"],
+  recommendedTest:"FOXE1 sequencing in congenital hypothyroidism with cleft palate/choanal atresia", surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.CH_DYSHORMONOGENESIS = {
+  id:"CH_DYSHORMONOGENESIS", name:"Congenital Hypothyroidism due to Dyshormonogenesis", gene:"TPO", inheritance:"Autosomal recessive",
+  summary:"A normally-located but goitrous thyroid gland that cannot synthesize adequate hormone, most commonly from TPO loss-of-function (organification defect), but also caused by TG, SLC5A5, or DUOX2 variants at different steps of hormone synthesis.",
+  features:["Goiter (often the distinguishing feature from thyroid dysgenesis)","Low free T4 with elevated TSH on newborn screening","Elevated thyroglobulin (except in TG-related disease, where it may be low)","Positive perchlorate discharge test (organification defects)"],
+  recommendedTest:"Thyroid ultrasound (goiter, gland in situ) and a dyshormonogenesis gene panel (TPO, TG, SLC5A5, DUOX2/DUOXA2)",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.PENDRED_SYNDROME = {
+  id:"PENDRED_SYNDROME", name:"Pendred Syndrome", gene:"SLC26A4", inheritance:"Autosomal recessive",
+  summary:"A classic goiter-plus-deafness syndrome from pendrin loss-of-function, causing congenital or early sensorineural hearing loss (with enlarged vestibular aqueducts) alongside mild-to-moderate thyroid dyshormonogenesis that often presents later than classic congenital hypothyroidism.",
+  features:["Congenital or early-onset sensorineural hearing loss","Enlarged vestibular aqueduct on temporal bone imaging","Goiter, often developing later in childhood/adolescence","Mild-to-moderate hypothyroidism (subclinical to overt)"],
+  recommendedTest:"Temporal bone MRI/CT (enlarged vestibular aqueduct); SLC26A4 sequencing",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:["CASE_PENDRED_1"]
+};
+EndoDB.diseases.CENTRAL_CH_TSHB = {
+  id:"CENTRAL_CH_TSHB", name:"Isolated Central Congenital Hypothyroidism (TSHB-related)", gene:"TSHB", inheritance:"Autosomal recessive",
+  summary:"Pituitary TSH-beta loss-of-function causing central hypothyroidism (low free T4 without an appropriately elevated TSH) — important because it is missed by TSH-based newborn screening protocols.",
+  features:["Low free T4 with low or inappropriately normal TSH","Missed by primary TSH-based newborn screening","Usually isolated, without other pituitary hormone deficits"],
+  recommendedTest:"Free T4-based or combined TSH/T4 newborn screening; TSHB sequencing", surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.TSHR_RESISTANCE = {
+  id:"TSHR_RESISTANCE", name:"TSH Resistance (TSHR loss-of-function)", gene:"TSHR", inheritance:"Autosomal recessive (severe) / dominant (partial resistance)",
+  summary:"Reduced thyroid responsiveness to TSH, ranging from subclinical hyperthyrotropinemia (mild, partial resistance) to overt congenital hypothyroidism (severe, biallelic loss-of-function), classically without a goiter since TSH's growth-promoting effect is also blunted.",
+  features:["Elevated TSH with normal-to-low free T4 (severity-dependent)","No goiter (in contrast to dyshormonogenesis)","Normal or hypoplastic thyroid gland on imaging"],
+  recommendedTest:"TSHR sequencing in non-goitrous congenital hypothyroidism or persistent isolated hyperthyrotropinemia",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+EndoDB.diseases.RTH_THRB = {
+  id:"RTH_THRB", name:"Resistance to Thyroid Hormone Beta", gene:"THRB", inheritance:"Autosomal dominant",
+  summary:"Reduced end-organ sensitivity to thyroid hormone from a dominant-negative THRB variant, causing elevated free T4/T3 with non-suppressed TSH; many patients are clinically euthyroid, while others have mixed hypo-/hyperthyroid features in different tissues.",
+  features:["Elevated free T4 and/or T3 with non-suppressed (normal or mildly elevated) TSH","Goiter in many patients","Variable clinical phenotype — some tissues appear hyperthyroid, others hypothyroid","Risk of inappropriate treatment if misdiagnosed as hyperthyroidism"],
+  recommendedTest:"Thyroid function tests showing the discordant pattern above; THRB sequencing",
+  surveillanceKey:"CONGENITAL_HYPOTHYROIDISM", guidelines:["CH_SCREENING_GUIDELINE"], relatedVariants:[], cases:[]
+};
+
+/* ---- Variants (ACMG-classified reference set) ---- */
+EndoDB.variants.RET_C634Y = {
+  id:"RET_C634Y", gene:"RET", hgvsC:"c.1901G>A", hgvsP:"p.Cys634Tyr", classification:"pathogenic",
+  disease:"MEN2A", ataRiskCategory:"High",
+  evidence:["PS1","PM1","PM2","PP2","PP3"],
+  note:"Classic MEN2A codon-634 substitution; well-established disruption of extracellular cysteine, constitutive RET dimerization."
+};
+EndoDB.variants.RET_M918T = {
+  id:"RET_M918T", gene:"RET", hgvsC:"c.2753T>C", hgvsP:"p.Met918Thr", classification:"pathogenic",
+  disease:"MEN2B", ataRiskCategory:"Highest",
+  evidence:["PS1","PS3","PM1","PM2","PP2","PP3"],
+  note:"Intracellular kinase-domain substitution; associated with MEN2B and the earliest, most aggressive MTC onset."
+};
+EndoDB.variants.RET_A883F = {
+  id:"RET_A883F", gene:"RET", hgvsC:"c.2647G>T", hgvsP:"p.Ala883Phe", classification:"pathogenic",
+  disease:"MEN2B", ataRiskCategory:"High",
+  evidence:["PM1","PM2","PP2","PP3"],
+  note:"Recurrent RET kinase-domain substitution reported in MEN2B and FMTC-like phenotypes."
+};
+EndoDB.variants.FGFR3_G380R = {
+  id:"FGFR3_G380R", gene:"FGFR3", hgvsC:"c.1138G>A", hgvsP:"p.Gly380Arg", classification:"pathogenic",
+  disease:"ACHONDROPLASIA", ataRiskCategory:null,
+  evidence:["PS1","PS3","PM1","PM2","PP2","PP3"],
+  note:"The classic, highly recurrent transmembrane-domain substitution responsible for the great majority of achondroplasia cases."
+};
+EndoDB.variants.FGFR3_N540K = {
+  id:"FGFR3_N540K", gene:"FGFR3", hgvsC:"c.1620C>A", hgvsP:"p.Asn540Lys", classification:"pathogenic",
+  disease:"HYPOCHONDROPLASIA", ataRiskCategory:null,
+  evidence:["PS1","PM1","PM2","PP2","PP3"],
+  note:"The most common substitution underlying hypochondroplasia, in the proximal tyrosine kinase domain."
+};
+EndoDB.variants.GNAS_R201C = {
+  id:"GNAS_R201C", gene:"GNAS", hgvsC:"c.601C>T", hgvsP:"p.Arg201Cys", classification:"pathogenic",
+  disease:"MCCUNE_ALBRIGHT", ataRiskCategory:null,
+  evidence:["PS3","PM1","PM2","PP3"],
+  note:"Classic post-zygotic mosaic activating substitution at the GTPase switch-II hotspot; typically undetectable in blood if mosaicism is limited to affected tissue."
+};
+EndoDB.variants.GNAS_R201H = {
+  id:"GNAS_R201H", gene:"GNAS", hgvsC:"c.602G>A", hgvsP:"p.Arg201His", classification:"pathogenic",
+  disease:"MCCUNE_ALBRIGHT", ataRiskCategory:null,
+  evidence:["PS3","PM1","PM2","PP3"],
+  note:"Alternative substitution at the same activating hotspot codon as p.Arg201Cys, with the same post-zygotic mosaic mechanism."
+};
+EndoDB.variants.CYP21A2_I172N = {
+  id:"CYP21A2_I172N", gene:"CYP21A2", hgvsC:"c.515T>A", hgvsP:"p.Ile172Asn", classification:"pathogenic",
+  disease:"CAH_21OH", ataRiskCategory:null,
+  evidence:["PS3","PM2","PP2","PP3"],
+  note:"Classic allele associated with the simple-virilizing (non-salt-wasting) form of 21-hydroxylase deficiency, retaining partial enzyme activity."
+};
+EndoDB.variants.CYP21A2_I2SPLICE = {
+  id:"CYP21A2_I2SPLICE", gene:"CYP21A2", hgvsC:"c.293-13A>G", hgvsP:"p.?", classification:"pathogenic",
+  disease:"CAH_21OH", ataRiskCategory:null,
+  evidence:["PS3","PM2"],
+  note:"One of the most common CYP21A2 alleles worldwide, an intron 2 splice-site variant that severely reduces correctly spliced transcript and typically causes the classic salt-wasting form."
+};
+EndoDB.variants.HNF1A_P291fs = {
+  id:"HNF1A_P291fs", gene:"HNF1A", hgvsC:"c.872dupC", hgvsP:"p.Pro291GlnfsTer51", classification:"pathogenic",
+  disease:"MODY3_HNF1A", ataRiskCategory:null,
+  evidence:["PVS1","PM2","PS1"],
+  note:"The single most frequently reported HNF1A mutation worldwide, a recurrent frameshift in a mutational hotspot within the transactivation domain (poly-C tract), causing MODY3."
+};
+EndoDB.variants.KCNJ11_V59M = {
+  id:"KCNJ11_V59M", gene:"KCNJ11", hgvsC:"c.175G>A", hgvsP:"p.Val59Met", classification:"pathogenic",
+  disease:"NEONATAL_DIABETES", ataRiskCategory:null,
+  evidence:["PS3","PM1","PM2","PP3"],
+  note:"The most commonly reported activating KCNJ11 substitution causing permanent neonatal diabetes, located in the ATP-binding pocket that normally closes the channel."
+};
+
+/* ---- Guidelines ---- */
+EndoDB.guidelines.ATA_MTC_2015 = {
+  id:"ATA_MTC_2015", org:"American Thyroid Association", title:"Management Guidelines for MTC (2015)",
+  summary:"Defines RET codon-based ATA risk categories (Highest / High / Moderate) that set the recommended age for prophylactic thyroidectomy and biochemical/imaging surveillance intervals.",
+  riskCategories:{
+    Highest:{codons:["M918T"],thyroidectomy:"Within first 6 months of life (consider first month)",surveillance:"Annual calcitonin/CEA from age 1; annual pheo/PHPT screening from age 8"},
+    High:{codons:["C634 codon variants","A883F"],thyroidectomy:"Consider by age 5, or when calcitonin becomes abnormal",surveillance:"Annual calcitonin/CEA from age 3; annual pheo/PHPT screening from age 8-10"},
+    Moderate:{codons:["Other RET mutations, e.g. V804M"],thyroidectomy:"Individualized; may defer beyond age 5 with normal annual surveillance",surveillance:"Annual calcitonin/CEA from age 3-5"}
+  }
+};
+EndoDB.guidelines.ACMG_2015 = {
+  id:"ACMG_2015", org:"ACMG/AMP", title:"Standards & Guidelines for Interpretation of Sequence Variants (2015)",
+  summary:"Five-tier variant classification (Pathogenic, Likely Pathogenic, VUS, Likely Benign, Benign) via combined evidence codes (PVS, PS, PM, PP / BA, BS, BP)."
+};
+EndoDB.guidelines.PES_GROWTH_2021 = {
+  id:"PES_GROWTH_2021", org:"Pediatric Endocrine Society / consensus growth guidance", title:"Evaluation and Management of Short Stature",
+  summary:"Consensus approach to short stature evaluation: growth curve/velocity assessment, bone age, and a staged workup from GH/IGF-1 axis testing to targeted genetic testing (SHOX, GH1/GHR, FGFR3, NPR2) guided by phenotype and growth pattern."
+};
+EndoDB.guidelines.PES_PUBERTY_2016 = {
+  id:"PES_PUBERTY_2016", org:"Pediatric Endocrine Society / consensus puberty guidance", title:"Evaluation of Precocious and Delayed Puberty",
+  summary:"Defines precocious puberty as onset before age 8 (girls) or 9 (boys), and delayed puberty as absent pubertal signs by age 13 (girls) or 14 (boys); outlines GnRH stimulation testing, bone age, brain MRI (central precocious puberty), and gene panel testing (MKRN3, LHCGR, GNRHR, Kallmann-spectrum genes) by clinical pattern."
+};
+EndoDB.guidelines.DSD_CONSENSUS_2016 = {
+  id:"DSD_CONSENSUS_2016", org:"International DSD Consensus (updated)", title:"Management of Disorders/Differences of Sex Development",
+  summary:"Framework for DSD evaluation (karyotype, hormone profile, imaging, and targeted gene panels), multidisciplinary team involvement, gonadal tumor-risk stratification, and psychosocial support principles."
+};
+EndoDB.guidelines.ES_CAH_2018 = {
+  id:"ES_CAH_2018", org:"Endocrine Society", title:"Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: Clinical Practice Guideline",
+  summary:"Recommends glucocorticoid/mineralocorticoid replacement strategies, growth and bone-age monitoring, and genetic counselling/newborn screening considerations for CAH; principles are commonly extended by analogy to other adrenal steroidogenesis disorders."
+};
+EndoDB.guidelines.BONE_MINERAL_CONSENSUS = {
+  id:"BONE_MINERAL_CONSENSUS", org:"Endocrine Society / ISCD consensus", title:"Disorders of Bone and Mineral Metabolism",
+  summary:"Approach to hypercalcemia/hypocalcemia and phosphate-wasting disorders: distinguishing PTH-dependent from PTH-independent causes, urinary calcium handling (e.g. FHH vs primary hyperparathyroidism), and DXA-based monitoring for low bone mass disorders."
+};
+EndoDB.guidelines.MONOGENIC_DIABETES_CONSENSUS = {
+  id:"MONOGENIC_DIABETES_CONSENSUS", org:"ISPAD / ADA consensus", title:"Monogenic Diabetes: Diagnosis and Management",
+  summary:"Recommends genetic testing for diabetes diagnosed before 6 months of age (neonatal diabetes), antibody-negative diabetes with a strong family history (MODY), or diabetes accompanied by syndromic features (Wolfram, IPEX) — because the genetic result frequently changes treatment (e.g. sulfonylureas instead of insulin)."
+};
+EndoDB.guidelines.ADA_T1D_STANDARDS = {
+  id:"ADA_T1D_STANDARDS", org:"American Diabetes Association", title:"Standards of Care in Diabetes — Type 1 Diabetes",
+  summary:"Recommends islet autoantibody testing to confirm autoimmune type 1 diabetes, staging of preclinical disease, glycemic targets, and screening for associated autoimmune conditions (thyroid disease, celiac disease)."
+};
+EndoDB.guidelines.OBESITY_GENETICS_CONSENSUS = {
+  id:"OBESITY_GENETICS_CONSENSUS", org:"Endocrine Society / consensus obesity genetics guidance", title:"Genetic Evaluation of Early-Onset Severe Obesity",
+  summary:"Recommends genetic testing (leptin-melanocortin pathway panel) for severe hyperphagic obesity beginning before age 5, especially with additional endocrine features, since specific monogenic diagnoses (e.g. leptin deficiency, MC4R) can change management and enable targeted or approved therapies."
+};
+EndoDB.guidelines.LIPID_FH_GUIDELINE = {
+  id:"LIPID_FH_GUIDELINE", org:"National Lipid Association / consensus lipid guidance", title:"Familial Hypercholesterolemia: Screening and Management",
+  summary:"Recommends universal lipid screening in childhood, clinical diagnostic criteria for FH, cascade family testing once a proband is identified genetically, and early statin therapy to reduce lifetime cardiovascular risk."
+};
+EndoDB.guidelines.CH_SCREENING_GUIDELINE = {
+  id:"CH_SCREENING_GUIDELINE", org:"AAP / European Society for Paediatric Endocrinology consensus", title:"Congenital Hypothyroidism: Newborn Screening and Management",
+  summary:"Recommends universal newborn TSH (+/- T4) screening, immediate levothyroxine treatment without waiting for confirmatory testing given the neurodevelopmental stakes, and imaging (ultrasound/uptake scan) to distinguish thyroid dysgenesis from dyshormonogenesis."
+};
+
+/* ---- Surveillance protocols (by gene) ---- */
+EndoDB.surveillance.RET = [
+  {item:"Serum calcitonin & CEA", note:"Frequency and start age depend on ATA risk category"},
+  {item:"Neck ultrasound", note:"Annual once calcitonin surveillance begins"},
+  {item:"Plasma/urine metanephrines", note:"Annual from age 8 (Highest/High) or 10-11 (Moderate) for pheochromocytoma"},
+  {item:"Serum calcium & PTH", note:"Annual from age 8 for primary hyperparathyroidism (MEN2A)"}
+];
+EndoDB.surveillance.MEN1 = [
+  {item:"Serum calcium, PTH, PRL, IGF-1, fasting gut hormones/gastrin", note:"Annual from age 5-8"},
+  {item:"Pituitary MRI", note:"Every 3 years, or sooner with symptoms"},
+  {item:"Pancreatic imaging (MRI/EUS)", note:"Annual from age 10 for NETs"}
+];
+EndoDB.surveillance.VHL = [
+  {item:"Ophthalmologic exam", note:"Annual from infancy for retinal hemangioblastoma"},
+  {item:"Brain/spine MRI", note:"Every 2 years from age 11 (or sooner)"},
+  {item:"Abdominal MRI (renal/pancreatic)", note:"Annual from age 16"},
+  {item:"Plasma/urine metanephrines", note:"Annual from age 5 for pheochromocytoma"}
+];
+EndoDB.surveillance.SDHB = [
+  {item:"Whole-body MRI or functional imaging", note:"Every 1-2 years given metastatic potential"},
+  {item:"Plasma/urine metanephrines", note:"Annual from childhood"}
+];
+
+EndoDB.surveillance.SHORT_STATURE_GENERAL = [
+  {item:"Growth velocity and height percentile tracking", note:"Every visit; plot on condition-specific growth curves where available"},
+  {item:"Bone age", note:"Periodically to assess growth potential and treatment response"},
+  {item:"Wrist/forearm imaging", note:"If Madelung deformity or mesomelia is suspected (SHOX-related disease)"}
+];
+EndoDB.surveillance.GHD = [
+  {item:"Growth velocity, IGF-1, IGFBP-3", note:"Every 3-6 months during GH therapy"},
+  {item:"Pituitary MRI", note:"At diagnosis to exclude a structural lesion; repeat if other pituitary hormone deficits emerge"},
+  {item:"Additional pituitary axes (TSH, ACTH, gonadotropins)", note:"Screen periodically for evolving combined pituitary hormone deficiency"}
+];
+EndoDB.surveillance.ACHONDROPLASIA = [
+  {item:"Condition-specific growth curves and head circumference", note:"Every visit in infancy/childhood"},
+  {item:"Craniocervical junction MRI/CT and sleep study", note:"Infancy, to screen for foramen magnum stenosis and sleep apnea"},
+  {item:"Spine imaging", note:"Monitor for thoracolumbar kyphosis and later spinal stenosis"}
+];
+EndoDB.surveillance.CPP = [
+  {item:"Pubertal (Tanner) staging and growth velocity", note:"Every 3-6 months until puberty course clarified"},
+  {item:"Bone age", note:"Every 6-12 months to track skeletal maturation"},
+  {item:"Pelvic/testicular ultrasound", note:"As indicated to assess gonadal activity (e.g. ovarian cysts in McCune-Albright)"}
+];
+EndoDB.surveillance.IHH = [
+  {item:"Pubertal staging and sex steroid levels", note:"During puberty induction therapy"},
+  {item:"Bone mineral density (DXA)", note:"Baseline and periodically given hypogonadism-related bone loss risk"},
+  {item:"Renal ultrasound and cardiac evaluation", note:"At diagnosis for Kallmann/CHARGE-associated anomalies"}
+];
+EndoDB.surveillance.DSD_GENERAL = [
+  {item:"Gonadal tumor-risk assessment", note:"Especially with dysgenetic gonads or Y-chromosome material — discuss surveillance vs gonadectomy timing with the multidisciplinary team"},
+  {item:"Hormone replacement monitoring", note:"Sex steroid replacement dosing and bone health once gonadectomy performed or gonadal failure occurs"},
+  {item:"Psychosocial support", note:"Ongoing multidisciplinary psychological support for the individual and family"}
+];
+EndoDB.surveillance.ADRENAL_INSUFFICIENCY = [
+  {item:"Glucocorticoid/mineralocorticoid dosing review", note:"Regular review with stress-dosing education for illness/surgery"},
+  {item:"Electrolytes, renin, ACTH", note:"Periodic monitoring to guide replacement dose adequacy"},
+  {item:"Growth and bone density monitoring", note:"Particularly with long-term glucocorticoid exposure"}
+];
+EndoDB.surveillance.CAH = [
+  {item:"17-hydroxyprogesterone / androstenedione", note:"Regular monitoring to guide glucocorticoid dose adequacy"},
+  {item:"Growth velocity and bone age", note:"Every 6-12 months — over- or under-treatment both affect growth"},
+  {item:"Blood pressure and electrolytes", note:"Especially relevant for 11-beta-hydroxylase deficiency"},
+  {item:"Testicular ultrasound (males)", note:"Screen for testicular adrenal rest tumors periodically"}
+];
+EndoDB.surveillance.BONE_MINERAL_GENERAL = [
+  {item:"Serum calcium, phosphate, PTH, 25(OH)D", note:"Frequency depends on the specific disorder and treatment phase"},
+  {item:"DXA bone density", note:"Periodic, particularly for low bone mass disorders (OI, OPPG, osteopetrosis)"},
+  {item:"Renal ultrasound", note:"Screen for nephrocalcinosis in disorders with hypercalciuria risk (e.g. XLH treatment, ADH)"},
+  {item:"Dental and hearing evaluation", note:"As relevant (OI dentinogenesis imperfecta; osteopetrosis-related hearing loss)"}
+];
+EndoDB.surveillance.PITUITARY = [
+  {item:"Pituitary MRI", note:"Baseline and periodic surveillance per tumor type and growth pattern"},
+  {item:"Relevant hormone panel (IGF-1/GH, prolactin, ACTH/cortisol, TSH/free T4, gonadotropins)", note:"Screen for hormone excess or deficiency at diagnosis and periodically"},
+  {item:"Cardiac echocardiogram and skin exam", note:"Carney complex — screen for cardiac myxoma and characteristic pigmented lesions"}
+];
+
+EndoDB.surveillance.MODY_GENERAL = [
+  {item:"HbA1c and glycemic monitoring", note:"Frequency per treatment plan; GCK-MODY typically needs no pharmacologic treatment"},
+  {item:"Cascade family testing", note:"Offer testing to first-degree relatives once a familial variant is confirmed — reclassifies relatives' diabetes type and treatment"},
+  {item:"Renal ultrasound", note:"HNF1B-MODY — screen for renal cysts/dysplasia"},
+  {item:"Standard diabetes microvascular screening", note:"Retinal, renal, and foot exams per general diabetes care guidelines for progressive forms"}
+];
+EndoDB.surveillance.NEONATAL_DIABETES = [
+  {item:"Sulfonylurea transition trial", note:"Attempt under specialist supervision once KCNJ11/ABCC8 result is confirmed"},
+  {item:"Developmental and neurological assessment", note:"Screen for DEND-spectrum features (developmental delay, epilepsy) in more severe genotypes"},
+  {item:"Growth monitoring", note:"Catch-up growth is common after glycemic control improves"}
+];
+EndoDB.surveillance.T1D_GENERAL = [
+  {item:"HbA1c and glycemic monitoring", note:"Per standard diabetes care schedule"},
+  {item:"Thyroid and celiac autoantibody screening", note:"At diagnosis and periodically — increased risk of coexisting autoimmune disease"},
+  {item:"Retinal, renal, and foot exams", note:"Per standard diabetes microvascular screening schedule"}
+];
+EndoDB.surveillance.WOLFRAM = [
+  {item:"Ophthalmologic exam (visual acuity, optic disc)", note:"Annual — monitor progressive optic atrophy"},
+  {item:"Audiology", note:"Annual — monitor progressive sensorineural hearing loss"},
+  {item:"Renal tract ultrasound and urodynamics", note:"Screen for diabetes insipidus-related and structural urinary tract changes"},
+  {item:"Neurological assessment", note:"Monitor for evolving brainstem/cerebellar involvement over time"}
+];
+EndoDB.surveillance.OBESITY_METABOLIC = [
+  {item:"Growth/weight trajectory and BMI", note:"Every visit; assess response to any targeted therapy"},
+  {item:"Adrenal axis (cortisol/ACTH)", note:"POMC and PCSK1 deficiency — screen for adrenal insufficiency, especially at times of illness"},
+  {item:"Pubertal assessment", note:"Screen for hypogonadotropic hypogonadism (leptin pathway, PCSK1 deficiency)"},
+  {item:"Metabolic labs (fasting glucose/insulin, lipids)", note:"Periodic screening for obesity-related metabolic complications"}
+];
+EndoDB.surveillance.LIPID_CARDIOVASCULAR = [
+  {item:"Fasting lipid panel", note:"Periodic monitoring of LDL-C on and off treatment"},
+  {item:"Cascade family lipid/genetic screening", note:"Offer to first-degree relatives once a familial variant or clear phenotype is confirmed"},
+  {item:"Cardiovascular risk assessment", note:"Consider earlier/more frequent assessment given elevated lifetime atherosclerotic risk"}
+];
+EndoDB.surveillance.CONGENITAL_HYPOTHYROIDISM = [
+  {item:"Free T4 and TSH", note:"Frequent in infancy (every 1-2 months), then per standard pediatric endocrine follow-up"},
+  {item:"Neurodevelopmental assessment", note:"Periodic — early adequate treatment is the key determinant of neurodevelopmental outcome"},
+  {item:"Growth monitoring", note:"Every visit"},
+  {item:"Audiology", note:"Pendred syndrome and related dyshormonogenesis — screen for sensorineural hearing loss"}
+];
+
+/* ---- Case library ---- */
+EndoDB.cases.CASE_MEN2A_1 = {
+  id:"CASE_MEN2A_1", disease:"MEN2A",
+  vignette:"18-year-old with a positive family history of MTC. Screening RET testing is requested.",
+  questions:[
+    {q:"What is the single most appropriate first genetic test?", a:"Targeted RET gene sequencing (exons 10, 11, 13-16)."},
+    {q:"If RET c.1901G>A (p.Cys634Tyr) is confirmed, what ATA risk category applies?", a:"High risk category — consider thyroidectomy by age 5 or when calcitonin becomes abnormal."},
+    {q:"What additional surveillance is indicated beyond thyroid disease?", a:"Annual metanephrines from age 8 (pheochromocytoma) and annual calcium/PTH from age 8 (hyperparathyroidism)."}
+  ]
+};
+EndoDB.cases.CASE_MEN2B_1 = {
+  id:"CASE_MEN2B_1", disease:"MEN2B",
+  vignette:"Infant with marfanoid habitus, mucosal neuromas on the tongue, and a family history of aggressive MTC.",
+  questions:[
+    {q:"Which single RET variant should be tested for first given this phenotype?", a:"p.Met918Thr (c.2753T>C), the variant responsible for the great majority of MEN2B."},
+    {q:"What is the recommended timing of prophylactic thyroidectomy?", a:"Within the first 6 months of life (some guidelines suggest within the first month)."}
+  ]
+};
+EndoDB.cases.CASE_ACHON_1 = {
+  id:"CASE_ACHON_1", disease:"ACHONDROPLASIA",
+  vignette:"Newborn with rhizomelic limb shortening, macrocephaly with frontal bossing, and trident hand configuration; parents are of average stature.",
+  questions:[
+    {q:"What is the most likely underlying variant given the classic phenotype?", a:"FGFR3 p.Gly380Arg (c.1138G>A), present in the great majority of achondroplasia cases, typically as a de novo event when parents are unaffected."},
+    {q:"What early imaging should be prioritized in infancy?", a:"Craniocervical junction MRI/CT and a sleep study to screen for foramen magnum stenosis and sleep apnea."}
+  ]
+};
+EndoDB.cases.CASE_CPP_1 = {
+  id:"CASE_CPP_1", disease:"CPP",
+  vignette:"7-year-old boy with testicular enlargement, pubic hair, and a growth spurt; his father had a similar early puberty history.",
+  questions:[
+    {q:"Given the family history and male sex, which gene should be tested first?", a:"MKRN3 — the most common identified monogenic cause of familial central precocious puberty, with disease only manifesting via paternal inheritance due to imprinting."},
+    {q:"Why is confirming parent-of-origin important here?", a:"MKRN3 is imprinted (paternally expressed); a pathogenic variant only causes disease when inherited from the father, which changes risk counselling for maternal relatives."}
+  ]
+};
+EndoDB.cases.CASE_MAS_1 = {
+  id:"CASE_MAS_1", disease:"MCCUNE_ALBRIGHT",
+  vignette:"4-year-old girl with vaginal bleeding, irregular café-au-lait macules on one side of the body, and a lucent bone lesion on x-ray.",
+  questions:[
+    {q:"What is the classic triad this presentation suggests?", a:"Gonadotropin-independent precocious puberty, irregular ('coast of Maine') café-au-lait macules, and polyostotic fibrous dysplasia — McCune-Albright syndrome."},
+    {q:"Why might blood-based GNAS testing be negative in an affected individual?", a:"McCune-Albright syndrome results from a post-zygotic mosaic mutation, so the variant may be present only in affected tissue (e.g. bone or gonad) and undetectable in blood."}
+  ]
+};
+EndoDB.cases.CASE_DSD_1 = {
+  id:"CASE_DSD_1", disease:"XY_GONADAL_DYSGENESIS",
+  vignette:"Adolescent girl with a 46,XY karyotype (found during infertility workup), absent puberty, and streak gonads on pelvic imaging.",
+  questions:[
+    {q:"What two genes are reasonable first-tier tests here?", a:"SRY and NR5A1 (SF-1), the most common identified causes of 46,XY complete gonadal dysgenesis."},
+    {q:"What additional surveillance consideration is important given the karyotype and gonadal findings?", a:"Elevated gonadal germ cell tumor risk, particularly with Y-chromosome material present — discuss gonadal surveillance versus prophylactic gonadectomy with the multidisciplinary DSD team."}
+  ]
+};
+EndoDB.cases.CASE_CAH_1 = {
+  id:"CASE_CAH_1", disease:"CAH_21OH",
+  vignette:"Newborn girl with ambiguous genitalia and a positive newborn screen for elevated 17-hydroxyprogesterone; she develops vomiting and hyponatremia on day 6.",
+  questions:[
+    {q:"What is the most likely diagnosis and its mechanism?", a:"Classic salt-wasting 21-hydroxylase deficiency (CYP21A2), causing both androgen excess (virilized genitalia) and aldosterone deficiency (salt-wasting crisis)."},
+    {q:"What is the immediate management priority?", a:"Stress-dose hydrocortisone and mineralocorticoid replacement plus correction of electrolytes/fluids for the salt-wasting crisis, alongside confirmatory hormone and genetic testing."}
+  ]
+};
+EndoDB.cases.CASE_FHH_1 = {
+  id:"CASE_FHH_1", disease:"FHH",
+  vignette:"32-year-old with mild, asymptomatic hypercalcemia noted on routine labs for over a decade; PTH is mildly elevated and a sibling has similar labs.",
+  questions:[
+    {q:"What single test best distinguishes this from primary hyperparathyroidism before considering surgery?", a:"A 24-hour urine calcium-to-creatinine clearance ratio — low clearance supports FHH, while primary hyperparathyroidism typically shows normal or high urinary calcium."},
+    {q:"Why does this distinction matter clinically?", a:"FHH does not benefit from parathyroidectomy, so confirming CASR-related FHH (versus primary hyperparathyroidism) avoids unnecessary surgery."}
+  ]
+};
+EndoDB.cases.CASE_MODY_1 = {
+  id:"CASE_MODY_1", disease:"MODY3_HNF1A",
+  vignette:"19-year-old with new hyperglycemia, negative islet autoantibodies, a normal BMI, and a parent and grandparent with young-onset diabetes not requiring insulin.",
+  questions:[
+    {q:"What clinical pattern here argues against type 1 or typical type 2 diabetes?", a:"Negative autoantibodies plus a multi-generational family history in non-obese relatives argues for MODY rather than autoimmune or typical type 2 diabetes."},
+    {q:"Given the family history spans generations without needing insulin, which gene is most likely and what treatment implication follows?", a:"HNF1A (MODY3) is most likely; patients are typically very sensitive to low-dose sulfonylureas, which can replace insulin or other agents once confirmed."}
+  ]
+};
+EndoDB.cases.CASE_NDM_1 = {
+  id:"CASE_NDM_1", disease:"NEONATAL_DIABETES",
+  vignette:"5-week-old infant with persistent hyperglycemia requiring insulin, born small for gestational age.",
+  questions:[
+    {q:"What is the single most important next step given the age at diagnosis?", a:"Urgent KCNJ11 and ABCC8 genetic testing — diabetes onset before 6 months of age is highly suggestive of a monogenic KATP-channel cause rather than type 1 diabetes."},
+    {q:"Why does the genetic result matter for treatment even though the infant is already on insulin?", a:"Most patients with activating KCNJ11/ABCC8 variants can be transitioned from insulin to oral sulfonylurea therapy, often with better glycemic control."}
+  ]
+};
+EndoDB.cases.CASE_CH_1 = {
+  id:"CASE_CH_1", disease:"CH_THYROID_DYSGENESIS",
+  vignette:"Newborn with an abnormal newborn screen showing a low free T4 and markedly elevated TSH; no goiter is felt on exam.",
+  questions:[
+    {q:"What is the appropriate next step, and should treatment wait for imaging results?", a:"Start levothyroxine immediately based on the screening result and a confirmatory serum sample — treatment should not be delayed for imaging, given the neurodevelopmental stakes of untreated congenital hypothyroidism."},
+    {q:"What does the absence of a goiter suggest about the underlying mechanism?", a:"It favors thyroid dysgenesis (agenesis, hypoplasia, or ectopic gland) over dyshormonogenesis, which typically presents with a goiter — thyroid ultrasound/uptake imaging can confirm."}
+  ]
+};
+EndoDB.cases.CASE_PENDRED_1 = {
+  id:"CASE_PENDRED_1", disease:"PENDRED_SYNDROME",
+  vignette:"8-year-old with known congenital sensorineural hearing loss who is now noted to have a new, painless goiter on a well-child exam.",
+  questions:[
+    {q:"What syndrome does the combination of congenital deafness and a new goiter suggest?", a:"Pendred syndrome, from biallelic SLC26A4 (pendrin) loss-of-function."},
+    {q:"What imaging finding would support this diagnosis?", a:"An enlarged vestibular aqueduct on temporal bone MRI/CT, a characteristic finding in Pendred syndrome."}
+  ]
+};
+
+/* ------------------------------ 1b. HGVS ENGINE --------------------------
+   Real parsing of coding (c.) and protein (p.) HGVS notation — no lookup
+   table matching on free text. Used by the ACMG Engine to structurally
+   interpret whatever a user types, whether or not it's in the reference set.
+   Scope: substitutions, deletions, duplications, insertions, delins,
+   nonsense/frameshift/synonymous protein changes, intronic offsets.
+   Not a full HGVS validator (no reference-sequence checking) — flagged
+   clearly wherever that matters.
+   ------------------------------------------------------------------------ */
+const AA3to1 = {Ala:'A',Arg:'R',Asn:'N',Asp:'D',Cys:'C',Gln:'Q',Glu:'E',Gly:'G',His:'H',Ile:'I',
+  Leu:'L',Lys:'K',Met:'M',Phe:'F',Pro:'P',Ser:'S',Thr:'T',Trp:'W',Tyr:'Y',Val:'V',Ter:'*'};
+const AA1to3 = Object.fromEntries(Object.entries(AA3to1).map(([k,v])=>[v,k]));
+
+const HGVS = {
+  /* Strip an optional "NM_000000.1:" transcript/reference prefix */
+  stripRef(raw){
+    const s = raw.trim();
+    const idx = s.indexOf(":");
+    return idx>-1 ? s.slice(idx+1).trim() : s;
+  },
+
+  /* ---- Coding (c.) notation ---- */
+  parseC(raw){
+    if(!raw) return null;
+    let s = this.stripRef(raw).replace(/^c\./i,"").replace(/\s+/g,"");
+    const out = {raw:raw.trim(), normalized:"c."+s, valid:false, type:null, error:null};
+    if(!s){ out.error = "Empty coding description."; return out; }
+
+    // substitution: 1901G>A, or intronic -19+3G>A style offsets
+    let m = s.match(/^(-?\*?\d+)([+-]\d+)?([ACGT])>([ACGT])$/i);
+    if(m){
+      out.valid = true; out.type = "substitution";
+      out.pos = parseInt(m[1],10); out.intronOffset = m[2] ? parseInt(m[2],10) : null;
+      out.ref = m[3].toUpperCase(); out.alt = m[4].toUpperCase();
+      return out;
+    }
+    // delins: 1900_1902delinsAGT
+    m = s.match(/^(-?\d+)([+-]\d+)?(?:_(-?\d+)([+-]\d+)?)?delins([ACGT]+)$/i);
+    if(m){
+      out.valid = true; out.type = "delins";
+      out.pos = parseInt(m[1],10); out.posEnd = m[3] ? parseInt(m[3],10) : out.pos;
+      out.intronOffset = m[2] ? parseInt(m[2],10) : null; out.insertedSeq = m[5].toUpperCase();
+      return out;
+    }
+    // deletion: 1900_1902del or 1900delA / 1900del
+    m = s.match(/^(-?\d+)([+-]\d+)?(?:_(-?\d+)([+-]\d+)?)?del([ACGT]*)$/i);
+    if(m){
+      out.valid = true; out.type = "deletion";
+      out.pos = parseInt(m[1],10); out.posEnd = m[3] ? parseInt(m[3],10) : out.pos;
+      out.intronOffset = m[2] ? parseInt(m[2],10) : null; out.deletedSeq = m[5] ? m[5].toUpperCase() : null;
+      return out;
+    }
+    // duplication: 1900_1902dup or 1900dup
+    m = s.match(/^(-?\d+)([+-]\d+)?(?:_(-?\d+)([+-]\d+)?)?dup([ACGT]*)$/i);
+    if(m){
+      out.valid = true; out.type = "duplication";
+      out.pos = parseInt(m[1],10); out.posEnd = m[3] ? parseInt(m[3],10) : out.pos;
+      out.intronOffset = m[2] ? parseInt(m[2],10) : null;
+      return out;
+    }
+    // insertion: 1900_1901insACGT
+    m = s.match(/^(-?\d+)([+-]\d+)?_(-?\d+)([+-]\d+)?ins([ACGT]+)$/i);
+    if(m){
+      out.valid = true; out.type = "insertion";
+      out.pos = parseInt(m[1],10); out.posEnd = parseInt(m[3],10);
+      out.intronOffset = m[2] ? parseInt(m[2],10) : null; out.insertedSeq = m[5].toUpperCase();
+      return out;
+    }
+    out.error = "Unrecognized coding HGVS syntax. Expected forms like c.1901G>A, c.1900_1902del, c.1900dup, c.1900_1901insACGT.";
+    return out;
+  },
+
+  /* ---- Protein (p.) notation ---- */
+  parseP(raw){
+    if(!raw) return null;
+    let s = this.stripRef(raw).replace(/^p\./i,"").replace(/[()]/g,"").replace(/\s+/g,"");
+    const out = {raw:raw.trim(), normalized:"p."+s, valid:false, type:null, error:null};
+    if(!s){ out.error = "Empty protein description."; return out; }
+
+    const aa = "(?:[A-Za-z]{3}|[A-Za-z*])"; // three-letter or single-letter/asterisk
+
+    // synonymous: Cys634= or C634=
+    let m = s.match(new RegExp(`^(${aa})(\\d+)=$`,"i"));
+    if(m){
+      const ref = this.normAA(m[1]);
+      out.valid = !!ref; out.type = "synonymous"; out.pos = parseInt(m[2],10);
+      out.ref1 = ref; out.ref3 = ref ? AA1to3[ref] : null;
+      if(!ref) out.error = `Unrecognized amino acid code "${m[1]}".`;
+      return out;
+    }
+    // frameshift: Thr123AlafsTer5 / Thr123fs / T123fs*5 / T123Afs*5
+    m = s.match(new RegExp(`^(${aa})(\\d+)(${aa})?fs(?:(?:Ter|\\*)(\\d+)?)?$`,"i"));
+    if(m){
+      const ref = this.normAA(m[1]); const next = m[3] ? this.normAA(m[3]) : null;
+      out.valid = !!ref; out.type = "frameshift"; out.pos = parseInt(m[2],10);
+      out.ref1 = ref; out.ref3 = ref ? AA1to3[ref] : null;
+      out.fsTerPos = m[4] ? parseInt(m[4],10) : null;
+      if(!ref) out.error = `Unrecognized amino acid code "${m[1]}".`;
+      return out;
+    }
+    // substitution (covers nonsense when alt is Ter/*): Cys634Tyr / C634Y / Trp918Ter / W918*
+    m = s.match(new RegExp(`^(${aa})(\\d+)(${aa})$`,"i"));
+    if(m){
+      const ref = this.normAA(m[1]); const alt = this.normAA(m[3]);
+      out.valid = !!(ref && alt); out.pos = parseInt(m[2],10);
+      out.ref1 = ref; out.ref3 = ref ? AA1to3[ref] : null;
+      out.alt1 = alt; out.alt3 = alt ? AA1to3[alt] : null;
+      out.type = (alt === "*") ? "nonsense" : "missense";
+      if(!ref || !alt) out.error = `Unrecognized amino acid code in "${raw.trim()}".`;
+      return out;
+    }
+    out.error = "Unrecognized protein HGVS syntax. Expected forms like p.Cys634Tyr, p.C634Y, p.Trp918Ter, p.Thr123AlafsTer5.";
+    return out;
+  },
+
+  normAA(code){
+    if(!code) return null;
+    if(code.length===1) return AA1to3[code.toUpperCase()] ? code.toUpperCase() : (code==="*" ? "*" : null);
+    const c3 = code[0].toUpperCase()+code.slice(1).toLowerCase();
+    return AA3to1[c3] || (c3==="Ter" ? "*" : null);
+  },
+
+  /* Normalize a stored/typed HGVS string purely for equality comparison */
+  normalizeForCompare(raw){
+    return this.stripRef(raw||"").replace(/^[cp]\./i,"").replace(/[()\s]/g,"").toUpperCase();
+  }
+};
+
+/* Structurally derive candidate ACMG evidence from a parsed variant.
+   Returns [{code, note, applicable}] — `applicable` reflects whether the
+   gene's known disease mechanism actually supports using that code. */
+function suggestEvidence(geneId, cParsed, pParsed){
+  const gene = EndoDB.genes[geneId];
+  const suggestions = [];
+  if(!gene) return suggestions;
+
+  const isNullType = (pParsed && pParsed.valid && (pParsed.type==="nonsense" || pParsed.type==="frameshift"))
+    || (cParsed && cParsed.valid && ["deletion","duplication","insertion","delins"].includes(cParsed.type) && !pParsed);
+  const isCanonicalSplice = cParsed && cParsed.valid && cParsed.intronOffset && Math.abs(cParsed.intronOffset)<=2;
+
+  if(isNullType || isCanonicalSplice){
+    let applicable, note;
+    const spliceNote = isCanonicalSplice ? " (canonical ±1/2 splice position)" : "";
+    if(gene.lofMechanism === true){
+      applicable = true;
+      note = `Predicted null variant${spliceNote}; loss-of-function is an established mechanism for ${gene.id}.`;
+    } else if(gene.lofMechanism === false){
+      applicable = false;
+      note = `Predicted null variant${spliceNote}, but ${gene.lofNote}`;
+    } else {
+      applicable = null;
+      note = `Predicted null variant${spliceNote} — applicability of PVS1 for ${gene.id} depends on disease context: ${gene.lofNote}`;
+    }
+    suggestions.push({code:"PVS1", applicable, note});
+  }
+
+  if(pParsed && pParsed.valid && pParsed.type==="missense"){
+    suggestions.push({code:"PP2", applicable:true,
+      note:`Missense substitution at codon ${pParsed.pos} — consider PP2 if ${gene.id} has a low rate of benign missense variation and missense is a recognized mechanism.`});
+
+    const hotspot = (gene.hotspots||[]).find(h=>h.codon===pParsed.pos);
+    if(hotspot){
+      suggestions.push({code:"PM1", applicable:true,
+        note:`Codon ${pParsed.pos} lies within a known mutational hotspot: ${hotspot.domain}.`});
+    }
+
+    const sameChange = Object.values(EndoDB.variants).find(v=>{
+      if(v.gene!==geneId || v.classification!=="pathogenic") return false;
+      const vp = HGVS.parseP(v.hgvsP);
+      return vp && vp.valid && vp.pos===pParsed.pos && vp.alt1===pParsed.alt1;
+    });
+    if(sameChange){
+      suggestions.push({code:"PS1", applicable:true,
+        note:`Same resulting amino acid change as established pathogenic variant ${sameChange.hgvsC} (${sameChange.hgvsP}).`});
+    }
+  }
+
+  if(pParsed && pParsed.valid && pParsed.type==="synonymous"){
+    suggestions.push({code:"BP7", applicable:true,
+      note:"Synonymous change — consider BP7 only if splice-prediction tools show no impact on the splice consensus sequence."});
+  }
+
+  return suggestions;
+}
+
+/* ---------------------------- 2. APP CONTROLLER -------------------------- */
+const App = {
+  state:{ route:"dashboard", params:{}, crumbs:[{label:"Home",route:"dashboard"}] },
+  savedItems:[],
+
+  init(){
+    document.querySelectorAll(".navitem").forEach(btn=>{
+      btn.addEventListener("click",()=>this.navigate(btn.dataset.route,{}));
+    });
+    this.loadSettings();
+    this.loadSaved();
+    this.navigate("dashboard",{});
+  },
+
+  navigate(route, params, crumbLabel){
+    this.state.route = route;
+    this.state.params = params || {};
+    if(crumbLabel){
+      // trim crumbs back to Home then rebuild logically per route family
+      this.state.crumbs = this.buildCrumbs(route, params, crumbLabel);
+    } else {
+      this.state.crumbs = [{label:"Home",route:"dashboard"}].concat(
+        route==="dashboard" ? [] : [{label:this.routeLabel(route),route}]
+      );
+    }
+    document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active", b.dataset.route===route));
+    Views.render();
+    window.scrollTo(0,0);
+  },
+
+  buildCrumbs(route, params, label){
+    const base = [{label:"Home",route:"dashboard"}];
+    if(route==="disease") return base.concat([{label:"Knowledge Base",route:"kb"},{label:label,route,params}]);
+    if(route==="gene") return base.concat([{label:"Knowledge Base",route:"kb"},{label:label,route,params}]);
+    if(route==="variant") return base.concat([{label:"ACMG Engine",route:"acmg"},{label:label,route,params}]);
+    if(route==="guideline") return base.concat([{label:label,route,params}]);
+    if(route==="case") return base.concat([{label:"Case Library",route:"cases"},{label:label,route,params}]);
+    return base.concat([{label,route,params}]);
+  },
+
+  routeLabel(r){
+    return {dashboard:"Dashboard",search:"Universal Search",decision:"Decision Engine",acmg:"ACMG Engine",
+      pedigree:"Pedigree Builder",kb:"Knowledge Base",cases:"Case Library",saved:"Saved Items",settings:"Settings"}[r] || r;
+  },
+
+  toast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+  },
+
+  async loadSettings(){
+    try{
+      const res = await window.storage.get("settings", false);
+      const theme = res ? JSON.parse(res.value).theme : "light";
+      document.body.setAttribute("data-theme", theme);
+    }catch(e){ /* no saved settings yet */ }
+  },
+
+  async saveTheme(theme){
+    document.body.setAttribute("data-theme", theme);
+    try{ await window.storage.set("settings", JSON.stringify({theme}), false); }catch(e){}
+  },
+
+  async loadSaved(){
+    try{
+      const res = await window.storage.get("saved_items", false);
+      this.savedItems = res ? JSON.parse(res.value) : [];
+    }catch(e){ this.savedItems = []; }
+  },
+
+  async toggleSave(type, id, title){
+    const exists = this.savedItems.find(x=>x.type===type && x.id===id);
+    if(exists){
+      this.savedItems = this.savedItems.filter(x=>!(x.type===type && x.id===id));
+      this.toast("Removed from saved items");
+    } else {
+      this.savedItems.push({type,id,title,savedAt:new Date().toISOString()});
+      this.toast("Saved");
+    }
+    try{ await window.storage.set("saved_items", JSON.stringify(this.savedItems), false); }catch(e){}
+    if(this.state.route==="saved") Views.render();
+  },
+
+  isSaved(type,id){ return !!this.savedItems.find(x=>x.type===type && x.id===id); }
+};
+
+/* ---------------------------- 3. UNIVERSAL SEARCH ------------------------- */
+function searchAll(query){
+  const q = (query||"").trim().toLowerCase();
+  if(!q) return [];
+  const results = [];
+  Object.values(EndoDB.diseases).forEach(d=>{
+    if(d.name.toLowerCase().includes(q) || d.id.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q)){
+      results.push({type:"disease",id:d.id,title:d.name,sub:`Gene: ${d.gene} · ${d.inheritance}`});
+    }
+  });
+  Object.values(EndoDB.genes).forEach(g=>{
+    if(g.name.toLowerCase().includes(q) || g.id.toLowerCase().includes(q)){
+      results.push({type:"gene",id:g.id,title:`${g.id} — ${g.name}`,sub:`Locus ${g.locus} · ${g.inheritance}`});
+    }
+  });
+  Object.values(EndoDB.variants).forEach(v=>{
+    const hay = `${v.gene} ${v.hgvsC} ${v.hgvsP}`.toLowerCase();
+    if(hay.includes(q)){
+      results.push({type:"variant",id:v.id,title:`${v.gene} ${v.hgvsC} (${v.hgvsP})`,sub:`Classification: ${labelClass(v.classification)}`});
+    }
+  });
+  Object.values(EndoDB.guidelines).forEach(gl=>{
+    if(gl.title.toLowerCase().includes(q) || gl.org.toLowerCase().includes(q)){
+      results.push({type:"guideline",id:gl.id,title:gl.title,sub:gl.org});
+    }
+  });
+  Object.values(EndoDB.cases).forEach(c=>{
+    if(c.vignette.toLowerCase().includes(q) || c.disease.toLowerCase().includes(q)){
+      results.push({type:"case",id:c.id,title:`Case: ${EndoDB.diseases[c.disease].name}`,sub:c.vignette.slice(0,70)+"…"});
+    }
+  });
+  return results;
+}
+function labelClass(c){
+  return {pathogenic:"Pathogenic",likely_pathogenic:"Likely Pathogenic",vus:"VUS",
+    likely_benign:"Likely Benign",benign:"Benign"}[c] || c;
+}
+function openResult(r){
+  if(r.type==="disease") App.navigate("disease",{id:r.id},EndoDB.diseases[r.id].name);
+  else if(r.type==="gene") App.navigate("gene",{id:r.id},r.id);
+  else if(r.type==="variant") App.navigate("variant",{id:r.id},r.title);
+  else if(r.type==="guideline") App.navigate("guideline",{id:r.id},r.title);
+  else if(r.type==="case") App.navigate("case",{id:r.id},r.title);
+}
+
+/* ------------------------------- 4. VIEWS --------------------------------- */
+const Views = {
+  render(){
+    const main = document.getElementById("main");
+    const r = App.state.route, p = App.state.params;
+    main.innerHTML = this.crumbsHtml() + this.disclaimerHtml(r);
+    const target = document.createElement("div");
+    main.appendChild(target);
+    const renderers = {
+      dashboard: this.dashboard, search: this.search, decision: this.decision,
+      acmg: this.acmg, pedigree: this.pedigree, kb: this.kb, cases: this.cases,
+      saved: this.saved, settings: this.settings, disease: this.disease,
+      gene: this.gene, variant: this.variant, guideline: this.guideline, case: this.caseDetail
+    };
+    target.innerHTML = (renderers[r] || this.dashboard).call(this, p);
+    this.bindPageEvents(r, p);
+  },
+
+  crumbsHtml(){
+    const items = App.state.crumbs.map((c,i)=>{
+      const isLast = i===App.state.crumbs.length-1;
+      return isLast ? `<span>${c.label}</span>` : `<button data-crumb-route="${c.route}" data-crumb-idx="${i}">${c.label}</button><span class="sep">›</span>`;
+    }).join("");
+    return `<div class="crumbs">${items}</div>`;
+  },
+
+  disclaimerHtml(route){
+    if(route==="settings") return "";
+    return `<div class="disclaimer"><b>⚠ Educational prototype:</b> Sample dataset for demonstration only. Not validated for clinical decision-making — verify all data against primary guidelines and involve a certified genetic counselor / clinical geneticist before acting on any output.</div>`;
+  },
+
+  bindPageEvents(route, params){
+    document.querySelectorAll("[data-crumb-route]").forEach(el=>{
+      el.addEventListener("click",()=>{
+        const idx = +el.dataset.crumbIdx;
+        const target = App.state.crumbs[idx];
+        App.navigate(target.route, target.params||{});
+      });
+    });
+    document.querySelectorAll("[data-nav]").forEach(el=>{
+      el.addEventListener("click",()=>{
+        const [r,id,label] = el.dataset.nav.split("|");
+        App.navigate(r, id?{id}:{}, label||App.routeLabel(r));
+      });
+    });
+    document.querySelectorAll("[data-save]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        const [type,id,title] = el.dataset.save.split("|");
+        App.toggleSave(type,id,title);
+        Views.render();
+      });
+    });
+
+    if(route==="search") this.bindSearch();
+    if(route==="decision") this.bindDecision();
+    if(route==="acmg") this.bindAcmg(params);
+    if(route==="pedigree") this.bindPedigree();
+    if(route==="settings") this.bindSettings();
+  },
+
+  /* ---- Dashboard ---- */
+  dashboard(){
+    const ng = Object.keys(EndoDB.genes).length, nd = Object.keys(EndoDB.diseases).length,
+          nv = Object.keys(EndoDB.variants).length, ncs = Object.keys(EndoDB.cases).length;
+    return `
+      <h1>Dashboard</h1>
+      <p class="page-sub">One shared data model (<code>EndoDB</code>) powers search, decision support, ACMG interpretation, pedigree analysis and surveillance — every module below reads the same store.</p>
+      <div class="grid cols-3" style="margin-bottom:20px;">
+        <div class="card"><div class="stat">${ng}</div><div class="stat-label">Genes indexed</div></div>
+        <div class="card"><div class="stat">${nd}</div><div class="stat-label">Diseases indexed</div></div>
+        <div class="card"><div class="stat">${nv}</div><div class="stat-label">Reference variants</div></div>
+      </div>
+      <div class="grid cols-3">
+        <div class="card link" data-nav="decision"><h3>⌘ Decision Engine</h3><p class="muted" style="font-size:12.5px;">Enter phenotype + age + family history → suggested gene, test, and management pathway.</p></div>
+        <div class="card link" data-nav="acmg"><h3>Δ ACMG Engine</h3><p class="muted" style="font-size:12.5px;">Look up a known variant or run the interactive ACMG/AMP evidence checklist.</p></div>
+        <div class="card link" data-nav="pedigree"><h3>◇ Pedigree Builder</h3><p class="muted" style="font-size:12.5px;">Build a family tree with automatic risk highlighting from a selected gene's inheritance pattern.</p></div>
+      </div>
+      <div class="section-title">Jump to a disease</div>
+      <div class="grid cols-3">
+        ${Object.values(EndoDB.diseases).map(d=>`
+          <div class="card link" data-nav="disease|${d.id}|${d.name}">
+            <h3>${d.name}</h3>
+            <p class="muted" style="font-size:12.5px;">${d.gene} · ${d.inheritance}</p>
+          </div>`).join("")}
+      </div>`;
+  },
+
+  /* ---- Universal Search ---- */
+  search(){
+    return `
+      <h1>Universal Search</h1>
+      <p class="page-sub">One function, <code>searchAll()</code>, queries diseases, genes, variants, guidelines and cases together.</p>
+      <div class="search-box">
+        <span class="glass">⌕</span>
+        <input id="searchInput" type="text" placeholder="Try “RET”, “MEN2”, “c.1901G>A”, “ATA”…" autofocus>
+      </div>
+      <div class="search-results" id="searchResults"></div>`;
+  },
+  bindSearch(){
+    const input = document.getElementById("searchInput");
+    const box = document.getElementById("searchResults");
+    const renderResults = ()=>{
+      const results = searchAll(input.value);
+      if(!input.value.trim()){ box.innerHTML = `<div class="empty">Start typing to search across the entire knowledge base.</div>`; return; }
+      if(!results.length){ box.innerHTML = `<div class="empty">No matches in the current sample dataset.</div>`; return; }
+      box.innerHTML = results.map(r=>`
+        <div class="result-row" data-open='${r.type}|${r.id}'>
+          <span class="tag ${r.type}">${r.type}</span>
+          <div class="result-main">
+            <div class="result-title">${r.title}</div>
+            <div class="result-sub">${r.sub}</div>
+          </div>
+        </div>`).join("");
+      box.querySelectorAll("[data-open]").forEach(row=>{
+        row.addEventListener("click",()=>{
+          const [type,id] = row.dataset.open.split("|");
+          openResult({type,id});
+        });
+      });
+    };
+    input.addEventListener("input", renderResults);
+    renderResults();
+  },
+
+  /* ---- Decision Engine ---- */
+  decision(){
+    return `
+      <h1>Decision Engine</h1>
+      <p class="page-sub">Phenotype + age + family history → suggested gene, test strategy, and downstream pathway (ATA risk, counselling, surveillance, family testing).</p>
+      <div class="two-col">
+        <div class="card">
+          <div class="field"><label>Presenting feature</label>
+            <select id="dPheno">
+              <optgroup label="Neuroendocrine tumor syndromes">
+                <option value="mtc">Medullary thyroid cancer</option>
+                <option value="pheo">Pheochromocytoma / paraganglioma</option>
+                <option value="phpt">Primary hyperparathyroidism</option>
+                <option value="pnet">Pancreatic / duodenal neuroendocrine tumor</option>
+                <option value="hemangioblastoma">CNS or retinal hemangioblastoma</option>
+                <option value="pituitary_adenoma">Pituitary adenoma (young-onset or familial)</option>
+              </optgroup>
+              <optgroup label="Growth">
+                <option value="short_stature_proportionate">Short stature, proportionate</option>
+                <option value="short_stature_disproportionate">Short stature, disproportionate / skeletal dysplasia features</option>
+              </optgroup>
+              <optgroup label="Puberty">
+                <option value="precocious_puberty">Precocious puberty</option>
+                <option value="delayed_puberty_anosmia">Delayed puberty with anosmia</option>
+                <option value="delayed_puberty_normosmic">Delayed puberty, normal sense of smell</option>
+              </optgroup>
+              <optgroup label="Sex development">
+                <option value="dsd_xy_undervirilized">46,XY DSD / undervirilization</option>
+              </optgroup>
+              <optgroup label="Adrenal">
+                <option value="adrenal_virilization_saltwasting">Neonatal virilization with salt-wasting</option>
+                <option value="adrenal_insufficiency">Primary adrenal insufficiency</option>
+              </optgroup>
+              <optgroup label="Bone and mineral">
+                <option value="hypercalcemia">Hypercalcemia</option>
+                <option value="hypophosphatemic_rickets">Hypophosphatemic rickets</option>
+                <option value="recurrent_fractures">Recurrent fractures / low bone mass</option>
+              </optgroup>
+              <optgroup label="Diabetes">
+                <option value="mody_mild_stable">Mild, stable fasting hyperglycemia, autoantibody-negative</option>
+                <option value="mody_progressive_familial">Progressive young-onset diabetes, multi-generational family history</option>
+                <option value="neonatal_diabetes">Diabetes diagnosed before 6 months of age</option>
+                <option value="t1d_autoimmune">Diabetes with positive islet autoantibodies</option>
+                <option value="diabetes_syndromic">Diabetes with additional features (optic atrophy/deafness, or severe infantile autoimmunity)</option>
+              </optgroup>
+              <optgroup label="Metabolic">
+                <option value="early_severe_obesity">Severe early-onset (before age 5) hyperphagic obesity</option>
+                <option value="high_ldl_early_cvd">Markedly elevated LDL-C / early cardiovascular disease</option>
+              </optgroup>
+              <optgroup label="Thyroid">
+                <option value="congenital_hypothyroid_goiter">Congenital hypothyroidism with a goiter</option>
+                <option value="congenital_hypothyroid_no_goiter">Congenital hypothyroidism without a goiter</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field"><label>Age at presentation</label><input id="dAge" type="number" value="18" min="0" max="100"></div>
+          <div class="field"><label>Family history</label>
+            <select id="dFhx"><option value="yes">Positive for similar endocrine tumors</option><option value="no">Negative / unknown</option></select>
+          </div>
+          <button class="btn" id="dRun">Run decision engine</button>
+        </div>
+        <div class="card" id="dOutput"><div class="empty">Enter details and run the engine.</div></div>
+      </div>`;
+  },
+  bindDecision(){
+    document.getElementById("dRun").addEventListener("click",()=>{
+      const pheno = document.getElementById("dPheno").value;
+      const age = +document.getElementById("dAge").value;
+      const fhx = document.getElementById("dFhx").value;
+      const out = document.getElementById("dOutput");
+
+      const map = {
+        mtc:{gene:"RET", diseases:["MEN2A","MEN2B","FMTC"]},
+        pheo:{gene: fhx==="yes" ? "RET / VHL / SDHB" : "SDHB", diseases:["MEN2A","VHL_DISEASE","PGL_PCC"]},
+        phpt:{gene:"MEN1 / RET", diseases:["MEN1","MEN2A"]},
+        pnet:{gene:"MEN1", diseases:["MEN1"]},
+        hemangioblastoma:{gene:"VHL", diseases:["VHL_DISEASE"]},
+        pituitary_adenoma:{gene:"AIP / MEN1 / PRKAR1A", diseases:["FIPA","MEN1","CARNEY_COMPLEX"]},
+        short_stature_proportionate:{gene:"GH1 / GHR", diseases:["IGHD","LARON_SYNDROME"]},
+        short_stature_disproportionate:{gene:"FGFR3 / SHOX / NPR2", diseases:["ACHONDROPLASIA","HYPOCHONDROPLASIA","SHOX_DEFICIENCY","NPR2_SHORT_STATURE"]},
+        precocious_puberty:{gene:"MKRN3 / LHCGR / GNAS", diseases:["CPP","TESTOTOXICOSIS","MCCUNE_ALBRIGHT"]},
+        delayed_puberty_anosmia:{gene:"ANOS1 / FGFR1 / CHD7", diseases:["KALLMANN","CHARGE_SYNDROME"]},
+        delayed_puberty_normosmic:{gene:"GNRHR", diseases:["IHH"]},
+        dsd_xy_undervirilized:{gene:"AR / SRD5A2 / NR5A1 / SRY", diseases:["AIS","FIVE_ARD","XY_GONADAL_DYSGENESIS"]},
+        adrenal_virilization_saltwasting:{gene:"CYP21A2 / STAR", diseases:["CAH_21OH","LIPOID_CAH"]},
+        adrenal_insufficiency:{gene:"AIRE / MC2R / NR0B1", diseases:["APS1","FAM_GC_DEFICIENCY","XL_AHC"]},
+        hypercalcemia:{gene:"CASR / MEN1 / RET", diseases:["FHH","MEN1","MEN2A"]},
+        hypophosphatemic_rickets:{gene:"PHEX / FGF23", diseases:["XLH","ADHR"]},
+        recurrent_fractures:{gene:"COL1A1 / LRP5 / CLCN7", diseases:["OI","OPPG","OSTEOPETROSIS"]},
+        mody_mild_stable:{gene:"GCK", diseases:["MODY2_GCK"]},
+        mody_progressive_familial:{gene:"HNF1A / HNF4A / HNF1B", diseases:["MODY3_HNF1A","MODY1_HNF4A","MODY5_HNF1B"]},
+        neonatal_diabetes:{gene:"KCNJ11 / ABCC8", diseases:["NEONATAL_DIABETES"]},
+        t1d_autoimmune:{gene:"HLA_DR_DQ", diseases:["TYPE1_DIABETES"]},
+        diabetes_syndromic:{gene:"WFS1 / FOXP3", diseases:["WOLFRAM_SYNDROME","IPEX_SYNDROME"]},
+        early_severe_obesity:{gene:"LEP / LEPR / MC4R / POMC / PCSK1", diseases:["LEPTIN_DEFICIENCY","LEPTIN_RECEPTOR_DEFICIENCY","MC4R_OBESITY","POMC_DEFICIENCY","PCSK1_DEFICIENCY"]},
+        high_ldl_early_cvd:{gene:"LDLR", diseases:["FH_LDLR"]},
+        congenital_hypothyroid_goiter:{gene:"TPO / TG / SLC5A5 / DUOX2 / SLC26A4", diseases:["CH_DYSHORMONOGENESIS","PENDRED_SYNDROME"]},
+        congenital_hypothyroid_no_goiter:{gene:"PAX8 / NKX2-1 / FOXE1 / TSHR / TSHB", diseases:["CH_THYROID_DYSGENESIS","TSHR_RESISTANCE","CENTRAL_CH_TSHB"]}
+      };
+      const m = map[pheno];
+      const primaryDisease = EndoDB.diseases[m.diseases[0]];
+      out.innerHTML = `
+        <h3>Suggested pathway</h3>
+        <div class="kv"><b>Likely gene(s)</b><span>${m.gene}</span></div>
+        <div class="kv"><b>Consider</b><span>${m.diseases.map(id=>EndoDB.diseases[id].name).join(", ")}</span></div>
+        <div class="kv"><b>Recommended test</b><span>${primaryDisease.recommendedTest}</span></div>
+        <div class="kv"><b>Family testing</b><span>${fhx==="yes" ? "Cascade testing indicated once a pathogenic variant is confirmed in the proband." : "Not yet indicated; revisit if a pathogenic variant is found."}</span></div>
+        <div class="kv"><b>Counselling note</b><span>${age < 18 ? "Pediatric case — involve a pediatric genetic counsellor and consider parental testing." : "Standard adult genetic counselling pathway."}</span></div>
+        <div class="actions">
+          <button class="btn small" data-nav="disease|${m.diseases[0]}|${primaryDisease.name}">Open ${primaryDisease.name} →</button>
+        </div>`;
+      this.bindPageEvents("decision",{});
+    });
+  },
+
+  /* ---- ACMG Engine ---- */
+  acmg(params){
+    const preload = params && params.id ? EndoDB.variants[params.id] : null;
+    return `
+      <h1>ACMG Engine</h1>
+      <p class="page-sub">Look up a known variant, or classify a new one with the interactive ACMG/AMP evidence checklist (points-based approximation of the Tavtigian et al. 2018 framework).</p>
+      <div class="two-col">
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <label>Gene</label>
+            <select id="acmgGene">
+              ${Object.values(EndoDB.genes).map(g=>`<option value="${g.id}" ${preload && preload.gene===g.id ? "selected":""}>${g.id} — ${g.name}</option>`).join("")}
+            </select>
+            <label>HGVS description (coding and/or protein)</label>
+            <input id="acmgLookup" type="text" placeholder="e.g. c.1901G>A p.Cys634Tyr" value="${preload ? preload.hgvsC+' '+preload.hgvsP : ''}">
+            <div class="actions"><button class="btn small" id="acmgLookupBtn">Parse variant</button></div>
+            <div id="acmgLookupResult" style="margin-top:12px;"></div>
+          </div>
+          <div class="card">
+            <h3>Interactive evidence checklist</h3>
+            <div id="acmgChecklist"></div>
+            <div id="acmgResult" class="result-box"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Reference variant set</h3>
+          <div class="list-plain">
+            ${Object.values(EndoDB.variants).map(v=>`
+              <li data-nav="variant|${v.id}|${v.gene} ${v.hgvsC}" style="cursor:pointer;">
+                <span>${v.gene} ${v.hgvsC}</span>
+                <span class="pill ${v.classification}">${labelClass(v.classification)}</span>
+              </li>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  },
+  bindAcmg(params){
+    document.getElementById("acmgLookupBtn").addEventListener("click",()=>{
+      const geneId = document.getElementById("acmgGene").value;
+      const raw = document.getElementById("acmgLookup").value.trim();
+      const box = document.getElementById("acmgLookupResult");
+      if(!raw){ box.innerHTML = `<div class="empty">Enter a coding (c.) and/or protein (p.) HGVS description.</div>`; return; }
+
+      // split free text into c./p. tokens regardless of order or spacing
+      const tokens = raw.split(/(?=[cp]\.)/i).map(t=>t.trim()).filter(Boolean);
+      const cTok = tokens.find(t=>/^c\./i.test(t)) || (/^[-*\d]/.test(raw) && !/^p\./i.test(raw) ? raw : null);
+      const pTok = tokens.find(t=>/^p\./i.test(t));
+      const cParsed = cTok ? HGVS.parseC(cTok) : null;
+      const pParsed = pTok ? HGVS.parseP(pTok) : null;
+
+      if(!cParsed && !pParsed){
+        box.innerHTML = `<div class="empty">Could not detect a c. or p. description. Try e.g. <code>c.1901G>A</code> or <code>p.Cys634Tyr</code>.</div>`;
+        return;
+      }
+
+      // 1) exact match against the curated reference set first
+      const dbMatch = Object.values(EndoDB.variants).find(v=>{
+        if(v.gene!==geneId) return false;
+        const cHit = cParsed && cParsed.valid && HGVS.normalizeForCompare(v.hgvsC)===HGVS.normalizeForCompare(cParsed.normalized);
+        const pHit = pParsed && pParsed.valid && HGVS.normalizeForCompare(v.hgvsP)===HGVS.normalizeForCompare(pParsed.normalized);
+        return cHit || pHit;
+      });
+
+      let html = "";
+      // 2) parse breakdown, shown whether or not there's a DB match
+      html += `<div class="card" style="margin-bottom:12px;"><h3>Parsed structure</h3>`;
+      [["Coding (c.)",cParsed],["Protein (p.)",pParsed]].forEach(([label,p])=>{
+        if(!p) return;
+        if(!p.valid){
+          html += `<div class="kv"><b>${label}</b><span style="color:var(--red);">${p.error}</span></div>`;
+        } else {
+          const details = Object.entries(p).filter(([k])=>!["raw","normalized","valid","error"].includes(k) && p[k]!==null && p[k]!==undefined)
+            .map(([k,v])=>`${k}: ${v}`).join(" · ");
+          html += `<div class="kv"><b>${label}</b><span>${p.type} — ${details}</span></div>`;
+        }
+      });
+      html += `<p class="muted" style="font-size:11.5px;">Structural parser only — no reference-sequence validation is performed (e.g. it cannot confirm the stated reference base actually matches the genome).</p></div>`;
+
+      if(dbMatch){
+        html += this.variantCardHtml(dbMatch, true);
+      } else if((cParsed && cParsed.valid) || (pParsed && pParsed.valid)){
+        const suggestions = suggestEvidence(geneId, cParsed && cParsed.valid ? cParsed : null, pParsed && pParsed.valid ? pParsed : null);
+        html += `<div class="card"><h3>Not in the curated reference set — structural evidence suggestions</h3>`;
+        if(!suggestions.length){
+          html += `<p class="muted" style="font-size:13px;">No structural evidence auto-detected from this description alone; use the checklist below with primary literature and population data.</p>`;
+        } else {
+          html += suggestions.map(s=>`
+            <div class="acmg-row" style="align-items:center;">
+              <span class="acmg-code" style="${s.applicable===true?'':'opacity:0.5;'}">${s.code}</span>
+              <span style="flex:1;">${s.note}</span>
+              ${s.applicable===true ? `<button class="btn small subtle" data-apply-code="${s.code}">Apply</button>`
+                : s.applicable===false ? `<span class="muted" style="font-size:11.5px;">not applicable</span>`
+                : `<span class="muted" style="font-size:11.5px;">context-dependent — review manually</span>`}
+            </div>`).join("");
+        }
+        html += `</div>`;
+      }
+      box.innerHTML = html;
+      this.bindPageEvents("acmg",{});
+      box.querySelectorAll("[data-apply-code]").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          const cb = document.querySelector(`#acmgChecklist input[data-code="${btn.dataset.applyCode}"]`);
+          if(cb){ cb.checked = true; App.toast(`${btn.dataset.applyCode} applied to checklist`); }
+          else { App.toast(`${btn.dataset.applyCode} isn't on the checklist below — apply manually with justification.`); }
+        });
+      });
+    });
+
+    const groups = [
+      {label:"Pathogenic — Very Strong / Strong", items:[
+        {code:"PVS1",pts:8,desc:"Null variant in a gene where LOF is a known disease mechanism"},
+        {code:"PS1",pts:4,desc:"Same amino acid change as an established pathogenic variant"},
+        {code:"PS3",pts:4,desc:"Well-established functional studies show damaging effect"}]},
+      {label:"Pathogenic — Moderate / Supporting", items:[
+        {code:"PM1",pts:2,desc:"Located in a mutational hot-spot / critical functional domain"},
+        {code:"PM2",pts:2,desc:"Absent / extremely rare in population databases"},
+        {code:"PP2",pts:1,desc:"Missense in a gene with low benign missense rate & missense mechanism"},
+        {code:"PP3",pts:1,desc:"Multiple computational tools predict deleterious effect"}]},
+      {label:"Benign — Strong / Supporting", items:[
+        {code:"BS1",pts:-4,desc:"Allele frequency greater than expected for disorder"},
+        {code:"BS3",pts:-4,desc:"Well-established functional studies show no damaging effect"},
+        {code:"BP1",pts:-1,desc:"Missense where only truncating variants cause disease"},
+        {code:"BP4",pts:-1,desc:"Multiple computational tools predict benign effect"},
+        {code:"BP7",pts:-1,desc:"Synonymous with no predicted splice impact"}]}
+    ];
+    const checklistEl = document.getElementById("acmgChecklist");
+    checklistEl.innerHTML = groups.map(g=>`
+      <div class="acmg-group"><h4>${g.label}</h4>
+        ${g.items.map(it=>`
+          <label class="acmg-row"><input type="checkbox" data-code="${it.code}" data-pts="${it.pts}">
+            <span class="acmg-code">${it.code}</span><span>${it.desc}</span>
+          </label>`).join("")}
+      </div>`).join("") + `<button class="btn small" id="acmgCalc">Calculate classification</button>`;
+
+    document.getElementById("acmgCalc").addEventListener("click",()=>{
+      let score = 0; const chosen=[];
+      checklistEl.querySelectorAll("input[type=checkbox]:checked").forEach(cb=>{
+        score += (+cb.dataset.pts); chosen.push(cb.dataset.code);
+      });
+      let cls, className;
+      if(score>=10){cls="Pathogenic";className="pathogenic";}
+      else if(score>=6){cls="Likely Pathogenic";className="likely_pathogenic";}
+      else if(score<=-7){cls="Benign";className="benign";}
+      else if(score<=-4){cls="Likely Benign";className="likely_benign";}
+      else {cls="Uncertain Significance (VUS)";className="vus";}
+      document.getElementById("acmgResult").innerHTML = `
+        <div class="pill ${className}" style="margin-bottom:8px;">${cls}</div>
+        <div class="kv"><b>Point total</b><span>${score}</span></div>
+        <div class="kv"><b>Evidence applied</b><span>${chosen.length ? chosen.join(", ") : "None selected"}</span></div>
+        <p class="muted" style="font-size:12px;">Approximation only — always confirm against full ACMG/AMP 2015 rules and gene-specific ClinGen specifications.</p>`;
+    });
+  },
+  variantCardHtml(v, showActions){
+    const d = EndoDB.diseases[v.disease];
+    return `
+      <div class="card variant-card ${v.classification}">
+        <div class="detail-header">
+          <div>
+            <div class="variant-hgvs">${v.gene} ${v.hgvsC} (${v.hgvsP})</div>
+            <div class="chips"><span class="chip">${d ? d.name : v.disease}</span>${v.ataRiskCategory ? `<span class="chip">ATA: ${v.ataRiskCategory} risk</span>`:""}</div>
+          </div>
+          <span class="pill ${v.classification}">${labelClass(v.classification)}</span>
+        </div>
+        <div class="section-title">Evidence codes</div>
+        <div class="chips">${v.evidence.map(e=>`<span class="acmg-code">${e}</span>`).join(" ")}</div>
+        <div class="section-title">Note</div>
+        <p style="font-size:13.5px;">${v.note}</p>
+        ${showActions ? `<div class="actions">
+          <button class="btn small" data-nav="disease|${v.disease}|${d?d.name:v.disease}">Open disease page →</button>
+          <button class="btn small subtle" data-nav="variant|${v.id}|${v.gene} ${v.hgvsC}">Full variant page →</button>
+        </div>` : ""}
+      </div>`;
+  },
+
+  /* ---- Pedigree Builder ---- */
+  pedigree(){
+    return `
+      <h1>Pedigree Builder</h1>
+      <p class="page-sub">Select a gene to auto-apply its inheritance pattern, then add family members. First-degree relatives of an affected member are highlighted at their expected risk.</p>
+      <div class="pedigree-controls">
+        <select id="pedGene" style="max-width:260px;">
+          ${Object.values(EndoDB.genes).map(g=>`<option value="${g.id}">${g.id} — ${g.inheritance}</option>`).join("")}
+        </select>
+        <button class="btn small" id="pedAddAffected">+ Add affected member</button>
+        <button class="btn small subtle" id="pedAddRelative">+ Add first-degree relative</button>
+        <button class="btn small subtle" id="pedClear">Clear</button>
+        <button class="btn small ghost" id="pedExport">Export cascade checklist</button>
+      </div>
+      <canvas id="pedigreeCanvas"></canvas>
+      <div id="pedInfo" class="card" style="margin-top:14px;"></div>`;
+  },
+  bindPedigree(){
+    const canvas = document.getElementById("pedigreeCanvas");
+    const ctx = canvas.getContext("2d");
+    function resize(){ canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; draw(); }
+    window.addEventListener("resize", resize);
+
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const members = EndoDB.pedigree.members;
+      const cx = canvas.width/2, topY = 70, gapX = 110;
+      // proband in center row 2
+      members.forEach((m,i)=>{
+        const row = m.role==="affected-proband" ? 1 : 0;
+        const x = cx + (i - (members.length-1)/2) * gapX;
+        const y = row===0 ? topY : topY + 130;
+        drawPerson(ctx, x, y, m);
+      });
+      if(!members.length){
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--muted');
+        ctx.font = "13px sans-serif";
+        ctx.fillText("Add members to begin building the pedigree.", 20, 30);
+      }
+    }
+    function drawPerson(ctx,x,y,m){
+      const size=34;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = m.affected ? "#b91c1c" : (m.risk==="50%" ? "#b45309" : "#5b6b83");
+      ctx.fillStyle = m.affected ? "#fee2e2" : (m.risk==="50%" ? "#fef3c7" : "#ffffff");
+      if(m.sex==="M"){
+        ctx.beginPath(); ctx.rect(x-size/2,y-size/2,size,size); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(x,y,size/2,0,2*Math.PI); ctx.fill(); ctx.stroke();
+      }
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--ink');
+      ctx.font = "11px sans-serif"; ctx.textAlign="center";
+      ctx.fillText(m.label, x, y+size/2+16);
+      if(m.risk) ctx.fillText(`(${m.risk})`, x, y+size/2+30);
+      ctx.textAlign="left";
+    }
+
+    function updateInfo(){
+      const gene = EndoDB.genes[document.getElementById("pedGene").value];
+      document.getElementById("pedInfo").innerHTML = `
+        <div class="kv"><b>Selected gene</b><span>${gene.id}</span></div>
+        <div class="kv"><b>Inheritance</b><span>${gene.inheritance}</span></div>
+        <div class="kv"><b>First-degree relative risk</b><span>${gene.inheritance.toLowerCase().includes("dominant") ? "50% per relative" : "Variable / recessive pattern"}</span></div>
+        <p class="muted" style="font-size:12px;">Risk highlighting below assumes a simple autosomal dominant pattern for demonstration.</p>`;
+    }
+
+    document.getElementById("pedGene").addEventListener("change", updateInfo);
+    document.getElementById("pedAddAffected").addEventListener("click",()=>{
+      EndoDB.pedigree.members.push({label:"Proband", sex: Math.random()>0.5?"M":"F", affected:true, role:"affected-proband"});
+      draw();
+    });
+    document.getElementById("pedAddRelative").addEventListener("click",()=>{
+      const n = EndoDB.pedigree.members.filter(m=>m.role!=="affected-proband").length+1;
+      EndoDB.pedigree.members.push({label:"Relative "+n, sex: Math.random()>0.5?"M":"F", affected:false, risk:"50%", role:"relative"});
+      draw();
+    });
+    document.getElementById("pedClear").addEventListener("click",()=>{
+      EndoDB.pedigree.members = []; draw();
+    });
+    document.getElementById("pedExport").addEventListener("click",()=>{
+      const relatives = EndoDB.pedigree.members.filter(m=>m.role==="relative");
+      if(!relatives.length){ App.toast("Add relatives before exporting a checklist"); return; }
+      const lines = relatives.map(r=>`- ${r.label}: offer targeted testing for the familial variant (estimated risk ${r.risk})`).join("\n");
+      const blob = new Blob([`Cascade testing checklist\n\n${lines}\n`], {type:"text/plain"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "cascade-testing-checklist.txt"; a.click();
+    });
+
+    updateInfo(); resize();
+  },
+
+  /* ---- Knowledge Base ---- */
+  kb(){
+    return `
+      <h1>Knowledge Base</h1>
+      <p class="page-sub">Browse diseases, genes, and guidelines directly — everything links back to the same records used by search and the clinical tools.</p>
+      <div class="section-title">Diseases</div>
+      <div class="grid cols-3">
+        ${Object.values(EndoDB.diseases).map(d=>`
+          <div class="card link" data-nav="disease|${d.id}|${d.name}"><h3>${d.name}</h3>
+          <p class="muted" style="font-size:12.5px;">${d.gene} · ${d.inheritance}</p></div>`).join("")}
+      </div>
+      <div class="section-title">Genes</div>
+      <div class="grid cols-3">
+        ${Object.values(EndoDB.genes).map(g=>`
+          <div class="card link" data-nav="gene|${g.id}|${g.id}"><h3>${g.id}</h3>
+          <p class="muted" style="font-size:12.5px;">${g.name} · ${g.locus}</p></div>`).join("")}
+      </div>
+      <div class="section-title">Guidelines</div>
+      <div class="grid cols-2">
+        ${Object.values(EndoDB.guidelines).map(gl=>`
+          <div class="card link" data-nav="guideline|${gl.id}|${gl.title}"><h3>${gl.title}</h3>
+          <p class="muted" style="font-size:12.5px;">${gl.org}</p></div>`).join("")}
+      </div>`;
+  },
+
+  /* ---- Disease detail ---- */
+  disease(params){
+    const d = EndoDB.diseases[params.id];
+    if(!d) return `<div class="empty">Disease not found.</div>`;
+    const gene = EndoDB.genes[d.gene.split(" ")[0]] || EndoDB.genes[d.gene];
+    const saved = App.isSaved("disease", d.id);
+    return `
+      <div class="detail-header">
+        <div>
+          <h1>${d.name}</h1>
+          <div class="chips"><span class="chip">${d.gene}</span><span class="chip">${d.inheritance}</span></div>
+        </div>
+        <button class="btn small ${saved?'':'subtle'}" data-save="disease|${d.id}|${d.name}">${saved ? "★ Saved" : "☆ Save"}</button>
+      </div>
+      <p style="font-size:14px;max-width:70ch;">${d.summary}</p>
+
+      <div class="section-title">Clinical features</div>
+      <ul>${d.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+
+      <div class="section-title">Recommended test</div>
+      <p style="font-size:13.5px;">${d.recommendedTest}</p>
+
+      <div class="section-title">Gene</div>
+      <div class="card link" data-nav="gene|${d.gene}|${d.gene}" style="max-width:420px;">
+        <h3>${d.gene}${gene ? " — "+gene.name : ""}</h3>
+        ${gene ? `<p class="muted" style="font-size:12.5px;">${gene.locus} · ${gene.inheritance}</p>` : ""}
+      </div>
+
+      <div class="section-title">Related variants</div>
+      ${d.relatedVariants.length ? d.relatedVariants.map(vid=>this.variantCardHtml(EndoDB.variants[vid], true)).join("<div style='height:10px'></div>") : `<div class="empty">No curated variants linked yet.</div>`}
+
+      <div class="section-title">Surveillance protocol</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        ${(EndoDB.surveillance[d.surveillanceKey]||[]).map(s=>`
+          <tr><td style="padding:6px 0;border-bottom:1px solid var(--line);width:220px;font-weight:600;">${s.item}</td>
+          <td style="padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);">${s.note}</td></tr>`).join("")}
+      </table>
+
+      <div class="section-title">Guidelines</div>
+      <div class="grid cols-2">
+        ${d.guidelines.map(gid=>`<div class="card link" data-nav="guideline|${gid}|${EndoDB.guidelines[gid].title}"><h3>${EndoDB.guidelines[gid].title}</h3><p class="muted" style="font-size:12.5px;">${EndoDB.guidelines[gid].org}</p></div>`).join("")}
+      </div>
+
+      <div class="section-title">Related cases</div>
+      ${d.cases.length ? `<div class="grid cols-2">${d.cases.map(cid=>`
+        <div class="card link" data-nav="case|${cid}|Case: ${d.name}"><h3>Case study</h3><p class="muted" style="font-size:12.5px;">${EndoDB.cases[cid].vignette}</p></div>`).join("")}</div>`
+        : `<div class="empty">No cases linked yet for this disease.</div>`}
+
+      <div class="section-title">Family screening</div>
+      <p style="font-size:13.5px;">Autosomal dominant pattern → first-degree relatives carry ~50% risk. Once a pathogenic variant is confirmed in the proband, offer targeted cascade testing.</p>
+      <div class="actions"><button class="btn small" data-nav="pedigree||Pedigree Builder">Open Pedigree Builder →</button></div>
+    `;
+  },
+
+  /* ---- Gene detail ---- */
+  gene(params){
+    const g = EndoDB.genes[params.id];
+    if(!g) return `<div class="empty">Gene not found.</div>`;
+    const saved = App.isSaved("gene", g.id);
+    return `
+      <div class="detail-header">
+        <div><h1>${g.id}</h1><div class="chips"><span class="chip">${g.locus}</span><span class="chip">${g.inheritance}</span></div></div>
+        <button class="btn small ${saved?'':'subtle'}" data-save="gene|${g.id}|${g.id}">${saved ? "★ Saved" : "☆ Save"}</button>
+      </div>
+      <p style="font-size:14px;max-width:70ch;">${g.function}</p>
+      <div class="section-title">Associated diseases</div>
+      <div class="grid cols-3">
+        ${g.diseases.map(did=>`<div class="card link" data-nav="disease|${did}|${EndoDB.diseases[did].name}"><h3>${EndoDB.diseases[did].name}</h3></div>`).join("")}
+      </div>
+      <div class="section-title">Surveillance protocol (${g.id})</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        ${(EndoDB.surveillance[g.id]||[]).map(s=>`
+          <tr><td style="padding:6px 0;border-bottom:1px solid var(--line);width:220px;font-weight:600;">${s.item}</td>
+          <td style="padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);">${s.note}</td></tr>`).join("")}
+      </table>
+      <div class="section-title">Guidelines</div>
+      <div class="grid cols-2">
+        ${g.guidelines.map(gid=>`<div class="card link" data-nav="guideline|${gid}|${EndoDB.guidelines[gid].title}"><h3>${EndoDB.guidelines[gid].title}</h3></div>`).join("")}
+      </div>
+      <div class="actions"><button class="btn small" data-nav="pedigree||Pedigree Builder">Model this gene in Pedigree Builder →</button></div>
+    `;
+  },
+
+  /* ---- Variant detail ---- */
+  variant(params){
+    const v = EndoDB.variants[params.id];
+    if(!v) return `<div class="empty">Variant not found.</div>`;
+    const saved = App.isSaved("variant", v.id);
+    return `
+      ${this.variantCardHtml(v, false)}
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn small ${saved?'':'subtle'}" data-save="variant|${v.id}|${v.gene} ${v.hgvsC}">${saved ? "★ Saved" : "☆ Save"}</button>
+        <button class="btn small subtle" data-nav="disease|${v.disease}|${EndoDB.diseases[v.disease].name}">Open ${EndoDB.diseases[v.disease].name} →</button>
+        <button class="btn small subtle" data-nav="acmg||ACMG Engine">Open in ACMG Engine →</button>
+      </div>`;
+  },
+
+  /* ---- Guideline detail ---- */
+  guideline(params){
+    const gl = EndoDB.guidelines[params.id];
+    if(!gl) return `<div class="empty">Guideline not found.</div>`;
+    let extra = "";
+    if(gl.riskCategories){
+      extra = `<div class="section-title">ATA risk categories</div>` + Object.entries(gl.riskCategories).map(([tier,info])=>`
+        <div class="card" style="margin-bottom:10px;">
+          <h3>${tier} risk — ${info.codons.join(", ")}</h3>
+          <div class="kv"><b>Thyroidectomy</b><span>${info.thyroidectomy}</span></div>
+          <div class="kv"><b>Surveillance</b><span>${info.surveillance}</span></div>
+        </div>`).join("");
+    }
+    return `
+      <h1>${gl.title}</h1>
+      <p class="page-sub">${gl.org}</p>
+      <p style="font-size:14px;max-width:70ch;">${gl.summary}</p>
+      ${extra}`;
+  },
+
+  /* ---- Case Library ---- */
+  cases(){
+    return `
+      <h1>Case Library</h1>
+      <p class="page-sub">Interactive vignettes linked to their disease pages.</p>
+      <div class="grid cols-2">
+        ${Object.values(EndoDB.cases).map(c=>`
+          <div class="card link" data-nav="case|${c.id}|Case: ${EndoDB.diseases[c.disease].name}">
+            <h3>${EndoDB.diseases[c.disease].name}</h3>
+            <p style="font-size:13px;">${c.vignette}</p>
+          </div>`).join("")}
+      </div>`;
+  },
+  caseDetail(params){
+    const c = EndoDB.cases[params.id];
+    if(!c) return `<div class="empty">Case not found.</div>`;
+    return `
+      <h1>Case: ${EndoDB.diseases[c.disease].name}</h1>
+      <p style="font-size:14px;max-width:70ch;">${c.vignette}</p>
+      <div class="section-title">Walk-through</div>
+      ${c.questions.map((qa,i)=>`
+        <div class="card" style="margin-bottom:10px;">
+          <h3>Q${i+1}. ${qa.q}</h3>
+          <details><summary style="cursor:pointer;color:var(--teal-dark);font-size:13px;">Reveal answer</summary>
+          <p style="font-size:13.5px;margin-top:8px;">${qa.a}</p></details>
+        </div>`).join("")}
+      <div class="actions"><button class="btn small" data-nav="disease|${c.disease}|${EndoDB.diseases[c.disease].name}">Open disease page →</button></div>`;
+  },
+
+  /* ---- Saved items ---- */
+  saved(){
+    if(!App.savedItems.length) return `<h1>Saved Items</h1><p class="page-sub">Bookmarks persist locally via the app's storage layer.</p><div class="empty">Nothing saved yet. Use the ☆ Save button on any disease, gene, or variant page.</div>`;
+    return `
+      <h1>Saved Items</h1>
+      <p class="page-sub">Bookmarks persist locally via the app's storage layer.</p>
+      <div class="list-plain">
+        ${App.savedItems.map(s=>`
+          <li>
+            <span class="tag ${s.type}">${s.type}</span>&nbsp; ${s.title}
+            <span class="right">
+              <button class="btn small subtle" data-nav="${s.type}|${s.id}|${s.title}">Open</button>
+              <button class="btn small subtle" data-save="${s.type}|${s.id}|${s.title}">Remove</button>
+            </span>
+          </li>`).join("")}
+      </div>`;
+  },
+
+  /* ---- Settings ---- */
+  settings(){
+    const dark = document.body.getAttribute("data-theme")==="dark";
+    return `
+      <h1>Settings</h1>
+      <div class="card">
+        <div class="settings-row">
+          <div><b>Dark theme</b><div class="muted" style="font-size:12px;">Applies across the whole app</div></div>
+          <label class="switch"><input type="checkbox" id="themeToggle" ${dark?"checked":""}><span class="slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div><b>Saved items</b><div class="muted" style="font-size:12px;">${App.savedItems.length} item(s) stored</div></div>
+          <button class="btn small subtle" data-nav="saved||Saved Items">View</button>
+        </div>
+      </div>
+      <div class="section-title">About this build</div>
+      <div class="card">
+        <p style="font-size:13px;">Integrated architecture prototype: one <code>EndoDB</code> data model shared by search, decision support, ACMG interpretation, pedigree analysis, and surveillance. Sample dataset covers RET/MEN2, MEN1, VHL and SDHB as a demonstration of the pattern — extend <code>EndoDB</code> to scale toward the full reference set.</p>
+      </div>`;
+  },
+  bindSettings(){
+    document.getElementById("themeToggle").addEventListener("change",(e)=>{
+      App.saveTheme(e.target.checked ? "dark" : "light");
+    });
+  }
+};
+
+App.init();
+</script>
+</body>
+</html>
+

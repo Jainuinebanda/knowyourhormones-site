@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperkalemia — Adaptive Diagnostic Engine</title>
+<style>
+:root{
+  --bg:#0a1120;--panel:#111c33;--panel2:#182741;--line:#2a3b5c;--txt:#e9eefc;
+  --mut:#8ea3c7;--cyan:#38bdf8;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--vio:#a78bfa;--pink:#f472b6;--dim:#0d1526;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);
+  background:radial-gradient(1000px 500px at 15% -10%,#15233f,transparent),var(--bg);min-height:100vh}
+.top{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h1{margin:0;font-size:1.15rem;color:var(--cyan)}
+.top .sub{font-size:.76rem;color:var(--mut);max-width:780px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.75rem}
+.reset:hover{border-color:var(--cyan);color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 22px 60px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:940px){.wrap{grid-template-columns:1fr}}
+.rail{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.rail .seg{height:6px;flex:1;min-width:24px;border-radius:6px;background:var(--panel2)}
+.rail .seg.done{background:var(--cyan)} .rail .seg.cur{background:var(--vio);box-shadow:0 0 8px var(--vio)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qtag{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--vio);font-weight:700}
+.qtitle{font-size:1.15rem;margin:6px 0 4px;font-weight:700}
+.qhint{font-size:.8rem;color:var(--mut);margin-bottom:16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:11px;background:var(--dim);border:1.5px solid var(--line);cursor:pointer;transition:.15s;font-size:.9rem}
+.opt:hover{border-color:var(--cyan);transform:translateX(3px)}
+.opt.sel{border-color:var(--cyan);background:rgba(56,189,248,.14)}
+.opt .rb{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opt.sel .rb{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opt .sub{display:block;font-size:.72rem;color:var(--mut);margin-top:2px}
+.opt .ol{display:flex;flex-direction:column}
+.numrow{display:flex;gap:10px;margin-top:6px}
+.numrow input{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--dim);color:var(--txt);font-size:.9rem}
+.numrow input:focus{outline:none;border-color:var(--cyan)}
+.numrow label{font-size:.75rem;color:var(--mut);margin-bottom:4px;display:block}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn.next{background:var(--cyan);color:#04263a} .btn.next:disabled{opacity:.4;cursor:not-allowed}
+.btn.back{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start;position:sticky;top:16px}
+.side h3{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--cyan)}
+.trail{list-style:none;margin:0;padding:0}
+.trail li{font-size:.78rem;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--mut)}
+.trail li b{color:var(--txt);display:block}
+.trail .ans{color:var(--cyan);font-weight:600}
+.empty{color:var(--mut);font-size:.8rem;font-style:italic}
+.dx{background:linear-gradient(135deg,#0f2136,#16294a);border:1px solid var(--cyan);border-radius:16px;padding:24px;animation:pop .3s ease}
+.dx .lead{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--grn)}
+.dx .name{font-size:1.5rem;font-weight:800;color:var(--cyan);margin:6px 0}
+.dx .cat{display:inline-block;font-size:.72rem;padding:3px 12px;border-radius:20px;border:1px solid var(--vio);color:var(--vio);margin-bottom:14px}
+.dx h4{margin:16px 0 6px;font-size:.82rem;color:var(--amb);text-transform:uppercase;letter-spacing:.5px}
+.dx p,.dx li{font-size:.85rem;line-height:1.55;color:var(--txt)}
+.dx ul{margin:4px 0;padding-left:18px;color:var(--mut)}
+.confirm{background:rgba(34,197,94,.1);border:1px solid var(--grn);border-radius:10px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.ddx{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.disc{grid-column:1/-1;font-size:.68rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.badge{display:inline-block;font-size:.62rem;padding:2px 8px;border-radius:20px;margin-left:6px}
+.b-acute{background:#3a1f1f;color:#fca5a5} .b-emergency{background:#4a1515;color:#ff6b6b} .b-periph{background:#1f3a2a;color:#86efac} .b-central{background:#1a2a3f;color:#7dd3fc}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr}}
+.severity-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:700;margin-top:8px}
+.sev-critical{background:#ef4444;color:#fff} .sev-severe{background:#f97316;color:#fff} .sev-moderate{background:#f59e0b;color:#000} .sev-mild{background:#eab308;color:#000}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="top">
+  <div><h1>⚡ Hyperkalemia · Adaptive Diagnostic Engine</h1>
+  <div class="sub">Confirm precocity → ECG/symptoms assessment → rule out pseudohyperkalemia → measure TTKG → split central vs peripheral → converge on single diagnosis. Answer one question and the next appears.</div></div>
+  <button class="reset" onclick="location.reload()">↺ Start over</button>
+</div>
+<div class="wrap">
+  <div><div class="rail" id="rail"></div><div id="stage"></div></div>
+  <div class="side"><h3>Decision trail</h3>
+    <ul class="trail" id="trail"><li class="empty">Answers will appear here as you progress…</li></ul></div>
+  <div class="disc">
+    Clinical decision support only. Logic synthesised from: KDIGO 2024 Hyperkalemia Guidelines; Endocrine Society CPP/CAH CPG; StatPearls <i>Hyperkalemia</i> (2024); Peacock et al. ACEP 2021; Medscape eMedicine 2025; Choi et al. 2008 (TTKG utility); ERC 2015 Acute Kidney Injury. Severity cutoffs (K⁺ >6 = moderate; >7 = severe), TTKG thresholds (<6 aldosterone deficiency; >10 appropriate excretion), ECG patterns, and basal/stimulated LH criteria (≥0.2–0.3 basal; ≥3.3–5 stimulated) are assay/protocol dependent — verify locally. Not a substitute for clinical judgement or specialist referral.
+  </div>
+</div>
+<script>
+const A={}; let path=[]; let curNode='q_confirm';
+
+const NODES={
+
+ /* ============ STEP 1 — confirm precocity ============ */
+ q_confirm:{tag:'Step 1 — Severity',type:'severity_input',
+  title:'Is hyperkalemia present & what is the severity?',
+  hint:'Precocious = K⁺ ≥ 5.5 mEq/L. Enter serum K⁺ and clinical context; the tool assigns severity and urgency.',
+  next:()=> (A.severity==='none') ? 'dx_normal' : 'q_ecg'},
+
+ /* ============ STEP 2 — ECG & symptoms ============ */
+ q_ecg:{tag:'Step 2 — ECG & symptoms',type:'choice',
+  title:'ECG changes AND/OR clinical symptoms?',
+  hint:'Peaked T wave, flat P, wide QRS, or life-threatening arrhythmia indicates toxicity. Neuromuscular symptoms (weakness, palpitations) suggest urgency.',
+  opts:[
+   {v:'critical',t:'🚨 Life-threatening: sine wave, cardiac arrest, severe arrhythmia',s:'→ Emergency treatment NOW'},
+   {v:'severe',t:'⚠️ Severe: peaked T, flat P, wide QRS, or severe symptoms',s:'→ Urgent treatment'},
+   {v:'moderate',t:'Moderate: mild ECG changes ± mild symptoms',s:'→ Treat promptly'},
+   {v:'none',t:'Asymptomatic, normal ECG',s:'→ Diagnostic work-up'}],
+  next:()=> A.ecg_status==='critical' ? 'q_emergency_branch' : 'q_pseudo'},
+
+ /* ============ STEP 3 — rule out pseudohyperkalemia ============ */
+ q_pseudo:{tag:'Step 3 — Pseudohyperkalemia',type:'choice',
+  title:'Can we rule out pseudohyperkalemia?',
+  hint:'Hemolysis, thrombocytosis, leukocytosis, mechanical trauma during draw → plasma K⁺ normal but serum K⁺ high. Compare serum vs plasma K⁺; check CBC.',
+  opts:[
+   {v:'true',t:'✓ True hyperkalemia: serum ≈ plasma K⁺, no lab artifact',s:'→ Proceed to diagnostic work-up'},
+   {v:'pseudo',t:'🔄 Pseudohyperkalemia suspected: serum >> plasma K⁺, or ↑ WBC/platelets',s:'→ Reassess, repeat draw'}],
+  next:()=> A.pseudo==='pseudo' ? 'dx_pseudo' : 'q_rhythm_pattern'},
+
+ /* ============ STEP 4 — TTKG guided differentiation ============ */
+ q_rhythm_pattern:{tag:'Step 4 — TTKG calculator',type:'ttkg_input',
+  title:'Calculate TTKG to split renal vs adrenal mechanism',
+  hint:'TTKG = (Urine K⁺ / Plasma K⁺) / (Urine Osm / Plasma Osm). Required: urine Osm ≥ plasma Osm. TTKG <6 → aldosterone deficiency/resistance. TTKG >10 → appropriate excretion (transcellular shift). 6–10 → borderline/CKD.',
+  next:()=> A.ttkg_range==='low' ? 'q_aldosterone_branch' : (A.ttkg_range==='high' ? 'q_shift_branch' : 'q_renal_ckd')},
+
+ /* ============ ALDOSTERONE DEFICIENCY/RESISTANCE BRANCH ============ */
+ q_aldosterone_branch:{tag:'Aldosterone deficiency pathway',type:'choice',badge:'central',
+  title:'Clinical context: primary vs secondary adrenal insufficiency?',
+  hint:'Addison\'s disease (primary) typically presents with hypotension, hyponatraemia, hyperkalaemia triad. Secondary (pituitary/hypothalamic) may have cortisol deficiency alone. Distinguish with renin/aldosterone levels.',
+  opts:[
+   {v:'addison',t:'Suspect Addison: low cortisol, ↑ renin, ↑ ACTH, hypotension, hyponatraemia',s:'→ Primary adrenal insufficiency'},
+   {v:'secondary',t:'Secondary insufficiency: low cortisol, ↓ renin, ↓ ACTH, ± pituitary/hypothalamic pathology',s:'→ Pituitary/hypothalamic disease'},
+   {v:'type4rta',t:'Type IV RTA: normal cortisol, ↑ renin, low/normal aldosterone, hyperchloraemic acidosis',s:'→ Aldosterone resistance'},
+   {v:'pha',t:'Rare genetic: Pseudohypoaldosteronism (PHA), Gordon syndrome (WNK)',s:'→ Monogenic cause'}],
+  next:()=>({addison:'dx_addison',secondary:'dx_secondary_adrenal',type4rta:'dx_type4rta',pha:'dx_pha'})[A.aldosterone_branch]},
+
+ /* ============ TRANSCELLULAR SHIFT BRANCH ============ */
+ q_shift_branch:{tag:'Transcellular shift pathway',type:'choice',badge:'periph',
+  title:'Mechanism of transcellular K⁺ shift',
+  hint:'Acidosis, insulin deficiency, cell lysis (rhabdo/TLS), beta-blockers all drive K⁺ OUT of cells independent of renal function. eGFR usually normal.',
+  opts:[
+   {v:'acidosis',t:'Metabolic acidosis: DKA, lactic acidosis, RTA with acidaemia',s:'→ Treat underlying acidosis'},
+   {v:'celllysis',t:'Cell lysis: rhabdomyolysis, tumour lysis syndrome, massive haemolysis',s:'→ Massive K⁺ release'},
+   {v:'insulin',t:'Insulin deficiency/resistance: DKA, uncontrolled DM, or β-blocker use',s:'→ Insulin + glucose'},
+   {v:'beta',t:'Beta-blocker effect: non-selective β-blocker impairing muscle K⁺ uptake',s:'→ Consider agent change'}],
+  next:()=>({acidosis:'dx_acidosis_shift',celllysis:'dx_rhabdo',insulin:'dx_insulin_shift',beta:'dx_betablocker'})[A.shift_branch]},
+
+ /* ============ RENAL INSUFFICIENCY (TTKG borderline) ============ */
+ q_renal_ckd:{tag:'CKD pathway',type:'choice',badge:'central',
+  title:'Renal function & medication exposure (TTKG 6–10)',
+  hint:'TTKG in this range suggests CKD (eGFR <30), AKI, or medication blunting renal K⁺ excretion (RAAS-i, NSAIDs, spironolactone).',
+  opts:[
+   {v:'ckd',t:'Chronic kidney disease: eGFR <30',s:'→ Progressive K⁺ retention'},
+   {v:'aki',t:'Acute kidney injury: rapid ↑ Cr, oliguric',s:'→ Emergency management'},
+   {v:'raasi',t:'RAAS inhibitor ± NSAID ± CKD (triple whammy)',s:'→ Medication review'},
+   {v:'spironolactone',t:'Potassium-sparing diuretic (spironolactone, amiloride, triamterene)',s:'→ Switch agent'}],
+  next:()=>({ckd:'dx_ckd',aki:'dx_aki',raasi:'dx_raasi_triple',spironolactone:'dx_spironolactone'})[A.renal_ckd]},
+
+ /* ============ EMERGENCY BRANCH (critical HK) ============ */
+ q_emergency_branch:{tag:'🚨 EMERGENCY',type:'choice',badge:'emergency',
+  title:'Life-threatening hyperkalemia detected — treatment priorities',
+  hint:'K⁺ >7.0 with sine wave or cardiac instability is an emergency. Simultaneously: stabilise membrane (calcium), shift K⁺ into cells (insulin), eliminate K⁺ (dialysis).',
+  opts:[
+   {v:'go',t:'Initiate emergency protocol: Calcium + Insulin + Albuterol + Dialysis',s:'→ ICU-level care'}],
+  next:()=>'dx_emergency'},
+
+ /* ===================== DIAGNOSES ===================== */
+ dx_normal:{type:'diagnosis',cat:'No hyperkalemia',name:'Serum potassium within normal range',because:'K⁺ <5.5 mEq/L does not constitute hyperkalemia by standard criteria.',confirm:'Repeat K⁺ measurement; exclude lab error; assess trends.',next:['Routine follow-up if at-risk (CKD, RAAS-i, NSAIDs).','Re-check if symptoms or risk factors change.'],ddx:'Early hyperkalemia, pseudohyperkalemia, sampling error.'},
+
+ dx_pseudo:{type:'diagnosis',cat:'Pseudohyperkalemia',name:'Laboratory artifact (no true hyperkalemia)',because:'Serum K⁺ elevated but plasma K⁺ normal; likely hemolysis, thrombocytosis, or leukocytosis during draw.',confirm:'Serum >> plasma K⁺; CBC; repeat with careful technique; consider heparinized plasma tube.',next:['Repeat draw with careful phlebotomy.','Reassure patient.','Investigate only if persistent or other risk factors.'],ddx:'True hyperkalemia, undetected haemolysis.'},
+
+ dx_emergency:{type:'diagnosis',cat:'🚨 CRITICAL',badge:'emergency',name:'Life-threatening hyperkalemia — IMMEDIATE ACTION',because:'K⁺ typically >7.0, or cardiac signs (sine wave, arrest risk) at any K⁺; life-threatening arrhythmia imminent.',confirm:'Serum K⁺; 12-lead ECG; arterial blood gas; Cr, eGFR; consider cardiology monitoring.',next:[
+  '<b>SIMULTANEOUS actions:</b>',
+  '1. <b>Calcium gluconate 10% 10 mL IV over 2–3 min</b> (stabilise membrane; may repeat × 1 if ECG worsens)',
+  '2. <b>Insulin 10 U IV rapid + Dextrose 50% 25 mL</b> (shift K⁺; monitor glucose q30–60 min)',
+  '3. <b>Albuterol 10–20 mg nebulised</b> (adjunctive K⁺ shift)',
+  '4. <b>Emergent haemodialysis</b> (consult nephrology; initiate if K⁺ >7 or refractory)',
+  '5. ICU monitoring; continuous ECG; repeat K⁺ q15–30 min until stable'
+ ],ddx:'Severe but compensated hyperkalemia (still needs urgent Rx).'},
+
+ dx_addison:{type:'diagnosis',cat:'Aldosterone deficiency',name:'Addison\'s disease (primary adrenal insufficiency)',because:'Hyperkalemia with hypotension, hyponatraemia, low cortisol, ↑↑ACTH, ↑ renin, ↓ aldosterone; TTKG <6.',confirm:'Morning cortisol <3 mcg/dL; ↑↑ ACTH; aldosterone/renin ratio; short Synacthen test; adrenal autoantibodies ± imaging.',next:['<b>Hydrocortisone replacement</b> (15–25 mg daily in divided doses).','<b>Fludrocortisone 0.05–0.2 mg daily</b> (mineralocorticoid).','Monitor Na⁺, K⁺, BP; taper if adrenal recovery occurs.','Urgent endocrinology referral.'],ddx:'Secondary adrenal insufficiency, Type IV RTA, medication-induced hypoaldosteronism.'},
+
+ dx_secondary_adrenal:{type:'diagnosis',cat:'Cortisol deficiency',name:'Secondary adrenal insufficiency (pituitary/hypothalamic)',because:'Low cortisol and ↓ ACTH (not elevated); euthyroid; normal aldosterone & renin; normal Na⁺ (no hyponatraemia); hyperkalemia may be mild.',confirm:'Low morning cortisol (<3 mcg/dL) with low ACTH; MRI pituitary; TSH, other pituitary hormones.',next:['<b>Hydrocortisone replacement</b> (15–25 mg/day) — mineralocorticoid NOT needed.','Investigate pituitary cause (prolactin, GH, TSH, LH/FSH).','Refer to endocrinology for pituitary assessment.'],ddx:'Addison\'s, tertiary hypothyroidism.'},
+
+ dx_type4rta:{type:'diagnosis',cat:'Aldosterone resistance',name:'Type IV Renal Tubular Acidosis',because:'Hyperkalemia + hyperchloraemic metabolic acidosis; normal renal function; low/normal aldosterone despite ↑ renin; TTKG <6.',confirm:'Elevated anion gap normal; HCO₃ 10–20 mmol/L; elevated Cl⁻; ↑ renin; low/normal aldosterone; urine anion gap; assess for CKD/NSAIDs.',next:['Identify cause: NSAIDs, RAAS-i, spironolactone, diabetes (RTA type 4D), or tubulointerstitial disease.','Dietary K⁺ restriction (2 g/day).','Consider loop diuretic (if not contraindicated) + saline.','Address underlying cause (stop offending drug, treat DM).'],ddx:'Addison\'s, medication-induced, CKD-mineral bone disease.'},
+
+ dx_pha:{type:'diagnosis',cat:'Monogenic disorder',name:'Pseudohypoaldosteronism or Gordon syndrome (PHA-II/WNK)',because:'Rare genetic form: aldosterone resistance + hyperkalemia ± hypertension; genetic testing (SCNN1B, SCNN1G for PHA-I; WNK1/4 for Gordon).',confirm:'TTKG <6; elevated renin/aldosterone; genetic sequencing; family history pattern.',next:['Genetic counselling & testing.','Thiazide diuretic (for Gordon) ± salt restriction.','Avoid RAAS-i & spironolactone.','Consider referral to tertiary centre.'],ddx:'Addison\'s, Type IV RTA.'},
+
+ dx_acidosis_shift:{type:'diagnosis',cat:'Transcellular shift',name:'Metabolic acidosis–induced hyperkalemia (DKA / lactic / RTA)',because:'Hyperkalemia driven by H⁺-K⁺ exchange; acidaemia shifts K⁺ OUT of cells; eGFR usually normal; TTKG >10 (appropriate renal response).',confirm:'Arterial/venous pH <7.35; HCO₃ <20; anion gap (DKA, lactic) or normal-gap (RTA); glucose; lactate; urine anion gap.',next:['Treat underlying acidosis: insulin+glucose for DKA; lactate clearance in lactic acidosis; alkali for RTA.','Correct acidaemia → K⁺ shifts BACK into cells → K⁺ typically normalises.','Monitor K⁺ closely; avoid overcorrection → hypokalemia risk.'],ddx:'Renal insufficiency, mineralocorticoid deficiency.'},
+
+ dx_rhabdo:{type:'diagnosis',cat:'Cell lysis',name:'Rhabdomyolysis-induced hyperkalemia (incl. tumour lysis syndrome)',because:'Massive cell breakdown → K⁺ flood; typically K⁺ can be >>7–8 mEq/L; CK↑↑, myoglobin↑; TTKG >10.',confirm:'CK >1000 (often 5000–100,000+); ↑↑ creatinine, uric acid, LDH; myoglobin in urine; brown urine; AKI.',next:[
+  '<b>Emergency management:</b>',
+  '1. Aggressive IV hydration (1–2 L/h goal UOP >200–300 mL/h).', 
+  '2. Alkalinise urine (sodium bicarbonate) to prevent myoglobin precipitation.', 
+  '3. Loop diuretic + saline; avoid RAAS-i.', 
+  '4. Dialysis if K⁺ refractory, severe acidosis, or pulmonary oedema.', 
+  '5. Allopurinol or rasburicase (if TLS) to prevent uric acid nephropathy.'
+ ],ddx:'Acute tubular necrosis, disseminated intravascular coagulation.'},
+
+ dx_insulin_shift:{type:'diagnosis',cat:'Insulin deficiency',name:'Insulin deficiency / DKA-associated hyperkalemia',because:'Insulin normally drives K⁺ INTO cells via Na/K-ATPase; deficiency (DKA, uncontrolled DM) → K⁺ extrusion + osmotic losses → paradoxical HK + total body K⁺ depletion.',confirm:'Elevated glucose (>250 mg/dL often >400); pH <7.35; HCO₃ <15; ↑ β-hydroxybutyrate/acetoacetate; anion gap metabolic acidosis.',next:[
+  '<b>Insulin therapy is CRITICAL (shifts K⁺ in immediately):</b>',
+  '1. Regular insulin 0.1 U/kg IV bolus.', 
+  '2. Co-administer dextrose 50% to prevent hypoglycaemia.', 
+  '3. Monitor glucose q30–60 min × 2–4 h.', 
+  '<b>⚠️ WARNING:</b> K⁺ will plummet after insulin; prepare for hypokalaemia management (K⁺ supplementation). Total body K⁺ is depleted even if serum K⁺ is high.'
+ ],ddx:'Other transcellular shifts, renal insufficiency.'},
+
+ dx_betablocker:{type:'diagnosis',cat:'Medication effect',name:'Non-selective beta-blocker hyperkalemia',because:'Non-selective β-blockers (propranolol, atenolol, metoprolol) impair catecholamine-mediated K⁺ uptake into muscle → mild-moderate hyperkalemia.',confirm:'β-blocker history; mild hyperkalemia (usually 5.5–6.5 mEq/L); normal renal function; TTKG >10.',next:[
+  'Switch to selective β-1 blocker (metoprolol at low dose, atenolol) or non-β-blocker agent.', 
+  'Consider alternative: calcium channel blocker, ACE-I/ARB (if no contraindication).', 
+  'K⁺ typically normalises after agent change.'
+ ],ddx:'Renal insufficiency, RAAS-i effect, combined medication toxicity.'},
+
+ dx_ckd:{type:'diagnosis',cat:'Renal insufficiency',name:'Hyperkalemia in chronic kidney disease',because:'eGFR <30 mL/min; reduced renal K⁺ excretion; TTKG 6–10 (suboptimal but non-aldosterone-deficient pattern).',confirm:'eGFR <30; Cr elevated; stable renal disease; TTKG 6–10; normal aldosterone/renin ratio.',next:[
+  'Dietary K⁺ restriction (2 g K⁺/day).', 
+  '<b>Long-term K⁺ binders:</b> Patiromer 8.4–25.2 g daily or sodium zirconium cyclosilicate 5–15 g daily.', 
+  'CONTINUE RAAS-i/ARB (survival benefit outweighs HK risk with monitoring).', 
+  'Monitor K⁺ monthly initially; diuretics/dialysis if refractory.', 
+  'Nephrology referral; consider dialysis if GFR <10–15.'
+ ],ddx:'Acute kidney injury, medication-induced, aldosterone deficiency.'},
+
+ dx_aki:{type:'diagnosis',cat:'Acute kidney injury',name:'Acute kidney injury–induced hyperkalemia',because:'Sudden Cr rise ± oliguric state; rapid K⁺ retention; TTKG 6–10 (suboptimal excretion); often comorbidities.',confirm:'Acute Cr rise; oliguria (<500 mL/24 h) or anuria; FENa <1% (intrinsic); AKI stage 2–3 by KDIGO.',next:[
+  'Identify AKI cause: sepsis, hypotension, drugs (NSAIDs, ACE-I, contrast), rhabdo, etc.', 
+  'Treat precipitant aggressively (fluid resuscitation, pressors, antibiotics, etc.).', 
+  '<b>Emergent dialysis</b> often needed if K⁺ >7.0 or unresponsive to medical Rx.', 
+  'Monitor K⁺, renal function, urine output q4–6 h.', 
+  'RAAS-i held during acute phase; resume if renal recovery.'
+ ],ddx:'Chronic kidney disease, medication-induced, other acute derangements.'},
+
+ dx_raasi_triple:{type:'diagnosis',cat:'Medication-induced',name:'"Triple-whammy" hyperkalemia (RAAS-i + NSAID + CKD)',because:'ACE-I or ARB + NSAID (± CKD or dehydration) create a perfect storm: ↓ aldosterone, ↓ GFR, ↓ renal perfusion → severe HK risk.',confirm:'Medication history; eGFR <30; serum K⁺; TTKG 6–10; discontinue NSAID; consider stopping ACE-I.',next:[
+  '<b>Immediate:</b> Discontinue NSAID; consider discontinuing or dose-reducing ACE-I/ARB temporarily.', 
+  'Switch analgesic: acetaminophen, not NSAID.', 
+  'Add K⁺ binder (patiromer, SZC); restrict K⁺ diet.', 
+  'Recheck K⁺ in 3–5 days; may resume RAAS-i at lower dose if K⁺ normalises & with close monitoring.', 
+  'Educate on NSAID avoidance in CKD.'
+ ],ddx:'Isolated RAAS-i effect, isolated NSAID effect, CKD alone, aldosterone deficiency.'},
+
+ dx_spironolactone:{type:'diagnosis',cat:'Medication-induced',name:'Potassium-sparing diuretic hyperkalemia',because:'Spironolactone, amiloride, or triamterene directly block renal K⁺ secretion; high risk in CKD, on RAAS-i, or high K⁺ intake.',confirm:'Medication history; K-sparing diuretic ongoing ± other RAAS-i or NSAIDs; TTKG <6–10.',next:[
+  '<b>Switch agent:</b> Replace spironolactone with loop (furosemide) or thiazide diuretic if volume overload or hypertension indication.', 
+  'Or discontinue if indication resolved.', 
+  'Add K⁺ binder if must continue (rare).', 
+  'Restrict K⁺ diet; monitor K⁺ weekly × 4 weeks, then monthly.', 
+  'Cardiology input if MRA was for heart failure (may need alternative).'
+ ],ddx:'RAAS-i effect, CKD, aldosterone excess (hyperaldosteronism would present differently).'},
+};
+
+/* ===================== ENGINE ===================== */
+const stage=document.getElementById('stage'),trailEl=document.getElementById('trail'),railEl=document.getElementById('rail');
+function render(){
+  const n=NODES[curNode];
+  if(n.type==='diagnosis'){renderDx(n);updateTrail();updateRail(true);return;}
+  updateRail(false);
+  const bdg=n.badge?`<span class="badge b-${n.badge}">${n.badge==='central'?'CENTRAL':n.badge==='periph'?'PERIPHERAL':n.badge==='emergency'?'EMERGENCY':'ACUTE'}</span>`:'';
+  let html=`<div class="qcard"><div class="qtag">${n.tag}${bdg}</div>
+    <div class="qtitle">${n.title}</div><div class="qhint">${n.hint||''}</div>`;
+  if(n.type==='choice'){
+    html+='<div class="opts">';
+    n.opts.forEach(o=>{const sel=A['__pick_'+curNode]===o.v?'sel':'';
+      html+=`<div class="opt ${sel}" onclick="pickOpt('${o.v}')"><span class="rb"></span>
+        <span class="ol"><span>${o.t}</span>${o.s?`<span class="sub">${o.s}</span>`:''}</span></div>`;});
+    html+='</div>';
+  } else if(n.type==='severity_input'){
+    html+=`<div class="calc-grid"><div>
+      <label>Serum K⁺ (mEq/L)</label>
+      <input type="number" step="0.1" id="kVal" placeholder="e.g., 6.2" value="${A.__k||''}" oninput="onK(this.value)">
+      </div></div><div id="sevMsg" class="qhint" style="margin-top:10px"></div>`;
+  } else if(n.type==='ttkg_input'){
+    html+=`<div class="calc-grid">
+      <div><label>Plasma K⁺ (mEq/L)</label><input type="number" step="0.1" id="pk" placeholder="e.g., 6.5" value="${A.__pk||''}" oninput="calcTTKG()"></div>
+      <div><label>Urine K⁺ (mEq/L)</label><input type="number" step="1" id="uk" placeholder="e.g., 25" value="${A.__uk||''}" oninput="calcTTKG()"></div>
+      <div><label>Plasma Osm (mOsm/kg)</label><input type="number" step="1" id="posm" placeholder="e.g., 290" value="${A.__posm||''}" oninput="calcTTKG()"></div>
+      <div><label>Urine Osm (mOsm/kg)</label><input type="number" step="1" id="uosm" placeholder="e.g., 450" value="${A.__uosm||''}" oninput="calcTTKG()"></div>
+      </div><div id="ttMsgg" style="margin-top:10px;font-size:.8rem;color:var(--mut)"></div>`;
+  }
+  html+=`<div class="nav"><button class="btn back" onclick="goBack()" ${path.length?'':'style="visibility:hidden"'}>← Back</button>
+    <button class="btn next" id="nextBtn" onclick="goNext()" disabled>Next →</button></div></div>`;
+  stage.innerHTML=html; refreshNext(); updateTrail();
+}
+function pickOpt(v){A['__pick_'+curNode]=v; const mapping={q_ecg:'ecg_status',q_pseudo:'pseudo',q_aldosterone_branch:'aldosterone_branch',
+  q_shift_branch:'shift_branch',q_renal_ckd:'renal_ckd'}; if(mapping[curNode])A[mapping[curNode]]=v; render();}
+function onK(v){A.__k=v; const msg=document.getElementById('sevMsg'); if(!msg)return;
+  const k=parseFloat(v);
+  if(isNaN(k)){A.severity='none';msg.innerHTML='';return;}
+  if(k<5.5){A.severity='none';msg.innerHTML=`<span style="color:#86efac;font-weight:700">✅ K⁺ <5.5 mEq/L — Normal range.</span>`;}
+  else if(k<6){A.severity='mild';msg.innerHTML=`<span style="color:#eab308;font-weight:700">⚠️ MILD (5.5–6.0): K⁺ <span class="severity-badge sev-mild">MILD</span></span>`;}
+  else if(k<6.5){A.severity='moderate';msg.innerHTML=`<span style="color:#f59e0b;font-weight:700">⚠️ MODERATE (6.0–6.5): <span class="severity-badge sev-moderate">MODERATE</span></span>`;}
+  else if(k<7){A.severity='severe';msg.innerHTML=`<span style="color:#f97316;font-weight:700">🚨 SEVERE (6.5–7.0): <span class="severity-badge sev-severe">SEVERE</span></span>`;}
+  else{A.severity='critical';msg.innerHTML=`<span style="color:#ef4444;font-weight:700">🆘 CRITICAL (>7.0): <span class="severity-badge sev-critical">CRITICAL</span> — EMERGENCY PROTOCOL</span>`;}
+  refreshNext();
+}
+function calcTTKG(){
+  const pk=parseFloat(document.getElementById('pk').value);
+  const uk=parseFloat(document.getElementById('uk').value);
+  const posm=parseFloat(document.getElementById('posm').value);
+  const uosm=parseFloat(document.getElementById('uosm').value);
+  const msg=document.getElementById('ttMsgg');
+  if(isNaN(pk)||isNaN(uk)||isNaN(posm)||isNaN(uosm)){A.ttkg_range=null;msg.innerHTML='';return;}
+  if(uosm<posm){A.ttkg_range=null;msg.innerHTML=`<span style="color:#f97316">⚠️ Urine Osm < Plasma Osm — urine is DILUTE. TTKG unreliable; ensure patient hydrated.</span>`;return;}
+  A.__pk=pk;A.__uk=uk;A.__posm=posm;A.__uosm=uosm;
+  const ttkg=(uk/pk)/(uosm/posm);
+  if(ttkg<6){A.ttkg_range='low';msg.innerHTML=`<span style="color:#fca5a5;font-weight:700">TTKG = ${ttkg.toFixed(2)} (<6) — ↓ Aldosterone or resistance.</span>`;}
+  else if(ttkg<10){A.ttkg_range='mid';msg.innerHTML=`<span style="color:#f59e0b;font-weight:700">TTKG = ${ttkg.toFixed(2)} (6–10) — CKD or borderline pattern.</span>`;}
+  else{A.ttkg_range='high';msg.innerHTML=`<span style="color:#86efac;font-weight:700">TTKG = ${ttkg.toFixed(2)} (>10) — Appropriate excretion / transcellular shift.</span>`;}
+  refreshNext();
+}
+function refreshNext(){
+  const btn=document.getElementById('nextBtn');if(!btn)return;
+  const n=NODES[curNode];let ok=false;
+  if(n.type==='choice')ok=!!A['__pick_'+curNode];
+  else if(n.type==='severity_input')ok=A.severity&&A.severity!=='none';
+  else if(n.type==='ttkg_input')ok=A.ttkg_range!==null;
+  btn.disabled=!ok;
+}
+function goNext(){
+  const n=NODES[curNode];
+  const mappings={q_ecg:(()=>{A.ecg_status=A['__pick_'+curNode]}),q_pseudo:(()=>{A.pseudo=A['__pick_'+curNode]}),
+    q_aldosterone_branch:(()=>{A.aldosterone_branch=A['__pick_'+curNode]}),q_shift_branch:(()=>{A.shift_branch=A['__pick_'+curNode]}),
+    q_renal_ckd:(()=>{A.renal_ckd=A['__pick_'+curNode]})};
+  if(mappings[curNode])mappings[curNode]();
+  path.push(curNode); curNode=n.next(); render();
+}
+function goBack(){if(!path.length)return;curNode=path.pop();render();}
+function renderDx(n){
+  stage.innerHTML=`<div class="dx"><div class="lead">✔ Single most likely diagnosis</div>
+    <div class="name">${n.name}</div><div class="cat">${n.cat}</div>
+    <h4>Why this diagnosis</h4><p>${n.because}</p>
+    <div class="confirm"><b>Confirm with:</b> ${n.confirm}</div>
+    <h4>Recommended next steps</h4><ul>${n.next.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="ddx"><b>Still consider (differential):</b> ${n.ddx}</div>
+    <div class="nav"><button class="btn back" onclick="goBack()">← Back</button>
+    <button class="btn next" onclick="location.reload()">↺ New patient</button></div></div>`;
+}
+const READ={q_confirm:'Severity assessment',q_ecg:'ECG/symptoms',q_pseudo:'Pseudohyperkalemia',q_rhythm_pattern:'TTKG',
+  q_aldosterone_branch:'Aldosterone pathway',q_shift_branch:'Shift mechanism',q_renal_ckd:'Renal insufficiency',q_emergency_branch:'Emergency'};
+function humanAns(id){
+  const n=NODES[id];
+  if(id==='q_confirm')return `K⁺ ${A.__k||'?'} mEq/L (${A.severity||'?'})`;
+  const v=A['__pick_'+id],o=n.opts?n.opts.find(x=>x.v===v):null;return o?o.t:v;
+}
+function updateTrail(){
+  if(!path.length){trailEl.innerHTML='<li class="empty">Answers will appear here as you progress…</li>';return;}
+  trailEl.innerHTML=path.map(id=>`<li><b>${READ[id]||id}</b><span class="ans">${humanAns(id)}</span></li>`).join('');
+}
+function updateRail(final){
+  let segs='';const count=path.length,approx=8;
+  for(let i=0;i<approx;i++){let cls=i<count?'done':(i===count&&!final?'cur':'');segs+=`<div class="seg ${cls}"></div>`;}
+  railEl.innerHTML=segs;
+}
+render();
+</script>
+</body>
+</html>
+

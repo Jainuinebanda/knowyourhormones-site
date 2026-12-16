@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcium Disorder Protocol — Clinical Decision Support</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#1a2233; --panel2:#212b40; --accent:#4a9eff;
+    --accent2:#38c172; --warn:#f6ad55; --danger:#f56565; --text:#e6edf5;
+    --muted:#93a1b5; --border:#2c3752; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.5;
+  }
+  header{
+    background:linear-gradient(135deg,#16233d,#1b2f4d);
+    padding:24px 20px;border-bottom:2px solid var(--accent);
+  }
+  header h1{margin:0;font-size:1.5rem}
+  header p{margin:6px 0 0;color:var(--muted);font-size:.85rem;max-width:800px}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  .disclaimer{
+    background:#3a2418;border:1px solid var(--warn);color:#ffd8a8;
+    padding:12px 16px;border-radius:var(--radius);font-size:.82rem;margin-bottom:20px;
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tab{
+    padding:10px 16px;background:var(--panel);border:1px solid var(--border);
+    border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--muted);
+    transition:.15s;user-select:none;
+  }
+  .tab:hover{background:var(--panel2);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:22px;display:none;
+  }
+  .panel.active{display:block}
+  .panel h2{margin-top:0;font-size:1.15rem;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:.8rem;color:var(--muted)}
+  .field input,.field select{
+    background:var(--panel2);border:1px solid var(--border);color:var(--text);
+    padding:9px 10px;border-radius:8px;font-size:.9rem;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  fieldset{
+    border:1px solid var(--border);border-radius:10px;margin:16px 0;padding:14px;
+  }
+  fieldset legend{color:var(--accent2);font-size:.85rem;padding:0 8px;font-weight:600}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer}
+  .chk input{width:16px;height:16px;accent-color:var(--accent)}
+  .btn{
+    background:var(--accent);color:#fff;border:none;padding:12px 26px;
+    border-radius:9px;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:16px;
+    transition:.15s;
+  }
+  .btn:hover{background:#3a8ae0}
+  .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);margin-left:8px}
+  /* Results */
+  .result{margin-top:22px;display:none}
+  .result.show{display:block}
+  .classline{
+    padding:14px 18px;border-radius:10px;font-weight:600;margin-bottom:16px;
+    border-left:5px solid var(--accent);background:var(--panel2);
+  }
+  .classline.mild{border-color:#63b3ed}
+  .classline.moderate{border-color:var(--warn);background:#2e2417}
+  .classline.severe{border-color:var(--danger);background:#2e1a1a}
+  .classline.normal{border-color:var(--accent2);background:#16261c}
+  .block{margin-bottom:16px}
+  .block h3{font-size:.9rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px}
+  .block.steps h3{color:var(--accent)}
+  .block.warn h3{color:var(--warn)}
+  .block.notes h3{color:var(--muted)}
+  .item{
+    padding:10px 14px;border-radius:8px;margin-bottom:7px;font-size:.88rem;
+    background:var(--panel2);border-left:3px solid var(--border);white-space:pre-line;
+  }
+  .block.steps .item{border-left-color:var(--accent)}
+  .block.warn .item{border-left-color:var(--warn);background:#2b2114}
+  .block.notes .item{border-left-color:var(--muted)}
+  .calcbox{
+    display:inline-block;background:var(--panel2);padding:8px 14px;border-radius:8px;
+    font-size:.85rem;margin:6px 0;border:1px solid var(--border);
+  }
+  .calcbox b{color:var(--accent);font-size:1.05rem}
+  footer{color:var(--muted);font-size:.75rem;text-align:center;padding:24px}
+  .ref{font-size:.75rem;color:var(--muted);margin-top:14px;font-style:italic}
+  a{color:var(--accent)}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header>
+  <h1>Calcium Disorder Protocol — Clinical Decision Support</h1>
+  <p>Interactive tool encoding a written protocol for acute hypercalcemia, hypocalcemia, primary hyperparathyroidism surgical criteria, and cinacalcet dosing.</p>
+</header>
+
+<div class="wrap">
+  <div class="disclaimer">
+    <strong>⚠ Educational decision-support only.</strong> This tool encodes a written protocol and is NOT a substitute for clinical judgment, local guidelines, or specialist (endocrinology/nephrology) consultation. Verify all doses, thresholds, and decisions against current references before applying to any patient. Ionized calcium is preferred over corrected calcium where available.
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="hyper">Hypercalcemia</div>
+    <div class="tab" data-tab="hypo">Hypocalcemia</div>
+    <div class="tab" data-tab="phpt">PHPT Surgical Criteria</div>
+    <div class="tab" data-tab="cina">Cinacalcet Dosing</div>
+  </div>
+
+  <!-- ================= HYPERCALCEMIA ================= -->
+  <div class="panel active" id="hyper">
+    <h2>Acute Hypercalcemia Algorithm</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Measured total calcium (mg/dL)</label>
+        <input type="number" id="h_ca" step="0.1" value="15.2">
+      </div>
+      <div class="field">
+        <label>Serum albumin (g/dL)</label>
+        <input type="number" id="h_alb" step="0.1" value="3.0">
+      </div>
+      <div class="field">
+        <label>eGFR (mL/min) — blank if unknown</label>
+        <input type="number" id="h_gfr" step="1" value="55">
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Clinical flags</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="h_sympt"> Symptomatic (attributable to Ca)</label>
+        <label class="chk"><input type="checkbox" id="h_neuro"> Neurological symptoms</label>
+        <label class="chk"><input type="checkbox" id="h_ccf"> Heart failure (CCF) present/risk</label>
+        <label class="chk"><input type="checkbox" id="h_thiazide" checked> On thiazide diuretic</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Underlying cause (drives corticosteroid use)</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="h_vitd"> Vitamin D toxicity</label>
+        <label class="chk"><input type="checkbox" id="h_mm" checked> Multiple myeloma</label>
+        <label class="chk"><input type="checkbox" id="h_lymph"> Lymphoma</label>
+        <label class="chk"><input type="checkbox" id="h_gran"> Granulomatous disease</label>
+      </div>
+    </fieldset>
+
+    <button class="btn" onclick="runHyper()">Generate Recommendation</button>
+    <button class="btn secondary" onclick="clearRes('h_result')">Clear</button>
+    <div class="result" id="h_result"></div>
+    <div class="ref">Definitions — Mild: &lt;12 mg/dL · Moderate: 12–14 mg/dL · Severe: &gt;14 mg/dL (&gt;3.0 mmol/L). References: Williams 14e p.1226; de Groot.</div>
+  </div>
+
+  <!-- ================= HYPOCALCEMIA ================= -->
+  <div class="panel" id="hypo">
+    <h2>Hypocalcemia Algorithm</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Measured total calcium (mg/dL)</label>
+        <input type="number" id="o_ca" step="0.1" value="7.0">
+      </div>
+      <div class="field">
+        <label>Serum albumin (g/dL)</label>
+        <input type="number" id="o_alb" step="0.1" value="4.0">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Clinical flags</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="o_sympt" checked> Symptomatic</label>
+        <label class="chk"><input type="checkbox" id="o_panc" checked> Pancreatitis suspected</label>
+        <label class="chk"><input type="checkbox" id="o_rhabdo"> Rhabdomyolysis suspected</label>
+      </div>
+    </fieldset>
+    <button class="btn" onclick="runHypo()">Generate Recommendation</button>
+    <button class="btn secondary" onclick="clearRes('o_result')">Clear</button>
+    <div class="result" id="o_result"></div>
+    <div class="ref">Definitions — Mild: 7.5–8.5 mg/dL · Severe: &lt;7.5 mg/dL. Treat if Ca &lt;7.5 mg/dL, OR &lt;8.5 mg/dL with symptoms.</div>
+  </div>
+
+  <!-- ================= PHPT ================= -->
+  <div class="panel" id="phpt">
+    <h2>Primary Hyperparathyroidism — Surgical Criteria</h2>
+    <fieldset>
+      <legend>1. Overt clinical manifestations</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="p_stone"> Nephrolithiasis / kidney stone</label>
+        <label class="chk"><input type="checkbox" id="p_bone"> Hyperparathyroid bone disease</label>
+        <label class="chk"><input type="checkbox" id="p_neuro"> Classical neuromuscular disease</label>
+        <label class="chk"><input type="checkbox" id="p_hcasympt"> Symptoms of hypercalcemia</label>
+        <label class="chk"><input type="checkbox" id="p_prior"> Prior life-threatening hyperCa</label>
+      </div>
+    </fieldset>
+    <div class="grid">
+      <div class="field"><label>Creatinine clearance (mL/min)</label><input type="number" id="p_crcl" value="70"></div>
+      <div class="field"><label>Serum Ca ABOVE ULN (mg/dL)</label><input type="number" step="0.1" id="p_caabove" value="1.4"></div>
+      <div class="field"><label>Urinary Ca (mg/day)</label><input type="number" id="p_uca" value="300"></div>
+      <div class="field"><label>Lowest T-score</label><input type="number" step="0.1" id="p_tscore" value="-2.8"></div>
+      <div class="field"><label>Age (years)</label><input type="number" id="p_age" value="46"></div>
+    </div>
+    <fieldset>
+      <legend>Other risk / monitoring factors</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="p_stonerisk"> Other biochemical stone risk</label>
+        <label class="chk"><input type="checkbox" id="p_vertfx"> Vertebral fracture (DXA/X-ray)</label>
+        <label class="chk"><input type="checkbox" id="p_fragfx"> History of fragility fracture</label>
+        <label class="chk"><input type="checkbox" id="p_reqsurg"> Patient requests surgery</label>
+        <label class="chk"><input type="checkbox" id="p_nofu"> Unlikely consistent follow-up</label>
+        <label class="chk"><input type="checkbox" id="p_confound"> Confounding coexistent illness</label>
+      </div>
+    </fieldset>
+    <button class="btn" onclick="runPhpt()">Evaluate Surgical Indication</button>
+    <button class="btn secondary" onclick="clearRes('p_result')">Clear</button>
+    <div class="result" id="p_result"></div>
+    <div class="ref">Williams 14e p.1226; 4th Int'l Workshop JCEM 2014;99:3561–3569; Canadian Guidelines 2017 (DOI:10.1007/s00198-016-3716-2).</div>
+  </div>
+
+  <!-- ================= CINACALCET ================= -->
+  <div class="panel" id="cina">
+    <h2>Cinacalcet Dosing</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Indication</label>
+        <select id="c_ind">
+          <option value="primary_hpt">Primary hyperparathyroidism</option>
+          <option value="parathyroid_cancer">Parathyroid cancer</option>
+          <option value="neonatal_severe_hpt">Severe neonatal HPT</option>
+          <option value="secondary_hpt_ckd_hd" selected>Secondary HPT (CKD on HD)</option>
+          <option value="malignancy">Malignancy-associated hyperCa</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Population</label>
+        <select id="c_pop">
+          <option value="adult" selected>Adult</option>
+          <option value="peds">Pediatric</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Weight (kg) — peds dosing</label>
+        <input type="number" id="c_wt" value="">
+      </div>
+    </div>
+    <button class="btn" onclick="runCina()">Show Dosing</button>
+    <button class="btn secondary" onclick="clearRes('c_result')">Clear</button>
+    <div class="result" id="c_result"></div>
+    <div class="ref">Titrate every 2–4 weeks. Common SE: nausea, vomiting, diarrhea. CKD on HD: stop if Ca &lt;7.5 mg/dL.</div>
+  </div>
+</div>
+
+<footer>Clinical Decision Support Tool · encodes a written protocol · verify against current guidelines before use.</footer>
+
+<script>
+/* ---------- Tab switching ---------- */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- Helpers ---------- */
+const MMOL = 4.0;
+function correctedCa(ca, alb){ return +(ca + 0.8*(4.0-alb)).toFixed(2); }
+function val(id){ return document.getElementById(id).value; }
+function num(id){ const v=parseFloat(val(id)); return isNaN(v)?null:v; }
+function chk(id){ return document.getElementById(id).checked; }
+function clearRes(id){ const e=document.getElementById(id); e.innerHTML=''; e.classList.remove('show'); }
+
+function render(targetId, cls, sev, calcHtml, steps, warns, notes){
+  let html = `<div class="classline ${cls}">${sev}</div>`;
+  if(calcHtml) html += calcHtml;
+  if(steps.length){
+    html += `<div class="block steps"><h3>Treatment / Action Steps</h3>`;
+    steps.forEach(s=>html+=`<div class="item">${s}</div>`);
+    html += `</div>`;
+  }
+  if(warns.length){
+    html += `<div class="block warn"><h3>⚠ Warnings / Cautions</h3>`;
+    warns.forEach(s=>html+=`<div class="item">${s}</div>`);
+    html += `</div>`;
+  }
+  if(notes.length){
+    html += `<div class="block notes"><h3>ⓘ Notes</h3>`;
+    notes.forEach(s=>html+=`<div class="item">${s}</div>`);
+    html += `</div>`;
+  }
+  const el=document.getElementById(targetId);
+  el.innerHTML=html; el.classList.add('show');
+}
+
+/* ---------- HYPERCALCEMIA ---------- */
+function runHyper(){
+  const ca=num('h_ca'), alb=num('h_alb'), gfr=num('h_gfr');
+  const cca=correctedCa(ca,alb), mmol=(cca/MMOL).toFixed(2);
+  const sympt=chk('h_sympt'), neuro=chk('h_neuro'), ccf=chk('h_ccf'), thiaz=chk('h_thiazide');
+  const steroidCause = chk('h_vitd')||chk('h_mm')||chk('h_lymph')||chk('h_gran');
+
+  let cls,sevName;
+  if(cca<10.5){cls='normal';sevName='NORMAL — no hypercalcemia by corrected calcium';}
+  else if(cca<12){cls='mild';sevName='MILD hypercalcemia (corrected Ca < 12 mg/dL)';}
+  else if(cca<=14){cls='moderate';sevName='MODERATE hypercalcemia (12–14 mg/dL)';}
+  else {cls='severe';sevName='SEVERE / EMERGENCY (Ca > 14 mg/dL, >3.0 mmol/L)';}
+
+  const calcHtml=`<div class="calcbox">Corrected Ca = <b>${cca} mg/dL</b> (${mmol} mmol/L) &nbsp;|&nbsp; measured ${ca} @ albumin ${alb}</div>`;
+  const steps=[], warns=[], notes=[];
+
+  const addHydration=()=>{
+    steps.push("HYDRATION: Isotonic (0.9%) saline 2–4 L/day for 1–5 days — cornerstone of management (restore volume, promote calciuresis).");
+    warns.push("Before/during aggressive fluids, RULE OUT & monitor for CLD / Ascites / CCF using USG and ECHO — vigorous rehydration may precipitate heart failure.");
+    if(thiaz) steps.push("STOP thiazide diuretics (they reduce urinary Ca excretion).");
+  };
+  const addFuro=()=>{
+    steps.push("FUROSEMIDE 20–40 mg IV every 12–24 h — ONLY AFTER correction of dehydration. Adequacy: urine output > 100 mL/hr (de Groot).");
+    notes.push("Furosemide BEST AVOIDED except where vigorous rehydration may precipitate CCF.");
+    warns.push("Anticipate POTASSIUM & MAGNESIUM depletion; account for water, sodium, chloride loss. Monitor urine volume, urine Ca excretion, serum Ca. Expected fall: 0.25–0.75 mmol/L (~2–6 mg/dL) at 24 h.");
+  };
+  const addBisphos=()=>{
+    if(gfr!==null && gfr<=30){
+      warns.push(`eGFR = ${gfr} mL/min: SEVERE renal insufficiency (≤30). Bisphosphonates BEST AVOIDED — consider DIALYSIS and/or DENOSUMAB.`);
+      return;
+    }
+    steps.push("ZOLEDRONATE 4 mg single short IV infusion over 30 min. Effect within 24 h; nadir ~1 week; median duration ~33 days. Do NOT repeat for ≥7 days; repeat if needed after 3–4 weeks.");
+    const pam = cca<13.5 ? "60 mg" : "90 mg";
+    steps.push(`OR PAMIDRONATE ${pam} in 500 mL isotonic saline, single IV infusion over 2–4 h (60 mg if Ca <13.5; 90 mg if Ca >13.5 mg/dL). Max effect 2–4 days; median duration 2–4 weeks. Do NOT repeat for ≥7 days.`);
+    if(gfr!==null && gfr>30) notes.push("MODERATE renal insufficiency (GFR >30 mL/min): give slow IV infusion at HALF or less of usual rate.");
+  };
+  const addCalcitonin=()=>{
+    steps.push("SALMON CALCITONIN 4–8 IU/kg SC/IM every 12–24 h (rapid-acting adjunct).");
+    notes.push("Additive with bisphosphonates/antiresorptives. Lowers Ca by max 1–2 mg/dL, onset 4–6 h, nadir 12–24 h. Effective in only 60–70%; tachyphylaxis within 2–3 days.");
+  };
+  const addDenosumab=()=> steps.push("DENOSUMAB 60 mg SC weekly ×1 month, then 60 mg monthly — alternative to IV bisphosphonates in RENAL FAILURE.");
+  const addDialysis=()=> steps.push("Consider HEMODIALYSIS with low/zero-calcium dialysate for Ca >18–20 mg/dL, neurological symptoms, or heart failure / renal insufficiency.");
+  const addSteroids=()=>{
+    if(steroidCause) steps.push("CORTICOSTEROIDS (vit D toxicity / myeloma / lymphoma / granulomatous disease): Hydrocortisone 200–300 mg IV/day ×3–5 days, OR Prednisone 40–60 mg OD ×3–5 days.");
+    else notes.push("Corticosteroids only if vitamin D toxicity, multiple myeloma, lymphoma, or granulomatous disease (no such cause flagged).");
+  };
+
+  if(cls==='normal'){
+    notes.push("No hypercalcemia by corrected calcium. Investigate clinical context; no acute Ca-lowering therapy indicated.");
+    addSteroids();
+  } else if(cls==='mild'){
+    steps.push("MILD: encourage oral/IV hydration; avoid aggravating factors.");
+    if(thiaz) steps.push("STOP thiazide diuretics.");
+    notes.push("Aggressive IV therapy usually not required for mild asymptomatic hyperCa — treat underlying cause; evaluate for primary hyperparathyroidism (see PHPT tab).");
+    addSteroids();
+  } else if(cls==='moderate'){
+    addHydration();
+    if(ccf) addFuro();
+    addBisphos(); addCalcitonin();
+    if(gfr!==null && gfr<=30) addDenosumab();
+    addSteroids();
+  } else { // severe
+    steps.push("*** HYPERCALCEMIC EMERGENCY — AGGRESSIVE TREATMENT REQUIRED ***");
+    addHydration();
+    if(ccf) addFuro();
+    addCalcitonin();
+    addBisphos();
+    if(gfr!==null && gfr<=30) addDenosumab();
+    if(cca>18 || neuro || ccf || (gfr!==null && gfr<=30)) addDialysis();
+    addSteroids();
+  }
+  render('h_result',cls,sevName,calcHtml,steps,warns,notes);
+}
+
+/* ---------- HYPOCALCEMIA ---------- */
+function runHypo(){
+  const ca=num('o_ca'), alb=num('o_alb');
+  const cca=correctedCa(ca,alb);
+  const sympt=chk('o_sympt');
+  let cls,sevName;
+  if(cca>=8.5){cls='normal';sevName='NORMAL — no hypocalcemia';}
+  else if(cca>=7.5){cls='mild';sevName='MILD hypocalcemia (7.5–8.5 mg/dL)';}
+  else {cls='severe';sevName='SEVERE hypocalcemia (<7.5 mg/dL)';}
+
+  const calcHtml=`<div class="calcbox">Corrected Ca = <b>${cca} mg/dL</b> &nbsp;|&nbsp; measured ${ca} @ albumin ${alb}</div>`;
+  const steps=[],warns=[],notes=[];
+  let treat=false;
+  if(cca<7.5){treat=true; steps.push("Serum Ca <7.5 mg/dL — THERAPY REQUIRED regardless of symptoms.");}
+  else if(cca<8.5 && sympt){treat=true; steps.push("Serum Ca <8.5 mg/dL WITH symptoms — THERAPY REQUIRED.");}
+  else notes.push("Does not meet treatment threshold (Ca ≥8.5, or 7.5–8.5 without symptoms). Monitor and treat underlying cause.");
+
+  if(treat) notes.push("General approach: IV calcium gluconate for severe/symptomatic; oral calcium ± active vitamin D for milder cases. Correct concurrent MAGNESIUM deficiency (otherwise refractory). Confirm regimen against local protocol.");
+  if(chk('o_panc')) notes.push("Order SERUM AMYLASE (pancreatitis suspected).");
+  if(chk('o_rhabdo')) notes.push("Order CREATININE KINASE (rhabdomyolysis suspected).");
+  render('o_result',cls,sevName,calcHtml,steps,warns,notes);
+}
+
+/* ---------- PHPT ---------- */
+function runPhpt(){
+  const met=[];
+  if(chk('p_stone')) met.push("Radiographic/documented nephrolithiasis.");
+  const crcl=num('p_crcl'); if(crcl!==null && crcl<60) met.push(`Reduced creatinine clearance (${crcl} mL/min < 60).`);
+  if(chk('p_bone')) met.push("Radiographically evident hyperparathyroid bone disease.");
+  if(chk('p_neuro')) met.push("Classical hyperparathyroid neuromuscular disease.");
+  if(chk('p_hcasympt')) met.push("Symptoms attributable to hypercalcemia per se.");
+  if(chk('p_prior')) met.push("Previous symptomatic/life-threatening hypercalcemia.");
+  const caA=num('p_caabove'); if(caA!==null && caA>1.0) met.push(`Serum Ca >1 mg/dL above ULN (+${caA} mg/dL).`);
+  const uca=num('p_uca'); if(uca!==null && uca>400) met.push(`Urinary Ca >400 mg/day (${uca} mg/day).`);
+  if(chk('p_stonerisk')) met.push("Other biochemical indicator of stone risk.");
+  const ts=num('p_tscore'); if(ts!==null && ts<-2.5) met.push(`T-score < -2.5 at any site (T = ${ts}).`);
+  if(chk('p_vertfx')) met.push("Vertebral fracture on DXA or X-ray.");
+  if(chk('p_fragfx')) met.push("History of fragility fracture.");
+  const age=num('p_age'); if(age!==null && age<50) met.push(`Age younger than 50 years (age = ${age}).`);
+  if(chk('p_reqsurg')) met.push("Patient requests surgery.");
+  if(chk('p_nofu')) met.push("Consistent follow-up seems unlikely.");
+  if(chk('p_confound')) met.push("Coexistent illness confounding disease-progression detection.");
+
+  let cls,sevName;const steps=[],warns=[],notes=[];
+  if(met.length){
+    cls='severe';sevName=`SURGERY (parathyroidectomy) INDICATED — ${met.length} criterion/criteria met`;
+    met.forEach(m=>steps.push("✔ "+m));
+  } else {
+    cls='normal';sevName='No surgical criteria met';
+    notes.push("Non-operative MONITORING is safe up to ~8–10 years in asymptomatic PHPT (Canadian Guidelines 2017). Patients not meeting guidelines need not be encouraged toward parathyroidectomy (Bilezikian).");
+  }
+  notes.push("INTRA-OP MONITORING: intact PTH half-life <2 min. ≥50% decline from baseline within ~10 min of excision signals successful removal. Multiglandular disease requires stricter criteria (>90% decline or normalization of iPTH).");
+  render('p_result',cls,sevName,'',steps,warns,notes);
+}
+
+/* ---------- CINACALCET ---------- */
+function runCina(){
+  const ind=val('c_ind'), pop=val('c_pop'), wt=num('c_wt');
+  const steps=[],warns=[],notes=[];
+  const labelMap={primary_hpt:'Primary hyperparathyroidism',parathyroid_cancer:'Parathyroid cancer',neonatal_severe_hpt:'Severe neonatal HPT',secondary_hpt_ckd_hd:'Secondary HPT (CKD on HD)',malignancy:'Malignancy-associated hyperCa'};
+
+  if(pop==='peds'){
+    steps.push("PEDIATRIC: 0.7–7.5 mg/kg/day in 2–4 divided doses, titrated to target calcium levels.");
+    if(wt!==null) notes.push(`For ${wt} kg: approx ${(0.7*wt).toFixed(1)}–${(7.5*wt).toFixed(1)} mg/day total (divided into 2–4 doses).`);
+  } else {
+    if(ind==='primary_hpt') steps.push("ADULT (Primary HPT): 30 mg OD up to 90 mg QID, titrated to normalize calcium levels.");
+    else if(ind==='secondary_hpt_ckd_hd'){
+      steps.push("ADULT (Secondary HPT, CKD on HD): 30, 60, 90, 120, then 180 mg once daily; target iPTH 150–300 pg/mL.");
+      warns.push("In CKD on HD: if serum Ca <7.5 mg/dL, STOP the drug.");
+    } else steps.push("ADULT: titrate per indication (parathyroid cancer / severe neonatal HPT / malignancy-associated hyperCa) to target calcium.");
+  }
+  notes.push("Titrate every 2–4 weeks. Most common side effects: nausea, vomiting, diarrhea.");
+  render('c_result','moderate',`CINACALCET — ${labelMap[ind]} (${pop==='peds'?'pediatric':'adult'})`,'',steps,warns,notes);
+}
+</script>
+</body>
+</html>
+

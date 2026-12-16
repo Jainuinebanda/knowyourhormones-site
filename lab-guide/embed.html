@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Endocrine Laboratory Guide | Know Your Hormones</title>
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d7377;
+            --primary-light: #14a3a8;
+            --primary-dark: #095456;
+            --accent: #32e0c4;
+            --bg: #f0f7f7;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --border: #dfe6e9;
+            --shadow: 0 4px 20px rgba(13, 115, 119, 0.08);
+            --shadow-hover: 0 8px 30px rgba(13, 115, 119, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(50, 224, 196, 0.1) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-container {
+            max-width: 600px;
+            margin: -1.5rem auto 2rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.2rem;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover), 0 0 0 4px rgba(13, 115, 119, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 2.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .search-count {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            min-height: 1.2rem;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 4rem;
+        }
+
+        /* ===== ORGAN CARD ===== */
+        .organ-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .organ-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .organ-card.hidden {
+            display: none;
+        }
+
+        /* ===== ORGAN ACCORDION BUTTON ===== */
+        .organ-btn {
+            width: 100%;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .organ-btn:hover {
+            background: rgba(13, 115, 119, 0.04);
+        }
+
+        .organ-btn.active {
+            background: rgba(13, 115, 119, 0.06);
+        }
+
+        .organ-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .organ-btn .arrow {
+            margin-left: auto;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .organ-btn.active .arrow {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .organ-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* ===== ORGAN PANEL ===== */
+        .organ-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .organ-panel.open {
+            max-height: 5000px;
+        }
+
+        .organ-panel-inner {
+            padding: 0 1.2rem 1.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.6rem;
+        }
+
+        /* ===== TEST BUTTON ===== */
+        .test-btn {
+            padding: 0.8rem 1rem;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .test-btn:hover {
+            border-color: var(--primary);
+            background: rgba(13, 115, 119, 0.04);
+            transform: translateY(-1px);
+        }
+
+        .test-btn.active {
+            border-color: var(--primary);
+            background: rgba(13, 115, 119, 0.08);
+            color: var(--primary);
+        }
+
+        .test-btn.hidden {
+            display: none;
+        }
+
+        /* ===== TEST DETAIL MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.95);
+            transition: var(--transition);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .detail-section p {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .detail-tag {
+            display: inline-block;
+            background: rgba(13, 115, 119, 0.08);
+            color: var(--primary-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin: 0.2rem 0.3rem 0.2rem 0;
+        }
+
+        .detail-warning {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #e65100;
+        }
+
+        .detail-pearl {
+            background: #e8f5e9;
+            border-left: 4px solid var(--primary);
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ===== COLOR THEMES PER ORGAN ===== */
+        .theme-thyroid .organ-icon { background: #e3f2fd; color: #1565c0; }
+        .theme-pituitary .organ-icon { background: #f3e5f5; color: #7b1fa2; }
+        .theme-adrenal .organ-icon { background: #fff8e1; color: #f57f17; }
+        .theme-gonads .organ-icon { background: #fce4ec; color: #c62828; }
+        .theme-calcium .organ-icon { background: #efebe9; color: #4e342e; }
+        .theme-diabetes .organ-icon { background: #fff3e0; color: #e65100; }
+        .theme-salivary .organ-icon { background: #e0f7fa; color: #00695c; }
+        .theme-tumor .organ-icon { background: #fbe9e7; color: #bf360c; }
+        .theme-autoimmune .organ-icon { background: #e8eaf6; color: #283593; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .organ-panel-inner {
+                grid-template-columns: 1fr;
+            }
+            .organ-btn {
+                padding: 1rem 1.2rem;
+                font-size: 1rem;
+            }
+            .modal-body {
+                padding: 1.2rem;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        .modal::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .modal::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        /* ===== NO RESULTS ===== */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>🧠 Endocrine Laboratory Guide</h1>
+        <p>Comprehensive reference for endocrine laboratory testing</p>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-box" id="searchInput" placeholder="Search any test (e.g., TSH, Cortisol, HbA1c...)">
+        <div class="search-count" id="searchCount"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container" id="mainContainer">
+
+        <!-- THYROID -->
+        <div class="organ-card theme-thyroid" data-organ="thyroid">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🦋</span>
+                <span>
+                    Thyroid
+                    <span class="organ-meta">12 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('tsh')">TSH</button>
+                    <button class="test-btn" onclick="openTest('ft4')">Free T4</button>
+                    <button class="test-btn" onclick="openTest('ft3')">Free T3</button>
+                    <button class="test-btn" onclick="openTest('totalt4')">Total T4</button>
+                    <button class="test-btn" onclick="openTest('totalt3')">Total T3</button>
+                    <button class="test-btn" onclick="openTest('rt3')">Reverse T3</button>
+                    <button class="test-btn" onclick="openTest('thyroglobulin')">Thyroglobulin</button>
+                    <button class="test-btn" onclick="openTest('antitpo')">Anti-TPO</button>
+                    <button class="test-btn" onclick="openTest('antitg')">Anti-Tg</button>
+                    <button class="test-btn" onclick="openTest('trab')">TRAb</button>
+                    <button class="test-btn" onclick="openTest('tsi')">TSI</button>
+                    <button class="test-btn" onclick="openTest('calcitonin')">Calcitonin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PITUITARY -->
+        <div class="organ-card theme-pituitary" data-organ="pituitary">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🧠</span>
+                <span>
+                    Pituitary
+                    <span class="organ-meta">7 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('acth')">ACTH</button>
+                    <button class="test-btn" onclick="openTest('prolactin')">Prolactin</button>
+                    <button class="test-btn" onclick="openTest('macroprolactin')">Macroprolactin</button>
+                    <button class="test-btn" onclick="openTest('gh')">Growth Hormone</button>
+                    <button class="test-btn" onclick="openTest('igf1')">IGF-1</button>
+                    <button class="test-btn" onclick="openTest('lh')">LH</button>
+                    <button class="test-btn" onclick="openTest('fsh')">FSH</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADRENAL -->
+        <div class="organ-card theme-adrenal" data-organ="adrenal">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🟡</span>
+                <span>
+                    Adrenal
+                    <span class="organ-meta">12 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('cortisol')">Cortisol</button>
+                    <button class="test-btn" onclick="openTest('midnightcortisol')">Midnight Cortisol</button>
+                    <button class="test-btn" onclick="openTest('dheas')">DHEAS</button>
+                    <button class="test-btn" onclick="openTest('androstenedione')">Androstenedione</button>
+                    <button class="test-btn" onclick="openTest('17ohp')">17-OHP</button>
+                    <button class="test-btn" onclick="openTest('aldosterone')">Aldosterone</button>
+                    <button class="test-btn" onclick="openTest('directrenin')">Direct Renin</button>
+                    <button class="test-btn" onclick="openTest('pra')">Plasma Renin Activity</button>
+                    <button class="test-btn" onclick="openTest('plasmametanephrines')">Plasma Metanephrines</button>
+                    <button class="test-btn" onclick="openTest('urinarymetanephrines')">Urinary Metanephrines</button>
+                    <button class="test-btn" onclick="openTest('catecholamines')">Catecholamines</button>
+                    <button class="test-btn" onclick="openTest('chromogranina')">Chromogranin A</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GONADS -->
+        <div class="organ-card theme-gonads" data-organ="gonads">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🧬</span>
+                <span>
+                    Gonads
+                    <span class="organ-meta">10 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('testosterone')">Testosterone</button>
+                    <button class="test-btn" onclick="openTest('freetestosterone')">Free Testosterone</button>
+                    <button class="test-btn" onclick="openTest('bioavailabletestosterone')">Bioavailable Testosterone</button>
+                    <button class="test-btn" onclick="openTest('shbg')">SHBG</button>
+                    <button class="test-btn" onclick="openTest('estradiol')">Estradiol</button>
+                    <button class="test-btn" onclick="openTest('estrone')">Estrone</button>
+                    <button class="test-btn" onclick="openTest('progesterone')">Progesterone</button>
+                    <button class="test-btn" onclick="openTest('amh')">AMH</button>
+                    <button class="test-btn" onclick="openTest('inhibinb')">Inhibin B</button>
+                    <button class="test-btn" onclick="openTest('bhcg')">β-hCG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALCIUM & BONE -->
+        <div class="organ-card theme-calcium" data-organ="calcium">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🦴</span>
+                <span>
+                    Calcium & Bone
+                    <span class="organ-meta">8 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('pth')">PTH</button>
+                    <button class="test-btn" onclick="openTest('pthrp')">PTHrP</button>
+                    <button class="test-btn" onclick="openTest('vitamind')">Vitamin D (25-OH)</button>
+                    <button class="test-btn" onclick="openTest('125vitamind')">1,25-(OH)₂ Vitamin D</button>
+                    <button class="test-btn" onclick="openTest('ctx')">CTX</button>
+                    <button class="test-btn" onclick="openTest('p1np')">P1NP</button>
+                    <button class="test-btn" onclick="openTest('osteocalcin')">Osteocalcin</button>
+                    <button class="test-btn" onclick="openTest('bonealp')">Bone-specific ALP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIABETES & METABOLISM -->
+        <div class="organ-card theme-diabetes" data-organ="diabetes">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🍬</span>
+                <span>
+                    Diabetes & Metabolism
+                    <span class="organ-meta">9 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('insulin')">Insulin</button>
+                    <button class="test-btn" onclick="openTest('cpeptide')">C-peptide</button>
+                    <button class="test-btn" onclick="openTest('proinsulin')">Proinsulin</button>
+                    <button class="test-btn" onclick="openTest('hba1c')">HbA1c</button>
+                    <button class="test-btn" onclick="openTest('fructosamine')">Fructosamine</button>
+                    <button class="test-btn" onclick="openTest('gadab')">GAD Antibody</button>
+                    <button class="test-btn" onclick="openTest('ia2')">IA-2 Antibody</button>
+                    <button class="test-btn" onclick="openTest('znt8')">ZnT8 Antibody</button>
+                    <button class="test-btn" onclick="openTest('iaa')">Insulin Autoantibody</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALIVARY HORMONES -->
+        <div class="organ-card theme-salivary" data-organ="salivary">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">💧</span>
+                <span>
+                    Salivary Hormones
+                    <span class="organ-meta">7 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('salivarycortisol')">Salivary Cortisol</button>
+                    <button class="test-btn" onclick="openTest('midnightsalivarycortisol')">Midnight Salivary Cortisol</button>
+                    <button class="test-btn" onclick="openTest('salivarytestosterone')">Salivary Testosterone</button>
+                    <button class="test-btn" onclick="openTest('salivaryestradiol')">Salivary Estradiol</button>
+                    <button class="test-btn" onclick="openTest('salivaryprogesterone')">Salivary Progesterone</button>
+                    <button class="test-btn" onclick="openTest('salivarydhea')">Salivary DHEA</button>
+                    <button class="test-btn" onclick="openTest('salivarymelatonin')">Salivary Melatonin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENDOCRINE TUMOR MARKERS -->
+        <div class="organ-card theme-tumor" data-organ="tumor">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🧫</span>
+                <span>
+                    Endocrine Tumor Markers
+                    <span class="organ-meta">6 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('calcitonin')">Calcitonin</button>
+                    <button class="test-btn" onclick="openTest('chromogranina')">Chromogranin A</button>
+                    <button class="test-btn" onclick="openTest('thyroglobulin')">Thyroglobulin</button>
+                    <button class="test-btn" onclick="openTest('bhcg')">β-hCG</button>
+                    <button class="test-btn" onclick="openTest('afp')">AFP</button>
+                    <button class="test-btn" onclick="openTest('cea')">CEA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTOIMMUNE ENDOCRINOLOGY -->
+        <div class="organ-card theme-autoimmune" data-organ="autoimmune">
+            <button class="organ-btn" onclick="toggleOrgan(this)">
+                <span class="organ-icon">🧪</span>
+                <span>
+                    Autoimmune Endocrinology
+                    <span class="organ-meta">9 tests</span>
+                </span>
+                <span class="arrow">▼</span>
+            </button>
+            <div class="organ-panel">
+                <div class="organ-panel-inner">
+                    <button class="test-btn" onclick="openTest('antitpo')">Anti-TPO</button>
+                    <button class="test-btn" onclick="openTest('antitg')">Anti-Thyroglobulin</button>
+                    <button class="test-btn" onclick="openTest('trab')">TRAb</button>
+                    <button class="test-btn" onclick="openTest('gadab')">GAD Antibody</button>
+                    <button class="test-btn" onclick="openTest('ia2')">IA-2</button>
+                    <button class="test-btn" onclick="openTest('znt8')">ZnT8</button>
+                    <button class="test-btn" onclick="openTest('iaa')">Insulin Autoantibody</button>
+                    <button class="test-btn" onclick="openTest('21ohab')">21-Hydroxylase Antibody</button>
+                    <button class="test-btn" onclick="openTest('ica')">Islet Cell Antibody</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NO RESULTS -->
+        <div class="no-results" id="noResults">
+            <span>🔬</span>
+            <p>No tests found matching your search.</p>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>⚠️ Reference intervals are assay-specific. Always interpret results in the clinical context and verify with your laboratory's reference ranges.</p>
+        <p style="margin-top: 0.5rem;">© 2025 Know Your Hormones | Endocrine Laboratory Guide</p>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Test Name</h2>
+                <button class="modal-close" onclick="closeModalDirect()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ===== TEST DATABASE =====
+        const testData = {
+            tsh: {
+                name: "TSH (Thyroid Stimulating Hormone)",
+                purpose: "Primary screening test for thyroid dysfunction. Reflects pituitary feedback on circulating thyroid hormones.",
+                indications: "Suspected hypo- or hyperthyroidism, thyroid nodule evaluation, monitoring thyroid replacement therapy, postoperative thyroid cancer follow-up.",
+                preparation: "No special preparation required. Ideally collect in early morning (TSH has diurnal variation with peak around midnight to 4 AM). If on levothyroxine, collect before the daily dose.",
+                fasting: "Not required, though some evidence suggests non-fasting samples may be slightly lower.",
+                timing: "Early morning preferred (6:00–10:00 AM) for consistency. TSH falls ~50% from midnight peak to afternoon nadir.",
+                vial: "Gold-top SST (Serum Separator Tube) or Red-top tube.",
+                sampleType: "Serum",
+                transport: "Room temperature. Stable for 5–7 days at 2–8°C. Avoid haemolysis.",
+                interferences: "Biotin (vitamin B7) supplements can cause falsely low TSH on streptavidin-based immunoassays. Discontinue biotin ≥48–72 hours before testing. Heterophilic antibodies (e.g., HAMA) may cause falsely abnormal results.",
+                referenceInterval: "Approximately 0.4–4.0 mIU/L (varies by assay, trimester of pregnancy, age). First trimester: lower limit ~0.1 mIU/L. Elderly may have higher upper limit.",
+                pearls: "A normal TSH effectively excludes primary thyroid disease in outpatients. In central hypothyroidism (pituitary/hypothalamic disease), TSH may be inappropriately normal or low despite low FT4. Do not rely solely on TSH in suspected secondary hypothyroidism. In non-thyroidal illness (sick euthyroid), TSH may be transiently suppressed during acute illness and elevated during recovery.",
+                relatedTests: "FT4, FT3, Anti-TPO, TRAb",
+                references: "ATA Guidelines 2014; Endocrine Society Clinical Practice Guidelines."
+            },
+            ft4: {
+                name: "Free T4 (Free Thyroxine)",
+                purpose: "Measures the unbound, biologically active fraction of thyroxine. Essential for assessing the degree of thyroid dysfunction.",
+                indications: "Abnormal TSH, suspected central hypothyroidism, monitoring anti-thyroid drugs, differentiating T4 vs T3 thyrotoxicosis.",
+                preparation: "No special preparation. Collect before daily levothyroxine dose if applicable.",
+                fasting: "Not required.",
+                timing: "Morning preferred for consistency. FT4 is relatively stable throughout the day compared to TSH.",
+                vial: "Gold-top SST or Red-top tube.",
+                sampleType: "Serum",
+                transport: "Room temperature. Stable at 2–8°C for several days.",
+                interferences: "Biotin (falsely high on some platforms, falsely low on others). Heparin can transiently increase FT4 in vitro. Abnormal binding proteins (familial dysalbuminaemic hyperthyroxinaemia) can affect some assays. Severe illness alters FT4 results depending on assay methodology.",
+                referenceInterval: "Approximately 12–22 pmol/L (0.9–1.7 ng/dL). Assay-specific. Slightly higher in first trimester of pregnancy.",
+                pearls: "In secondary hypothyroidism, FT4 is the primary monitoring parameter — aim for mid-to-upper reference range. After starting levothyroxine, allow 6 weeks for steady state before rechecking. FT4 may be normal with a suppressed TSH in early/mild hyperthyroidism (check FT3 — T3 thyrotoxicosis).",
+                relatedTests: "TSH, FT3, Total T4",
+                references: "ATA Guidelines; Endocrine Society."
+            },
+            ft3: {
+                name: "Free T3 (Free Triiodothyronine)",
+                purpose: "Measures the unbound, active form of T3 — the most potent thyroid hormone at the cellular level.",
+                indications: "Suspected T3 thyrotoxicosis (suppressed TSH, normal FT4), monitoring anti-thyroid drugs in Graves' disease, pre-RAI assessment.",
+                preparation: "No special preparation.",
+                fasting: "Not required.",
+                timing: "Morning preferred.",
+                vial: "Gold-top SST or Red-top.",
+                sampleType: "Serum",
+                transport: "Room temperature. Stable at 2–8°C.",
+                interferences: "Biotin. Heterophilic antibodies. T3 is more labile in severe illness (falls rapidly in non-thyroidal illness).",
+                referenceInterval: "Approximately 3.1–6.8 pmol/L (2.0–4.4 pg/mL). Assay-dependent.",
+                pearls: "In early Graves' disease, FT3 often rises before FT4 (T3 thyrotoxicosis). Not useful for monitoring hypothyroid patients on levothyroxine (T4-only therapy). Low FT3 in the setting of acute illness usually represents sick euthyroid syndrome, not hypothyroidism.",
+                relatedTests: "TSH, FT4, TRAb",
+                references: "ATA Hyperthyroidism Guidelines 2016."
+            },
+            totalt4: {
+                name: "Total T4",
+                purpose: "Measures both bound and unbound T4. Affected by changes in binding proteins (TBG, albumin).",
+                indications: "Useful when free hormone assays are unreliable (e.g., pregnancy with very high TBG, familial dysalbuminaemic hyperthyroxinaemia). Sometimes used in veterinary-influenced protocols.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Elevated TBG (pregnancy, OCP, liver disease) increases Total T4 without true hyperthyroidism. Low TBG (androgens, nephrotic syndrome) decreases it.",
+                referenceInterval: "Approximately 66–181 nmol/L (5.1–14.1 µg/dL).",
+                pearls: "In pregnancy, Total T4 rises ~50% due to estrogen-driven TBG increase — use pregnancy-specific ranges (approximately 1.5× non-pregnant upper limit). Free T4 assays are generally preferred in most clinical settings.",
+                relatedTests: "FT4, TBG, TSH",
+                references: "ATA Thyroid and Pregnancy Guidelines 2017."
+            },
+            totalt3: {
+                name: "Total T3",
+                purpose: "Measures bound + unbound T3. Similar limitations to Total T4 regarding binding protein changes.",
+                indications: "Rarely first-line; may be ordered when FT3 assays are unavailable or suspected to be unreliable.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Same binding protein effects as Total T4.",
+                referenceInterval: "Approximately 1.3–3.1 nmol/L (84–201 ng/dL).",
+                pearls: "May be elevated in T3 thyrotoxicosis. In most clinical scenarios, FT3 is preferred. Total T3 is more susceptible to artefact from protein-binding changes.",
+                relatedTests: "FT3, Total T4, TSH",
+                references: "Standard endocrine references."
+            },
+            rt3: {
+                name: "Reverse T3 (rT3)",
+                purpose: "Inactive metabolite of T4 formed by inner-ring deiodination. Increases during severe illness, caloric deprivation, and with certain medications.",
+                indications: "Limited clinical utility. Sometimes used in evaluation of non-thyroidal illness (sick euthyroid syndrome) or suspected deiodinase abnormalities. Not routinely recommended by major guidelines.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature; may require referral to specialist laboratory.",
+                interferences: "Elevated in acute illness, fasting, medications (amiodarone, propranolol, glucocorticoids).",
+                referenceInterval: "Approximately 0.14–0.54 nmol/L (9.2–35.2 ng/dL). Method-dependent.",
+                pearls: "Reverse T3 is NOT a reliable indicator of thyroid disease. It reflects peripheral metabolism changes. Elevated rT3 in ICU patients is expected and does not warrant thyroid treatment. Its measurement is often over-ordered in functional/integrative medicine contexts without strong guideline support.",
+                relatedTests: "FT3, FT4, TSH",
+                references: "Endocrine Society: does not recommend routine rT3 measurement."
+            },
+            thyroglobulin: {
+                name: "Thyroglobulin (Tg)",
+                purpose: "Tumor marker for differentiated thyroid cancer (DTC) follow-up. Produced only by thyroid tissue (normal or malignant).",
+                indications: "Post-thyroidectomy monitoring for papillary/follicular thyroid cancer recurrence. Not useful as a diagnostic test for thyroid nodules.",
+                preparation: "None specific. Always co-measure TgAb (Anti-Tg) as antibodies can interfere with Tg assays.",
+                fasting: "Not required.",
+                timing: "Any time. If stimulated Tg testing, collect 72 hours post-rhTSH or during thyroid hormone withdrawal.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Anti-thyroglobulin antibodies (TgAb) cause falsely LOW Tg on immunometric (sandwich) assays and falsely HIGH on RIA/competitive assays. Heterophilic antibodies. Hook effect at very high Tg concentrations (dilution testing required).",
+                referenceInterval: "Pre-thyroidectomy: 3–40 ng/mL. Post-total thyroidectomy + RAI: <0.2 ng/mL (on sensitive assays, stimulated).",
+                pearls: "Undetectable Tg post-surgery (with undetectable TgAb) is excellent prognostic sign. Rising Tg trend is more significant than a single value. Tg has no role in initial diagnosis of thyroid nodules. TgAb must ALWAYS be measured simultaneously — their presence makes Tg unreliable on most platforms.",
+                relatedTests: "Anti-Tg (TgAb), TSH, Neck ultrasound",
+                references: "ATA 2015 DTC Guidelines."
+            },
+            antitpo: {
+                name: "Anti-TPO (Thyroid Peroxidase Antibodies)",
+                purpose: "Marker of autoimmune thyroid disease. Present in Hashimoto's thyroiditis and (less frequently) Graves' disease.",
+                indications: "Confirmation of autoimmune thyroid disease, risk stratification for progression to overt hypothyroidism, recurrent miscarriage evaluation, assessment before amiodarone therapy.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Biotin. Rarely, heterophilic antibodies.",
+                referenceInterval: "Typically <35 IU/mL (assay-specific). Presence/absence is more clinically relevant than absolute titre in most contexts.",
+                pearls: "Present in >90% of Hashimoto's and ~75% of Graves'. Low levels found in 10–15% of the general population (especially women and elderly) without overt thyroid disease — but these individuals have higher risk of future hypothyroidism. Titres do not need routine serial monitoring unless assessing treatment response in specific research contexts.",
+                relatedTests: "TSH, Anti-Tg, TRAb",
+                references: "ATA Guidelines; Endocrine Society."
+            },
+            antitg: {
+                name: "Anti-Thyroglobulin Antibodies (TgAb)",
+                purpose: "Interferes with thyroglobulin measurement; serves as indirect tumor marker in thyroid cancer follow-up when present.",
+                indications: "Always co-measured with thyroglobulin. Also marker of autoimmune thyroid disease (though less specific than Anti-TPO).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Can interfere with Tg assays (primary clinical relevance).",
+                referenceInterval: "Typically <115 IU/mL or <4 IU/mL (depending on assay generation).",
+                pearls: "Present in ~25% of DTC patients. Declining TgAb trend post-thyroidectomy suggests disease remission; rising TgAb suggests possible recurrence. If TgAb is present, Tg measurement is unreliable — use TgAb trend as a surrogate tumor marker. TgAb may take years to disappear after successful treatment.",
+                relatedTests: "Thyroglobulin, Anti-TPO, TSH",
+                references: "ATA 2015 DTC Guidelines."
+            },
+            trab: {
+                name: "TRAb (TSH Receptor Antibodies)",
+                purpose: "Detects antibodies directed against the TSH receptor. Includes stimulating (TSI), blocking, and neutral antibodies.",
+                indications: "Differentiating Graves' disease from other causes of thyrotoxicosis, predicting relapse after anti-thyroid drug withdrawal, third trimester pregnancy (risk of neonatal thyrotoxicosis), euthyroid Graves' ophthalmopathy.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature.",
+                interferences: "Biotin. Some older assays cannot distinguish stimulating from blocking antibodies.",
+                referenceInterval: "Typically <1.75 IU/L (binding inhibition assays) or assay-specific.",
+                pearls: "Highly sensitive and specific for Graves' disease. Measure in third trimester of pregnancy in women with Graves' (past or present) — levels >3× upper limit of normal suggest risk of fetal/neonatal thyrotoxicosis. Declining levels during ATD therapy predict successful remission. Second-generation assays have >97% sensitivity for Graves'.",
+                relatedTests: "TSI, TSH, FT4, FT3",
+                references: "ATA Hyperthyroidism Guidelines 2016; ETA Graves' Orbitopathy Guidelines."
+            },
+            tsi: {
+                name: "TSI (Thyroid Stimulating Immunoglobulin)",
+                purpose: "Bioassay or reporter-gene assay that specifically detects stimulating antibodies at the TSH receptor (subset of TRAb).",
+                indications: "Confirming Graves' disease, differentiating stimulating from blocking antibodies (relevant in neonatal screening and in atrophic thyroiditis).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum",
+                transport: "Room temperature; some assays require specific handling.",
+                interferences: "Less susceptible to biotin than binding assays. Assay-specific variability.",
+                referenceInterval: "Assay-specific (e.g., <140% of basal on bioassay; SRR% varies by platform).",
+                pearls: "TSI is functionally specific for stimulating activity and can differentiate from blocking TRAb. Particularly useful in neonates and in patients with discordant clinical and TRAb results. Not universally available; TRAb binding assays are more commonly used in routine practice.",
+                relatedTests: "TRAb, TSH, FT4",
+                references: "Endocrine Society; ATA."
+            },
+            calcitonin: {
+                name: "Calcitonin",
+                purpose: "Produced by thyroid C-cells (parafollicular cells). Primary tumor marker for medullary thyroid carcinoma (MTC).",
+                indications: "Screening for MTC in patients with thyroid nodules (controversial), MTC postoperative surveillance, MEN2 family screening, evaluation of suspicious thyroid nodules with indeterminate cytology.",
+                preparation: "Fasting preferred (food may mildly increase calcitonin). Avoid PPI use discussion with clinician (PPIs may raise calcitonin slightly).",
+                fasting: "Preferred.",
+                timing: "Morning fasting sample preferred.",
+                vial: "Gold-top SST or EDTA (lab-specific). Some labs prefer EDTA for stability.",
+                sampleType: "Serum or plasma (verify with lab).",
+                transport: "Cool transport (ice). Calcitonin is labile. Separate serum promptly. Some protocols require immediate freezing.",
+                interferences: "Renal impairment elevates calcitonin. PPIs. Heterophilic antibodies. Hypercalcaemia. Other neuroendocrine tumors. Raised in C-cell hyperplasia.",
+                referenceInterval: "Males: <10 pg/mL; Females: <5 pg/mL (assay-specific). Values >100 pg/mL are highly suspicious for MTC.",
+                pearls: "Basal calcitonin >100 pg/mL has >95% PPV for MTC. Pentagastrin or calcium stimulation tests can improve sensitivity but are less commonly performed now. In MEN2 families, genetic testing (RET proto-oncogene) has largely replaced stimulated calcitonin screening. Doubling time of calcitonin is a key prognostic factor in MTC follow-up. CEA should be co-measured in MTC.",
+                relatedTests: "CEA, RET gene testing, Thyroid ultrasound, FNA",
+                references: "ATA MTC Guidelines 2015; ESMO MTC Guidelines."
+            },
+            acth: {
+                name: "ACTH (Adrenocorticotropic Hormone)",
+                purpose: "Pituitary hormone that stimulates adrenal cortisol production. Key to differentiating ACTH-dependent from ACTH-independent Cushing's syndrome and primary from secondary adrenal insufficiency.",
+                indications: "Evaluation of Cushing's syndrome, adrenal insufficiency work-up, suspected ectopic ACTH secretion, congenital adrenal hyperplasia.",
+                preparation: "Patient should be rested and non-stressed. Ideally seated for 15 minutes before collection. Avoid physical exertion.",
+                fasting: "Not strictly required, but early morning fasting preferred.",
+                timing: "CRITICAL: Collect at 08:00–09:00 AM (ACTH has strong diurnal rhythm — peak in early morning, nadir at midnight). For midnight ACTH in Cushing's evaluation, collect at 23:00–00:00.",
+                vial: "EDTA tube (lavender top). ACTH is extremely unstable in serum.",
+                sampleType: "Plasma (EDTA).",
+                transport: "IMMEDIATELY place on ice. Centrifuge within 15 minutes in a refrigerated centrifuge. Separate plasma and freeze at -20°C. ACTH degrades rapidly at room temperature.",
+                interferences: "Stress, illness, and medications (exogenous steroids suppress ACTH). Sample degradation from delayed processing is the most common pre-analytical error. ACTH is pulsatile.",
+                referenceInterval: "AM: 10–50 pg/mL (2.2–11 pmol/L). Midnight: <10 pg/mL.",
+                pearls: "In primary adrenal insufficiency (Addison's), ACTH is elevated (often >100 pg/mL) with low cortisol. In secondary (pituitary) adrenal insufficiency, ACTH is inappropriately normal or low with low cortisol. In Cushing's syndrome: ACTH suppressed (<5 pg/mL) = adrenal source; ACTH elevated = pituitary or ectopic. The pre-analytical handling is crucial — poorly handled ACTH samples are a very common source of error.",
+                relatedTests: "Cortisol, Midnight Cortisol, Dexamethasone suppression test, CRH stimulation test",
+                references: "Endocrine Society Cushing's Guidelines 2015; Adrenal Insufficiency Guidelines 2016."
+            },
+            prolactin: {
+                name: "Prolactin",
+                purpose: "Anterior pituitary hormone. Elevated in prolactinomas, stalk effect, medications, and physiological states.",
+                indications: "Galactorrhoea, amenorrhoea/oligomenorrhoea, suspected prolactinoma, pituitary mass work-up, male hypogonadism screening, medication effect evaluation.",
+                preparation: "Avoid breast stimulation, exercise, and stress before collection. Ideally collect >1 hour after waking and >1 hour after eating. Rest for 15–20 minutes before venipuncture.",
+                fasting: "Not strictly required, but fasting preferred.",
+                timing: "Morning (avoid immediately after waking — prolactin has sleep-related surge). Allow patient to rest before draw.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature. Stable.",
+                interferences: "Stress/venipuncture anxiety (can double prolactin). Medications (antipsychotics, metoclopramide, domperidone, SSRIs, estrogen). Macroprolactin (large molecular weight form with low bioactivity — causes falsely elevated total prolactin). Hook effect in giant prolactinomas (falsely normal on undiluted sample).",
+                referenceInterval: "Males: <20 µg/L (ng/mL); Females: <25 µg/L (non-pregnant). Pregnancy: up to 200–500 µg/L.",
+                pearls: "Prolactin >200 µg/L is highly suggestive of macroprolactinoma. The 'stalk effect' from any sellar/parasellar mass compressing the stalk typically causes prolactin <100 µg/L. Always request macroprolactin screen if prolactin is elevated — macroprolactinaemia is a common cause of hyperprolactinaemia without clinical significance. For very large pituitary tumors, request serial dilutions (1:100) to exclude the hook effect.",
+                relatedTests: "Macroprolactin, Pituitary MRI, LH, FSH, Estradiol/Testosterone",
+                references: "Endocrine Society Hyperprolactinaemia Guidelines 2011."
+            },
+            macroprolactin: {
+                name: "Macroprolactin",
+                purpose: "Identifies big-big prolactin (IgG-bound prolactin complexes) which has low bioactivity but is detected by standard prolactin assays, causing apparent hyperprolactinaemia.",
+                indications: "Elevated prolactin without typical clinical features, asymptomatic hyperprolactinaemia, before pursuing costly imaging or treatment.",
+                preparation: "Same as for prolactin.",
+                fasting: "Not required.",
+                timing: "Same as prolactin.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum (same sample as prolactin can be used for PEG precipitation).",
+                transport: "Room temperature.",
+                interferences: "Method-dependent (PEG precipitation is the most common screening method).",
+                referenceInterval: "If >60% recovery post-PEG: monomeric prolactin predominates (true hyperprolactinaemia). If <40% recovery: significant macroprolactin present. 40–60%: indeterminate.",
+                pearls: "Macroprolactinaemia accounts for 10–25% of all hyperprolactinaemia cases. These patients typically do NOT need treatment or imaging. Always screen before labelling someone as having a prolactinoma. Some labs automatically reflex macroprolactin testing when prolactin is elevated.",
+                relatedTests: "Prolactin, Pituitary MRI",
+                references: "Endocrine Society; Clinical Chemistry literature."
+            },
+            gh: {
+                name: "Growth Hormone (GH)",
+                purpose: "Anterior pituitary hormone regulating growth and metabolism. Pulsatile secretion makes random measurements generally unhelpful.",
+                indications: "Suspected acromegaly (with IGF-1), GH deficiency evaluation (via stimulation testing), monitoring treatment response.",
+                preparation: "For GH suppression test (OGTT): patient should fast overnight. For stimulation tests: specific protocols apply (insulin tolerance test, glucagon, arginine, GHRH-arginine, macimorelin).",
+                fasting: "Required for dynamic testing. Random GH has limited value due to pulsatility.",
+                timing: "For OGTT suppression: sample at 0, 30, 60, 90, 120 minutes post 75g glucose. For random GH: early morning fasting.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "GH is pulsatile (undetectable between pulses in normal individuals). Exercise, stress, sleep, fasting, and hypoglycemia all stimulate GH. Obesity suppresses GH. Estrogen (oral) increases GH but decreases IGF-1 (discordance).",
+                referenceInterval: "Random GH: often <1 µg/L in normal adults (between pulses). Post-OGTT in acromegaly: failure to suppress to <1.0 µg/L (modern assays: <0.4 µg/L) confirms diagnosis.",
+                pearls: "Never diagnose acromegaly on a random GH alone — use IGF-1 and OGTT GH suppression test. For GH deficiency, stimulation testing is required (ITT is gold standard, or glucagon/macimorelin). IGF-1 is the better screening test for both acromegaly and GH deficiency.",
+                relatedTests: "IGF-1, OGTT GH suppression, Pituitary MRI",
+                references: "Endocrine Society Acromegaly Guidelines 2014; GH Deficiency Guidelines 2011."
+            },
+            igf1: {
+                name: "IGF-1 (Insulin-like Growth Factor 1)",
+                purpose: "Mediator of GH action produced primarily in the liver. Reflects integrated 24-hour GH secretion. Stable (non-pulsatile) unlike GH.",
+                indications: "Screening for acromegaly, screening for GH deficiency, monitoring GH replacement therapy, monitoring acromegaly treatment response.",
+                preparation: "None specific, but note that nutritional status affects IGF-1.",
+                fasting: "Not strictly required.",
+                timing: "Any time (stable throughout the day).",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Malnutrition, liver disease, uncontrolled diabetes, and hypothyroidism lower IGF-1. Oral estrogen lowers IGF-1 (but transdermal does not). Puberty and pregnancy raise IGF-1. Must use age- and sex-matched reference ranges.",
+                referenceInterval: "Highly age-dependent. Example: Adults 18–25 years: 115–350 µg/L; Adults 50–60 years: 70–230 µg/L. Always use Z-score or age/sex-specific ranges from your lab.",
+                pearls: "Normal IGF-1 essentially excludes acromegaly (high NPV). Elevated IGF-1 needs confirmation with OGTT GH suppression. In GH deficiency evaluation, low IGF-1 is suggestive but not diagnostic — stimulation testing is required. IGF-1 is the preferred test for monitoring acromegaly treatment response.",
+                relatedTests: "GH, OGTT GH suppression, Pituitary MRI",
+                references: "Endocrine Society Acromegaly Guidelines 2014."
+            },
+            lh: {
+                name: "LH (Luteinizing Hormone)",
+                purpose: "Gonadotropin regulating ovulation and testosterone production. Key to differentiating central from primary hypogonadism.",
+                indications: "Amenorrhoea, PCOS evaluation, hypogonadism work-up, precocious/delayed puberty, ovulation prediction, IVF monitoring.",
+                preparation: "None. In women, note the day of the menstrual cycle.",
+                fasting: "Not required.",
+                timing: "In women: day 2–5 of cycle (early follicular) for baseline assessment. Midcycle LH surge (~day 12–14) for ovulation documentation.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Pulsatile secretion (especially in males — pooled samples sometimes recommended). GnRH agonists/antagonists. Cross-reactivity with hCG on some assays.",
+                referenceInterval: "Follicular phase: 2–10 IU/L; Midcycle surge: 20–80 IU/L; Luteal phase: 1–8 IU/L; Postmenopausal: >20 IU/L; Males: 1.5–9.3 IU/L.",
+                pearls: "Elevated LH/FSH with low sex steroids = primary hypogonadism (hypergonadotropic). Low/normal LH/FSH with low sex steroids = secondary hypogonadism (hypogonadotropic) — investigate pituitary. In PCOS, LH:FSH ratio >2:1 supports diagnosis but is not required for diagnostic criteria. LH pulsatility means single samples should be interpreted cautiously.",
+                relatedTests: "FSH, Estradiol, Testosterone, Progesterone",
+                references: "Endocrine Society; ASRM/ESHRE PCOS Guidelines."
+            },
+            fsh: {
+                name: "FSH (Follicle Stimulating Hormone)",
+                purpose: "Gonadotropin essential for follicle development (women) and spermatogenesis (men). Key marker for ovarian reserve and menopausal status.",
+                indications: "Amenorrhoea, suspected premature ovarian insufficiency, menopause confirmation, male infertility, hypogonadism work-up, precocious/delayed puberty.",
+                preparation: "None. In women, note the day of the menstrual cycle.",
+                fasting: "Not required.",
+                timing: "Day 2–5 of menstrual cycle (early follicular) for baseline. For menopause: any time (two elevated values >4 weeks apart).",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Less pulsatile than LH. Heterophilic antibodies. OCP/HRT suppresses FSH.",
+                referenceInterval: "Follicular: 3–10 IU/L; Midcycle: 5–20 IU/L; Luteal: 1–8 IU/L; Postmenopausal: >25–30 IU/L; Males: 1.5–12 IU/L.",
+                pearls: "FSH >25 IU/L (on two occasions) confirms menopause/premature ovarian insufficiency. Day 3 FSH >10 IU/L suggests diminished ovarian reserve (interpret with AMH and AFC). In men, elevated FSH with low sperm count suggests primary testicular failure (Sertoli cell damage). Normal FSH does not exclude hypogonadism — always interpret with sex steroids.",
+                relatedTests: "LH, AMH, Estradiol, Inhibin B, Testosterone, Semen analysis",
+                references: "Endocrine Society; ESHRE POI Guidelines."
+            },
+            cortisol: {
+                name: "Cortisol (Serum/Plasma)",
+                purpose: "Primary glucocorticoid. Evaluation of adrenal function (excess or deficiency).",
+                indications: "Suspected Cushing's syndrome, adrenal insufficiency, adrenal incidentaloma work-up, critical illness evaluation.",
+                preparation: "Patient should be rested, non-stressed. Avoid vigorous exercise. If evaluating for adrenal insufficiency, must not be on exogenous glucocorticoids (withhold hydrocortisone for 18–24 hours if safe to do so).",
+                fasting: "Not strictly required but morning fasting preferred.",
+                timing: "CRITICAL: 08:00–09:00 AM for baseline cortisol (cortisol has strong diurnal rhythm — peak at 06:00–08:00 AM, nadir at midnight). Random cortisol is difficult to interpret.",
+                vial: "Gold-top SST or green-top heparinised tube (lab-specific).",
+                sampleType: "Serum or plasma.",
+                transport: "Room temperature. Stable.",
+                interferences: "CBG (cortisol-binding globulin) changes affect total cortisol: OCP/estrogen increases CBG → elevated total cortisol without true hypercortisolism. Prednisolone cross-reacts on some immunoassays. Time of sampling is critical. Stress/illness raises cortisol.",
+                referenceInterval: "AM (08:00–09:00): 170–500 nmol/L (6–18 µg/dL). AM cortisol <100 nmol/L (<3 µg/dL) suggests adrenal insufficiency. AM cortisol >400–500 nmol/L (>15–18 µg/dL) makes adrenal insufficiency unlikely.",
+                pearls: "A single AM cortisol cannot diagnose Cushing's syndrome (use UFC, LNSC, or DST). AM cortisol 100–400 nmol/L is indeterminate — proceed to Synacthen (ACTH stimulation) test. In critical illness, cortisol may be normal or elevated — total cortisol is unreliable in hypoalbuminaemic patients (consider free cortisol). CBG-related changes on OCP can be resolved by checking salivary cortisol or stopping OCP for 6 weeks.",
+                relatedTests: "ACTH, 24h UFC, LNSC, Synacthen test, Dexamethasone suppression test",
+                references: "Endocrine Society Cushing's and Adrenal Insufficiency Guidelines."
+            },
+            midnightcortisol: {
+                name: "Midnight Cortisol (Serum)",
+                purpose: "Exploits the normal cortisol circadian rhythm. In Cushing's syndrome, the normal midnight nadir is lost.",
+                indications: "Screening/confirmation of Cushing's syndrome in hospitalised patients.",
+                preparation: "Patient must be asleep or at rest. Collect via indwelling catheter without waking if possible, or as a sleeping midnight sample.",
+                fasting: "N/A (patient should be asleep).",
+                timing: "23:00–00:00 (midnight). Must respect sleep-wake cycle.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Stress from waking/venipuncture raises cortisol and reduces test specificity. Shift workers have altered diurnal rhythm. Hospital stress. Not useful in acutely ill patients.",
+                referenceInterval: "Sleeping midnight cortisol <50 nmol/L (1.8 µg/dL) = normal nadir. Values >207 nmol/L (7.5 µg/dL) highly suggestive of Cushing's.",
+                pearls: "Less commonly used than late-night salivary cortisol (LNSC) due to practical difficulty of inpatient midnight blood draw without waking the patient. High sensitivity (>95%) when the patient is truly asleep. Awake midnight cortisol <207 nmol/L has reasonable specificity but lower than sleeping values. Largely replaced by LNSC for outpatient screening.",
+                relatedTests: "Late-night salivary cortisol, 24h UFC, 1mg DST, ACTH",
+                references: "Endocrine Society Cushing's Guidelines 2008/2015."
+            },
+            dheas: {
+                name: "DHEAS (Dehydroepiandrosterone Sulfate)",
+                purpose: "Adrenal androgen. Reflects adrenal androgen production. Stable throughout the day (unlike DHEA).",
+                indications: "Evaluation of hyperandrogenism in women (hirsutism, acne, virilisation), adrenal vs ovarian androgen excess, suspected adrenal tumor, adrenal insufficiency (as supportive marker), premature adrenarche.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time (stable — no significant diurnal variation).",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Declines significantly with age (peak in 20s, declining 2–3% per year thereafter). Exogenous DHEA supplements. Insulin resistance may elevate DHEAS.",
+                referenceInterval: "Age- and sex-dependent. Women 18–30: 1.5–4.0 µg/mL (4.1–10.9 µmol/L); Women 30–50: 0.8–3.5 µg/mL. Men generally higher. Use age-specific ranges.",
+                pearls: "Markedly elevated DHEAS (>7–8 µg/mL or >2× ULN) suggests adrenal source and warrants adrenal imaging (tumor vs CAH). In PCOS, DHEAS is mildly elevated in ~20–30% of patients. Normal DHEAS with elevated testosterone points toward ovarian source. Very low DHEAS can support adrenal insufficiency diagnosis but is not diagnostic alone.",
+                relatedTests: "Testosterone, Androstenedione, 17-OHP, Cortisol, ACTH",
+                references: "Endocrine Society Hyperandrogenism Guidelines."
+            },
+            androstenedione: {
+                name: "Androstenedione",
+                purpose: "Precursor androgen from both adrenal glands and ovaries. Intermediate between DHEA and testosterone.",
+                indications: "Hyperandrogenism evaluation, PCOS, suspected androgen-secreting tumors, congenital adrenal hyperplasia (non-classic 21-hydroxylase deficiency), monitoring CAH treatment.",
+                preparation: "None. In women, note cycle day.",
+                fasting: "Not required.",
+                timing: "Morning preferred (mild diurnal variation). Early follicular phase in premenopausal women for standardization.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Varies with menstrual cycle (midcycle peak). Age-related decline.",
+                referenceInterval: "Women: 0.5–3.5 ng/mL (1.7–12.2 nmol/L); Men: 0.5–3.5 ng/mL. Method-specific.",
+                pearls: "Elevated androstenedione with normal DHEAS may suggest ovarian source. Markedly elevated with elevated 17-OHP suggests non-classic CAH. Useful as part of a comprehensive androgen panel rather than standalone test.",
+                relatedTests: "DHEAS, Testosterone, 17-OHP, SHBG",
+                references: "Endocrine Society guidelines on hyperandrogenism."
+            },
+            "17ohp": {
+                name: "17-Hydroxyprogesterone (17-OHP)",
+                purpose: "Key marker for congenital adrenal hyperplasia (CAH) due to 21-hydroxylase deficiency. Accumulates proximal to the enzyme block.",
+                indications: "Suspected non-classic or classic CAH, newborn screening (classic CAH), evaluation of hyperandrogenism with suspected adrenal cause, ambiguous genitalia work-up.",
+                preparation: "None. In women, timing in cycle is important (progesterone rises in luteal phase → 17-OHP rises too).",
+                fasting: "Not required.",
+                timing: "EARLY MORNING (08:00 AM) — 17-OHP has diurnal variation paralleling cortisol. In women: early follicular phase (day 2–5) to avoid luteal elevation.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Elevated in luteal phase (false positive if not drawn in follicular phase in women). Cross-reactivity with other steroids on immunoassays — LC-MS/MS is superior. Stress/illness can mildly elevate. Premature infants have physiologically elevated levels.",
+                referenceInterval: "Early morning, follicular phase: <2 ng/mL (6 nmol/L) = normal; 2–10 ng/mL = borderline (consider ACTH stimulation test); >10 ng/mL = highly suggestive of classic CAH. Non-classic CAH: stimulated 17-OHP >10 ng/mL (30 nmol/L) post-Synacthen.",
+                pearls: "Basal AM follicular-phase 17-OHP <2 ng/mL effectively excludes non-classic CAH. If borderline, perform 250 µg Synacthen stimulation test — a stimulated 17-OHP >10 ng/mL confirms non-classic 21-hydroxylase deficiency. LC-MS/MS is preferred over immunoassay for accuracy. Always draw in follicular phase in premenopausal women.",
+                relatedTests: "ACTH stimulation test, DHEAS, Androstenedione, Testosterone, CYP21A2 genotyping",
+                references: "Endocrine Society CAH Guidelines 2018."
+            },
+            aldosterone: {
+                name: "Aldosterone",
+                purpose: "Mineralocorticoid produced by the adrenal zona glomerulosa. Regulated by the renin-angiotensin system and potassium.",
+                indications: "Screening for primary aldosteronism (Conn's syndrome), evaluation of resistant hypertension, hypertension with hypokalaemia, adrenal incidentaloma with hypertension.",
+                preparation: "CRITICAL preparation: Correct hypokalaemia first (low K suppresses aldosterone → false negative). Liberalise sodium intake for ≥3 days. Where possible, withdraw interfering medications for ≥4 weeks: spironolactone/eplerenone (6 weeks), ACEi/ARBs, dihydropyridine CCBs, beta-blockers, diuretics. Safe alternatives during washout: verapamil, hydralazine, alpha-blockers (prazosin/doxazosin).",
+                fasting: "Not strictly required.",
+                timing: "Morning (08:00–10:00 AM) after patient has been upright for ≥2 hours (stimulates aldosterone). Alternatively, can do supine sampling after 1 hour recumbent (for posture studies).",
+                vial: "Gold-top SST or EDTA (lab-specific). Some labs prefer EDTA for paired renin measurement.",
+                sampleType: "Serum or plasma.",
+                transport: "Room temperature for aldosterone. If pairing with Direct Renin Concentration (DRC), check sample requirements.",
+                interferences: "Medications (see preparation). Posture. Sodium intake. Potassium levels. Time of day. Pregnancy elevates aldosterone markedly.",
+                referenceInterval: "Upright: 100–450 pmol/L (4–16 ng/dL). Supine: 30–300 pmol/L. Aldosterone-to-Renin Ratio (ARR) is the primary screening test.",
+                pearls: "ARR (Aldosterone/Renin Ratio) is the screening test for primary aldosteronism — elevated ARR requires confirmatory testing (saline infusion, fludrocortisone suppression, captopril challenge, or oral sodium loading). Hypokalaemia is present in <50% of primary aldosteronism — do NOT use potassium alone to decide who to screen. Screen all patients with resistant hypertension, hypertension with adrenal incidentaloma, early-onset hypertension, or family history of early stroke/PA.",
+                relatedTests: "Direct Renin, Plasma Renin Activity, ARR, Saline Infusion Test, Adrenal CT",
+                references: "Endocrine Society Primary Aldosteronism Guidelines 2016."
+            },
+            directrenin: {
+                name: "Direct Renin Concentration (DRC)",
+                purpose: "Measures active renin protein directly. Used as denominator in Aldosterone/Renin Ratio (ARR) for primary aldosteronism screening.",
+                indications: "Primary aldosteronism screening (paired with aldosterone), differentiating primary vs secondary aldosteronism, renovascular disease evaluation.",
+                preparation: "Same as for aldosterone (correct K⁺, withdraw interfering medications, liberalise sodium).",
+                fasting: "Not strictly required.",
+                timing: "Morning, upright for 2 hours (or specified posture for posture study).",
+                vial: "EDTA tube (lavender top). Keep upright; some labs require immediate centrifugation.",
+                sampleType: "Plasma (EDTA).",
+                transport: "Room temperature or cool. Some labs require refrigerated transport. Process promptly.",
+                interferences: "Same medications as aldosterone. Posture and time of day. Oral contraceptives raise renin substrate but DRC assay measures active renin directly (less affected than PRA). Cryoactivation can occur if sample is refrigerated before separation — follow local lab protocol.",
+                referenceInterval: "Upright: 5–40 mU/L (varies by assay). In primary aldosteronism, DRC is suppressed (<10 mU/L).",
+                pearls: "DRC is now preferred over PRA in many centres because it's automated, faster, and less affected by pre-analytical variables. ARR cutoffs differ depending on whether DRC or PRA is used as denominator — know your local lab's recommended cutoff. Both aldosterone and renin should ideally be measured from the same blood draw.",
+                relatedTests: "Aldosterone, ARR, Plasma Renin Activity, Confirmatory tests for PA",
+                references: "Endocrine Society PA Guidelines 2016."
+            },
+            pra: {
+                name: "Plasma Renin Activity (PRA)",
+                purpose: "Functional assay measuring the rate at which renin cleaves angiotensinogen to angiotensin I. Older method compared to DRC.",
+                indications: "Same as DRC — primary aldosteronism screening (ARR), though increasingly being replaced by DRC.",
+                preparation: "Same stringent preparation as for aldosterone.",
+                fasting: "Not strictly required.",
+                timing: "Morning, upright for 2 hours.",
+                vial: "EDTA tube. Some protocols require specific temperature handling.",
+                sampleType: "Plasma (EDTA).",
+                transport: "Room temperature (some protocols) or ice. Lab-dependent. PRA assay involves incubation — specific handling critical.",
+                interferences: "Same medication effects as DRC. Additionally, PRA is affected by angiotensinogen levels (elevated in OCP users, pregnancy). Cold activation during sample storage can falsely elevate PRA.",
+                referenceInterval: "Upright: 0.5–3.5 ng/mL/hr. In primary aldosteronism: PRA <1.0 ng/mL/hr with elevated aldosterone.",
+                pearls: "ARR using PRA: typically ARR >30 (ng/dL per ng/mL/hr) with aldosterone >15 ng/dL is a positive screen. PRA involves a timed incubation (measures AI generation rate) vs DRC which directly quantifies renin mass. DRC is increasingly preferred due to automation and less pre-analytical variability. Both are acceptable per guidelines.",
+                relatedTests: "Aldosterone, DRC, ARR",
+                references: "Endocrine Society PA Guidelines 2016."
+            },
+            plasmametanephrines: {
+                name: "Plasma Free Metanephrines (Normetanephrine & Metanephrine)",
+                purpose: "Metabolites of catecholamines (norepinephrine and epinephrine). First-line screening test for phaeochromocytoma/paraganglioma (PPGL).",
+                indications: "Suspected phaeochromocytoma/paraganglioma, adrenal incidentaloma work-up, hereditary PPGL syndromes (MEN2, VHL, SDHx), paroxysmal hypertension, unexplained hypertensive crisis.",
+                preparation: "CRITICAL: Supine for 20–30 minutes before sampling (upright posture increases normetanephrine — false positives). Avoid caffeine, alcohol, and strenuous exercise for 24 hours. Discontinue interfering medications where safe: tricyclic antidepressants (2 weeks), MAOIs, sympathomimetics, alpha/beta-blockers (some centres), acetaminophen/paracetamol (some assays).",
+                fasting: "Fasting preferred (though not absolute requirement on all protocols).",
+                timing: "Morning, after 20–30 minutes supine rest with IV cannula in place.",
+                vial: "EDTA or heparinised tube (lab-specific). Some labs require specific preservatives.",
+                sampleType: "Plasma.",
+                transport: "Refrigerated (2–8°C). Some labs require immediate freezing. Check local protocol.",
+                interferences: "Medications: tricyclic antidepressants (most common cause of false-positive normetanephrine), MAOIs, buspirone, sympathomimetics, amphetamines. Paracetamol (on LC-ECD assays — not an issue on LC-MS/MS). Physical/emotional stress. Upright posture. Caffeine. Obstructive sleep apnoea.",
+                referenceInterval: "Lab- and assay-specific. Normetanephrine: <0.9 nmol/L (supine); Metanephrine: <0.5 nmol/L (supine). Values >3× ULN are highly specific for PPGL.",
+                pearls: "Plasma free metanephrines measured supine have >97% sensitivity — the best screening test for PPGL (essentially rules out the diagnosis if normal). Values >3× ULN can proceed directly to imaging without further biochemical testing. Values 1–3× ULN require repeat testing (supine, medication-free) or confirmatory testing (24h urinary metanephrines, clonidine suppression test). The supine sampling is crucial — upright sampling causes false positives in ~20% of cases.",
+                relatedTests: "24h Urinary Metanephrines, Catecholamines, Chromogranin A, Clonidine Suppression Test, Adrenal CT/MRI",
+                references: "Endocrine Society PPGL Guidelines 2014."
+            },
+            urinarymetanephrines: {
+                name: "24-hour Urinary Metanephrines (& Catecholamines)",
+                purpose: "Alternative/complementary test to plasma metanephrines for phaeochromocytoma screening and confirmation.",
+                indications: "PPGL screening (alternative to plasma), confirmation of borderline plasma results, monitoring post-surgery, hereditary syndromes.",
+                preparation: "Avoid vigorous exercise, caffeine, alcohol, bananas, vanilla, citrus, and chocolate during collection. Stop interfering medications where safe (as per plasma metanephrines). Avoid physical/emotional stress.",
+                fasting: "N/A (24-hour collection).",
+                timing: "24-hour urine collection. Patient should be in usual state of health.",
+                vial: "24-hour urine container with acid preservative (typically 6N HCl or specific preservative). Verify with lab.",
+                sampleType: "24-hour urine.",
+                transport: "Refrigerate during collection. Submit with total volume recorded. Some labs accept aliquot.",
+                interferences: "Same medications as plasma metanephrines. Additionally: labetalol (interferes on HPLC), sotalol (on some assays). Incomplete collection (check 24h creatinine to verify adequacy). Renal impairment affects excretion.",
+                referenceInterval: "Lab-specific. Typically: Normetanephrine <900 µg/24h; Metanephrine <400 µg/24h. Norepinephrine <80 µg/24h; Epinephrine <20 µg/24h.",
+                pearls: "Sensitivity slightly lower than plasma free metanephrines (~90–95% vs >97%), but specificity is higher (fewer false positives). Ideal confirmatory test when plasma metanephrines are borderline (1–3× ULN). Total urinary metanephrines (metanephrine + normetanephrine) >2× ULN should prompt imaging. Always verify adequate collection via 24h creatinine.",
+                relatedTests: "Plasma Free Metanephrines, Chromogranin A, Clonidine Suppression Test",
+                references: "Endocrine Society PPGL Guidelines 2014."
+            },
+            catecholamines: {
+                name: "Catecholamines (Plasma/Urine)",
+                purpose: "Direct measurement of epinephrine, norepinephrine, and dopamine. Historically used for PPGL diagnosis but largely superseded by metanephrines.",
+                indications: "Supportive role in PPGL diagnosis, especially dopamine-secreting tumors. 24h urinary catecholamines still part of some protocols.",
+                preparation: "Same as for metanephrines (supine rest for plasma; avoid stimulants/stress for urine).",
+                fasting: "Preferred for plasma.",
+                timing: "Plasma: supine, AM. Urine: 24-hour collection.",
+                vial: "Plasma: EDTA on ice. Urine: acid-preserved container.",
+                sampleType: "Plasma or 24h urine.",
+                transport: "Plasma: ice, rapid processing. Urine: refrigerated.",
+                interferences: "Very labile in plasma (must process immediately on ice). Medications, stress, posture. Less reliable than metanephrines for screening.",
+                referenceInterval: "Plasma NE: 80–520 pg/mL (supine); Epi: <50 pg/mL; Dopamine: <30 pg/mL. 24h Urine: NE <80 µg, Epi <20 µg, Dopamine <400 µg.",
+                pearls: "Plasma catecholamines are highly labile and stress-sensitive — plasma metanephrines are strongly preferred for screening. Catecholamines may still be useful if dopamine-secreting paraganglioma is suspected (elevated dopamine/methoxytyramine). The catecholamine pathway: Tyrosine → DOPA → Dopamine → Norepinephrine → Epinephrine.",
+                relatedTests: "Plasma Metanephrines, Urinary Metanephrines, Methoxytyramine",
+                references: "Endocrine Society PPGL Guidelines."
+            },
+            chromogranina: {
+                name: "Chromogranin A (CgA)",
+                purpose: "Neuroendocrine secretory granule protein. Non-specific marker of neuroendocrine tumors (NETs), including phaeochromocytoma, carcinoid, gastrinoma, and other NETs.",
+                indications: "Neuroendocrine tumor diagnosis and monitoring, phaeochromocytoma follow-up, carcinoid tumor surveillance, MEN1-associated NET screening.",
+                preparation: "Fasting preferred. Stop PPI (proton pump inhibitor) for ≥2 weeks if possible (PPIs markedly elevate CgA). Discuss with clinician regarding H2 blocker alternatives.",
+                fasting: "Preferred.",
+                timing: "Morning fasting preferred.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "PPIs (most common cause of false elevation — can increase CgA 5–10×). Chronic atrophic gastritis. Renal impairment. Heart failure. Chronic liver disease. Inflammatory conditions. H2 blockers (lesser effect than PPIs).",
+                referenceInterval: "Typically <100 µg/L (varies widely by assay — poor inter-assay standardization).",
+                pearls: "Always check PPI use before interpreting CgA. CgA on PPIs is essentially uninterpretable. If PPI cannot be stopped, switch to H2 blocker for 2 weeks then measure. CgA correlates with tumor burden in NETs — useful for monitoring treatment response and recurrence. Specificity is poor — elevated CgA alone does not diagnose NET. Must correlate with imaging and clinical context.",
+                relatedTests: "5-HIAA (carcinoid), Gastrin, Plasma Metanephrines, NET-specific markers",
+                references: "ENETS Guidelines; NANETS Guidelines."
+            },
+            testosterone: {
+                name: "Testosterone (Total)",
+                purpose: "Primary androgen in males. In females, important for hyperandrogenism assessment. Reflects both bound (SHBG-bound + albumin-bound) and free fractions.",
+                indications: "Male hypogonadism evaluation, female hyperandrogenism/PCOS, suspected androgen-secreting tumor, monitoring testosterone replacement therapy, transgender hormone therapy monitoring.",
+                preparation: "None specific. Identify time and fasting status.",
+                fasting: "Fasting preferred — non-fasting can lower testosterone by 10–15%.",
+                timing: "CRITICAL in males: Collect 07:00–10:00 AM (testosterone has diurnal rhythm with peak in early morning). Afternoon values may be 20–30% lower. Two AM samples on separate days required for diagnosis of hypogonadism. In women: any time is acceptable (less diurnal variation); early follicular preferred for standardization.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Immunoassays have poor accuracy at low female-range concentrations — LC-MS/MS is preferred for women and children. SHBG changes (obesity lowers SHBG → lower total T; aging/liver disease/OCP raises SHBG → higher total T). Exogenous testosterone.",
+                referenceInterval: "Males: 8.7–29 nmol/L (250–836 ng/dL). Females: 0.3–1.7 nmol/L (9–49 ng/dL). Age-dependent (declines ~1% per year after age 30 in males).",
+                pearls: "In men: confirm low testosterone on two separate AM fasting samples before diagnosing hypogonadism. If total T is borderline (8–12 nmol/L), check free testosterone or calculate it from total T, SHBG, and albumin. In obese men, total T may be low due to low SHBG — free testosterone may be normal (functional eugonadism). In women with suspected androgen-secreting tumor: total T >5 nmol/L (150 ng/dL) warrants urgent imaging.",
+                relatedTests: "Free Testosterone, SHBG, LH, FSH, Albumin, DHEAS",
+                references: "Endocrine Society Male Hypogonadism Guidelines 2018; PCOS Guidelines."
+            },
+            freetestosterone: {
+                name: "Free Testosterone",
+                purpose: "Unbound fraction (~2%) of total testosterone. Better reflects bioavailable androgen status, particularly when SHBG is abnormal.",
+                indications: "Borderline total testosterone with suspected SHBG abnormality (obesity, aging, diabetes), female hyperandrogenism (more sensitive than total T), monitoring testosterone therapy.",
+                preparation: "Same as total testosterone.",
+                fasting: "Fasting preferred.",
+                timing: "AM (07:00–10:00) in males.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Direct analog immunoassays for free T are inaccurate — equilibrium dialysis is the gold standard but expensive and slow. Calculated free testosterone (Vermeulen equation using total T, SHBG, albumin) is a validated alternative.",
+                referenceInterval: "Males: 225–725 pmol/L (6.5–21 pg/mL) by equilibrium dialysis. Method-dependent.",
+                pearls: "Direct (analog) free testosterone assays are unreliable — avoid them. Best methods: equilibrium dialysis or calculated free T (Vermeulen formula). In obesity: low total T but often normal free T → does not require treatment (weight loss is first intervention). In older men and women, calculated free T from SHBG/total T is the practical approach.",
+                relatedTests: "Total Testosterone, SHBG, Albumin, LH",
+                references: "Endocrine Society Male Hypogonadism Guidelines 2018."
+            },
+            bioavailabletestosterone: {
+                name: "Bioavailable Testosterone",
+                purpose: "Sum of free testosterone + albumin-bound testosterone (~50% of total). Represents the fraction that can enter tissues (albumin binding is weak).",
+                indications: "Same as free testosterone. May be reported alongside calculated free T. Some clinicians prefer this metric in aging/obese males.",
+                preparation: "Same as total testosterone.",
+                fasting: "Preferred.",
+                timing: "AM.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Same as free testosterone. Usually calculated from total T, SHBG, and albumin.",
+                referenceInterval: "Males: approximately 3.5–12 nmol/L. Method-specific.",
+                pearls: "Bioavailable T includes both free and albumin-bound fractions. The concept is that SHBG-bound T is truly unavailable, while albumin-bound T can dissociate and enter tissues. In practice, either free T or bioavailable T can be used — choose one and be consistent. Most guidelines focus on total T and free T rather than bioavailable T.",
+                relatedTests: "Total Testosterone, Free Testosterone, SHBG, Albumin",
+                references: "Endocrine Society."
+            },
+            shbg: {
+                name: "SHBG (Sex Hormone-Binding Globulin)",
+                purpose: "Hepatic glycoprotein that binds testosterone and estradiol with high affinity. Determines the proportion of free vs bound sex steroids.",
+                indications: "Interpreting total testosterone (especially when borderline), calculating free testosterone, evaluating conditions that alter SHBG (obesity, liver disease, hyperthyroidism, aging), PCOS evaluation.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Conditions raising SHBG: hyperthyroidism, liver disease, aging, estrogen/OCP, anticonvulsants (phenytoin). Conditions lowering SHBG: obesity/insulin resistance, hypothyroidism, androgens, glucocorticoids, nephrotic syndrome, acromegaly.",
+                referenceInterval: "Males: 10–57 nmol/L; Females: 18–144 nmol/L. Wide normal range.",
+                pearls: "Low SHBG in obese men leads to low total T but may have normal free T — always calculate free T before diagnosing hypogonadism in obesity. In PCOS, insulin resistance drives low SHBG → increased free androgens even when total T is near-normal. SHBG is an independent marker of metabolic risk. Used in the Vermeulen equation for calculated free testosterone.",
+                relatedTests: "Total Testosterone, Free Testosterone, Estradiol, Insulin",
+                references: "Endocrine Society Guidelines."
+            },
+            estradiol: {
+                name: "Estradiol (E2)",
+                purpose: "Primary estrogen from ovarian granulosa cells (premenopausal women), placenta (pregnancy), and peripheral aromatisation (men, postmenopausal women).",
+                indications: "Menstrual irregularity, IVF monitoring, menopause confirmation, suspected estrogen-secreting tumor, male gynecomastia evaluation, monitoring aromatase inhibitor therapy, bone health assessment.",
+                preparation: "None. Note day of menstrual cycle.",
+                fasting: "Not required.",
+                timing: "In premenopausal women: day 2–5 (early follicular) for baseline. Midcycle surge timing for IVF. In men/postmenopausal women: any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Immunoassays are inaccurate at low concentrations (males, postmenopausal women, children) — use LC-MS/MS for these groups. Oral estrogen is first-pass metabolised and may not reflect accurately on blood testing. Biotin.",
+                referenceInterval: "Early follicular: 100–400 pmol/L (27–109 pg/mL); Midcycle peak: 400–1500 pmol/L; Luteal: 200–700 pmol/L; Postmenopausal: <100 pmol/L (<27 pg/mL); Males: 40–160 pmol/L (11–44 pg/mL).",
+                pearls: "In males, elevated E2 (from aromatisation of testosterone) contributes to gynecomastia — check in the context of T:E2 ratio. During IVF, E2 >3000 pg/mL per follicle raises OHSS risk. Postmenopausal E2 >100 pmol/L warrants investigation (ovarian pathology, exogenous source, obesity). LC-MS/MS is essential for accurate measurement in men and postmenopausal women.",
+                relatedTests: "LH, FSH, Progesterone, Testosterone, SHBG",
+                references: "ASRM guidelines; Endocrine Society."
+            },
+            estrone: {
+                name: "Estrone (E1)",
+                purpose: "Weaker estrogen produced primarily from peripheral aromatisation of androstenedione in adipose tissue. Main circulating estrogen in postmenopausal women.",
+                indications: "Postmenopausal women with unexplained bleeding or endometrial pathology, suspected peripheral estrogen production (obesity), monitoring oral estrogen HRT (E1 predominates with oral route).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Obesity significantly increases E1 (more adipose tissue → more aromatase activity). Immunoassay limitations at low levels.",
+                referenceInterval: "Postmenopausal: 55–200 pmol/L (15–54 pg/mL). Premenopausal: 100–600 pmol/L (varies with cycle). Males: 55–240 pmol/L.",
+                pearls: "Estrone is the predominant estrogen after menopause (from adrenal androgen conversion in fat). Elevated E1 in obesity drives endometrial hyperplasia risk. Oral HRT produces higher E1:E2 ratios than transdermal (first-pass hepatic conversion). E1 measurement is not routine but can explain elevated estrogenic effects in postmenopausal women with low E2.",
+                relatedTests: "Estradiol, SHBG, Androstenedione, Endometrial assessment",
+                references: "NAMS HRT guidelines; Clinical endocrinology references."
+            },
+            progesterone: {
+                name: "Progesterone",
+                purpose: "Confirms ovulation and assesses luteal function. Produced by the corpus luteum post-ovulation.",
+                indications: "Confirmation of ovulation, luteal phase assessment in infertility, monitoring in early pregnancy support, threatened miscarriage, ectopic pregnancy evaluation.",
+                preparation: "None. MUST note day of cycle.",
+                fasting: "Not required.",
+                timing: "Day 21 of a 28-day cycle (= 7 days post-ovulation). If cycle length varies, measure 7 days before expected period. In irregular cycles, serial measurements may be needed.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Timing is everything — drawn at wrong time gives uninterpretable result. Progesterone supplements (oral/vaginal/IM) interfere. Some immunoassays cross-react with progesterone metabolites (especially during early pregnancy or with oral micronised progesterone).",
+                referenceInterval: "Follicular: <3 nmol/L (<1 ng/mL); Mid-luteal (day 21): >16 nmol/L (>5 ng/mL) confirms ovulation. Ideally >30 nmol/L (>10 ng/mL) for optimal luteal function. Early pregnancy: >25 nmol/L is reassuring.",
+                pearls: "Mid-luteal progesterone >16 nmol/L (5 ng/mL) confirms ovulation but a single value may miss the peak (progesterone is pulsatile in the luteal phase). Some fertility units use serial measurements or salivary progesterone. A very low progesterone (<16 nmol/L) in early pregnancy has low predictive value in isolation — trend is more useful. In IVF cycles, endogenous progesterone is irrelevant if patient is on exogenous progesterone support.",
+                relatedTests: "LH, Estradiol, Day 2 FSH, AMH, Ultrasound follicle tracking",
+                references: "NICE Fertility Guidelines; ASRM."
+            },
+            amh: {
+                name: "AMH (Anti-Müllerian Hormone)",
+                purpose: "Produced by granulosa cells of preantral and small antral follicles. Marker of ovarian reserve (follicle pool). In males, produced by Sertoli cells.",
+                indications: "Ovarian reserve assessment (infertility/IVF planning), PCOS diagnosis (elevated AMH), premature ovarian insufficiency, predicting age of menopause, disorders of sexual development (DSD) in children (Sertoli cell marker).",
+                preparation: "None. Can be measured on any day of the menstrual cycle.",
+                fasting: "Not required.",
+                timing: "Any day of cycle (relatively cycle-independent — a major advantage over FSH/E2). Can be measured on OCP (though some OCP suppression reported).",
+                vial: "Gold-top SST. Some assays require specific sample handling.",
+                sampleType: "Serum.",
+                transport: "Room temperature. Stable for 5 days at 2–8°C. Older (pre-Gen II) assays were very susceptible to complement interference — modern assays are improved.",
+                interferences: "OCP may slightly lower AMH (10–20%). Vitamin D deficiency may lower AMH. Sample complement interference (older assays). Recent ovarian surgery reduces AMH. GnRH agonist use suppresses AMH.",
+                referenceInterval: "Age-dependent. 25 years: ~3–5 ng/mL; 35 years: ~1.5–3 ng/mL; 40 years: ~0.5–1.5 ng/mL. Low: <1.0 ng/mL (diminished reserve). PCOS: often >4.5–7 ng/mL. Undetectable: <0.1 ng/mL (menopausal range).",
+                pearls: "AMH is the best single marker of ovarian reserve — superior to day 3 FSH. It predicts IVF ovarian response (low AMH → poor response; high AMH → OHSS risk) but does NOT directly predict pregnancy likelihood. In PCOS, AMH is elevated (reflects increased antral follicle count) and is now an accepted criterion in the 2023 international PCOS guidelines. AMH declines steadily with age — useful for family planning counselling. Does NOT reflect egg quality.",
+                relatedTests: "FSH, Antral Follicle Count (AFC), Estradiol, Inhibin B",
+                references: "ESHRE/ASRM PCOS Guidelines 2023; Ovarian reserve assessment literature."
+            },
+            inhibinb: {
+                name: "Inhibin B",
+                purpose: "Produced by ovarian granulosa cells (women) and Sertoli cells (men). Reflects follicular pool and Sertoli cell function.",
+                indications: "Ovarian reserve assessment (less commonly used than AMH), male infertility evaluation (Sertoli cell function), granulosa cell tumor marker, premature ovarian insufficiency.",
+                preparation: "None. In women, note cycle day.",
+                fasting: "Not required.",
+                timing: "Day 3–5 (early follicular) in women for ovarian reserve assessment. In men, any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Cycle-dependent in women (peaks in early follicular phase). Less standardised than AMH across assays.",
+                referenceInterval: "Women (early follicular): 20–150 pg/mL (declines with age/diminished reserve). Men: 80–300 pg/mL.",
+                pearls: "Largely superseded by AMH for ovarian reserve assessment due to AMH's cycle independence. However, Inhibin B is useful as a marker of granulosa cell tumors (elevated) and in male infertility (low Inhibin B suggests Sertoli cell damage). In males, Inhibin B correlates with sperm count and is inversely related to FSH.",
+                relatedTests: "AMH, FSH, Semen analysis, Estradiol",
+                references: "Clinical reproductive endocrinology literature."
+            },
+            bhcg: {
+                name: "β-hCG (Beta-Human Chorionic Gonadotropin)",
+                purpose: "Pregnancy hormone produced by trophoblastic cells. Also a tumor marker for gestational trophoblastic disease (GTD) and germ cell tumors.",
+                indications: "Pregnancy confirmation, ectopic pregnancy evaluation, threatened miscarriage (doubling time), GTD monitoring (molar pregnancy, choriocarcinoma), germ cell tumor marker (testicular, ovarian, extragonadal).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time. For serial monitoring, try to keep consistent timing.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Heterophilic antibodies (phantom hCG — positive serum, negative urine). Hook effect at very high levels (>500,000 IU/L). Cross-reactivity with LH on some assays at low levels. Exogenous hCG injections (fertility treatment, doping).",
+                referenceInterval: "Non-pregnant: <5 IU/L. Pregnancy: wide range depending on gestational age (e.g., 5 weeks: 500–5,000; 10 weeks: 50,000–200,000). Doubling time in early normal pregnancy: ~48 hours.",
+                pearls: "In early pregnancy, β-hCG should approximately double every 48 hours. Failure to double suggests ectopic or non-viable pregnancy. Discriminatory level (when gestational sac should be visible on TVUS): ~1,500–2,000 IU/L. In GTD, β-hCG is the monitoring standard — persistent elevation post-molar evacuation indicates GTN. For phantom hCG: order urine hCG (heterophilic antibodies don't interfere) and test on a different platform.",
+                relatedTests: "Pelvic ultrasound, AFP, LDH (germ cell tumors), Progesterone",
+                references: "RCOG GTD Guidelines; ACOG early pregnancy loss guidance."
+            },
+            pth: {
+                name: "PTH (Parathyroid Hormone)",
+                purpose: "Calcium-regulating hormone from parathyroid glands. Raises serum calcium by increasing bone resorption, renal calcium reabsorption, and activating vitamin D.",
+                indications: "Evaluation of hypercalcaemia, hypocalcaemia, primary hyperparathyroidism, secondary/tertiary hyperparathyroidism (CKD), vitamin D deficiency evaluation, post-thyroidectomy monitoring.",
+                preparation: "None specific. Measure with simultaneous calcium (corrected for albumin) and ideally vitamin D.",
+                fasting: "Not strictly required.",
+                timing: "Morning preferred. PTH has mild circadian variation (peaks at night). Always interpret with simultaneous calcium.",
+                vial: "EDTA tube (lavender top) — PTH is unstable in serum. Some labs accept SST if processed rapidly.",
+                sampleType: "Plasma (EDTA preferred).",
+                transport: "Room temperature is acceptable for most modern intact PTH assays if processed within 2–4 hours. Ice transport if delay expected. Older assays required ice.",
+                interferences: "Sample degradation (PTH fragments). Biotin (on streptavidin-based assays). Renal failure accumulates PTH fragments — use intact PTH (1-84) or bio-intact PTH assays in CKD.",
+                referenceInterval: "Approximately 1.6–6.9 pmol/L (15–65 pg/mL). Must interpret in context of calcium level.",
+                pearls: "PRIMARY HYPERPARATHYROIDISM: elevated calcium + elevated (or inappropriately normal) PTH. The key is that PTH should be suppressed in hypercalcaemia — if it's in the 'normal' range with high calcium, it's pathological. SECONDARY HYPERPARATHYROIDISM: low calcium + elevated PTH (CKD, vitamin D deficiency). Always co-measure calcium, phosphate, ALP, vitamin D, and creatinine. In FHH (familial hypocalciuric hypercalcaemia), PTH is normal/mildly elevated with hypercalcaemia — check 24h urine calcium/creatinine clearance ratio (CaCrCR <0.01).",
+                relatedTests: "Calcium (corrected), Phosphate, Vitamin D, 24h urine calcium, Creatinine, ALP",
+                references: "Endocrine Society PHPT Guidelines 2022; NICE CKD-MBD Guidelines."
+            },
+            pthrp: {
+                name: "PTHrP (Parathyroid Hormone-related Peptide)",
+                purpose: "Tumour-derived peptide that mimics PTH action causing humoral hypercalcaemia of malignancy (HHM). Does NOT cross-react with standard PTH assays.",
+                indications: "Hypercalcaemia with suppressed PTH — suspected malignancy-related hypercalcaemia (squamous cell cancers, renal, breast, bladder). Distinguishing HHM from other causes of malignant hypercalcaemia (e.g., bone metastases, lymphoma with excess calcitriol).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "EDTA tube — PTHrP is very unstable. Some labs require specific protease inhibitor tubes.",
+                sampleType: "Plasma (EDTA).",
+                transport: "ICE. Centrifuge immediately. Freeze plasma. PTHrP degrades rapidly at room temperature.",
+                interferences: "Sample degradation (most common problem). Assay variability.",
+                referenceInterval: "Typically <2.0 pmol/L (<20 pg/mL). Elevated in HHM.",
+                pearls: "Classic pattern of HHM: hypercalcaemia + suppressed PTH + elevated PTHrP + low 1,25-vitamin D (unlike lymphoma) + low phosphate (PTHrP causes phosphaturia). PTHrP is NOT elevated in primary hyperparathyroidism. It's the most common mechanism of cancer-associated hypercalcaemia (80%). Pre-analytical handling is critical — poorly handled samples give falsely low results.",
+                relatedTests: "PTH, Calcium, Phosphate, 1,25-Vitamin D, Malignancy screen",
+                references: "Endocrine Society Hypercalcaemia management; Oncology guidelines."
+            },
+            vitamind: {
+                name: "Vitamin D (25-Hydroxyvitamin D / 25-OH-D)",
+                purpose: "Best marker of overall vitamin D status (reflects dietary intake + sunlight exposure). Substrate for renal conversion to active 1,25-(OH)₂D.",
+                indications: "Suspected deficiency (fatigue, bone pain, myopathy, falls), osteoporosis evaluation, secondary hyperparathyroidism, malabsorption syndromes, CKD, monitoring supplementation, rickets/osteomalacia.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time. Note seasonal variation (lower in winter/spring).",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature. Stable. Protect from light in prolonged storage.",
+                interferences: "Assay variability (immunoassay vs LC-MS/MS). Some assays measure D2 + D3 together, others separately. Epimer (3-epi-25-OH-D) can interfere in infants. High-dose vitamin D2 supplementation may not be fully detected by all assays.",
+                referenceInterval: "Deficient: <30 nmol/L (<12 ng/mL); Insufficient: 30–50 nmol/L (12–20 ng/mL); Sufficient: 50–125 nmol/L (20–50 ng/mL); Potential toxicity: >250 nmol/L (>100 ng/mL). Target >75 nmol/L (30 ng/mL) in osteoporosis/CKD per some guidelines.",
+                pearls: "25-OH-D is the correct test for vitamin D status — NOT 1,25-(OH)₂D (which is often normal or elevated in deficiency due to secondary HPT). In granulomatous disease and lymphoma, 1,25-vitamin D is elevated (autonomous macrophage conversion) — check both. Population-wide deficiency is common (>50% in many regions). Treatment: loading dose then maintenance (typically cholecalciferol D3 preferred). Recheck 25-OH-D at 3 months post-loading.",
+                relatedTests: "PTH, Calcium, Phosphate, ALP, 1,25-(OH)₂ Vitamin D, Bone densitometry",
+                references: "Endocrine Society Vitamin D Guidelines 2011; NICE Vitamin D guidance."
+            },
+            "125vitamind": {
+                name: "1,25-(OH)₂ Vitamin D (Calcitriol)",
+                purpose: "Active form of vitamin D. Produced in kidneys (PTH-stimulated) and by activated macrophages in granulomatous disease.",
+                indications: "Granulomatous disease with hypercalcaemia (sarcoidosis, TB, lymphoma), suspected 1α-hydroxylase deficiency (vitamin D-dependent rickets type 1), CKD-related bone disease, unexplained hypercalcaemia with suppressed PTH and normal PTHrP.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature. Some labs require frozen sample.",
+                interferences: "Tightly regulated (often normal even in vitamin D deficiency due to compensatory PTH rise). Half-life only 4–6 hours (vs weeks for 25-OH-D). Not useful for assessing vitamin D status.",
+                referenceInterval: "60–180 pmol/L (25–75 pg/mL). Elevated in granulomatous disease, primary HPT, pregnancy.",
+                pearls: "Do NOT use 1,25-vitamin D to assess vitamin D status (it's the wrong test). In vitamin D deficiency, 1,25-D may actually be normal or high (PTH drives conversion from limited substrate). The correct scenario to measure: hypercalcaemia with suppressed PTH + normal PTHrP → think sarcoidosis/lymphoma (autonomous 1,25-D production). Also useful in CKD (low 1,25-D due to loss of renal 1α-hydroxylase).",
+                relatedTests: "25-OH Vitamin D, PTH, Calcium, ACE level (sarcoidosis)",
+                references: "Endocrine Society; CKD-MBD guidelines."
+            },
+            ctx: {
+                name: "CTX (C-terminal Telopeptide / β-CrossLaps)",
+                purpose: "Bone resorption marker. Released during osteoclastic breakdown of type I collagen. Used to assess bone turnover.",
+                indications: "Monitoring anti-resorptive therapy (bisphosphonates, denosumab), assessing osteoporosis treatment response, evaluating high-turnover bone disease, pre-dental assessment for MRONJ risk.",
+                preparation: "CRITICAL: Must be fasting (food intake lowers CTX by 20–70%). Avoid exercise before collection.",
+                fasting: "YES — absolute requirement. Overnight fast (12 hours).",
+                timing: "Early morning (08:00–10:00 AM) fasting. CTX has strong diurnal variation (peak at night, nadir in afternoon). Morning fasting is standardised time.",
+                vial: "Gold-top SST or EDTA (lab-specific).",
+                sampleType: "Serum or plasma.",
+                transport: "Room temperature. Stable for several hours. Some protocols recommend refrigeration.",
+                interferences: "Food (massive effect — fasting is mandatory). Time of day. Fracture within past 3–6 months elevates CTX. Renal impairment elevates CTX (renally cleared). Menstrual cycle (higher in early follicular phase).",
+                referenceInterval: "Premenopausal women: <0.57 µg/L; Postmenopausal women: <1.008 µg/L; Men: <0.584 µg/L. On bisphosphonate: target <0.2–0.3 µg/L indicates adequate suppression.",
+                pearls: "CTX is the preferred resorption marker for monitoring bisphosphonate therapy — a >30–50% decline from baseline at 3–6 months confirms response. Very low CTX on prolonged bisphosphonates may indicate over-suppression (atypical fracture risk — though this is debated). Rising CTX after denosumab discontinuation signals rebound bone loss. Always fasting AM — non-fasting CTX is uninterpretable.",
+                relatedTests: "P1NP, Osteocalcin, Bone ALP, DEXA, Calcium, Vitamin D",
+                references: "IOF/IFCC Bone Marker Working Group recommendations; Osteoporosis guidelines."
+            },
+            p1np: {
+                name: "P1NP (Procollagen type 1 N-terminal Propeptide)",
+                purpose: "Bone formation marker. Released during osteoblastic synthesis of type I collagen. Preferred marker of bone formation by IOF/IFCC.",
+                indications: "Monitoring anabolic osteoporosis therapy (teriparatide, romosozumab), assessing bone formation rate, treatment response monitoring, Paget's disease, metabolic bone disease evaluation.",
+                preparation: "Less affected by food than CTX, but fasting is still preferred for standardisation.",
+                fasting: "Preferred (fasting) for standardisation, though P1NP is less food-sensitive than CTX.",
+                timing: "Morning preferred. P1NP has less diurnal variation than CTX but morning sampling is standard.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature. Stable.",
+                interferences: "Renal impairment (mildly affects results). Recent fracture elevates P1NP. Liver disease may affect clearance. Growth (children have high P1NP).",
+                referenceInterval: "Premenopausal women: 15–59 µg/L; Postmenopausal women: 15–75 µg/L; Men: 15–78 µg/L. On teriparatide: expect >100% rise from baseline.",
+                pearls: "P1NP is the IOF/IFCC-recommended reference bone formation marker. On teriparatide, expect P1NP to rise markedly within 1–3 months (confirms response). On bisphosphonates, P1NP falls (both formation and resorption decline). P1NP + CTX together provide a complete bone turnover picture. P1NP is more stable pre-analytically than many other formation markers.",
+                relatedTests: "CTX, Osteocalcin, Bone ALP, DEXA, Calcium, Vitamin D, PTH",
+                references: "IOF/IFCC recommendations 2011; Osteoporosis treatment guidelines."
+            },
+            osteocalcin: {
+                name: "Osteocalcin",
+                purpose: "Bone-specific protein produced by osteoblasts. Marker of bone formation and turnover. Also has metabolic functions (energy metabolism).",
+                indications: "Assessment of bone turnover (less commonly used than P1NP now), metabolic bone disease, renal osteodystrophy, monitoring therapy. Research interest in glucose/energy metabolism.",
+                preparation: "Fasting preferred. Avoid prolonged tourniquet.",
+                fasting: "Preferred.",
+                timing: "Morning fasting. Osteocalcin has diurnal variation (peaks at night).",
+                vial: "Gold-top SST. Separate serum quickly (osteocalcin is somewhat unstable).",
+                sampleType: "Serum.",
+                transport: "Refrigerated or frozen. Osteocalcin is unstable — process promptly.",
+                interferences: "Unstable molecule (degrades in vitro). Haemolysis. Renal impairment elevates levels. Different forms (intact vs fragments) measured by different assays, limiting comparability.",
+                referenceInterval: "11–46 µg/L (adults, varies by assay and age/sex).",
+                pearls: "Largely replaced by P1NP as the preferred bone formation marker due to P1NP's better pre-analytical stability and standardisation. However, osteocalcin may provide additional information in specific contexts (e.g., renal osteodystrophy patterns). Emerging research links undercarboxylated osteocalcin to insulin sensitivity and energy metabolism — clinical utility for this is not yet established.",
+                relatedTests: "P1NP, CTX, Bone ALP, Vitamin D, PTH",
+                references: "IOF/IFCC bone markers; Metabolic bone disease literature."
+            },
+            bonealp: {
+                name: "Bone-specific ALP (Bone Alkaline Phosphatase)",
+                purpose: "Isoform of alkaline phosphatase from osteoblasts. Marker of bone formation. Useful when total ALP is elevated and liver source needs exclusion.",
+                indications: "Differentiating bone vs liver source of elevated total ALP, monitoring bone formation in Paget's disease, CKD-MBD assessment, osteoporosis treatment monitoring (less preferred than P1NP).",
+                preparation: "None.",
+                fasting: "Not strictly required.",
+                timing: "Any time (less diurnal variation).",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Some cross-reactivity between liver and bone ALP isoforms on immunoassays. Elevated in growth, fracture healing, and Paget's disease.",
+                referenceInterval: "Premenopausal women: 4.7–19.6 µg/L; Postmenopausal women: 6.5–22.4 µg/L; Men: 5.0–20.1 µg/L. Method-dependent.",
+                pearls: "Most useful when total ALP is elevated and you need to confirm bone origin (vs liver: check GGT and liver-specific ALP). In Paget's disease, bone ALP (or total ALP) is the standard monitoring marker. In CKD, bone ALP helps assess adynamic bone disease vs high-turnover disease. P1NP has largely superseded bone ALP for routine osteoporosis monitoring.",
+                relatedTests: "Total ALP, GGT, P1NP, CTX, PTH",
+                references: "IOF/IFCC; Paget's disease guidelines."
+            },
+            insulin: {
+                name: "Insulin (Fasting)",
+                purpose: "Hormone from pancreatic β-cells. Measured to assess insulin resistance, β-cell function, and in hypoglycaemia work-up.",
+                indications: "Hypoglycaemia evaluation (insulinoma vs exogenous insulin), insulin resistance assessment (with HOMA-IR), PCOS-related metabolic evaluation, acanthosis nigricans, β-cell function research.",
+                preparation: "Must be fasting (12 hours).",
+                fasting: "YES — absolute requirement.",
+                timing: "Morning fasting. For hypoglycaemia evaluation: measure during symptomatic hypoglycaemia (72-hour fast protocol) — insulin should be suppressed (<3 mU/L) when glucose is <3.0 mmol/L.",
+                vial: "Gold-top SST or specific tube (lab-dependent). Some labs require no haemolysis (insulin degraded by RBC enzymes).",
+                sampleType: "Serum.",
+                transport: "Room temperature. Separate serum promptly (insulin degraded by haemolysis and blood cell enzymes). Some labs add protease inhibitor.",
+                interferences: "Haemolysis (degrades insulin). Exogenous insulin analogs: most immunoassays detect human insulin but NOT insulin analogs (lispro, aspart, glargine) — relevant for factitious hypoglycaemia investigation (use C-peptide and drug-specific assays). Anti-insulin antibodies (autoimmune or exogenous) can interfere. Immunoassays may cross-react with proinsulin.",
+                referenceInterval: "Fasting: 3–15 mU/L (20–100 pmol/L). HOMA-IR = (fasting insulin × fasting glucose) / 22.5; >2.5 suggests insulin resistance.",
+                pearls: "In hypoglycaemia work-up: inappropriately elevated insulin (>3 mU/L) + low glucose (<3.0 mmol/L) + elevated C-peptide = endogenous hyperinsulinism (insulinoma, sulfonylurea). If C-peptide is low: exogenous insulin administration. If insulin analog suspected: request specific drug screen. Fasting insulin for HOMA-IR is a research tool — not validated for individual clinical decisions in most guidelines.",
+                relatedTests: "C-peptide, Proinsulin, Glucose, HbA1c, Sulfonylurea screen, Insulin antibodies",
+                references: "Endocrine Society Hypoglycaemia Guidelines 2009."
+            },
+            cpeptide: {
+                name: "C-peptide",
+                purpose: "Co-secreted with insulin in equimolar amounts from β-cells. Marker of endogenous insulin production (not present in exogenous insulin). Longer half-life than insulin.",
+                indications: "Differentiating Type 1 vs Type 2 diabetes (residual β-cell function), hypoglycaemia work-up (endogenous vs exogenous), monitoring β-cell function in diabetes, post-pancreatectomy monitoring, islet cell transplant assessment.",
+                preparation: "Depends on context: fasting for baseline assessment; or during hypoglycaemia (72-hour fast protocol); or stimulated (mixed-meal tolerance test or glucagon stimulation).",
+                fasting: "Context-dependent. Fasting for baseline.",
+                timing: "Morning fasting for baseline. During hypoglycaemia for diagnostic work-up.",
+                vial: "Gold-top SST or EDTA (lab-specific). More stable than insulin.",
+                sampleType: "Serum or plasma.",
+                transport: "Room temperature. More stable than insulin (not degraded by RBC enzymes). Still separate promptly.",
+                interferences: "Renal impairment elevates C-peptide (renally cleared — unlike insulin which is hepatically cleared). Anti-insulin antibodies rarely cross-react.",
+                referenceInterval: "Fasting: 0.4–1.5 nmol/L (1.1–4.4 ng/mL). During hypoglycaemia: should be suppressed (<0.6 nmol/L / <0.2 nmol/L depending on reference). Stimulated (post-mixed meal): >0.6 nmol/L suggests residual β-cell function in T1D.",
+                pearls: "C-peptide is the best marker of endogenous insulin secretion because it's not affected by exogenous insulin administration. In hypoglycaemia: elevated C-peptide + elevated insulin = endogenous (insulinoma, sulfonylurea); suppressed C-peptide + elevated insulin = exogenous insulin. In established diabetes: undetectable C-peptide (<0.1 nmol/L) confirms absolute insulin deficiency (T1D). Stimulated C-peptide (mixed-meal test) is more informative than fasting alone.",
+                relatedTests: "Insulin, Proinsulin, Glucose, GAD antibodies, Sulfonylurea screen",
+                references: "Endocrine Society; ADA Diabetes Classification."
+            },
+            proinsulin: {
+                name: "Proinsulin",
+                purpose: "Precursor of insulin. Disproportionately elevated in insulinomas (abnormal processing) and in early Type 2 diabetes (β-cell stress).",
+                indications: "Hypoglycaemia work-up (insulinoma — proinsulin:insulin ratio elevated), early β-cell dysfunction assessment in T2DM, rare proinsulinoma.",
+                preparation: "Fasting (same conditions as insulin/C-peptide).",
+                fasting: "Yes.",
+                timing: "During hypoglycaemia (diagnostic work-up) or fasting morning sample.",
+                vial: "Gold-top SST or EDTA. Process promptly.",
+                sampleType: "Serum or plasma.",
+                transport: "Refrigerated. Freeze if delay. Less stable than C-peptide.",
+                interferences: "Some insulin immunoassays cross-react with proinsulin — can lead to overestimation of true insulin. Specific proinsulin assays required.",
+                referenceInterval: "Fasting: <5 pmol/L. In insulinoma: often elevated (>5–25 pmol/L) and proinsulin/insulin ratio is disproportionately high.",
+                pearls: "In insulinoma, proinsulin is typically >25% of total immunoreactive insulin (or >5 pmol/L at time of hypoglycaemia). Elevated proinsulin at time of hypoglycaemia strongly suggests endogenous β-cell source (insulinoma). In early T2DM, mildly elevated proinsulin reflects β-cell stress/dysfunction. Proinsulin is part of the complete hypoglycaemia evaluation panel: glucose, insulin, C-peptide, proinsulin, β-hydroxybutyrate, sulfonylurea screen.",
+                relatedTests: "Insulin, C-peptide, Glucose, β-hydroxybutyrate, Sulfonylurea screen",
+                references: "Endocrine Society Hypoglycaemia Evaluation Guidelines."
+            },
+            hba1c: {
+                name: "HbA1c (Glycated Haemoglobin)",
+                purpose: "Reflects average blood glucose over preceding 2–3 months (erythrocyte lifespan). Standard for diabetes diagnosis and monitoring.",
+                indications: "Diabetes diagnosis, diabetes monitoring (treatment targets), prediabetes identification, gestational diabetes (limited role), assessing long-term glycaemic control.",
+                preparation: "None.",
+                fasting: "NOT required — a major advantage over fasting glucose/OGTT.",
+                timing: "Any time of day.",
+                vial: "EDTA tube (lavender top) — for HPLC/immunoassay methods. Some point-of-care devices use capillary blood.",
+                sampleType: "Whole blood (EDTA).",
+                transport: "Room temperature. Stable for up to 7 days at 4°C.",
+                interferences: "CRITICAL interferences: Haemoglobin variants (HbS, HbC, HbE) — affect some methods (HPLC) differently; use boronate affinity or variant-specific methods. Conditions affecting RBC lifespan: haemolytic anaemia, blood loss, transfusion, iron deficiency anaemia → unreliable HbA1c. Uraemia (carbamylated Hb). Pregnancy (haemodilution). Splenectomy (increased RBC lifespan → falsely high). EPO therapy. HIV treatment (some drugs).",
+                referenceInterval: "Normal: <42 mmol/mol (<6.0%); Prediabetes: 42–47 mmol/mol (6.0–6.4%); Diabetes: ≥48 mmol/mol (≥6.5%). Typical target for most T2DM: <53 mmol/mol (7.0%).",
+                pearls: "HbA1c is the standard for monitoring diabetes control and can now also diagnose diabetes (≥48 mmol/mol on two occasions). It does NOT capture glycaemic variability (hypoglycaemia + hyperglycaemia can average to a 'normal' HbA1c). Not reliable in: haemoglobinopathies, recent transfusion, pregnancy, dialysis, or any condition shortening/lengthening RBC survival. In these situations, use fructosamine or CGM. HbA1c takes ~3 months to reflect changes — don't recheck sooner than 2–3 months after treatment change.",
+                relatedTests: "Fasting glucose, OGTT, Fructosamine, CGM (TIR), C-peptide",
+                references: "ADA Standards of Care 2024; NICE Diabetes Guidelines."
+            },
+            fructosamine: {
+                name: "Fructosamine",
+                purpose: "Glycated serum proteins (mainly albumin). Reflects average glucose over preceding 2–3 weeks. Alternative to HbA1c when HbA1c is unreliable.",
+                indications: "Diabetes monitoring when HbA1c is unreliable (haemoglobinopathies, haemolytic anaemia, recent transfusion, CKD on EPO), rapid assessment of glycaemic change (e.g., gestational diabetes, medication adjustment at 2–3 weeks).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Affected by serum albumin/protein levels: hypoalbuminaemia (nephrotic syndrome, liver disease, malnutrition) → falsely low fructosamine. Hyperlipidaemia and hyperbilirubinaemia may interfere. Must correct for albumin or use glycated albumin assay.",
+                referenceInterval: "200–285 µmol/L (non-diabetic). Targets for diabetes management are less well established than HbA1c.",
+                pearls: "Useful niche test when HbA1c is unreliable. Reflects shorter time frame (2–3 weeks vs 2–3 months). Less standardised and less outcome data compared to HbA1c. Glycated albumin (GA) is a newer related test with similar utility but better standardization in development. In pregnancy, fructosamine may be affected by physiological hypoalbuminaemia — interpret cautiously.",
+                relatedTests: "HbA1c, Glycated Albumin, Fasting Glucose, CGM",
+                references: "ADA Standards of Care; Clinical chemistry references."
+            },
+            gadab: {
+                name: "GAD Antibody (Glutamic Acid Decarboxylase-65 Antibody)",
+                purpose: "Autoantibody targeting pancreatic β-cell enzyme GAD65. Marker of autoimmune β-cell destruction (Type 1 diabetes and LADA).",
+                indications: "Suspected Type 1 diabetes (especially adult-onset/LADA), differentiating T1D from T2D in adults with atypical presentation, autoimmune polyendocrine syndrome screening, pre-clinical T1D risk assessment (research/family screening).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Can be positive in other autoimmune conditions (thyroid disease) at low titres. Stiff-person syndrome also has elevated GAD antibodies (very high titres). Some assays have different sensitivity/specificity profiles.",
+                referenceInterval: "Typically <5–10 IU/mL (assay-specific). Positive indicates autoimmune process targeting β-cells.",
+                pearls: "GAD antibodies are the most sensitive single autoantibody for adult-onset autoimmune diabetes (LADA) — positive in >70% of T1D. LADA = initially looks like T2D but has positive autoantibodies and progresses to insulin dependence. Consider testing in: diabetes diagnosed age 20–50 without classic T2D features (non-obese, rapid progression, personal/family autoimmunity). Multiple antibody positivity (GAD + IA-2 + ZnT8) confers highest risk. GAD antibodies can persist for years after diagnosis.",
+                relatedTests: "IA-2 Antibody, ZnT8 Antibody, Insulin Autoantibody, C-peptide, Islet Cell Antibody",
+                references: "ADA Diabetes Classification; Endocrine Society T1D Guidelines."
+            },
+            ia2: {
+                name: "IA-2 Antibody (Insulinoma-Associated Antigen-2)",
+                purpose: "Autoantibody targeting tyrosine phosphatase-like protein in β-cell secretory granules. Marker of autoimmune Type 1 diabetes.",
+                indications: "Same as GAD antibody — T1D diagnosis confirmation, pre-clinical screening, LADA evaluation. Often combined with GAD for higher sensitivity.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Fewer non-diabetes-related causes of positivity compared to GAD.",
+                referenceInterval: "Typically <8–15 IU/mL (assay-specific).",
+                pearls: "IA-2 antibodies are associated with more rapid progression to insulin dependence and tend to appear closer to clinical onset of T1D. Positive IA-2 + GAD together carries higher risk than either alone. In pre-clinical T1D (e.g., TrialNet studies), multiple autoantibody positivity predicts >90% 15-year risk of T1D. IA-2 tends to decline after diagnosis (unlike GAD which persists longer).",
+                relatedTests: "GAD Antibody, ZnT8, Insulin Autoantibody, ICA, C-peptide",
+                references: "ADA; Endocrine Society."
+            },
+            znt8: {
+                name: "ZnT8 Antibody (Zinc Transporter 8 Antibody)",
+                purpose: "Autoantibody against the zinc transporter on β-cell secretory granules. Newest addition to diabetes autoantibody panel.",
+                indications: "Improving sensitivity of autoimmune diabetes diagnosis when GAD and IA-2 are negative (captures additional ~5–15% of T1D cases), pre-clinical T1D risk assessment.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Relatively specific for T1D.",
+                referenceInterval: "Assay-specific (typically negative/positive result reported).",
+                pearls: "ZnT8 Ab is positive in ~60–80% of new-onset T1D and can be the sole positive antibody in ~5% of cases. Adding ZnT8 to GAD + IA-2 increases total autoantibody sensitivity to >95% for T1D. Tends to decline post-diagnosis. Not yet universally available in all labs. Discovered in 2007 — relatively new marker.",
+                relatedTests: "GAD Antibody, IA-2, Insulin Autoantibody, C-peptide",
+                references: "ADA Classification; Research literature (Wenzlau et al., PNAS 2007)."
+            },
+            iaa: {
+                name: "Insulin Autoantibody (IAA)",
+                purpose: "Autoantibody against endogenous insulin. Often the first autoantibody to appear in young children progressing to T1D.",
+                indications: "Pre-clinical T1D risk assessment in first-degree relatives, evaluating young children (<5 years) with suspected autoimmune diabetes, autoimmune polyendocrine syndrome screening.",
+                preparation: "CRITICAL: Must be measured BEFORE any exogenous insulin administration (once insulin treatment starts, anti-insulin antibodies are induced and IAA becomes uninterpretable).",
+                fasting: "Not required.",
+                timing: "Any time — but before insulin therapy.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Cannot be measured once patient has received exogenous insulin (antibodies to exogenous insulin are indistinguishable from autoimmune IAA). Age-dependent prevalence — most informative in children <7 years.",
+                referenceInterval: "Assay-specific. Positive/negative.",
+                pearls: "IAA is often the first autoantibody to appear in children who will develop T1D (especially those <5 years). Its predictive value decreases with age. Useless after insulin therapy has begun. In pre-clinical screening programmes, IAA + at least one other antibody = high risk of T1D progression. In autoimmune insulin syndrome (Hirata disease), IAA is very high — causes hypoglycaemia.",
+                relatedTests: "GAD Antibody, IA-2, ZnT8, C-peptide, ICA",
+                references: "ADA; TrialNet; TEDDY study."
+            },
+            salivarycortisol: {
+                name: "Salivary Cortisol",
+                purpose: "Non-invasive measurement of free (unbound) cortisol. Unaffected by CBG changes. Useful for diagnosing Cushing's syndrome and assessing circadian rhythm.",
+                indications: "Late-night salivary cortisol (LNSC) for Cushing's screening, cortisol circadian rhythm assessment, stress research, adrenal function in CBG-altering conditions (OCP, pregnancy).",
+                preparation: "Avoid eating, drinking (except water), smoking, or brushing teeth for ≥30 minutes before sample. Avoid alcohol for 24 hours. Avoid contamination with blood (bleeding gums).",
+                fasting: "Avoid food/drink for 30 minutes before collection.",
+                timing: "For Cushing's screening: Late night (23:00–00:00). For cortisol awakening response: 0, 15, 30, 45, 60 minutes post-awakening. Collect at home in natural environment.",
+                vial: "Salivette device (cotton/synthetic swab) or passive drool into a plain tube. Follow lab-specific instructions.",
+                sampleType: "Saliva.",
+                transport: "Room temperature (short-term) or refrigerated. Stable for several days at room temperature for cortisol.",
+                interferences: "Blood contamination (bleeding gums → falsely high). Food/drink residue. Smoking/chewing tobacco. Some toothpastes. Liquorice (glycyrrhizin). Carbamazepine (induces cortisol metabolism). Topical oral steroids.",
+                referenceInterval: "AM (awakening): 5–25 nmol/L; Late-night (23:00): <4–7.5 nmol/L (assay-specific). LNSC >7.5 nmol/L (some labs use different cutoffs) is positive screening for Cushing's.",
+                pearls: "LNSC is one of the three recommended first-line screening tests for Cushing's syndrome (along with 1mg DST and 24h UFC). Two elevated LNSC samples are required for positive screening. Major advantage: non-invasive, done at home, reflects free cortisol (unaffected by OCP/CBG). Sensitivity >92%, specificity >96% for Cushing's. Cannot be used in shift workers (altered circadian rhythm) or acute illness.",
+                relatedTests: "Serum Cortisol, 24h UFC, 1mg DST, ACTH",
+                references: "Endocrine Society Cushing's Guidelines 2008/2015."
+            },
+            midnightsalivarycortisol: {
+                name: "Midnight Salivary Cortisol (Late-Night Salivary Cortisol / LNSC)",
+                purpose: "Gold-standard non-invasive test exploiting the circadian cortisol nadir. Loss of circadian rhythm is an early feature of Cushing's syndrome.",
+                indications: "First-line screening for endogenous Cushing's syndrome. Preferred over midnight serum cortisol due to ease of home collection.",
+                preparation: "Same as salivary cortisol: no food, drink (except water), smoking, or teeth brushing for 30 minutes. No alcohol for 24 hours. Collect between 23:00–00:00.",
+                fasting: "Avoid food/drink for 30 minutes.",
+                timing: "23:00–00:00 (critical — this tests the nadir of the circadian rhythm). Collect on two separate nights for screening.",
+                vial: "Salivette or plain saliva collection tube.",
+                sampleType: "Saliva.",
+                transport: "Room temperature or refrigerated. Ship to lab per protocol.",
+                interferences: "Same as salivary cortisol. Additionally: shift work (invalid test), acute illness/stress (false positive), depression (mild cortisol elevation — can cause borderline false positive).",
+                referenceInterval: "Assay-dependent: typically <4 nmol/L (LC-MS/MS) or <7.5 nmol/L (immunoassay). Check your laboratory's specific cutoff.",
+                pearls: "Collect on TWO separate nights — both must be elevated for positive screen. Highly convenient (home collection). If positive → proceed to confirmatory testing (24h UFC, 1mg DST). Mild/cyclical Cushing's may require repeat testing over weeks. LNSC may be falsely elevated in shift workers, alcohol abuse, depression, uncontrolled diabetes — consider pre-test probability. A normal LNSC has excellent negative predictive value.",
+                relatedTests: "24h UFC, 1mg Dexamethasone Suppression Test, Serum midnight cortisol, ACTH",
+                references: "Endocrine Society Cushing's Syndrome Clinical Practice Guideline."
+            },
+            salivarytestosterone: {
+                name: "Salivary Testosterone",
+                purpose: "Non-invasive measurement of free testosterone (only unbound hormone enters saliva). Correlates with serum free testosterone.",
+                indications: "Research tool for testosterone assessment, sports anti-doping, some functional medicine protocols, paediatric assessment (avoids venipuncture), testosterone circadian rhythm studies.",
+                preparation: "Avoid eating, drinking, smoking, or brushing teeth for 30 minutes. Avoid blood contamination.",
+                fasting: "Avoid food/drink for 30 minutes.",
+                timing: "Morning (06:00–09:00) for peak levels (same diurnal pattern as serum testosterone).",
+                vial: "Salivette or passive drool.",
+                sampleType: "Saliva.",
+                transport: "Refrigerated or frozen.",
+                interferences: "Blood contamination (bleeding gums — serum testosterone leaks into saliva causing massive overestimation). Topical testosterone (transdermal) can contaminate saliva. Less validated for clinical diagnosis than serum testosterone. Assay standardisation is limited.",
+                referenceInterval: "Males AM: 200–600 pmol/L (varies by lab); Females AM: 10–55 pmol/L.",
+                pearls: "Not recommended as first-line for clinical hypogonadism diagnosis by major guidelines (Endocrine Society recommends serum total/free testosterone). Useful in research, paediatrics (avoiding needles), and sports medicine. Blood contamination is the major pitfall — even minor gum bleeding invalidates the sample. Ensure no transdermal testosterone cream exposure on hands/face before collection.",
+                relatedTests: "Serum Testosterone, Free Testosterone, SHBG",
+                references: "Research literature; Endocrine Society prefers serum measurement for clinical diagnosis."
+            },
+            salivaryestradiol: {
+                name: "Salivary Estradiol",
+                purpose: "Non-invasive measurement of free estradiol in saliva. Used in research and some fertility monitoring applications.",
+                indications: "Research (stress/reproductive studies), fertility awareness tracking, some home hormone monitoring protocols, paediatric evaluation (avoiding venipuncture).",
+                preparation: "Same as other salivary tests: no food/drink/smoking 30 minutes before. Avoid blood contamination.",
+                fasting: "Avoid food/drink for 30 minutes.",
+                timing: "Morning preferred for standardisation.",
+                vial: "Salivette or passive drool.",
+                sampleType: "Saliva.",
+                transport: "Refrigerated or frozen.",
+                interferences: "Blood contamination. Very low concentrations in saliva — requires highly sensitive assays (LC-MS/MS preferred). Limited clinical validation compared to serum estradiol. Topical estrogen products may contaminate.",
+                referenceInterval: "Follicular: 1–8 pg/mL; Midcycle: 5–20 pg/mL; Postmenopausal: <1.5 pg/mL. Highly assay-dependent.",
+                pearls: "Salivary estradiol is not widely used clinically — serum estradiol remains the standard. Research applications include longitudinal menstrual cycle studies and stress-reproduction interactions. Home collection convenience is the main advantage. Clinical decisions (IVF, HRT monitoring) should still rely on serum measurements.",
+                relatedTests: "Serum Estradiol, LH, FSH, Progesterone",
+                references: "Research literature; clinical validation limited."
+            },
+            salivaryprogesterone: {
+                name: "Salivary Progesterone",
+                purpose: "Non-invasive measurement of free progesterone. Can confirm ovulation when measured in luteal phase.",
+                indications: "Research, fertility tracking, confirming ovulation in home-monitoring protocols, serial luteal phase assessment.",
+                preparation: "Same as other salivary hormones.",
+                fasting: "Avoid food/drink for 30 minutes.",
+                timing: "Luteal phase (day 18–23 of 28-day cycle) for ovulation confirmation.",
+                vial: "Salivette or passive drool.",
+                sampleType: "Saliva.",
+                transport: "Refrigerated or frozen.",
+                interferences: "Blood contamination. Oral/vaginal progesterone supplements do NOT reliably appear in saliva. Progesterone cream applied to skin/mucous membranes near the mouth can contaminate massively.",
+                referenceInterval: "Follicular: <100 pmol/L; Luteal (post-ovulation): 300–1500 pmol/L. Lab-specific.",
+                pearls: "Salivary progesterone >300 pmol/L in the luteal phase confirms ovulation. Not standard clinical practice — serum day 21 progesterone is the clinical standard. Home serial monitoring (e.g., with commercial kits) can provide cycle-phase information. Be aware that topical progesterone creams can contaminate saliva for hours.",
+                relatedTests: "Serum Progesterone, LH, Estradiol, BBT",
+                references: "Fertility research literature."
+            },
+            salivarydhea: {
+                name: "Salivary DHEA",
+                purpose: "Measures free DHEA (not DHEAS) in saliva. Research tool for adrenal androgen production and stress response.",
+                indications: "Research (stress/adrenal studies), functional medicine protocols, adrenal fatigue assessment (not an established clinical entity).",
+                preparation: "Same as other salivary tests.",
+                fasting: "Avoid food/drink 30 minutes before.",
+                timing: "Morning (DHEA has diurnal variation — peaks in morning, paralleling cortisol).",
+                vial: "Salivette or passive drool.",
+                sampleType: "Saliva.",
+                transport: "Refrigerated.",
+                interferences: "Blood contamination. DHEA supplements. Less standardised than serum DHEAS.",
+                referenceInterval: "AM: approximately 100–600 pg/mL (age- and sex-dependent). Declines significantly with age.",
+                pearls: "Serum DHEAS is the standard clinical test for adrenal androgen production (stable, well-validated). Salivary DHEA is primarily a research tool. The concept of 'adrenal fatigue' diagnosed by salivary cortisol/DHEA patterns is not recognized by mainstream endocrinology (Endocrine Society has published a position statement against this diagnosis).",
+                relatedTests: "Serum DHEAS, Serum Cortisol, ACTH",
+                references: "Research literature; Endocrine Society position statement on adrenal fatigue."
+            },
+            salivarymelatonin: {
+                name: "Salivary Melatonin",
+                purpose: "Non-invasive assessment of pineal melatonin secretion. Marker of circadian rhythm timing (dim light melatonin onset = DLMO).",
+                indications: "Circadian rhythm disorders (delayed/advanced sleep phase), shift work disorder research, jet lag assessment, dim light melatonin onset (DLMO) determination, seasonal affective disorder research.",
+                preparation: "Collect in DIM LIGHT (<30 lux) — bright light suppresses melatonin. Avoid food/drink 30 minutes before. No caffeine, alcohol, or NSAIDs (affect melatonin).",
+                fasting: "Avoid food/drink 30 minutes before.",
+                timing: "Serial sampling every 30–60 minutes in the evening (e.g., 18:00–02:00) under dim light conditions for DLMO determination. Single sample timing depends on clinical question.",
+                vial: "Salivette — often collected under dim light conditions in a sleep lab or at home with strict light protocols.",
+                sampleType: "Saliva.",
+                transport: "Frozen. Melatonin is light-sensitive.",
+                interferences: "Light exposure (most important — suppresses melatonin). NSAIDs, beta-blockers, caffeine, alcohol. Exogenous melatonin supplements. Age (melatonin declines with age).",
+                referenceInterval: "Highly variable and time-dependent. Daytime: <3 pg/mL; Peak nocturnal: 10–60 pg/mL. DLMO is defined as the time melatonin rises above a threshold (typically 3–4 pg/mL).",
+                pearls: "Salivary melatonin for DLMO is the gold standard for circadian phase assessment in sleep medicine. DLMO typically occurs 2–3 hours before habitual sleep onset. In delayed sleep phase disorder, DLMO is shifted later; in advanced sleep phase, it's shifted earlier. Must be done in dim light — even brief bright light exposure invalidates results. Primarily a research/specialist sleep clinic tool.",
+                relatedTests: "Actigraphy, Sleep diary, Polysomnography",
+                references: "AASM circadian rhythm guidelines; Sleep research literature."
+            },
+            afp: {
+                name: "AFP (Alpha-Fetoprotein)",
+                purpose: "Oncofetal protein. Tumor marker for hepatocellular carcinoma (HCC) and germ cell tumors (yolk sac tumors). In endocrine context: germ cell tumor marker.",
+                indications: "Germ cell tumor diagnosis/monitoring (testicular, ovarian, extragonadal), HCC screening (in chronic liver disease), adrenal mass work-up (rare AFP-secreting tumors).",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Elevated in pregnancy (physiological), chronic liver disease, hepatitis. Hereditary persistence of AFP. Heterophilic antibodies.",
+                referenceInterval: "Adults: <10 ng/mL. In germ cell tumors: can be markedly elevated (thousands). Half-life: 5–7 days (useful for monitoring treatment response).",
+                pearls: "In endocrine practice, AFP is relevant for germ cell tumors (pineal, mediastinal, gonadal). Pure seminoma/dysgerminoma does NOT secrete AFP — if AFP is elevated with a testicular mass, there is a non-seminomatous component. AFP half-life of 5–7 days allows treatment response monitoring (should decline predictably post-surgery/chemo). Also part of neonatal screening (elevated in neural tube defects) and prenatal maternal serum screening.",
+                relatedTests: "β-hCG, LDH, Testicular ultrasound, CT staging",
+                references: "NCCN Testicular Cancer Guidelines; Oncology references."
+            },
+            cea: {
+                name: "CEA (Carcinoembryonic Antigen)",
+                purpose: "Tumor marker classically for colorectal cancer. In endocrinology: used in medullary thyroid carcinoma (MTC) follow-up alongside calcitonin.",
+                indications: "MTC postoperative surveillance (rising CEA suggests dedifferentiation), colorectal cancer monitoring, other adenocarcinomas (pancreas, lung, breast).",
+                preparation: "None. Smoking status should be recorded (smokers have higher CEA).",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Elevated in smokers, inflammatory bowel disease, liver cirrhosis, pancreatitis, hypothyroidism. Non-specific — many benign conditions cause mild elevation.",
+                referenceInterval: "Non-smokers: <3.0 ng/mL; Smokers: <5.0 ng/mL.",
+                pearls: "In MTC: CEA is measured alongside calcitonin. A rising CEA with stable/falling calcitonin suggests tumor dedifferentiation (worse prognosis). CEA doubling time is prognostic — doubling time <6 months = aggressive disease. CEA is not useful for MTC diagnosis (non-specific) — it's a MONITORING tool. Always co-measure calcitonin in MTC follow-up.",
+                relatedTests: "Calcitonin, Thyroid ultrasound, Cross-sectional imaging",
+                references: "ATA MTC Guidelines 2015."
+            },
+            "21ohab": {
+                name: "21-Hydroxylase Antibody (Anti-Adrenal Antibody)",
+                purpose: "Autoantibody against 21-hydroxylase (CYP21A2) enzyme in the adrenal cortex. Marker of autoimmune adrenal destruction (autoimmune Addison's disease).",
+                indications: "Confirming autoimmune etiology of primary adrenal insufficiency, autoimmune polyendocrine syndrome (APS) screening, pre-clinical adrenal insufficiency risk assessment.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature. May require specialist/referral lab.",
+                interferences: "Not widely available — some centres use older anti-adrenal cortex antibody (ACA) immunofluorescence instead.",
+                referenceInterval: "Negative/positive (assay-specific). Positive indicates autoimmune adrenalitis.",
+                pearls: "Positive in >85% of autoimmune Addison's disease (the most common cause in developed countries). Can be positive years before clinical adrenal failure — useful for predicting progression in APS families. Associated with APS-1 (APECED: + AIRE mutation) and APS-2 (+ thyroid autoimmunity + T1D). If positive in someone with normal adrenal function, monitor annually with AM cortisol and Synacthen test for progression.",
+                relatedTests: "AM Cortisol, Synacthen test, ACTH, Anti-TPO, GAD antibodies, VLCFA (exclude adrenoleukodystrophy in males)",
+                references: "Endocrine Society Adrenal Insufficiency Guidelines; APS literature."
+            },
+            ica: {
+                name: "Islet Cell Antibody (ICA)",
+                purpose: "Composite autoantibody detected by immunofluorescence against multiple islet cell antigens. Historically the first diabetes autoantibody described.",
+                indications: "Historical/research use for T1D prediction. Largely superseded by specific antibodies (GAD, IA-2, ZnT8, IAA) which are more standardised and reproducible.",
+                preparation: "None.",
+                fasting: "Not required.",
+                timing: "Any time.",
+                vial: "Gold-top SST.",
+                sampleType: "Serum.",
+                transport: "Room temperature.",
+                interferences: "Indirect immunofluorescence — operator-dependent, less reproducible than specific ELISA/RIA-based antibody measurements.",
+                referenceInterval: "Negative. Positive results reported in JDF (Juvenile Diabetes Foundation) units.",
+                pearls: "ICA was the original diabetes autoantibody test (1970s) but is now largely replaced by GAD, IA-2, ZnT8, and IAA which are more standardised, automated, and reproducible. ICA is a composite marker (detects antibodies against multiple islet antigens simultaneously). Some labs still offer it, but the specific antibody panel is preferred for clinical decision-making.",
+                relatedTests: "GAD Antibody, IA-2, ZnT8, IAA, C-peptide",
+                references: "Historical diabetes immunology literature; ADA classification."
+            }
+        };
+
+        // ===== ACCORDION LOGIC =====
+        function toggleOrgan(btn) {
+            const panel = btn.nextElementSibling;
+            const isActive = btn.classList.contains('active');
+
+            // Close all other panels (optional — comment out for multi-open)
+            // document.querySelectorAll('.organ-btn.active').forEach(b => {
+            //     if (b !== btn) {
+            //         b.classList.remove('active');
+            //         b.nextElementSibling.classList.remove('open');
+            //     }
+            // });
+
+            btn.classList.toggle('active');
+            panel.classList.toggle('open');
+        }
+
+        // ===== MODAL LOGIC =====
+        function openTest(testId) {
+            const test = testData[testId];
+            if (!test) {
+                alert('Test details coming soon.');
+                return;
+            }
+
+            document.getElementById('modalTitle').textContent = test.name;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-section">
+                    <h3>Purpose</h3>
+                    <p>${test.purpose}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Indications</h3>
+                    <p>${test.indications}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Patient Preparation</h3>
+                    <p>${test.preparation}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Fasting Requirements</h3>
+                    <p>${test.fasting}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Collection Timing</h3>
+                    <p>${test.timing}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Vial / Container</h3>
+                    <p>${test.vial}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Sample Type</h3>
+                    <p>${test.sampleType}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Transport & Storage</h3>
+                    <p>${test.transport}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Important Interferences</h3>
+                    <div class="detail-warning">${test.interferences}</div>
+                </div>
+                <div class="detail-section">
+                    <h3>Reference Interval</h3>
+                    <p>${test.referenceInterval}</p>
+                    <p style="font-size:0.8rem; color: var(--text-light); margin-top:0.3rem;">⚠️ Reference intervals are assay-specific. Always verify with your laboratory's published ranges.</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Interpretation Pearls</h3>
+                    <div class="detail-pearl">${test.pearls}</div>
+                </div>
+                <div class="detail-section">
+                    <h3>Related Tests</h3>
+                    <p>${test.relatedTests.split(', ').map(t => `<span class="detail-tag">${t}</span>`).join('')}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>References</h3>
+                    <p style="font-size:0.85rem; color: var(--text-light);">${test.references}</p>
+                </div>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event.target === document.getElementById('modalOverlay')) {
+                closeModalDirect();
+            }
+        }
+
+        function closeModalDirect() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModalDirect();
+        });
+
+        // ===== SEARCH LOGIC =====
+        const searchInput = document.getElementById('searchInput');
+        const searchCount = document.getElementById('searchCount');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            const organCards = document.querySelectorAll('.organ-card');
+            let totalVisible = 0;
+            let anyOrganVisible = false;
+
+            if (!query) {
+                // Reset
+                organCards.forEach(card => {
+                    card.classList.remove('hidden');
+                    card.querySelectorAll('.test-btn').forEach(btn => btn.classList.remove('hidden'));
+                    // Close panels on clear
+                    card.querySelector('.organ-btn').classList.remove('active');
+                    card.querySelector('.organ-panel').classList.remove('open');
+                });
+                searchCount.textContent = '';
+                noResults.classList.remove('show');
+                return;
+            }
+
+            organCards.forEach(card => {
+                const testBtns = card.querySelectorAll('.test-btn');
+                let organHasMatch = false;
+
+                testBtns.forEach(btn => {
+                    const testName = btn.textContent.toLowerCase();
+                    if (testName.includes(query)) {
+                        btn.classList.remove('hidden');
+                        organHasMatch = true;
+                        totalVisible++;
+                    } else {
+                        btn.classList.add('hidden');
+                    }
+                });
+
+                if (organHasMatch) {
+                    card.classList.remove('hidden');
+                    // Auto-expand matching organs
+                    card.querySelector('.organ-btn').classList.add('active');
+                    card.querySelector('.organ-panel').classList.add('open');
+                    anyOrganVisible = true;
+                } else {
+                    card.classList.add('hidden');
+                    card.querySelector('.organ-btn').classList.remove('active');
+                    card.querySelector('.organ-panel').classList.remove('open');
+                }
+            });
+
+            searchCount.textContent = totalVisible > 0 ? `${totalVisible} test${totalVisible > 1 ? 's' : ''} found` : '';
+            noResults.classList.toggle('show', !anyOrganVisible);
+        });
+    </script>
+</body>
+</html>
+

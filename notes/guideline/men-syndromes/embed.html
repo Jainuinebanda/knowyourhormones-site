@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MEN1, MEN2A & MEN2B(MEN3) — Clinical Guideline Notes</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --teal:#0f7d8c; --teal-light:#e6f4f5; --amber:#c97b1e;
+    --amber-light:#fbeedd; --rose:#a13d4c; --rose-light:#f8e8ea; --ink:#20242c;
+    --paper:#fbfaf7; --line:#d8d3c8; --green:#2f7d5b; --green-light:#e6f2ec;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Georgia","Iowan Old Style",serif; line-height:1.55;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:40px 28px 80px;}
+  h1{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:2rem; color:var(--navy);
+    border-bottom:4px solid var(--navy); padding-bottom:14px; margin-bottom:6px;
+  }
+  .subtitle{font-family:"Helvetica Neue",Arial,sans-serif; color:#6b6b6b; font-size:0.95rem; margin-bottom:36px;}
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif; color:#fff; background:var(--navy);
+    padding:10px 16px; border-radius:4px; font-size:1.25rem; margin-top:52px;
+  }
+  h3{
+    font-family:"Helvetica Neue",Arial,sans-serif; color:var(--teal); border-left:4px solid var(--teal);
+    padding-left:10px; font-size:1.05rem; margin-top:30px;
+  }
+  h4{font-family:"Helvetica Neue",Arial,sans-serif; color:var(--rose); margin-bottom:6px;}
+  p{margin:10px 0;}
+  .callout{
+    background:var(--teal-light); border-left:4px solid var(--teal); padding:12px 16px;
+    border-radius:4px; margin:16px 0; font-size:0.95rem;
+  }
+  .callout.amber{background:var(--amber-light); border-left-color:var(--amber);}
+  .callout.rose{background:var(--rose-light); border-left-color:var(--rose);}
+  .callout.green{background:var(--green-light); border-left-color:var(--green);}
+  table{border-collapse:collapse; width:100%; margin:18px 0; font-size:0.9rem; font-family:"Helvetica Neue",Arial,sans-serif;}
+  th, td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:var(--navy); color:#fff; font-weight:600;}
+  tr:nth-child(even){background:#f2efe8;}
+  .diagram-box{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px;
+    margin:20px 0; box-shadow:0 1px 4px rgba(0,0,0,0.06); overflow-x:auto;
+  }
+  .diagram-caption{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.85rem; color:#6b6b6b;
+    text-align:center; margin-top:6px; font-style:italic;
+  }
+  .pill{
+    display:inline-block; font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.75rem;
+    padding:2px 10px; border-radius:12px; font-weight:600; margin-right:6px;
+  }
+  .pill.men1{background:var(--teal-light); color:var(--teal);}
+  .pill.men2a{background:var(--amber-light); color:var(--amber);}
+  .pill.men2b{background:var(--rose-light); color:var(--rose);}
+  ul{padding-left:22px;}
+  li{margin:4px 0;}
+  .toc{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px 24px;
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.92rem;
+  }
+  .toc a{color:var(--navy); text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .toc li{margin:6px 0;}
+  .source-note{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.78rem; color:#8a8a8a;
+    border-top:1px dashed var(--line); margin-top:60px; padding-top:16px;
+  }
+  code{background:#eee; padding:1px 5px; border-radius:3px; font-size:0.88em;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Multiple Endocrine Neoplasia Syndromes</h1>
+<div class="subtitle">Clinical guideline notes — MEN1 (2025 update), MEN2A, and MEN2B/"MEN3" &nbsp;|&nbsp; compiled for quick clinical reference</div>
+
+<div class="toc">
+<strong>Contents</strong>
+<ul>
+  <li><a href="#men1">1. MEN1 — 2025 Guideline Update</a>
+    <ul>
+      <li><a href="#men1-intro">1.1 Overview &amp; therapeutic goals</a></li>
+      <li><a href="#men1-dx">1.2 Diagnosis &amp; the MEN1-negative phenotype</a></li>
+      <li><a href="#men1-genetic">1.3 Genetic testing — who/when/how</a></li>
+      <li><a href="#men1-screen">1.4 Lifelong clinical surveillance</a></li>
+      <li><a href="#men1-mgmt">1.5 Tumour-specific management</a></li>
+      <li><a href="#men1-contro">1.6 Unresolved controversies</a></li>
+    </ul>
+  </li>
+  <li><a href="#men2">2. MEN2A</a></li>
+  <li><a href="#men2b">3. MEN2B ("MEN3")</a></li>
+  <li><a href="#compare">4. Side-by-side comparison — MEN1 vs MEN2A vs MEN2B</a></li>
+</ul>
+</div>
+
+<!-- ================= MEN1 ================= -->
+<h2 id="men1">1. MEN1 — 2025 Guideline Update <span class="pill men1">Brandi et al., Lancet Diabetes Endocrinol 2025</span></h2>
+
+<h3 id="men1-intro">1.1 Overview &amp; therapeutic goals</h3>
+<p>MEN1 is an <strong>autosomal dominant</strong> syndrome from inactivating <em>MEN1</em> (menin) mutations. Classic triad: <strong>P</strong>arathyroid (PHPT), <strong>P</strong>ancreatic NETs, <strong>P</strong>ituitary tumours ("3 P's"). Earlier, more asymptomatic diagnosis has shifted the field's focus from under-diagnosis toward avoiding <strong>over-surveillance and over-treatment</strong>.</p>
+
+<div class="callout">
+<strong>Four therapeutic goals (2025):</strong>
+<ul>
+<li>Prevent premature morbidity/mortality from hormonal syndromes or malignancy</li>
+<li>Preserve endocrine organ function via timely, targeted intervention</li>
+<li>Minimize screening/treatment burden (avoid over-surveillance of indolent lesions)</li>
+<li>Optimize quality of life — risk-adapted, individualized approach</li>
+</ul>
+</div>
+
+<h3 id="men1-dx">1.2 Diagnosis &amp; the MEN1-negative phenotype</h3>
+<p>Diagnostic criteria (clinical / familial / genetic) are largely unchanged. Key nuance: <strong>10–30%</strong> of clinical-MEN1 patients have no mutation on standard testing — repeat with whole-exome/genome sequencing detects mutations in ~50% of these "negative" cases.</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="330" y="10" width="240" height="50" rx="8" fill="#1b2a4a"/>
+  <text x="450" y="40" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Clinical MEN1 phenotype</text>
+
+  <line x1="450" y1="60" x2="450" y2="90" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="320" y="90" width="260" height="45" rx="8" fill="#0f7d8c"/>
+  <text x="450" y="118" text-anchor="middle" fill="white" font-size="13">MEN1 gene testing</text>
+
+  <line x1="450" y1="135" x2="450" y2="160" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="450,160 560,195 450,230 340,195" fill="#fbeedd" stroke="#c97b1e" stroke-width="2"/>
+  <text x="450" y="200" text-anchor="middle" font-size="12.5">MEN1 mutation found?</text>
+
+  <!-- YES branch -->
+  <line x1="560" y1="195" x2="700" y2="195" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="630" y="185" font-size="12" fill="#2f7d5b" font-weight="bold">YES</text>
+  <rect x="700" y="170" width="180" height="50" rx="8" fill="#2f7d5b"/>
+  <text x="790" y="192" text-anchor="middle" fill="white" font-size="12.5">Confirmed MEN1</text>
+  <text x="790" y="208" text-anchor="middle" fill="white" font-size="11">→ full surveillance protocol</text>
+
+  <!-- NO branch -->
+  <line x1="450" y1="230" x2="450" y2="255" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="465" y="248" font-size="12" fill="#a13d4c" font-weight="bold">NO</text>
+  <rect x="330" y="255" width="240" height="45" rx="8" fill="#a13d4c"/>
+  <text x="450" y="283" text-anchor="middle" fill="white" font-size="12.5">Repeat with WES/WGS</text>
+
+  <line x1="450" y1="300" x2="450" y2="325" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- three branches -->
+  <line x1="450" y1="325" x2="180" y2="360" stroke="#555" stroke-width="1.5"/>
+  <line x1="450" y1="325" x2="450" y2="360" stroke="#555" stroke-width="1.5"/>
+  <line x1="450" y1="325" x2="720" y2="360" stroke="#555" stroke-width="1.5"/>
+
+  <rect x="60" y="360" width="240" height="80" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="180" y="380" text-anchor="middle" font-size="11.5" font-weight="bold">Group 1</text>
+  <text x="180" y="396" text-anchor="middle" font-size="10.5">MEN1-like gene found</text>
+  <text x="180" y="410" text-anchor="middle" font-size="10">CDKN1B (MEN4), MAX (MEN5)</text>
+  <text x="180" y="424" text-anchor="middle" font-size="10">± SDHx (overlap phenotype)</text>
+
+  <rect x="330" y="360" width="240" height="80" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="450" y="380" text-anchor="middle" font-size="11.5" font-weight="bold">Group 2</text>
+  <text x="450" y="396" text-anchor="middle" font-size="10.5">Single-element gene found</text>
+  <text x="450" y="410" text-anchor="middle" font-size="10">RET, CDC73, CASR (PHPT)</text>
+  <text x="450" y="424" text-anchor="middle" font-size="10">AIP (pituitary)</text>
+
+  <rect x="600" y="360" width="240" height="80" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="720" y="380" text-anchor="middle" font-size="11.5" font-weight="bold">Group 3</text>
+  <text x="720" y="396" text-anchor="middle" font-size="10.5">No variant identified</text>
+  <text x="720" y="410" text-anchor="middle" font-size="10">More indolent course:</text>
+  <text x="720" y="424" text-anchor="middle" font-size="10">tumours ~9-13y later; median</text>
+  <text x="720" y="436" text-anchor="middle" font-size="10">survival 87y vs 73y</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+</svg>
+<div class="diagram-caption">Diagnostic pathway for clinical MEN1 phenotype and mutation-negative sub-groups (2025 guideline)</div>
+</div>
+
+<div class="callout amber">
+<strong>Also watch for phenocopies:</strong> family members within a known MEN1 kindred who develop an MEN1-type tumour (e.g. sporadic parathyroid adenoma) but do <em>not</em> carry the familial mutation (~10% in one large kindred study). These patients can be released from intensive MEN1 surveillance.
+</div>
+
+<div class="diagram-box">
+<svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <!-- central MEN1 node -->
+  <circle cx="90" cy="380" r="78" fill="#1b2a4a"/>
+  <text x="90" y="376" text-anchor="middle" fill="white" font-size="18" font-weight="bold">MEN1</text>
+  <text x="90" y="396" text-anchor="middle" fill="#cfd8e8" font-size="9">tumour spectrum</text>
+
+  <!-- 8 tumour-type nodes -->
+  <!-- y positions spaced across 40..730 -->
+  <g font-size="10.5">
+    <rect x="200" y="20" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="40" text-anchor="middle" font-weight="bold">Pituitary tumours</text>
+
+    <rect x="200" y="70" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="90" text-anchor="middle" font-weight="bold">PHPT</text>
+
+    <rect x="200" y="120" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="140" text-anchor="middle" font-weight="bold">Duodeno-pancreatic NETs</text>
+
+    <rect x="200" y="170" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="190" text-anchor="middle" font-weight="bold">Collagenomas, angiofibromas</text>
+
+    <rect x="200" y="220" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="240" text-anchor="middle" font-weight="bold">Thoracic NETs</text>
+
+    <rect x="200" y="270" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="290" text-anchor="middle" font-weight="bold">Adrenal cortex tumours</text>
+
+    <rect x="200" y="320" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="340" text-anchor="middle" font-weight="bold">PPGL</text>
+
+    <rect x="200" y="370" width="150" height="30" rx="6" fill="#e6f4f5" stroke="#0f7d8c"/>
+    <text x="275" y="390" text-anchor="middle" font-weight="bold">Meningioma</text>
+  </g>
+
+  <!-- lines from MEN1 to tumour nodes -->
+  <g stroke="#1b2a4a" stroke-width="1.3" fill="none" opacity="0.6">
+    <path d="M150,330 C170,300 180,80 200,35"/>
+    <path d="M155,340 C175,320 185,110 200,85"/>
+    <path d="M165,355 C185,345 190,150 200,135"/>
+    <path d="M168,365 C188,362 195,190 200,185"/>
+    <path d="M168,375 C190,375 195,235 200,235"/>
+    <path d="M165,388 C188,392 195,280 200,285"/>
+    <path d="M155,400 C178,415 190,325 200,335"/>
+    <path d="M150,412 C172,435 185,370 200,385"/>
+  </g>
+
+  <!-- differential syndrome nodes (right side) with associated tumours + gene -->
+  <g font-size="9.5">
+    <!-- HPGL -->
+    <rect x="470" y="10" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="27" text-anchor="middle" font-weight="bold">HPGL</text>
+    <rect x="660" y="10" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="27" text-anchor="middle">RCC, GIST</text>
+    <rect x="860" y="10" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="27" text-anchor="middle" font-style="italic">SDHx, TMEM127, FH</text>
+
+    <!-- FIPA -->
+    <rect x="470" y="46" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="63" text-anchor="middle" font-weight="bold">FIPA</text>
+    <rect x="660" y="46" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="63" text-anchor="middle">no other tumours</text>
+    <rect x="860" y="46" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="63" text-anchor="middle" font-style="italic">AIP, GPR101</text>
+
+    <!-- MEN2A -->
+    <rect x="470" y="82" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="99" text-anchor="middle" font-weight="bold">MEN2A</text>
+    <rect x="660" y="82" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="99" text-anchor="middle" font-size="8.5">medullary thyroid ca, lichen amyloid.</text>
+    <rect x="860" y="82" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="99" text-anchor="middle" font-style="italic">RET</text>
+
+    <!-- MEN4 -->
+    <rect x="470" y="118" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="135" text-anchor="middle" font-weight="bold">MEN4</text>
+    <rect x="660" y="118" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="135" text-anchor="middle" font-size="8.5">thyroid, colon, testicular, cervical ca</text>
+    <rect x="860" y="118" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="135" text-anchor="middle" font-style="italic">CDKN1B</text>
+
+    <!-- MEN5 -->
+    <rect x="470" y="154" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="171" text-anchor="middle" font-weight="bold">MEN5</text>
+    <rect x="660" y="154" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="171" text-anchor="middle" font-size="8.5">ganglioneuroma, neuroblast., lung ca</text>
+    <rect x="860" y="154" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="171" text-anchor="middle" font-style="italic">MAX</text>
+
+    <!-- HPT-JT -->
+    <rect x="470" y="190" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="207" text-anchor="middle" font-weight="bold">HPT-JT</text>
+    <rect x="660" y="190" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="207" text-anchor="middle" font-size="8.5">jaw tumour, uterine fibroma, renal cyst</text>
+    <rect x="860" y="190" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="207" text-anchor="middle" font-style="italic">CDC73</text>
+
+    <!-- FIHP -->
+    <rect x="470" y="226" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="243" text-anchor="middle" font-weight="bold">FIHP</text>
+    <rect x="660" y="226" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="243" text-anchor="middle">no other tumours</text>
+    <rect x="860" y="226" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="243" text-anchor="middle" font-style="italic">GCM2, CASR</text>
+
+    <!-- Carney complex -->
+    <rect x="470" y="262" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="279" text-anchor="middle" font-weight="bold">Carney complex</text>
+    <rect x="660" y="262" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="279" text-anchor="middle" font-size="8">myxoma, thyroid tumour, LCSST, schwannoma</text>
+    <rect x="860" y="262" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="279" text-anchor="middle" font-style="italic">PRKAR1A</text>
+
+    <!-- NF1 -->
+    <rect x="470" y="298" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="315" text-anchor="middle" font-weight="bold">NF1</text>
+    <rect x="660" y="298" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="315" text-anchor="middle" font-size="8.5">neurofibromas, gliomas, MPNST</text>
+    <rect x="860" y="298" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="315" text-anchor="middle" font-style="italic">NF1</text>
+
+    <!-- VHL -->
+    <rect x="470" y="334" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="351" text-anchor="middle" font-weight="bold">VHL</text>
+    <rect x="660" y="334" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="351" text-anchor="middle" font-size="8.5">RCC, ELST, haemangioblastoma</text>
+    <rect x="860" y="334" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="351" text-anchor="middle" font-style="italic">VHL</text>
+
+    <!-- DICER1 -->
+    <rect x="470" y="370" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="387" text-anchor="middle" font-weight="bold">DICER1</text>
+    <rect x="660" y="370" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="387" text-anchor="middle" font-size="8">PPB, pit. blastoma, cystic nephroma, SLCT</text>
+    <rect x="860" y="370" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="387" text-anchor="middle" font-style="italic">DICER1</text>
+
+    <!-- CHEK2 -->
+    <rect x="470" y="406" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="423" text-anchor="middle" font-weight="bold">CHEK2</text>
+    <rect x="660" y="406" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="423" text-anchor="middle" font-size="8">breast, prostate, ACC + other cancers</text>
+    <rect x="860" y="406" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="423" text-anchor="middle" font-style="italic">CHEK2</text>
+
+    <!-- PBMAH -->
+    <rect x="470" y="442" width="150" height="24" rx="5" fill="#fbeedd" stroke="#c97b1e"/>
+    <text x="545" y="459" text-anchor="middle" font-weight="bold">PBMAH</text>
+    <rect x="660" y="442" width="180" height="24" rx="5" fill="#fff" stroke="#d8d3c8"/>
+    <text x="750" y="459" text-anchor="middle">no other tumours</text>
+    <rect x="860" y="442" width="120" height="24" rx="5" fill="#f8e8ea" stroke="#a13d4c"/>
+    <text x="920" y="459" text-anchor="middle" font-style="italic">ARMC5</text>
+  </g>
+
+  <!-- connecting lines from tumour nodes (x=350) fanning out to the 13 syndrome rows (x=470) -->
+  <g stroke="#8a8a8a" stroke-width="1" fill="none" stroke-dasharray="3,2" opacity="0.75">
+    <path d="M350,35 C400,35 430,22 470,22"/>
+    <path d="M350,85 C410,85 430,58 470,58"/>
+    <path d="M350,85 C410,90 430,94 470,94"/>
+    <path d="M350,135 C400,135 430,130 470,130"/>
+    <path d="M350,135 C400,150 430,166 470,166"/>
+    <path d="M350,185 C400,190 430,202 470,202"/>
+    <path d="M350,235 C400,235 430,238 470,238"/>
+    <path d="M350,285 C400,270 430,274 470,274"/>
+    <path d="M350,285 C400,300 430,310 470,310"/>
+    <path d="M350,335 C400,335 430,346 470,346"/>
+    <path d="M350,335 C400,360 430,382 470,382"/>
+    <path d="M350,185 C400,395 430,418 470,418"/>
+    <path d="M350,385 C400,430 430,454 470,454"/>
+  </g>
+
+  <text x="500" y="500" font-size="11.5" fill="#6b6b6b" font-style="italic">
+    Simplified from article Figure 1 — full lines omitted for legibility; each MEN1 tumour type maps to ≥1 differential syndrome.
+  </text>
+  <text x="500" y="520" font-size="10.5" fill="#6b6b6b">HPGL = hereditary phaeo/paraganglioma; FIPA = familial isolated pituitary adenoma; HPT-JT = hyperparathyroidism-jaw tumour;</text>
+  <text x="500" y="536" font-size="10.5" fill="#6b6b6b">FIHP = familial isolated hyperparathyroidism; PBMAH = primary bilateral macronodular adrenal hyperplasia; LCSST = large-cell</text>
+  <text x="500" y="552" font-size="10.5" fill="#6b6b6b">calcifying Sertoli-cell tumour; PPB = pleuropulmonary blastoma; SLCT = Sertoli-Leydig cell tumour; ACC = adrenocortical carcinoma.</text>
+</svg>
+<div class="diagram-caption">Article Figure 1 (redrawn) — MEN1 tumour spectrum mapped to overlapping/differential endocrine neoplasia syndromes and their causative genes</div>
+</div>
+
+<h3 id="men1-genetic">1.3 Genetic testing — who / when / how</h3>
+
+<table>
+<tr><th>Parameter</th><th>2012 guideline</th><th>2025 guideline</th></tr>
+<tr><td>Index case criterion</td><td>≥2 classical MEN1 tumours</td><td>≥2 classical tumours; refined "atypical" &amp; "suspicious" categories</td></tr>
+<tr><td>Sporadic PHPT threshold</td><td>&lt;40y (varies)</td><td><strong>&lt;30 years</strong></td></tr>
+<tr><td>Sporadic PanNET threshold</td><td>—</td><td><strong>&lt;40 years</strong></td></tr>
+<tr><td>Pituitary adenoma</td><td>Narrower</td><td>All paediatric (&lt;19y); adults &lt;30y with functioning (except female microprolactinoma) or non-functioning &gt;1cm</td></tr>
+<tr><td>Thymic NET / gastrinoma</td><td>Age-limited</td><td><strong>Mandatory at any age</strong></td></tr>
+<tr><td>Somatic testing</td><td>Considered</td><td>Omitted (little therapeutic relevance)</td></tr>
+<tr><td>Testing method</td><td>Single-gene MEN1</td><td>Still single-gene first-line (contrasts with AACE panel approach)</td></tr>
+<tr><td>Age of testing in children</td><td>"As early as possible" (&lt;5y if asymptomatic)</td><td><strong>Within the first decade of life</strong></td></tr>
+</table>
+
+<div class="callout">
+<strong>If MEN1-negative:</strong> consider a secondary gene panel guided by phenotype — <em>CDKN1B, MAX, CDC73, CASR, RET, AIP</em> (e.g. UK "Endocrine neoplasia" R217 or "Familial hyperparathyroidism" R151 panels).
+</div>
+
+<h3 id="men1-screen">1.4 Lifelong clinical surveillance</h3>
+
+<div class="diagram-box">
+<svg viewBox="0 0 920 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="20" y="10" width="880" height="34" rx="6" fill="#1b2a4a"/>
+  <text x="460" y="33" text-anchor="middle" fill="white" font-size="15" font-weight="bold">MEN1 confirmed / at-risk carrier</text>
+
+  <!-- Childhood column -->
+  <rect x="30" y="70" width="420" height="24" fill="#0f7d8c" rx="4"/>
+  <text x="240" y="87" text-anchor="middle" fill="white" font-size="13" font-weight="bold">CHILDHOOD (annual clinical + growth/pubertal review)</text>
+
+  <rect x="30" y="110" width="200" height="140" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="130" y="130" text-anchor="middle" font-size="12" font-weight="bold">Biochemical</text>
+  <text x="130" y="150" text-anchor="middle" font-size="10.5">From age 10y</text>
+  <text x="130" y="167" text-anchor="middle" font-size="10">Ca, PRL, IGF-1</text>
+  <text x="130" y="184" text-anchor="middle" font-size="10">every 1–3 years</text>
+  <text x="130" y="205" text-anchor="middle" font-size="9.5" fill="#a13d4c">Gastrin in childhood:</text>
+  <text x="130" y="219" text-anchor="middle" font-size="9.5" fill="#a13d4c">no consensus</text>
+  <text x="130" y="238" text-anchor="middle" font-size="9.5">Insulinoma: symptom-based</text>
+  <text x="130" y="248" text-anchor="middle" font-size="9.5">screening from age 5y</text>
+
+  <rect x="250" y="110" width="200" height="140" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="350" y="130" text-anchor="middle" font-size="12" font-weight="bold">Imaging</text>
+  <text x="350" y="150" text-anchor="middle" font-size="10.5">Pancreas MRI (+ adrenal)</text>
+  <text x="350" y="166" text-anchor="middle" font-size="10">age 10–15y, repeat q2–3y</text>
+  <text x="350" y="190" text-anchor="middle" font-size="10.5">Pituitary MRI</text>
+  <text x="350" y="206" text-anchor="middle" font-size="10">no consensus on need;</text>
+  <text x="350" y="220" text-anchor="middle" font-size="10">if done, start age 15y</text>
+
+  <!-- Adult column -->
+  <rect x="470" y="70" width="420" height="24" fill="#a13d4c" rx="4"/>
+  <text x="680" y="87" text-anchor="middle" fill="white" font-size="13" font-weight="bold">ADULTHOOD (annual clinical + biochemical)</text>
+
+  <rect x="470" y="110" width="200" height="220" rx="8" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="570" y="130" text-anchor="middle" font-size="12" font-weight="bold">Biochemical (annual)</text>
+  <text x="570" y="152" text-anchor="middle" font-size="10.5">Serum Ca, gastrin,</text>
+  <text x="570" y="167" text-anchor="middle" font-size="10.5">prolactin, IGF-1</text>
+  <text x="570" y="190" text-anchor="middle" font-size="10">Additional tests guided</text>
+  <text x="570" y="204" text-anchor="middle" font-size="10">by clinical signs/symptoms</text>
+  <text x="570" y="230" text-anchor="middle" font-size="10" fill="#2f7d5b" font-weight="bold">New: breast cancer</text>
+  <text x="570" y="245" text-anchor="middle" font-size="10" fill="#2f7d5b" font-weight="bold">screening women ≥40y</text>
+  <text x="570" y="260" text-anchor="middle" font-size="9.5">(2–3× population risk)</text>
+
+  <rect x="690" y="110" width="200" height="220" rx="8" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="790" y="130" text-anchor="middle" font-size="12" font-weight="bold">Imaging</text>
+  <text x="790" y="152" text-anchor="middle" font-size="10">Pancreas + adrenal MRI</text>
+  <text x="790" y="166" text-anchor="middle" font-size="10">every 2–3 years</text>
+  <text x="790" y="188" text-anchor="middle" font-size="10">Thoracic CT from age 20–25y</text>
+  <text x="790" y="202" text-anchor="middle" font-size="10">every 3–5 years</text>
+  <text x="790" y="224" text-anchor="middle" font-size="10">Pituitary MRI every 3–5y</text>
+  <text x="790" y="238" text-anchor="middle" font-size="10" fill="#2f7d5b" font-weight="bold">may STOP at age 75</text>
+  <text x="790" y="258" text-anchor="middle" font-size="9.5">(if asymptomatic)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="30" y="360" width="860" height="230" rx="8" fill="#fff" stroke="#d8d3c8" stroke-width="1.5"/>
+  <text x="460" y="386" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b2a4a">Organ-specific onset of screening (2025 vs prior)</text>
+
+  <text x="55" y="415" font-size="11" font-weight="bold" fill="#0f7d8c">Parathyroid</text>
+  <text x="55" y="432" font-size="10">Ca only (no PTH) · start age 10y · annual</text>
+
+  <text x="55" y="460" font-size="11" font-weight="bold" fill="#0f7d8c">Pituitary</text>
+  <text x="55" y="477" font-size="10">Biochem from 10y / imaging from 15y · MRI q3–5y</text>
+
+  <text x="55" y="505" font-size="11" font-weight="bold" fill="#0f7d8c">Duodeno-pancreatic NET</text>
+  <text x="55" y="522" font-size="10">MRI preferred; start 10–15y; q2–3y if stable/negative</text>
+
+  <text x="470" y="415" font-size="11" font-weight="bold" fill="#a13d4c">Thoracic NET</text>
+  <text x="470" y="432" font-size="10">CT chest; start 20–25y (raised from 15y); q3–5y</text>
+
+  <text x="470" y="460" font-size="11" font-weight="bold" fill="#a13d4c">Adrenal</text>
+  <text x="470" y="477" font-size="10">With pancreas MRI, 10–15y; q2–3y</text>
+
+  <text x="470" y="505" font-size="11" font-weight="bold" fill="#a13d4c">Breast (women)</text>
+  <text x="470" y="522" font-size="10">From age 40y — new in 2025</text>
+
+  <text x="55" y="555" font-size="10" fill="#6b6b6b">Key theme: de-escalated frequency + delayed onset vs 2012 guideline, aimed at reducing over-surveillance burden</text>
+</svg>
+<div class="diagram-caption">2025 MEN1 lifelong surveillance schedule — paediatric vs adult</div>
+</div>
+
+<h3 id="men1-mgmt">1.5 Tumour-specific management</h3>
+
+<h4>Parathyroid (PHPT)</h4>
+<ul>
+<li>No immediate surgery mandated. <strong>Surgery indicated when:</strong> (i) corrected Ca &gt;1 mg/dL (0.25 mmol/L) above ULN, (ii) symptoms/target-organ involvement, or (iii) concurrent symptomatic gastrinoma.</li>
+<li><strong>Subtotal parathyroidectomy (SPTX)</strong> remains the preferred index operation — lower persistent/recurrent PHPT vs lesser resections, though ~20% risk of hypoparathyroidism.</li>
+<li>Total parathyroidectomy + autotransplantation — <strong>no longer recommended</strong> (higher permanent hypoparathyroidism, no added benefit).</li>
+<li>Paediatric cases: unilateral clearance may be considered to preserve function (2025 &amp; French guidelines; not in AACE).</li>
+</ul>
+
+<h4>Duodeno-pancreatic NETs</h4>
+<div class="diagram-box">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="20" y="15" width="260" height="260" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="150" y="40" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f7d8c">Non-functioning PanNET</text>
+  <text x="150" y="65" text-anchor="middle" font-size="10">Leading cause of premature</text>
+  <text x="150" y="79" text-anchor="middle" font-size="10">mortality in MEN1</text>
+  <text x="150" y="105" text-anchor="middle" font-size="10" font-weight="bold">≤2 cm:</text>
+  <text x="150" y="120" text-anchor="middle" font-size="10">active surveillance</text>
+  <text x="150" y="120" text-anchor="middle" font-size="10">active surveillance</text>
+  <text x="150" y="145" text-anchor="middle" font-size="10" font-weight="bold">Surgery if:</text>
+  <text x="150" y="163" text-anchor="middle" font-size="9.5">growing tumour, or</text>
+  <text x="150" y="178" text-anchor="middle" font-size="9.5">size ≥2cm + MDT discussion</text>
+  <text x="150" y="205" text-anchor="middle" font-size="9.5">MRI preferred imaging;</text>
+  <text x="150" y="220" text-anchor="middle" font-size="9.5">EUS/PET reserved for</text>
+  <text x="150" y="235" text-anchor="middle" font-size="9.5">surgical planning</text>
+
+  <rect x="310" y="15" width="260" height="260" rx="8" fill="#e6f2ec" stroke="#2f7d5b" stroke-width="1.5"/>
+  <text x="440" y="40" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2f7d5b">Insulinoma</text>
+  <text x="440" y="70" text-anchor="middle" font-size="10" font-weight="bold">Surgery = mainstay</text>
+  <text x="440" y="95" text-anchor="middle" font-size="10">Enucleation if feasible</text>
+  <text x="440" y="120" text-anchor="middle" font-size="9.5">(preserves pancreatic</text>
+  <text x="440" y="134" text-anchor="middle" font-size="9.5">function)</text>
+  <text x="440" y="160" text-anchor="middle" font-size="9.5" fill="#a13d4c">Preoperative localisation</text>
+  <text x="440" y="174" text-anchor="middle" font-size="9.5" fill="#a13d4c">can be challenging</text>
+  <text x="440" y="200" text-anchor="middle" font-size="9.5">Symptom-based screening</text>
+  <text x="440" y="214" text-anchor="middle" font-size="9.5">from age 5y</text>
+
+  <rect x="600" y="15" width="280" height="260" rx="8" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="740" y="40" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#a13d4c">Gastrinoma</text>
+  <text x="740" y="65" text-anchor="middle" font-size="10">Goals: control hypergastrinaemia</text>
+  <text x="740" y="79" text-anchor="middle" font-size="10">symptoms; reduce metastatic risk</text>
+  <text x="740" y="103" text-anchor="middle" font-size="9.5">~80% nodal metastasis rate</text>
+  <text x="740" y="117" text-anchor="middle" font-size="9.5">despite small primary size</text>
+  <text x="740" y="140" text-anchor="middle" font-size="9.5">High-dose PPI controls</text>
+  <text x="740" y="154" text-anchor="middle" font-size="9.5">Zollinger-Ellison symptoms</text>
+  <text x="740" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#a13d4c">No definitive recommendation</text>
+  <text x="740" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#a13d4c">on timing/extent of surgery</text>
+  <text x="740" y="215" text-anchor="middle" font-size="9.5">→ refer to specialised centre</text>
+  <text x="740" y="235" text-anchor="middle" font-size="9.5">5-year survival still 80–90%</text>
+</svg>
+<div class="diagram-caption">Management of duodeno-pancreatic NETs in MEN1 (2025 guideline)</div>
+</div>
+
+<h4>Pituitary tumours</h4>
+<p>Biological behaviour now considered to closely mirror <strong>sporadic</strong> adenomas (more frequent plurihormonal secretion/multifocality aside). Management follows sporadic-tumour protocols, including dopamine agonist responsiveness of prolactinomas — a firmer position than 2012.</p>
+
+<h4>Thoracic NETs</h4>
+<ul>
+<li>Thymic: surgery is mainstay; transcervical thymectomy at time of parathyroidectomy is <em>not</em> equivalent to complete prophylactic thymectomy (French guideline recommends the latter in high-risk families; 2025 guideline does not).</li>
+<li>Bronchopulmonary: active surveillance reasonable for small (&lt;1–2cm) indolent tumours; surgery reserved for selected cases.</li>
+</ul>
+
+<h3 id="men1-contro">1.6 Unresolved controversies</h3>
+<ul>
+<li>&gt;80% of evidence base is still retrospective — need for prospective international registries.</li>
+<li>Cost-effectiveness of intensive genetic screening (e.g. all &lt;30y pituitary adenoma except female microprolactinoma) unclear.</li>
+<li>Single-gene vs multigene panel testing — 2025 guideline favours single-gene, contradicting emerging panel-based diagnostic-yield data.</li>
+<li>Decade-of-life genetic screening: early intervention vs psychological burden of testing children.</li>
+<li>Management of incidental somatic MEN1 variants — undefined.</li>
+<li>CT-based thymic NET surveillance raises cumulative radiation-exposure concerns in a young population.</li>
+</ul>
+
+<!-- ================= MEN2A ================= -->
+<h2 id="men2">2. MEN2A <span class="pill men2a">ATA 2015 (current basis) + 2025 MTC management literature</span></h2>
+
+<p>MEN2A is caused by <strong>germline activating <em>RET</em> proto-oncogene</strong> mutations (autosomal dominant). Classic triad: <strong>M</strong>edullary thyroid carcinoma (MTC, ~95–100% penetrance), <strong>P</strong>heochromocytoma (~50%), <strong>P</strong>rimary hyperparathyroidism (~20–30%). Variants include MEN2A with cutaneous lichen amyloidosis and MEN2A with Hirschsprung disease.</p>
+
+<div class="callout amber">
+<strong>ATA risk categories relevant to MEN2A:</strong> <em>Highest risk</em> = M918T (defines MEN2B, see below); <em>High risk</em> = codon 634 mutations; <em>Moderate risk</em> = other RET mutations (most MEN2A). Note: a 2017 JCEM cohort found moderate- vs high-risk RET category did not reliably predict disease aggressiveness in individual patients — genotype guides timing, not certainty of outcome.
+</div>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="300" y="10" width="300" height="40" rx="8" fill="#1b2a4a"/>
+  <text x="450" y="35" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Confirmed RET germline mutation</text>
+
+  <line x1="450" y1="50" x2="450" y2="75" stroke="#555" stroke-width="2" marker-end="url(#arrow2)"/>
+  <polygon points="450,75 580,115 450,155 320,115" fill="#fbeedd" stroke="#c97b1e" stroke-width="2"/>
+  <text x="450" y="120" text-anchor="middle" font-size="12">RET risk category?</text>
+
+  <!-- high risk branch codon 634 -->
+  <line x1="450" y1="155" x2="230" y2="200" stroke="#555" stroke-width="1.5"/>
+  <rect x="80" y="200" width="300" height="90" rx="8" fill="#fbeedd" stroke="#c97b1e" stroke-width="1.5"/>
+  <text x="230" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#c97b1e">HIGH RISK — codon 634</text>
+  <text x="230" y="242" text-anchor="middle" font-size="10.5">Prophylactic thyroidectomy</text>
+  <text x="230" y="257" text-anchor="middle" font-size="11" font-weight="bold">before age 5 years</text>
+  <text x="230" y="277" text-anchor="middle" font-size="9.5">(or earlier if calcitonin rising)</text>
+
+  <!-- moderate risk -->
+  <line x1="450" y1="155" x2="450" y2="200" stroke="#555" stroke-width="1.5"/>
+  <rect x="330" y="200" width="240" height="90" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="450" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f7d8c">MODERATE RISK</text>
+  <text x="450" y="240" text-anchor="middle" font-size="10">(other RET codons)</text>
+  <text x="450" y="258" text-anchor="middle" font-size="10.5">Thyroidectomy timing</text>
+  <text x="450" y="273" text-anchor="middle" font-size="10">individualized: calcitonin trend,</text>
+  <text x="450" y="286" text-anchor="middle" font-size="10">US findings, family history, preference</text>
+
+  <!-- highest risk -->
+  <line x1="450" y1="155" x2="700" y2="200" stroke="#555" stroke-width="1.5"/>
+  <rect x="570" y="200" width="280" height="90" rx="8" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="710" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#a13d4c">HIGHEST RISK — M918T</text>
+  <text x="710" y="240" text-anchor="middle" font-size="10">= MEN2B phenotype</text>
+  <text x="710" y="258" text-anchor="middle" font-size="11" font-weight="bold">→ see MEN2B pathway</text>
+  <text x="710" y="275" text-anchor="middle" font-size="9.5">(thyroidectomy in 1st year of life)</text>
+
+  <!-- pheo + phpt screening bar -->
+  <rect x="80" y="320" width="770" height="90" rx="8" fill="#fff" stroke="#d8d3c8" stroke-width="1.5"/>
+  <text x="465" y="343" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1b2a4a">Concurrent lifelong screening — all MEN2A carriers</text>
+  <text x="140" y="368" text-anchor="middle" font-size="10.5" font-weight="bold">Pheochromocytoma</text>
+  <text x="140" y="384" text-anchor="middle" font-size="9.5">annual plasma/urine free</text>
+  <text x="140" y="397" text-anchor="middle" font-size="9.5">metanephrines from ~age 11y</text>
+
+  <text x="465" y="368" text-anchor="middle" font-size="10.5" font-weight="bold">Hyperparathyroidism</text>
+  <text x="465" y="384" text-anchor="middle" font-size="9.5">annual serum calcium/PTH</text>
+  <text x="465" y="397" text-anchor="middle" font-size="9.5">from ~age 11y</text>
+
+  <text x="740" y="368" text-anchor="middle" font-size="10.5" font-weight="bold">MTC follow-up</text>
+  <text x="740" y="384" text-anchor="middle" font-size="9.5">calcitonin + CEA</text>
+  <text x="740" y="397" text-anchor="middle" font-size="9.5">post-op surveillance</text>
+
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+</svg>
+<div class="diagram-caption">MEN2A — RET risk-stratified prophylactic thyroidectomy pathway (ATA framework)</div>
+</div>
+
+<h4>Practical points</h4>
+<ul>
+<li>Pheochromocytoma must always be biochemically excluded/treated <strong>before</strong> any thyroid or parathyroid surgery (risk of intraoperative catecholamine crisis).</li>
+<li>Total thyroidectomy (not subtotal) with central neck dissection guided by preoperative calcitonin/tumour size at time of intervention.</li>
+<li>Parathyroid disease in MEN2A is typically milder than MEN1; less-than-total parathyroidectomy is generally favoured, removing only enlarged glands.</li>
+</ul>
+
+<!-- ================= MEN2B / MEN3 ================= -->
+<h2 id="men2b">3. MEN2B ("MEN3") <span class="pill men2b">ATA highest-risk category</span></h2>
+
+<div class="callout rose">
+<strong>Nomenclature note:</strong> "MEN3" is the historical name for what is now almost universally called <strong>MEN2B</strong> in current guidelines. The two terms refer to the same syndrome — if you see "MEN3" in older literature, read it as MEN2B.
+</div>
+
+<p>MEN2B is driven predominantly by the <strong>RET M918T</strong> mutation (ATA <em>highest risk</em> category), and less commonly A883F. Phenotype: <strong>MTC (early, aggressive)</strong>, pheochromocytoma (~50%), <strong>mucosal/GI neuromas</strong>, <strong>marfanoid habitus</strong>, thickened corneal nerves — and notably, <strong>no</strong> primary hyperparathyroidism (distinguishing it from MEN2A).</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="300" y="10" width="300" height="40" rx="8" fill="#1b2a4a"/>
+  <text x="450" y="35" text-anchor="middle" fill="white" font-size="14" font-weight="bold">RET M918T (or A883F) confirmed</text>
+
+  <line x1="450" y1="50" x2="450" y2="80" stroke="#555" stroke-width="2" marker-end="url(#arrow3)"/>
+  <rect x="270" y="80" width="360" height="55" rx="8" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="450" y="103" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#a13d4c">Highest-risk (ATA-HST) category</text>
+  <text x="450" y="122" text-anchor="middle" font-size="10.5">Most aggressive, earliest-onset MTC of all RET genotypes</text>
+
+  <line x1="450" y1="135" x2="450" y2="160" stroke="#555" stroke-width="2" marker-end="url(#arrow3)"/>
+  <rect x="230" y="160" width="440" height="70" rx="8" fill="#fbeedd" stroke="#c97b1e" stroke-width="1.5"/>
+  <text x="450" y="183" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c97b1e">Total thyroidectomy within FIRST YEAR of life</text>
+  <text x="450" y="201" text-anchor="middle" font-size="10.5">(consider first few months) + central neck dissection</text>
+  <text x="450" y="217" text-anchor="middle" font-size="10">Delay beyond age 1y linked to higher MTC/recurrence risk</text>
+
+  <line x1="450" y1="230" x2="450" y2="255" stroke="#555" stroke-width="2" marker-end="url(#arrow3)"/>
+  <rect x="140" y="255" width="620" height="90" rx="8" fill="#e6f4f5" stroke="#0f7d8c" stroke-width="1.5"/>
+  <text x="450" y="277" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f7d8c">Concurrent screening</text>
+  <text x="270" y="298" text-anchor="middle" font-size="10">Pheochromocytoma: annual</text>
+  <text x="270" y="312" text-anchor="middle" font-size="10">metanephrines from ~age 11y</text>
+  <text x="630" y="298" text-anchor="middle" font-size="10">No PHPT screening needed</text>
+  <text x="630" y="312" text-anchor="middle" font-size="10">(hyperparathyroidism absent in MEN2B)</text>
+  <text x="450" y="332" text-anchor="middle" font-size="9.5">Recognise marfanoid habitus / mucosal neuromas early — often precede MTC diagnosis</text>
+
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+</svg>
+<div class="diagram-caption">MEN2B ("MEN3") — highest-risk RET pathway, earliest intervention of all MEN syndromes</div>
+</div>
+
+<div class="callout">
+Global multicentre retrospective data (n=345 MEN2B patients) show thyroidectomy performed <strong>before age 1</strong> significantly reduces persistent/recurrent MTC risk compared to later surgery — reinforcing the ATA "within the first year, possibly first months" recommendation.
+</div>
+
+<!-- ================= COMPARISON ================= -->
+<h2 id="compare">4. Side-by-side comparison</h2>
+
+<table>
+<tr><th>Feature</th><th>MEN1</th><th>MEN2A</th><th>MEN2B ("MEN3")</th></tr>
+<tr><td>Gene</td><td><em>MEN1</em> (tumour suppressor)</td><td><em>RET</em> (oncogene)</td><td><em>RET</em> — mainly M918T</td></tr>
+<tr><td>Core tumours</td><td>Parathyroid, pancreatic NET, pituitary</td><td>MTC, phaeo, PHPT</td><td>MTC (aggressive), phaeo, mucosal neuromas</td></tr>
+<tr><td>PHPT present?</td><td>Yes — common, early feature</td><td>Yes (~20–30%)</td><td><strong>No</strong></td></tr>
+<tr><td>Distinctive non-endocrine features</td><td>Collagenomas, angiofibromas, breast cancer risk</td><td>Cutaneous lichen amyloidosis, Hirschsprung (some variants)</td><td>Marfanoid habitus, mucosal/GI neuromas, thick corneal nerves</td></tr>
+<tr><td>Key preventive surgery</td><td>Individualised (Ca threshold / symptoms) — no fixed age</td><td>Thyroidectomy by age 5 (high-risk codon 634)</td><td>Thyroidectomy within <strong>first year of life</strong></td></tr>
+<tr><td>Genetic testing onset (children)</td><td>Within first decade of life</td><td>As soon as diagnosis suspected / at birth if familial</td><td>Immediately at birth/diagnosis (highest urgency)</td></tr>
+<tr><td>Governing body (most recent)</td><td>Brandi et al. 2025 / Lancet Diabetes Endocrinol</td><td>ATA 2015 (MTC) + updates</td><td>ATA 2015 (MTC) + updates</td></tr>
+</table>
+
+<div class="callout green">
+<strong>Clinical pearl:</strong> All three syndromes require pre-operative pheochromocytoma exclusion before any neck/adrenal surgery, and all are autosomal dominant with roughly 50% offspring transmission risk — genetic counselling of first-degree relatives is central to every syndrome's management.
+</div>
+
+<div class="source-note">
+Sources: Papalou &amp; Korbonits, "New directions in MEN1 management: navigating the new clinical practice guidelines," <em>Eur J Endocrinol</em> 2025;193:R71–R82 (summarising Brandi ML et al., <em>Lancet Diabetes Endocrinol</em> 2025;13(8):699-721); American Thyroid Association 2015 revised MTC guidelines (Wells SA et al., <em>Thyroid</em> 2015;25(6):567-610) and subsequent RET risk-stratification literature (2017–2025) for MEN2A/MEN2B sections. MEN2A/MEN2B content is a general synthesis for educational reference — always confirm current recommendations against the primary ATA/NCCN guideline documents before clinical use, as RET-specific management continues to evolve.
+</div>
+
+</div>
+</body>
+</html>

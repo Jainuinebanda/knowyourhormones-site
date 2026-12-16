@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Obesity OPD – Quick Form</title>
+<style>
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:15px;color:#222;}
+  h1{text-align:center;color:#1a4f8b;font-size:20px;margin:5px 0 15px;}
+  h2{background:#1a4f8b;color:#fff;padding:6px 10px;border-radius:5px;font-size:15px;margin:18px 0 8px;}
+  form{max-width:950px;margin:auto;background:#fff;padding:18px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;}
+  label{font-size:12px;color:#333;display:block;margin-bottom:2px;font-weight:500;}
+  input,select,textarea{width:100%;padding:5px 6px;border:1px solid #bbb;border-radius:4px;font-size:13px;}
+  textarea{min-height:45px;resize:vertical;}
+  .result{background:#eaf3ff;padding:8px 10px;border-left:4px solid #1a4f8b;margin:8px 0;border-radius:4px;font-size:13px;font-weight:500;}
+  .chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;margin-right:10px;}
+  button{background:#1a4f8b;color:#fff;border:none;padding:8px 18px;border-radius:5px;cursor:pointer;font-size:14px;margin:4px;}
+  button:hover{background:#143d6b;}
+  .btnrow{text-align:center;margin-top:15px;}
+  .risk-high{color:#b30000;font-weight:bold;}
+  .risk-mod{color:#cc7a00;font-weight:bold;}
+  .risk-low{color:#067a06;font-weight:bold;}
+  .small{font-size:11px;color:#666;}
+  @media print{body{background:#fff;}form{box-shadow:none;}button{display:none;}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<h1>Obesity Evaluation – OPD Quick Form</h1>
+<form id="f" onsubmit="event.preventDefault();calcAll();">
+
+<h2>Patient</h2>
+<div class="grid">
+  <div><label>ID</label><input name="pid"></div>
+  <div><label>Date</label><input type="date" name="date"></div>
+  <div><label>Name</label><input name="name"></div>
+  <div><label>Age</label><input type="number" id="age"></div>
+  <div><label>Sex</label><select id="sex"><option value="">--</option><option value="M">M</option><option value="F">F</option></select></div>
+  <div><label>Occupation</label><input name="occ"></div>
+</div>
+
+<h2>Anthropometry & Vitals</h2>
+<div class="grid">
+  <div><label>Weight (kg)</label><input type="number" step="0.1" id="wt" oninput="calcBMI()"></div>
+  <div><label>Height (cm)</label><input type="number" step="0.1" id="ht" oninput="calcBMI()"></div>
+  <div><label>BMI</label><input id="bmi" readonly></div>
+  <div><label>BMI Cat</label><input id="bmiCat" readonly></div>
+  <div><label>Waist (cm)</label><input type="number" step="0.1" id="waist" oninput="calcWHR()"></div>
+  <div><label>Hip (cm)</label><input type="number" step="0.1" id="hip" oninput="calcWHR()"></div>
+  <div><label>WHR</label><input id="whr" readonly></div>
+  <div><label>Neck (cm)</label><input type="number" step="0.1" id="neck"></div>
+  <div><label>Jeans size</label><input name="jeans"></div>
+  <div><label>BP (SBP/DBP)</label><input id="sbp" type="number" placeholder="SBP"></div>
+  <div><label>DBP</label><input id="dbp" type="number"></div>
+  <div><label>Pulse</label><input type="number" name="pulse"></div>
+</div>
+
+<h2>Comorbidities (tick + duration in yrs)</h2>
+<div class="grid" id="comorb"></div>
+<script>
+const cm=["HTN","T2DM","Dyslipidemia","CAD","Stroke","CKD","Fatty liver","PCOS","Hypothyroid","OSA","OA","Depression"];
+document.getElementById('comorb').innerHTML = cm.map((c,i)=>
+  `<div style="display:flex;gap:4px;align-items:center;">
+    <label class="chk"><input type="checkbox" name="cm_${i}">${c}</label>
+    <input type="number" step="0.1" name="cmd_${i}" placeholder="yr" style="width:50px;">
+  </div>`).join('');
+</script>
+
+<h2>Medication / History</h2>
+<div class="grid">
+  <div style="grid-column:span 2;"><label>Current medications</label><textarea name="meds"></textarea></div>
+  <div><label>Steroid use (type/duration)</label><input name="steroid"></div>
+  <div><label>Anti-obesity drug ever</label><input name="aod"></div>
+  <div><label>Thyroid status</label><select name="thy"><option>Euthyroid</option><option>Hypo on Rx</option><option>Hypo untreated</option><option>Not tested</option></select></div>
+  <div><label>TSH</label><input type="number" step="0.01" name="tsh"></div>
+</div>
+
+<h2>Labs</h2>
+<div class="grid">
+  <div><label>Hb</label><input type="number" step="0.1" name="hb"></div>
+  <div><label>FBS</label><input type="number" name="fbs"></div>
+  <div><label>HbA1c</label><input type="number" step="0.1" name="hba1c"></div>
+  <div><label>TC</label><input type="number" id="tc"></div>
+  <div><label>HDL</label><input type="number" id="hdl"></div>
+  <div><label>LDL</label><input type="number" name="ldl"></div>
+  <div><label>TG</label><input type="number" name="tg"></div>
+  <div><label>Creatinine</label><input type="number" step="0.01" name="creat"></div>
+</div>
+
+<h2>Diet & Lifestyle</h2>
+<div class="grid">
+  <div><label>Diet</label><select name="diet"><option>Veg</option><option>Non-veg</option><option>Eggetarian</option></select></div>
+  <div><label>Roti/day (total)</label><input type="number" step="0.5" name="roti"></div>
+  <div><label>Rice katori/day</label><input type="number" step="0.5" name="rice"></div>
+  <div><label>Sugary drinks/day</label><input type="number" step="0.5" name="sb"></div>
+  <div><label>Fast food/wk</label><input type="number" step="0.5" name="ff"></div>
+  <div><label>Exercise (min/day × d/wk)</label><input name="ex"></div>
+  <div><label>Sleep (hrs)</label><input type="number" step="0.5" name="sleep"></div>
+  <div><label>Smoking</label><select id="smk"><option value="0">No</option><option value="1">Yes</option></select></div>
+  <div><label>Alcohol</label><input name="alc"></div>
+</div>
+
+<h2>STOP-BANG (OSA screen)</h2>
+<div style="margin:6px 0;">
+  <label class="chk"><input type="checkbox" class="sb" id="sb_s">Snoring loud</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_t">Tired daytime</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_o">Observed apnea</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_p">HTN</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_b">BMI&gt;35 (auto)</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_a">Age&gt;50 (auto)</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_n">Neck&gt;40 (auto)</label>
+  <label class="chk"><input type="checkbox" class="sb" id="sb_g">Male (auto)</label>
+</div>
+<div class="result" id="sbRes">STOP-BANG: –</div>
+
+<h2>CV Risk (ASCVD 10-yr)</h2>
+<div class="grid">
+  <div><label>Diabetes</label><select id="dm"><option value="0">No</option><option value="1">Yes</option></select></div>
+  <div><label>On antihypertensive</label><select id="htnRx"><option value="0">No</option><option value="1">Yes</option></select></div>
+  <div><label>Race</label><select id="race"><option value="white">Other/S.Asian</option><option value="aa">African-American</option></select></div>
+</div>
+<div class="result" id="ascRes">ASCVD: –</div>
+
+<h2>EOSS Staging</h2>
+<div class="grid">
+  <div><label>Medical (0–4)</label><select id="em"><option value="0">0 None</option><option value="1">1 Subclinical</option><option value="2">2 Established</option><option value="3">3 End-organ</option><option value="4">4 End-stage</option></select></div>
+  <div><label>Functional (0–4)</label><select id="ef"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+  <div><label>Mental (0–4)</label><select id="ep"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+</div>
+<div class="result" id="eossRes">EOSS: –</div>
+
+<h2>Plan</h2>
+<div class="grid">
+  <div style="grid-column:1/-1;"><label>Assessment & Management</label><textarea name="plan"></textarea></div>
+  <div><label>Follow-up</label><input type="date" name="fu"></div>
+</div>
+
+<div class="btnrow">
+  <button type="submit">Calculate</button>
+  <button type="button" onclick="window.print()">Print/PDF</button>
+  <button type="reset">Reset</button>
+</div>
+</form>
+
+<script>
+function calcBMI(){
+  const w=+document.getElementById('wt').value, h=+document.getElementById('ht').value/100;
+  if(w&&h){
+    const b=w/(h*h);
+    document.getElementById('bmi').value=b.toFixed(1);
+    let c=b<18.5?'Underweight':b<23?'Normal':b<25?'Overweight':b<30?'Obese I':b<35?'Obese II':'Obese III';
+    document.getElementById('bmiCat').value=c;
+    document.getElementById('sb_b').checked=b>35;
+  }
+}
+function calcWHR(){
+  const w=+document.getElementById('waist').value, h=+document.getElementById('hip').value;
+  if(w&&h) document.getElementById('whr').value=(w/h).toFixed(2);
+}
+function calcSB(){
+  const age=+document.getElementById('age').value, nk=+document.getElementById('neck').value, sx=document.getElementById('sex').value;
+  document.getElementById('sb_a').checked=age>50;
+  document.getElementById('sb_n').checked=nk>40;
+  document.getElementById('sb_g').checked=sx==='M';
+  let s=0; document.querySelectorAll('.sb').forEach(c=>{if(c.checked)s++;});
+  let r='Low',cls='risk-low';
+  if(s>=5){r='High';cls='risk-high';} else if(s>=3){r='Intermediate';cls='risk-mod';}
+  document.getElementById('sbRes').innerHTML=`STOP-BANG: <span class="${cls}">${s}/8 – ${r}</span>`;
+}
+function calcASCVD(){
+  const age=+document.getElementById('age').value, sex=document.getElementById('sex').value, race=document.getElementById('race').value;
+  const tc=+document.getElementById('tc').value, hdl=+document.getElementById('hdl').value, sbp=+document.getElementById('sbp').value;
+  const htn=+document.getElementById('htnRx').value, dm=+document.getElementById('dm').value, smk=+document.getElementById('smk').value;
+  if(!age||!tc||!hdl||!sbp||!sex){document.getElementById('ascRes').innerText='ASCVD: need age/sex/TC/HDL/SBP';return;}
+  if(age<40||age>79){document.getElementById('ascRes').innerText='ASCVD valid age 40–79';return;}
+  const lA=Math.log(age),lT=Math.log(tc),lH=Math.log(hdl),lS=Math.log(sbp);
+  let sum,m,s0;
+  if(sex==='M'&&race==='aa'){sum=2.469*lA+0.302*lT-0.307*lH+(htn?1.916:1.809)*lS+0.549*smk+0.645*dm;m=19.54;s0=0.8954;}
+  else if(sex==='M'){sum=12.344*lA+11.853*lT-2.664*lA*lT-7.99*lH+1.769*lA*lH+(htn?1.797:1.764)*lS+7.837*smk-1.795*lA*smk+0.658*dm;m=61.18;s0=0.9144;}
+  else if(sex==='F'&&race==='aa'){sum=17.114*lA+0.94*lT-18.92*lH+4.475*lA*lH+(htn?29.291:27.82)*lS+(htn?-6.432:-6.087)*lA*lS+0.691*smk+0.874*dm;m=86.61;s0=0.9533;}
+  else{sum=-29.799*lA+4.884*lA*lA+13.54*lT-3.114*lA*lT-13.578*lH+3.149*lA*lH+(htn?2.019:1.957)*lS+7.574*smk-1.665*lA*smk+0.661*dm;m=-29.18;s0=0.9665;}
+  const r=(1-Math.pow(s0,Math.exp(sum-m)))*100;
+  let c='Low',cls='risk-low';
+  if(r>=20){c='High';cls='risk-high';} else if(r>=7.5){c='Intermediate';cls='risk-mod';} else if(r>=5){c='Borderline';cls='risk-mod';}
+  document.getElementById('ascRes').innerHTML=`10-yr ASCVD: <span class="${cls}">${r.toFixed(1)}% – ${c}</span>`;
+}
+function calcEOSS(){
+  const o=Math.max(+document.getElementById('em').value,+document.getElementById('ef').value,+document.getElementById('ep').value);
+  const t=["No risk factors","Subclinical – lifestyle Rx","Established comorbidity – intensify Rx","End-organ damage – aggressive Rx ± surgery","End-stage – intensive/palliative"];
+  let cls=o>=3?'risk-high':o===2?'risk-mod':'risk-low';
+  document.getElementById('eossRes').innerHTML=`EOSS Stage <span class="${cls}">${o}</span> – ${t[o]}`;
+}
+function calcAll(){calcBMI();calcWHR();calcSB();calcASCVD();calcEOSS();}
+</script>
+</body>
+</html>
+
+

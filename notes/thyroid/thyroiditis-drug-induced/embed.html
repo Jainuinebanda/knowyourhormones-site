@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thyroiditis &amp; Drug-Induced Thyroid Dysfunction — Clinical Notes</title>
+<style>
+  :root{
+    --navy:#12324a; --teal:#0e7d8c; --teal-light:#e5f3f5; --amber:#c2760f;
+    --amber-light:#faedd9; --rose:#a13d4c; --rose-light:#f8e8ea; --ink:#1e232b;
+    --paper:#fbfbf9; --line:#d7d9d6; --green:#2c7a52; --green-light:#e5f2ea;
+    --violet:#5b4b8a; --violet-light:#efeaf7;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:"Georgia","Iowan Old Style",serif; line-height:1.55;}
+  .wrap{max-width:1000px; margin:0 auto; padding:40px 28px 90px;}
+  h1{font-family:"Helvetica Neue",Arial,sans-serif; font-size:2rem; color:var(--navy); border-bottom:4px solid var(--navy); padding-bottom:14px; margin-bottom:6px;}
+  .subtitle{font-family:"Helvetica Neue",Arial,sans-serif; color:#6b6b6b; font-size:0.95rem; margin-bottom:36px;}
+  h2{font-family:"Helvetica Neue",Arial,sans-serif; color:#fff; background:var(--navy); padding:10px 16px; border-radius:4px; font-size:1.22rem; margin-top:56px;}
+  h3{font-family:"Helvetica Neue",Arial,sans-serif; color:var(--teal); border-left:4px solid var(--teal); padding-left:10px; font-size:1.05rem; margin-top:34px;}
+  h4{font-family:"Helvetica Neue",Arial,sans-serif; color:var(--rose); margin-bottom:6px;}
+  p{margin:10px 0;}
+  .callout{background:var(--teal-light); border-left:4px solid var(--teal); padding:12px 16px; border-radius:4px; margin:16px 0; font-size:0.95rem;}
+  .callout.amber{background:var(--amber-light); border-left-color:var(--amber);}
+  .callout.rose{background:var(--rose-light); border-left-color:var(--rose);}
+  .callout.green{background:var(--green-light); border-left-color:var(--green);}
+  .callout.violet{background:var(--violet-light); border-left-color:var(--violet);}
+  table{border-collapse:collapse; width:100%; margin:18px 0; font-size:0.88rem; font-family:"Helvetica Neue",Arial,sans-serif;}
+  th, td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  th{background:var(--navy); color:#fff; font-weight:600;}
+  tr:nth-child(even){background:#f1f1ee;}
+  .diagram-box{background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin:20px 0; box-shadow:0 1px 4px rgba(0,0,0,0.06); overflow-x:auto;}
+  .diagram-caption{font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.85rem; color:#6b6b6b; text-align:center; margin-top:6px; font-style:italic;}
+  .pill{display:inline-block; font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.72rem; padding:2px 10px; border-radius:12px; font-weight:600; margin-right:6px;}
+  .pill.a{background:var(--teal-light); color:var(--teal);}
+  .pill.b{background:var(--amber-light); color:var(--amber);}
+  .pill.c{background:var(--rose-light); color:var(--rose);}
+  ul{padding-left:22px;} li{margin:4px 0;}
+  .toc{background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px 24px; font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.9rem; column-count:2; column-gap:32px;}
+  .toc a{color:var(--navy); text-decoration:none;} .toc a:hover{text-decoration:underline;} .toc li{margin:5px 0; break-inside:avoid;}
+  .source-note{font-family:"Helvetica Neue",Arial,sans-serif; font-size:0.78rem; color:#8a8a8a; border-top:1px dashed var(--line); margin-top:60px; padding-top:16px;}
+  .case-card{background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:14px 0;}
+  .case-card h4{margin-top:0;}
+  code{background:#eee; padding:1px 5px; border-radius:3px; font-size:0.88em;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Thyroiditis &amp; Drug-Induced Thyroid Dysfunction</h1>
+<div class="subtitle">Clinical / nuclear medicine teaching notes — pathophysiology, classification, imaging, and treatment, with diagnostic flowcharts and comparison tables</div>
+
+<div class="toc">
+<strong>Contents</strong>
+<ul>
+  <li><a href="#intro">1. Definitions &amp; Clinical Significance</a></li>
+  <li><a href="#anatomy">2. Anatomy &amp; Pathophysiology</a></li>
+  <li><a href="#pathways">3. Three Pathogenic Pathways</a></li>
+  <li><a href="#classification">4. Classification of Thyroiditis</a></li>
+  <li><a href="#hashimoto">5. Hashimoto's Thyroiditis</a></li>
+  <li><a href="#subacute">6. Subacute (de Quervain) Thyroiditis</a></li>
+  <li><a href="#postpartum">7. Postpartum Thyroiditis</a></li>
+  <li><a href="#drug-overview">8. Drug-Induced Thyroiditis — Overview</a></li>
+  <li><a href="#amiodarone">9. Amiodarone-Induced Thyroid Dysfunction (AIT)</a></li>
+  <li><a href="#other-drugs">10. Other Culprit Drugs</a></li>
+  <li><a href="#cases">11. Case Vignettes</a></li>
+  <li><a href="#diagnostic-algorithm">12. Diagnostic Approach to Thyrotoxicosis</a></li>
+  <li><a href="#nm-pearls">13. Nuclear Medicine Imaging Pearls</a></li>
+  <li><a href="#us-doppler">14. Ultrasound &amp; Doppler Interpretation</a></li>
+  <li><a href="#treatment">15. Treatment Strategies by Type</a></li>
+  <li><a href="#monitoring">16. Monitoring &amp; Key Takeaways</a></li>
+</ul>
+</div>
+
+<!-- ============ 1. INTRO ============ -->
+<h2 id="intro">1. Definitions &amp; Clinical Significance</h2>
+<p><strong>Thyroiditis</strong> = a heterogeneous group of inflammatory thyroid disorders capable of causing transient or permanent thyroid dysfunction.</p>
+<div class="callout">
+<strong>Why it matters in nuclear medicine:</strong> thyroiditis is a frequent cause of <em>low-uptake thyrotoxicosis</em>. Distinguishing destructive thyroiditis from true hyperthyroidism with high uptake (Graves', toxic nodule) is critical, because the treatments are opposite — antithyroid drugs help Graves' but do nothing for a destructive process.
+</div>
+
+<h3>Classic triphasic clinical course</h3>
+<div class="diagram-box">
+<svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="20" y="60" width="260" height="90" rx="10" fill="#f8e8ea" stroke="#a13d4c" stroke-width="1.5"/>
+  <text x="150" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#a13d4c">1. Thyrotoxic phase</text>
+  <text x="150" y="108" text-anchor="middle" font-size="10.5">Release of preformed hormone</text>
+  <text x="150" y="122" text-anchor="middle" font-size="10.5">from damaged follicles</text>
+  <text x="150" y="140" text-anchor="middle" font-size="10" font-style="italic">Low RAIU on scan</text>
+
+  <line x1="280" y1="105" x2="330" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="330" y="60" width="260" height="90" rx="10" fill="#faedd9" stroke="#c2760f" stroke-width="1.5"/>
+  <text x="460" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2760f">2. Hypothyroid phase</text>
+  <text x="460" y="108" text-anchor="middle" font-size="10.5">Depletion of stored hormone</text>
+  <text x="460" y="122" text-anchor="middle" font-size="10.5">before follicular recovery</text>
+  <text x="460" y="140" text-anchor="middle" font-size="10" font-style="italic">May be transient or permanent</text>
+
+  <line x1="590" y1="105" x2="640" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="640" y="60" width="240" height="90" rx="10" fill="#e5f2ea" stroke="#2c7a52" stroke-width="1.5"/>
+  <text x="760" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c7a52">3. Recovery phase</text>
+  <text x="760" y="108" text-anchor="middle" font-size="10.5">Return to euthyroidism</text>
+  <text x="760" y="126" text-anchor="middle" font-size="10" font-style="italic">Permanent hypothyroidism</text>
+  <text x="760" y="140" text-anchor="middle" font-size="10" font-style="italic">may occur in some subtypes</text>
+
+  <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">Classic triphasic course of destructive thyroiditis (not every subtype completes all three phases)</div>
+</div>
+
+<!-- ============ 2. ANATOMY ============ -->
+<h2 id="anatomy">2. Anatomy &amp; Pathophysiology</h2>
+<p>The thyroid is a highly vascular, bilobed endocrine organ. Its functional unit — the <strong>follicle</strong> — actively accumulates iodide via the <strong>Sodium-Iodide Symporter (NIS)</strong>. Iodide is then organified by <strong>Thyroid Peroxidase (TPO)</strong> and coupled to form T4/T3, stored in colloid as thyroglobulin.</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="10" y="35" width="170" height="60" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="95" y="60" text-anchor="middle" font-size="11.5" font-weight="bold">Iodide uptake</text>
+  <text x="95" y="76" text-anchor="middle" font-size="9.5">via NIS (basolateral)</text>
+  <line x1="180" y1="65" x2="220" y2="65" stroke="#555" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="220" y="35" width="170" height="60" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="305" y="60" text-anchor="middle" font-size="11.5" font-weight="bold">Organification</text>
+  <text x="305" y="76" text-anchor="middle" font-size="9.5">via Thyroid Peroxidase (TPO)</text>
+  <line x1="390" y1="65" x2="430" y2="65" stroke="#555" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="430" y="35" width="170" height="60" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="515" y="60" text-anchor="middle" font-size="11.5" font-weight="bold">Coupling</text>
+  <text x="515" y="76" text-anchor="middle" font-size="9.5">MIT + DIT → T4 / T3</text>
+  <line x1="600" y1="65" x2="640" y2="65" stroke="#555" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="640" y="35" width="240" height="60" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="760" y="60" text-anchor="middle" font-size="11.5" font-weight="bold">Storage &amp; release</text>
+  <text x="760" y="76" text-anchor="middle" font-size="9.5">Colloid thyroglobulin → circulation</text>
+
+  <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">Key mechanism: iodide trapping and organification (the physiology thyroiditis disrupts)</div>
+</div>
+
+<table>
+<tr><th>Mechanism of inflammation</th><th>Example subtypes</th><th>Basic process</th></tr>
+<tr><td><strong>Autoimmune destruction</strong></td><td>Hashimoto's, Silent/Painless</td><td>Lymphocytic infiltration driven by TPO/Tg antibodies or TRAb</td></tr>
+<tr><td><strong>Direct cytotoxicity</strong></td><td>Amiodarone Type 2, TKIs</td><td>Drug-induced injury causing follicle rupture</td></tr>
+<tr><td><strong>Granulomatous</strong></td><td>Subacute (de Quervain)</td><td>Post-viral inflammatory response with giant-cell formation</td></tr>
+</table>
+
+<!-- ============ 3. PATHWAYS FLOWCHART ============ -->
+<h2 id="pathways">3. Three Pathogenic Pathways</h2>
+<p>Regardless of trigger, follicular injury and preformed-hormone release are the final common events. The three canonical pathways:</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+
+  <!-- Column headers -->
+  <rect x="10" y="10" width="300" height="30" rx="6" fill="#a13d4c"/>
+  <text x="160" y="30" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">Autoimmune (Hashimoto's/Painless)</text>
+
+  <rect x="330" y="10" width="300" height="30" rx="6" fill="#c2760f"/>
+  <text x="480" y="30" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">Infectious/Inflammatory (Subacute)</text>
+
+  <rect x="650" y="10" width="300" height="30" rx="6" fill="#0e7d8c"/>
+  <text x="800" y="30" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">Drug-Induced (Amiodarone/ICI)</text>
+
+  <!-- Column A: autoimmune -->
+  <g font-size="10.5">
+  <rect x="35" y="55" width="250" height="42" rx="6" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="160" y="80" text-anchor="middle">Genetic susceptibility (HLA-DR)</text>
+  <line x1="160" y1="97" x2="160" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="35" y="115" width="250" height="42" rx="6" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="160" y="140" text-anchor="middle">Loss of self-tolerance</text>
+  <line x1="160" y1="157" x2="160" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="35" y="175" width="250" height="42" rx="6" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="160" y="200" text-anchor="middle">Lymphocytic infiltration (T cells)</text>
+  <line x1="160" y1="217" x2="160" y2="235" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="35" y="235" width="250" height="42" rx="6" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="160" y="260" text-anchor="middle">Antibody production (TPO / Tg)</text>
+  <line x1="160" y1="277" x2="160" y2="295" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="35" y="295" width="250" height="46" rx="6" fill="#a13d4c"/>
+  <text x="160" y="315" text-anchor="middle" fill="white" font-weight="bold">Follicular destruction</text>
+  <text x="160" y="331" text-anchor="middle" fill="white" font-size="9.5">→ hypothyroidism over time</text>
+  </g>
+
+  <!-- Column B: infectious -->
+  <g font-size="10.5">
+  <rect x="355" y="55" width="250" height="42" rx="6" fill="#faedd9" stroke="#c2760f"/>
+  <text x="480" y="80" text-anchor="middle">Viral infection (URI)</text>
+  <line x1="480" y1="97" x2="480" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="355" y="115" width="250" height="42" rx="6" fill="#faedd9" stroke="#c2760f"/>
+  <text x="480" y="140" text-anchor="middle">Molecular mimicry trigger</text>
+  <line x1="480" y1="157" x2="480" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="355" y="175" width="250" height="42" rx="6" fill="#faedd9" stroke="#c2760f"/>
+  <text x="480" y="200" text-anchor="middle">Granulomatous inflammation</text>
+  <line x1="480" y1="217" x2="480" y2="235" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="355" y="235" width="250" height="42" rx="6" fill="#faedd9" stroke="#c2760f"/>
+  <text x="480" y="260" text-anchor="middle">Giant-cell formation</text>
+  <line x1="480" y1="277" x2="480" y2="295" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="355" y="295" width="250" height="46" rx="6" fill="#c2760f"/>
+  <text x="480" y="315" text-anchor="middle" fill="white" font-weight="bold">Follicular rupture</text>
+  <text x="480" y="331" text-anchor="middle" fill="white" font-size="9.5">→ hormone leak (self-limited)</text>
+  </g>
+
+  <!-- Column C: drug-induced -->
+  <g font-size="10.5">
+  <rect x="675" y="55" width="250" height="42" rx="6" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="800" y="80" text-anchor="middle">Drug exposure (iodine / ICI)</text>
+  <line x1="800" y1="97" x2="800" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="675" y="115" width="250" height="42" rx="6" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="800" y="135" text-anchor="middle">Direct cytotoxicity OR</text>
+  <text x="800" y="150" text-anchor="middle">immune activation</text>
+  <line x1="800" y1="157" x2="800" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="675" y="175" width="250" height="42" rx="6" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="800" y="200" text-anchor="middle">Follicular cell injury</text>
+  <line x1="800" y1="217" x2="800" y2="235" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="675" y="235" width="250" height="42" rx="6" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="800" y="260" text-anchor="middle">Loss of membrane integrity</text>
+  <line x1="800" y1="277" x2="800" y2="295" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <rect x="675" y="295" width="250" height="46" rx="6" fill="#0e7d8c"/>
+  <text x="800" y="315" text-anchor="middle" fill="white" font-weight="bold">Hormone release</text>
+  <text x="800" y="331" text-anchor="middle" fill="white" font-size="9.5">→ variable, may be permanent</text>
+  </g>
+
+  <text x="480" y="375" text-anchor="middle" font-size="11" fill="#6b6b6b" font-style="italic">All three pathways converge on preformed thyroid-hormone release from injured follicles — the basis of low-uptake thyrotoxicosis</text>
+
+  <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">Pathological basis of thyroiditis development — three convergent mechanisms</div>
+</div>
+
+<!-- ============ 4. CLASSIFICATION ============ -->
+<h2 id="classification">4. Classification of Thyroiditis</h2>
+
+<div class="diagram-box">
+<svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="380" y="10" width="200" height="36" rx="8" fill="#12324a"/>
+  <text x="480" y="33" text-anchor="middle" fill="white" font-size="13" font-weight="bold">THYROIDITIS</text>
+
+  <line x1="480" y1="46" x2="160" y2="80" stroke="#555" stroke-width="1.5"/>
+  <line x1="480" y1="46" x2="480" y2="80" stroke="#555" stroke-width="1.5"/>
+  <line x1="480" y1="46" x2="800" y2="80" stroke="#555" stroke-width="1.5"/>
+
+  <rect x="30" y="80" width="260" height="34" rx="6" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="160" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#a13d4c">1. Autoimmune / Painless</text>
+
+  <rect x="350" y="80" width="260" height="34" rx="6" fill="#faedd9" stroke="#c2760f"/>
+  <text x="480" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2760f">2. Painful Subtypes</text>
+
+  <rect x="670" y="80" width="260" height="34" rx="6" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="800" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#0e7d8c">3. Drug-Induced &amp; Other</text>
+
+  <g font-size="9.5">
+  <text x="40" y="132">• Hashimoto's — chronic lymphocytic, goitrous/atrophic</text>
+  <text x="40" y="148">• Painless (Silent) — sporadic, transient thyrotoxicosis</text>
+  <text x="40" y="164">• Postpartum — within 1 year of delivery</text>
+
+  <text x="360" y="132">• Subacute (de Quervain) — granulomatous, post-viral, tender goitre</text>
+  <text x="360" y="148">• Infectious (Suppurative) — bacterial/fungal, acute abscess</text>
+  <text x="360" y="164">• Riedel's — fibrous (rare, "woody" thyroid)</text>
+
+  <text x="680" y="132">• Amiodarone — Type 1 (Jod-Basedow) vs Type 2 (destructive)</text>
+  <text x="680" y="148">• Immunotherapy — checkpoint inhibitors, IL-2, IFN-α</text>
+  <text x="680" y="164">• Others — Lithium, TKIs</text>
+  <text x="680" y="180">• Radiation-induced — post I-131 or external beam</text>
+  </g>
+
+  <rect x="30" y="195" width="260" height="46" rx="6" fill="#fff" stroke="#d7d9d6"/>
+  <text x="160" y="215" text-anchor="middle" font-size="9.5" font-weight="bold">Imaging</text>
+  <text x="160" y="230" text-anchor="middle" font-size="9">Low uptake in destructive phase</text>
+
+  <rect x="350" y="195" width="260" height="46" rx="6" fill="#fff" stroke="#d7d9d6"/>
+  <text x="480" y="215" text-anchor="middle" font-size="9.5" font-weight="bold">Imaging</text>
+  <text x="480" y="230" text-anchor="middle" font-size="9">Diffuse low uptake (subacute); cold defect (suppurative)</text>
+
+  <rect x="670" y="195" width="260" height="46" rx="6" fill="#fff" stroke="#d7d9d6"/>
+  <text x="800" y="215" text-anchor="middle" font-size="9.5" font-weight="bold">Imaging</text>
+  <text x="800" y="230" text-anchor="middle" font-size="9">Variable — AIT2 low uptake; AIT1 normal/low</text>
+</svg>
+<div class="diagram-caption">Three-way classification of thyroiditis with characteristic imaging correlates</div>
+</div>
+
+<!-- ============ 5. HASHIMOTO ============ -->
+<h2 id="hashimoto">5. Hashimoto's Thyroiditis</h2>
+<p>Chronic autoimmune thyroiditis: lymphocytic infiltration, gradual thyroid tissue destruction, progression to hypothyroidism.</p>
+
+<table>
+<tr><th>Domain</th><th>Findings</th></tr>
+<tr><td><strong>Mechanism</strong></td><td>Autoimmune destruction via T-cell infiltration and autoantibodies</td></tr>
+<tr><td><strong>Antibodies</strong></td><td>TPO Ab (90–95%) and Tg Ab (60–80%) — hallmarks of disease</td></tr>
+<tr><td><strong>Presentation</strong></td><td>Firm, rubbery, painless goitre or atrophic gland</td></tr>
+<tr><td><strong>Symptoms (if hypothyroid)</strong></td><td>Fatigue, weight gain, cold intolerance, constipation</td></tr>
+<tr><td><strong>Labs</strong></td><td>Elevated TSH, low FT4 (overt) or normal FT4 (subclinical)</td></tr>
+<tr><td><strong>Ultrasound</strong></td><td>Heterogeneous, hypoechoic parenchyma with micronodules/pseudonodules</td></tr>
+<tr><td><strong>Nuclear medicine</strong></td><td>Uptake scan rarely needed; variable/patchy uptake if performed</td></tr>
+<tr><td><strong>Natural course</strong></td><td>Subclinical → overt hypothyroidism at ~5%/year</td></tr>
+<tr><td><strong>Treatment</strong></td><td>Levothyroxine (LT4) for overt or symptomatic subclinical disease</td></tr>
+<tr><td><strong>Monitoring</strong></td><td>Target TSH 0.5–4.0 mIU/L; usually lifelong therapy</td></tr>
+</table>
+
+<!-- ============ 6. SUBACUTE ============ -->
+<h2 id="subacute">6. Subacute (de Quervain) Thyroiditis</h2>
+<p>Self-limited, often post-viral, inflammatory disorder with anterior neck pain and a triphasic clinical course.</p>
+
+<table>
+<tr><th>Domain</th><th>Findings</th></tr>
+<tr><td><strong>Etiology</strong></td><td>Post upper-respiratory viral infection (Coxsackie, Influenza, Adenovirus, SARS-CoV-2)</td></tr>
+<tr><td><strong>Pathology</strong></td><td>Granulomatous inflammation; follicular destruction releases preformed hormone</td></tr>
+<tr><td><strong>Presentation</strong></td><td>Intense anterior neck pain (uni/bilateral) radiating to jaw/ear; fever, malaise</td></tr>
+<tr><td><strong>Labs</strong></td><td>Markedly elevated ESR (&gt;50–100 mm/h) and CRP; suppressed TSH in toxic phase</td></tr>
+<tr><td><strong>Nuclear medicine</strong></td><td><strong>Low RAI/Tc-99m uptake (&lt;5%)</strong> during thyrotoxic phase — diagnostic hallmark</td></tr>
+<tr><td><strong>Ultrasound</strong></td><td>Ill-defined, heterogeneous hypoechoic areas; decreased/absent Doppler vascularity</td></tr>
+<tr><td><strong>Course</strong></td><td>Thyrotoxicosis (3–6 wks) → transient hypothyroidism → recovery (~95%)</td></tr>
+<tr><td><strong>Pain management</strong></td><td>First-line: high-dose NSAIDs. Refractory: prednisone 40 mg/day, tapered over 4–6 wks</td></tr>
+<tr><td><strong>Thyrotoxic phase Rx</strong></td><td>Beta-blockers (propranolol) for symptoms. <strong>Antithyroid drugs NOT indicated</strong></td></tr>
+<tr><td><strong>Hypothyroid phase Rx</strong></td><td>Levothyroxine only if symptomatic/severe — usually temporary</td></tr>
+</table>
+
+<!-- ============ 7. POSTPARTUM ============ -->
+<h2 id="postpartum">7. Postpartum Thyroiditis</h2>
+<p>Autoimmune destructive thyroiditis within 12 months postpartum, with a classic triphasic pattern.</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="20" y="30" width="270" height="70" rx="8" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="155" y="55" text-anchor="middle" font-size="11.5" font-weight="bold">Thyrotoxicosis</text>
+  <text x="155" y="72" text-anchor="middle" font-size="10">Months 1–6 postpartum</text>
+  <text x="155" y="87" text-anchor="middle" font-size="9.5">Beta-blockers only; no ATDs</text>
+  <line x1="290" y1="65" x2="330" y2="65" stroke="#555" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="330" y="30" width="270" height="70" rx="8" fill="#faedd9" stroke="#c2760f"/>
+  <text x="465" y="55" text-anchor="middle" font-size="11.5" font-weight="bold">Hypothyroidism</text>
+  <text x="465" y="72" text-anchor="middle" font-size="10">Months 4–8 postpartum</text>
+  <text x="465" y="87" text-anchor="middle" font-size="9.5">LT4 if symptomatic/breastfeeding/TTC</text>
+  <line x1="600" y1="65" x2="640" y2="65" stroke="#555" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="640" y="30" width="240" height="70" rx="8" fill="#e5f2ea" stroke="#2c7a52"/>
+  <text x="760" y="55" text-anchor="middle" font-size="11.5" font-weight="bold">Euthyroidism</text>
+  <text x="760" y="72" text-anchor="middle" font-size="10">~12 months postpartum</text>
+  <text x="760" y="87" text-anchor="middle" font-size="9.5">Trial off LT4; assess recovery</text>
+
+  <defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">Triphasic pattern of postpartum thyroiditis</div>
+</div>
+
+<table>
+<tr><th>Domain</th><th>Findings</th></tr>
+<tr><td><strong>Onset / prevalence</strong></td><td>Within 12 months of delivery; occurs in 5–10% of women</td></tr>
+<tr><td><strong>Risk factors</strong></td><td>TPO Ab positivity in 1st trimester, type 1 diabetes, family history</td></tr>
+<tr><td><strong>Recurrence</strong></td><td>High risk (~70%) with subsequent pregnancies</td></tr>
+<tr><td><strong>Pregnancy planning</strong></td><td>Treat to TSH &lt; 2.5 mIU/L if planning conception</td></tr>
+<tr><td><strong>Long-term outcome</strong></td><td>Permanent hypothyroidism develops in 15–50% of cases</td></tr>
+<tr><td><strong>Follow-up</strong></td><td>Annual TSH screening — high risk of permanent hypothyroidism</td></tr>
+</table>
+
+<!-- ============ 8. DRUG OVERVIEW ============ -->
+<h2 id="drug-overview">8. Drug-Induced Thyroiditis — Overview</h2>
+
+<table>
+<tr><th>Common culprits</th><th>Clinical patterns</th><th>NM imaging pearls</th></tr>
+<tr><td>Amiodarone (37% iodine by weight)</td><td>Destructive thyrotoxicosis — release of preformed hormone (AIT Type 2, ICIs)</td><td>Destructive phase typically shows <strong>low RAI/Tc-99m uptake</strong></td></tr>
+<tr><td>Immunotherapy — checkpoint inhibitors, IFN-α, IL-2</td><td>Hypothyroidism — blocked synthesis/release (Lithium, iodine excess)</td><td>Consider recent iodine load (contrast/amiodarone) which suppresses uptake</td></tr>
+<tr><td>Lithium, Tyrosine Kinase Inhibitors, Alemtuzumab</td><td>Autoimmune activation — Graves' or Hashimoto's (e.g. alemtuzumab)</td><td>Uptake helps distinguish from Graves' (high uptake)</td></tr>
+</table>
+
+<div class="callout amber">
+<strong>Mechanism:</strong> direct toxicity, iodine excess, or immune activation. <strong>Pattern:</strong> can be triphasic, transient, or permanent. <strong>Pearl:</strong> low uptake ≠ inactive gland — it indicates injury or synthetic blockade.
+</div>
+
+<!-- ============ 9. AMIODARONE ============ -->
+<h2 id="amiodarone">9. Amiodarone-Induced Thyroid Dysfunction (AIT)</h2>
+<p>Amiodarone delivers a very high iodine load (75 mg organic iodine per 200 mg dose, metabolized to ~6 mg free iodine/day) and has direct thyroid cytotoxicity, plus inhibits 5'-deiodinase (↓ T4→T3 conversion).</p>
+
+<table>
+<tr><th>Prevalence</th><th>Value</th></tr>
+<tr><td>Amiodarone-Induced Thyrotoxicosis (AIT)</td><td>15–23%</td></tr>
+<tr><td>Amiodarone-Induced Hypothyroidism (AIH)</td><td>up to 20%</td></tr>
+<tr><td colspan="2"><em>Prevalence varies by regional iodine sufficiency</em></td></tr>
+</table>
+
+<h3>AIT Type 1 vs Type 2 — the essential differentiation</h3>
+<table>
+<tr><th>Feature</th><th>Type 1 (Jod-Basedow)</th><th>Type 2 (Destructive)</th></tr>
+<tr><td>Underlying gland</td><td>Abnormal (nodular goitre, latent Graves')</td><td>Normal gland</td></tr>
+<tr><td>Mechanism</td><td>Increased hormone synthesis from iodine load</td><td>Drug-induced destructive thyroiditis</td></tr>
+<tr><td>Doppler (STA PSV)</td><td>Hypervascular — "inferno" sign, PSV typically &gt;100 cm/s</td><td>Low/absent vascularity, PSV &lt;45–50 cm/s</td></tr>
+<tr><td>Scintigraphy</td><td>Normal/increased (iodine-deficient areas) or low-but-detectable (iodine-sufficient)</td><td>Very low/absent uptake</td></tr>
+<tr><td>Gland size</td><td>Enlarged, nodules common</td><td>Normal or slightly enlarged</td></tr>
+<tr><td>First-line treatment</td><td>High-dose thionamides (methimazole 40–60mg) ± potassium perchlorate</td><td>High-dose glucocorticoids (prednisone ~40mg/day, taper 2–3 months)</td></tr>
+</table>
+
+<div class="callout rose">
+<strong>Diagnostic challenge:</strong> mixed forms exist, and recent iodine load from amiodarone itself suppresses uptake in <em>both</em> types — Doppler ultrasound is often the essential differentiator, not scintigraphy alone.
+</div>
+
+<h3>Imaging decision pathway in AIT</h3>
+<div class="diagram-box">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="330" y="10" width="240" height="40" rx="8" fill="#12324a"/>
+  <text x="450" y="35" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">Suspected AIT on amiodarone</text>
+
+  <line x1="450" y1="50" x2="450" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a5)"/>
+  <rect x="300" y="75" width="300" height="42" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="450" y="100" text-anchor="middle" font-size="11.5">Ultrasound + Color Doppler (CFDS)</text>
+
+  <line x1="450" y1="117" x2="230" y2="150" stroke="#555" stroke-width="1.5"/>
+  <line x1="450" y1="117" x2="670" y2="150" stroke="#555" stroke-width="1.5"/>
+
+  <rect x="80" y="150" width="300" height="100" rx="8" fill="#faedd9" stroke="#c2760f"/>
+  <text x="230" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2760f">"Inferno" pattern</text>
+  <text x="230" y="190" text-anchor="middle" font-size="10">Hypervascular, PSV &gt;100 cm/s</text>
+  <text x="230" y="207" text-anchor="middle" font-size="10" font-weight="bold">→ AIT Type 1</text>
+  <text x="230" y="225" text-anchor="middle" font-size="9.5">Rx: Thionamides ± perchlorate</text>
+  <text x="230" y="240" text-anchor="middle" font-size="9.5">(uptake normal/high if iodine-deficient)</text>
+
+  <rect x="520" y="150" width="300" height="100" rx="8" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="670" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#a13d4c">Hypovascular pattern</text>
+  <text x="670" y="190" text-anchor="middle" font-size="10">Absent flow, PSV &lt;45–50 cm/s</text>
+  <text x="670" y="207" text-anchor="middle" font-size="10" font-weight="bold">→ AIT Type 2</text>
+  <text x="670" y="225" text-anchor="middle" font-size="9.5">Rx: High-dose glucocorticoids</text>
+  <text x="670" y="240" text-anchor="middle" font-size="9.5">(uptake very low/absent)</text>
+
+  <text x="450" y="278" text-anchor="middle" font-size="10" fill="#6b6b6b" font-style="italic">Mixed/indeterminate pattern → combination therapy (thionamide + steroid); response clarifies diagnosis retrospectively</text>
+
+  <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">AIT Type 1 vs Type 2 — ultrasound/Doppler-driven diagnostic and treatment pathway</div>
+</div>
+
+<!-- ============ 10. OTHER DRUGS ============ -->
+<h2 id="other-drugs">10. Other Culprit Drugs</h2>
+
+<table>
+<tr><th>Agent</th><th>Mechanism</th><th>Clinical pattern</th><th>Monitoring / notes</th></tr>
+<tr><td><strong>Lithium</strong></td><td>Inhibits thyroid hormone release; increases autoimmunity</td><td>Autoimmune hypo- or hyperthyroidism (Graves'); goitre common (~50%)</td><td>Also causes silent thyroiditis (~1.3/1000 person-years), distinct from goitrogenic effect — check TSH early in therapy</td></tr>
+<tr><td><strong>Cytokines (IFN-α, IL-2)</strong></td><td>Impaired iodine uptake, TPO inhibition, capillary regression</td><td>Biphasic destructive thyroiditis; rare silent painless thyroiditis</td><td>Often develops early in treatment course; TSH every 6–12 months</td></tr>
+<tr><td><strong>Tyrosine Kinase Inhibitors (TKIs)</strong></td><td>Destructive effect on follicular cells; capillary regression</td><td>Primarily hypothyroidism (sunitinib, sorafenib); some biphasic thyroiditis</td><td>Assess TRAb to distinguish Graves' vs destructive process; uptake low in destructive, high in Graves'</td></tr>
+<tr><td><strong>Checkpoint Inhibitors (ICIs)</strong></td><td>Immune activation against thyroid</td><td>Destructive thyroiditis most common → transient thyrotoxicosis → often permanent hypothyroidism</td><td>Low uptake on imaging; beta-blockers not antithyroids for toxic phase; LT4 for hypothyroid phase</td></tr>
+<tr><td><strong>Alemtuzumab (IRT)</strong></td><td>Immune reconstitution — fluctuating TRAb (stimulating ↔ blocking)</td><td>Graves' disease predominates; can alternate hyper-/hypothyroid</td><td><strong>Mandatory TSH every 3 months for 4 years</strong> after last dose (ETA 2019) — delayed onset risk</td></tr>
+</table>
+
+<!-- ============ 11. CASES ============ -->
+<h2 id="cases">11. Case Vignettes</h2>
+
+<div class="case-card">
+<h4>Delayed AIT after weight loss (2026, Mayo Clinic FL)</h4>
+<p><strong>Patient:</strong> 60M, VT history, amiodarone stopped 14 months prior, on tirzepatide. 54 kg weight loss over 12 months → new AF with RVR, severe thyrotoxicosis.</p>
+<p><strong>Findings:</strong> heterogeneous US without hypervascularity; TRAb/TSI negative; urine iodine markedly elevated (2323 µg/g Cr).</p>
+<p><strong>Mechanism:</strong> rapid mobilization of lipophilic amiodarone/metabolites from adipose stores during GLP-1-agonist-driven weight loss → late-onset Type 2 AIT.</p>
+<p><strong>Outcome:</strong> prednisone + methimazole → transient hypothyroidism; no recurrence on GLP-1 re-initiation.</p>
+</div>
+
+<div class="case-card">
+<h4>AIT presenting as arrhythmia (2023, Croatia)</h4>
+<p><strong>Patient:</strong> 36M, LV cardiomyopathy, amiodarone stopped &lt;4 months prior. Presented with NSVT (114 paroxysms, HR to 200bpm), weight loss.</p>
+<p><strong>Findings:</strong> Tc-99m non-visualization of both lobes initially (Type 2 AIT) → diffusely increased uptake 2 months later (evolved to Graves' disease).</p>
+<p><strong>Outcome:</strong> normalized after 9 months of antithyroid therapy; arrhythmia resolved with thyroid treatment.</p>
+<p><strong>Pearl:</strong> treat reversible thyroid causes before considering ICD in cardiomyopathy patients.</p>
+</div>
+
+<div class="case-card">
+<h4>Lithium-induced silent thyroiditis (2022, Endocrine Society)</h4>
+<p><strong>Patient:</strong> 21M, bipolar disorder, newly started lithium. TSH suppressed within 1 week (1.42 → 0.1 → &lt;0.005 mIU/L over 6 weeks).</p>
+<p><strong>Findings:</strong> normal US; low I-123 uptake, no nodules; TSI/TPO negative.</p>
+<p><strong>Outcome:</strong> resolved after lithium discontinuation; euthyroid on alternative mood stabilizer (valproate).</p>
+</div>
+
+<div class="case-card">
+<h4>IFN-α sequential thyroid disorders (2011, Korean J Intern Med)</h4>
+<p><strong>Patient:</strong> 31F, chronic hepatitis C on pegylated IFN-α + ribavirin.</p>
+<p><strong>Phase 1 (7 months into therapy):</strong> destructive thyroiditis — Tc-99m non-visualization, TBII negative.</p>
+<p><strong>Phase 2 (2 months post-therapy):</strong> Graves' disease — diffusely increased uptake, TBII positive, rising TGAb.</p>
+<p><strong>Pearl:</strong> destructive thyroiditis may unmask autoimmunity leading to subsequent Graves' — repeat imaging if the phenotype changes.</p>
+</div>
+
+<div class="case-card">
+<h4>Nilotinib-induced destructive thyroiditis (2015)</h4>
+<p><strong>Patient:</strong> 53F, CML, nilotinib initiated 2 weeks prior. Severe palpitations, rapidly enlarging painful neck mass, AFib.</p>
+<p><strong>Findings:</strong> RAIU 1.7% (very low); thyroid enlarged to 60g, tender; ESR 80mm/hr; thyroglobulin markedly elevated.</p>
+<p><strong>Outcome:</strong> nilotinib discontinued + high-dose hydrocortisone → rapid recovery within 5 days; up to 60% of TKI patients may develop thyroid dysfunction.</p>
+</div>
+
+<!-- ============ 12. DIAGNOSTIC ALGORITHM ============ -->
+<h2 id="diagnostic-algorithm">12. Diagnostic Approach to Thyrotoxicosis</h2>
+
+<div class="diagram-box">
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="330" y="10" width="300" height="46" rx="8" fill="#12324a"/>
+  <text x="480" y="30" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Step 1: Clinical suspicion</text>
+  <text x="480" y="46" text-anchor="middle" fill="white" font-size="10">Palpitations, weight loss, tremor</text>
+
+  <line x1="480" y1="56" x2="480" y2="80" stroke="#555" stroke-width="2" marker-end="url(#a6)"/>
+  <rect x="330" y="80" width="300" height="46" rx="8" fill="#0e7d8c"/>
+  <text x="480" y="100" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Step 2: Confirm biochemically</text>
+  <text x="480" y="116" text-anchor="middle" fill="white" font-size="10">Suppressed TSH, elevated FT4/T3</text>
+
+  <line x1="480" y1="126" x2="480" y2="150" stroke="#555" stroke-width="2" marker-end="url(#a6)"/>
+  <rect x="300" y="150" width="360" height="46" rx="8" fill="#c2760f"/>
+  <text x="480" y="170" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Step 3: Radioactive iodine uptake (RAIU)</text>
+  <text x="480" y="186" text-anchor="middle" fill="white" font-size="10">Tc-99m pertechnetate or I-123 scan</text>
+
+  <line x1="480" y1="196" x2="160" y2="230" stroke="#555" stroke-width="1.5"/>
+  <line x1="480" y1="196" x2="480" y2="230" stroke="#555" stroke-width="1.5"/>
+  <line x1="480" y1="196" x2="800" y2="230" stroke="#555" stroke-width="1.5"/>
+
+  <!-- High/normal diffuse -->
+  <rect x="30" y="230" width="260" height="80" rx="8" fill="#e5f2ea" stroke="#2c7a52"/>
+  <text x="160" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2c7a52">High/normal uptake — diffuse</text>
+  <text x="160" y="270" text-anchor="middle" font-size="10">→ Graves' disease</text>
+  <line x1="160" y1="310" x2="160" y2="330" stroke="#555" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="30" y="330" width="260" height="46" rx="8" fill="#fff" stroke="#2c7a52"/>
+  <text x="160" y="350" text-anchor="middle" font-size="10">Treat: ATDs, RAI ablation,</text>
+  <text x="160" y="365" text-anchor="middle" font-size="10">or surgery</text>
+
+  <!-- Focal -->
+  <rect x="350" y="230" width="260" height="80" rx="8" fill="#efeaf7" stroke="#5b4b8a"/>
+  <text x="480" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5b4b8a">High/normal uptake — focal</text>
+  <text x="480" y="270" text-anchor="middle" font-size="10">→ Toxic adenoma / MNG</text>
+  <line x1="480" y1="310" x2="480" y2="330" stroke="#555" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="350" y="330" width="260" height="46" rx="8" fill="#fff" stroke="#5b4b8a"/>
+  <text x="480" y="350" text-anchor="middle" font-size="10">Treat: RAI ablation</text>
+  <text x="480" y="365" text-anchor="middle" font-size="10">or surgery</text>
+
+  <!-- Low uptake -->
+  <rect x="670" y="230" width="260" height="80" rx="8" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="800" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#a13d4c">Low / absent uptake</text>
+  <text x="800" y="270" text-anchor="middle" font-size="10">→ Destructive thyroiditis</text>
+  <text x="800" y="286" text-anchor="middle" font-size="9">(subacute, silent/postpartum,</text>
+  <text x="800" y="300" text-anchor="middle" font-size="9">AIT-2, ICI-induced)</text>
+  <line x1="800" y1="310" x2="800" y2="330" stroke="#555" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="670" y="330" width="260" height="46" rx="8" fill="#fff" stroke="#a13d4c"/>
+  <text x="800" y="350" text-anchor="middle" font-size="10">Treat: beta-blockers ± steroids</text>
+  <text x="800" y="365" text-anchor="middle" font-size="10" font-weight="bold">NOT antithyroid drugs</text>
+
+  <rect x="60" y="400" width="840" height="100" rx="8" fill="#fff" stroke="#d7d9d6"/>
+  <text x="480" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#12324a">Critical caveat</text>
+  <text x="480" y="450" text-anchor="middle" font-size="10.5">Recent iodine load (CT contrast, amiodarone) suppresses uptake even in true hyperthyroid states</text>
+  <text x="480" y="468" text-anchor="middle" font-size="10.5">(Graves'/AIT1) — always correlate an equivocal or unexpectedly low uptake scan with ultrasound Doppler</text>
+  <text x="480" y="486" text-anchor="middle" font-size="10.5" font-style="italic">High clinical thyrotoxicosis + LOW uptake = strongly suggests a destructive process</text>
+
+  <defs><marker id="a6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+</svg>
+<div class="diagram-caption">Diagnostic algorithm for thyrotoxicosis — biochemistry → uptake scan → aetiology-specific treatment</div>
+</div>
+
+<!-- ============ 13. NM PEARLS ============ -->
+<h2 id="nm-pearls">13. Nuclear Medicine Imaging Pearls</h2>
+
+<table>
+<tr><th>Uptake pattern</th><th>Differential diagnosis</th></tr>
+<tr><td><strong>Low / absent uptake</strong></td><td>Subacute (de Quervain) thyroiditis · Painless/postpartum thyroiditis · Amiodarone Type 2 (destructive) · Cytokine-induced/ICI thyroiditis · Exogenous hormone ingestion</td></tr>
+<tr><td><strong>Normal / high uptake</strong></td><td>Graves' disease (diffusely increased) · Toxic adenoma/MNG (focal hot spots) · Amiodarone Type 1 (variable/high in iodine-deficient regions)</td></tr>
+</table>
+
+<div class="callout">
+<strong>Interpretation pearls:</strong>
+<ul>
+<li><strong>Discordance rule:</strong> high clinical thyrotoxicosis + low uptake strongly suggests a destructive process (thyroiditis).</li>
+<li><strong>AIT dilemma:</strong> in iodine-sufficient regions (USA/Europe), AIT Type 1 may still show low-normal uptake due to iodine pool saturation.</li>
+<li><strong>Recovery phase:</strong> after subacute thyroiditis resolves, uptake may transiently rebound (high) before normalizing.</li>
+</ul>
+</div>
+
+<div class="callout rose">
+<strong>Critical caveat:</strong> recent iodine load (CT contrast, amiodarone) suppresses uptake even in hyperthyroid states (Graves'/AIT1). Always correlate with US Doppler.
+</div>
+
+<!-- ============ 14. US/DOPPLER ============ -->
+<h2 id="us-doppler">14. Ultrasound &amp; Doppler Interpretation</h2>
+
+<div class="diagram-box">
+<svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect x="15" y="20" width="270" height="150" rx="8" fill="#e5f3f5" stroke="#0e7d8c"/>
+  <text x="150" y="45" text-anchor="middle" font-size="12" font-weight="bold">1. Assess echotexture</text>
+  <text x="150" y="65" text-anchor="middle" font-size="9.5">Diffuse hypoechogenicity →</text>
+  <text x="150" y="80" text-anchor="middle" font-size="9.5">autoimmune or subacute</text>
+  <text x="150" y="100" text-anchor="middle" font-size="9.5">Focal hypoechoic areas →</text>
+  <text x="150" y="115" text-anchor="middle" font-size="9.5">subacute (de Quervain)</text>
+  <text x="150" y="135" text-anchor="middle" font-size="9.5">Diffuse involvement →</text>
+  <text x="150" y="150" text-anchor="middle" font-size="9.5">Hashimoto's</text>
+
+  <rect x="315" y="20" width="270" height="150" rx="8" fill="#faedd9" stroke="#c2760f"/>
+  <text x="450" y="45" text-anchor="middle" font-size="12" font-weight="bold">2. Color flow assessment</text>
+  <text x="450" y="68" text-anchor="middle" font-size="9.5">Hypervascular "inferno" →</text>
+  <text x="450" y="83" text-anchor="middle" font-size="9.5">Graves' or AIT Type 1</text>
+  <text x="450" y="105" text-anchor="middle" font-size="9.5">Low-to-normal flow →</text>
+  <text x="450" y="120" text-anchor="middle" font-size="9.5">destructive thyroiditis</text>
+  <text x="450" y="135" text-anchor="middle" font-size="9.5">or AIT Type 2</text>
+
+  <rect x="615" y="20" width="270" height="150" rx="8" fill="#f8e8ea" stroke="#a13d4c"/>
+  <text x="750" y="45" text-anchor="middle" font-size="12" font-weight="bold">3. Doppler PSV thresholds</text>
+  <text x="750" y="68" text-anchor="middle" font-size="9.5">Superior thyroid artery (STA)</text>
+  <text x="750" y="83" text-anchor="middle" font-size="9.5" font-weight="bold">PSV &gt;100 cm/s → AIT Type 1</text>
+  <text x="750" y="103" text-anchor="middle" font-size="9.5" font-weight="bold">PSV &lt;45–50 cm/s → AIT Type 2</text>
+  <text x="750" y="125" text-anchor="middle" font-size="9">Always correlate with</text>
+  <text x="750" y="140" text-anchor="middle" font-size="9">clinical context</text>
+</svg>
+<div class="diagram-caption">Stepwise ultrasound/Doppler interpretation in thyroiditis and AIT</div>
+</div>
+
+<!-- ============ 15. TREATMENT ============ -->
+<h2 id="treatment">15. Treatment Strategies by Type</h2>
+
+<table>
+<tr><th>Category</th><th>Goal</th><th>First-line</th><th>Notes</th></tr>
+<tr><td><strong>Subacute (painful)</strong></td><td>Control pain &amp; inflammation</td><td>NSAIDs (high-dose)</td><td>Prednisone if severe/refractory; beta-blockers for thyrotoxic symptoms; no ATDs</td></tr>
+<tr><td><strong>Painless &amp; postpartum</strong></td><td>Symptom relief &amp; monitoring</td><td>Beta-blockers (thyrotoxic phase)</td><td>LT4 if symptomatic/breastfeeding/pregnancy-planning in hypothyroid phase; usually transient</td></tr>
+<tr><td><strong>Hashimoto's &amp; suppurative</strong></td><td>Restoration of euthyroidism</td><td>LT4 (Hashimoto's)</td><td>FNA for suspicious nodules; suppurative needs urgent antibiotics + surgical drainage</td></tr>
+<tr><td><strong>AIT Type 1</strong></td><td>Block excess synthesis</td><td>High-dose thionamides (methimazole 40–60mg)</td><td>± potassium perchlorate (toxicity risk)</td></tr>
+<tr><td><strong>AIT Type 2</strong></td><td>Suppress destructive inflammation</td><td>High-dose glucocorticoids (prednisone 40mg/day)</td><td>Taper over 2–3 months</td></tr>
+<tr><td><strong>Checkpoint inhibitor thyroiditis</strong></td><td>Supportive; manage toxicity phases</td><td>Beta-blockers</td><td>Steroids reserved for grade 3–4 toxicity; permanent hypothyroidism often needs long-term LT4</td></tr>
+<tr><td><strong>Mixed/indeterminate AIT</strong></td><td>Cover both mechanisms</td><td>Thionamide + steroid combination</td><td>Response to therapy clarifies diagnosis retrospectively</td></tr>
+</table>
+
+<!-- ============ 16. MONITORING ============ -->
+<h2 id="monitoring">16. Monitoring &amp; Key Takeaways</h2>
+
+<table>
+<tr><th>Monitoring protocol</th><th>Detail</th></tr>
+<tr><td>Amiodarone therapy</td><td>Baseline thyroid exam, TSH, FT4, TT3, TPO/Tg Ab; follow-up every 6 months during therapy</td></tr>
+<tr><td>Alemtuzumab (IRT)</td><td>Mandatory TSH every 3 months for 4 years after last dose (delayed-onset risk)</td></tr>
+<tr><td>Cytokine therapy (IFN-α, IL-2)</td><td>TSH every 6–12 months</td></tr>
+<tr><td>TKI therapy</td><td>Regular TSH monitoring; assess TRAb if thyrotoxic to distinguish Graves' vs destructive</td></tr>
+</table>
+
+<div class="callout green">
+<strong>Key nuclear medicine pearls:</strong>
+<ul>
+<li>Low uptake ≠ Graves' — always consider thyroiditis or drug-induced aetiology first when uptake is suppressed.</li>
+<li>Subtyping AIT: use ultrasound/Doppler to differentiate Type 1 (hypervascular) from Type 2 (hypovascular) — scintigraphy alone can be misleading due to iodine suppression.</li>
+<li>Context matters: always assess recent iodine load history (contrast, amiodarone) before interpreting a low-uptake scan.</li>
+</ul>
+</div>
+
+<div class="source-note">
+Compiled from: "Thyroiditis and Drug-Induced Thyroid Dysfunction" — Nuclear Medicine Residents Teaching Session, Department of Endocrinology, Diabetes &amp; Metabolism. Key references cited in the source deck: NEJM 2003 (Thyroiditis Review); AAFP 2021 (Evaluation &amp; Treatment); ETA 2019 (Immune Reconstitution Therapy Guidelines); QIMS 2025 (Amiodarone Imaging); JCEM Case Reports 2026 (Delayed AIT, Mayo Clinic Florida); Front Cardiovasc Med 2023 (AIT as arrhythmia, Croatia); Endocrine Society 2022 (ODP448, lithium-induced silent thyroiditis); Korean J Intern Med 2011 (IFN-α sequential thyroid disorders); Medical Oncology Case Reports 2015 (nilotinib-induced thyroiditis). This is an educational summary — confirm specific drug doses and thresholds against current primary guidelines before clinical use.
+</div>
+
+</div>
+</body>
+</html>

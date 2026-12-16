@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adult & Pediatric DKA Clinical Pathway</title>
+<style>
+:root{--p:#075985;--d:#b91c1c;--w:#a16207;--g:#047857;--bg:#f3f8fc;--c:#fff;--b:#cbd5e1;--t:#172033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0c4a6e,#0284c7);color:#fff;padding:20px}
+main,header>div,footer{max-width:1200px;margin:auto}main{padding:14px}.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #0001}
+h1{margin:0}h2{margin-top:0;color:var(--p)}h3{margin-bottom:6px}.alert{padding:12px;border-left:6px solid;border-radius:8px;margin:10px 0}.red{border-color:var(--d);background:#fef2f2}.yellow{border-color:var(--w);background:#fffbeb}.green{border-color:var(--g);background:#ecfdf5}.blue{border-color:#0284c7;background:#eff6ff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.span2{grid-column:span 2}.span4{grid-column:span 4}
+label{display:block;font-weight:700;margin-bottom:3px}input,select,textarea,button{width:100%;padding:9px;border:1px solid var(--b);border-radius:7px;font:inherit;background:#fff;color:var(--t)}
+button{width:auto;cursor:pointer;font-weight:700}.primary{background:var(--p);color:white}.danger{background:var(--d);color:white}.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.result{padding:10px;border:1px solid var(--b);border-radius:8px;background:#eff6ff;white-space:pre-wrap;font-weight:650}
+.hard{border:2px solid var(--d);background:#fef2f2;padding:10px;border-radius:8px;font-weight:800}
+.step{border-left:4px solid var(--p);padding-left:12px;margin:17px 0}details{border:1px solid var(--b);border-radius:8px;margin:8px 0}summary{padding:11px;font-weight:800;cursor:pointer}details>div{padding:0 12px 12px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--b);padding:7px;text-align:left}th{background:#eff6ff}.small{font-size:.86em;color:#526174}.check{display:flex;gap:8px;margin:7px 0}.check input{width:auto}.check label{font-weight:500}
+nav{position:sticky;top:0;z-index:5;background:#fff;padding:8px;border:1px solid var(--b);display:flex;gap:6px;overflow:auto}.dose{font-size:1.1em;font-weight:900;color:var(--p)}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.span4{grid-column:span 2}}
+@media print{nav,.buttons,.no-print{display:none}.card{box-shadow:none;break-inside:avoid}body{background:white;font-size:11px}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+
+<body>
+<header><div>
+<h1>DKA Clinical Pathway</h1>
+<div>Adult and pediatric recognition, treatment, monitoring and transition</div>
+</div></header>
+
+<main>
+<div class="alert red">
+<strong>Emergency:</strong> Suspected DKA is not an OPD definitive-treatment condition.
+Stabilize ABCs, obtain emergency tests, establish access and transfer to an ED or
+monitored inpatient setting. Do not delay transfer to complete all investigations.
+</div>
+
+<div class="alert yellow">
+<strong>Governance:</strong> Prototype for trained clinicians only. It is not a validated
+prescribing system. Verify calculations independently and use local endocrinology,
+pediatric, ICU, pharmacy, laboratory and smart-pump policies.
+</div>
+
+<nav>
+<a href="#assessment">Assessment</a>
+<a href="#adult">Adult</a>
+<a href="#pediatric">Pediatric</a>
+<a href="#monitoring">Monitoring</a>
+<a href="#complications">Complications</a>
+<a href="#transition">Transition</a>
+<a href="#tools">Tools</a>
+</nav>
+
+<section id="assessment" class="card">
+<h2>1. Emergency tests, diagnosis and calculations</h2>
+
+<div class="grid">
+<div><label>Pathway</label><select id="type"><option value="adult">Adult</option><option value="peds">Pediatric</option></select></div>
+<div><label>Age, years</label><input id="age" type="number" step=".1"></div>
+<div><label>Weight, kg</label><input id="wt" type="number" step=".1"></div>
+<div><label>Known diabetes</label><select id="known"><option value="no">No/unknown</option><option value="yes">Yes</option></select></div>
+
+<div><label>Glucose</label><input id="glu" type="number" step=".1"></div>
+<div><label>Glucose unit</label><select id="gu"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
+<div><label>β-hydroxybutyrate, mmol/L</label><input id="bhb" type="number" step=".1"></div>
+<div><label>Urine ketones</label><select id="uk"><option value="u">Unknown</option><option value="n">Negative/trace</option><option value="p">≥2+/moderate-large</option></select></div>
+
+<div><label>Venous pH</label><input id="ph" type="number" step=".01"></div>
+<div><label>Bicarbonate, mmol/L</label><input id="hco" type="number" step=".1"></div>
+<div><label>Na, mmol/L</label><input id="na" type="number" step=".1"></div>
+<div><label>K, mmol/L</label><input id="k" type="number" step=".1"></div>
+
+<div><label>Cl, mmol/L</label><input id="cl" type="number" step=".1"></div>
+<div><label>Urea, mmol/L</label><input id="urea" type="number" step=".1"></div>
+<div><label>Mental status</label><select id="mental"><option value="alert">Alert</option><option value="drowsy">Drowsy/confused</option><option value="coma">Stupor/coma</option></select></div>
+<div><label>Hemodynamics</label><select id="hemo"><option value="stable">Stable</option><option value="dry">Volume depleted</option><option value="shock">Shock/hypotension</option></select></div>
+
+<div class="span4 buttons">
+<button class="primary" onclick="calculate()">Calculate pathway</button>
+<button onclick="window.print()">Print</button>
+<button onclick="resetAll()">Reset</button>
+</div>
+
+<div class="span4"><label>Clinical interpretation</label><div id="out" class="result">Enter available findings and calculate.</div></div>
+<div><label>Corrected Na</label><div id="cna" class="result">—</div></div>
+<div><label>Anion gap</label><div id="ag" class="result">—</div></div>
+<div><label>Effective osmolality</label><div id="eosm" class="result">—</div></div>
+<div><label>Total osmolality</label><div id="tosm" class="result">—</div></div>
+</div>
+
+<h3>Immediate emergency test set</h3>
+<ul>
+<li>Point-of-care and laboratory glucose.</li>
+<li>Quantitative blood BHB preferred; urine ketones only when BHB is unavailable.</li>
+<li>VBG: pH, bicarbonate and pCO₂; arterial gas is usually unnecessary.</li>
+<li>Na, K, Cl, bicarbonate, urea/BUN, creatinine, magnesium, phosphate and calcium.</li>
+<li>CBC; leukocytosis alone does not establish bacterial infection.</li>
+<li>ECG/cardiac monitoring when K is abnormal or cardiac disease is suspected.</li>
+<li>HbA1c; pregnancy test when applicable.</li>
+<li>Osmolality if HHS/mixed crisis is possible.</li>
+<li>Cultures, CXR, urinalysis, lipase, troponin and imaging only as clinically indicated.</li>
+</ul>
+
+<div class="alert blue">
+<strong>Adult DKA:</strong> diabetes/history or glucose ≥200 mg/dL; BHB ≥3 mmol/L
+or urine ketones ≥2+; and pH &lt;7.3 or bicarbonate &lt;18 mmol/L.
+Euglycemic DKA can occur, especially with SGLT2 inhibitors, pregnancy or reduced intake.
+</div>
+</section>
+
+<section id="adult" class="card">
+<h2>2. Adult DKA treatment</h2>
+
+<div class="step"><h3>A. First 0–60 minutes</h3>
+<ul>
+<li>ABCDE, GCS, measured weight, two IV lines if feasible and strict fluid balance.</li>
+<li>Identify shock, HHS, pregnancy, dialysis, heart failure, MI, stroke and sepsis.</li>
+<li>Continue the usual basal insulin when clinically appropriate and dose is verified.</li>
+<li>Severe DKA, HHS, shock, coma or serious precipitant requires ICU-level care.</li>
+</ul></div>
+
+<div class="step"><h3>B. Fluids</h3>
+<ul>
+<li>Without cardiac/renal compromise: isotonic saline or balanced crystalloid at approximately <strong>500–1,000 mL/h for the first 2–4 hours</strong>.</li>
+<li>After restoration of circulation, adjust to BP, perfusion, corrected Na, osmolality, urine output and cumulative balance.</li>
+<li>Shock requires rapid isotonic-crystalloid resuscitation, repeated reassessment and critical-care involvement.</li>
+<li>Use smaller aliquots, such as 250 mL, in frailty, pregnancy, heart failure, advanced CKD or dialysis.</li>
+<li>Balanced crystalloid may reduce hyperchloremic acidosis where locally approved.</li>
+</ul></div>
+
+<div class="step"><h3>C. Potassium safety gate</h3>
+<div id="ak" class="result">Enter potassium and calculate.</div>
+<p class="hard">If adult K &lt;3.5 mmol/L: postpone insulin, replace potassium under monitored conditions and restart insulin only after K is safely above 3.5 mmol/L.</p>
+</div>
+
+<div class="step"><h3>D. Insulin</h3>
+<ul>
+<li>Severe/complicated DKA: IV regular insulin <strong>0.1 unit/kg/h</strong>.</li>
+<li>Routine IV insulin bolus is unnecessary when infusion starts promptly.</li>
+<li>Use pharmacy-approved 1-unit/mL preparation, dedicated tubing and smart-pump library.</li>
+<li>Mild or uncomplicated moderate adult DKA may use a validated SC rapid-acting insulin protocol with 1–2-hour monitoring; do not improvise one.</li>
+</ul>
+<div id="ai" class="dose">Calculated rates: —</div>
+</div>
+
+<div class="step"><h3>E. Dextrose</h3>
+<ul>
+<li>When glucose is below <strong>250 mg/dL / 13.9 mmol/L</strong>, add D5–D10 to maintain approximately 150–200 mg/dL while ketonemia clears.</li>
+<li>Reduce insulin to approximately <strong>0.05 unit/kg/h</strong> when appropriate.</li>
+<li>In euglycemic DKA, use dextrose early and continue insulin to suppress ketogenesis.</li>
+<li>Never stop insulin solely because glucose has normalized.</li>
+</ul></div>
+
+<div class="step"><h3>F. Bicarbonate and phosphate</h3>
+<ul>
+<li>No routine bicarbonate. Consider only for adult pH &lt;7.0 with senior/ICU supervision.</li>
+<li>Consensus option: 100 mmol sodium bicarbonate in 400 mL sterile water every 2 hours until pH &gt;7.0; local pharmacy policy prevails.</li>
+<li>No routine phosphate. Consider if phosphate &lt;1 mmol/L with muscle weakness or cardiac/respiratory impairment; monitor calcium.</li>
+</ul></div>
+</section>
+
+<section id="pediatric" class="card">
+<h2>3. Pediatric DKA treatment</h2>
+
+<div class="hard">
+Do not apply adult fixed-volume schedules to children. Consult pediatric
+endocrinology and critical care. Never give an IV insulin bolus.
+</div>
+
+<div class="step"><h3>A. Immediate care</h3>
+<ul>
+<li>ABCDE, measured weight, baseline GCS/pupils and frequent neurologic observations.</li>
+<li>Document headache, irritability, vomiting, cranial nerve findings, bradycardia and abnormal posturing.</li>
+<li>PICU review for shock, severe DKA, abnormal mental status, suspected cerebral injury or major comorbidity.</li>
+</ul></div>
+
+<div class="step"><h3>B. Initial fluids</h3>
+<ul>
+<li><strong>10–20 mL/kg</strong> isotonic fluid, maximum 1,000 mL, over approximately 20–30 minutes.</li>
+<li>For shock, use 10 mL/kg isotonic aliquots with reassessment; additional resuscitation up to 40 mL/kg requires specialist involvement.</li>
+<li>Use 0.9% saline or balanced crystalloid according to local pediatric policy.</li>
+</ul>
+<div id="pf" class="dose">Calculated initial volume: —</div>
+</div>
+
+<div class="step"><h3>C. Ongoing pediatric fluid estimate</h3>
+<p>Use the institution's pediatric calculator. The following CPS-aligned quick estimate assumes replacement of approximately a 10% deficit over 36 hours:</p>
+<table>
+<tr><th>Weight</th><th>Starting total rate</th></tr>
+<tr><td>5–&lt;10 kg</td><td>6.5 mL/kg/h</td></tr>
+<tr><td>10–&lt;20 kg</td><td>6 mL/kg/h</td></tr>
+<tr><td>20–&lt;40 kg</td><td>5 mL/kg/h</td></tr>
+<tr><td>≥40 kg</td><td>4 mL/kg/h; maximum 250 mL/h</td></tr>
+</table>
+<div id="pr" class="dose">Estimated ongoing rate: —</div>
+<p class="small">Do not mix this method with a different national deficit formula. Include all fluid sources and monitor corrected Na, perfusion and neurologic state.</p>
+</div>
+
+<div class="step"><h3>D. Pediatric potassium</h3>
+<div id="pk" class="result">Enter potassium and calculate.</div>
+<ul>
+<li>Add about <strong>40 mmol/L</strong> K to ongoing fluid when measured K is below 5 mmol/L and urine output/renal function permits.</li>
+<li>Use local KCl/acetate/phosphate composition and vascular-access limits.</li>
+<li>If K ≤3.0 mmol/L, replace K and defer insulin until K is above 3.0 mmol/L.</li>
+</ul></div>
+
+<div class="step"><h3>E. Pediatric insulin</h3>
+<ul>
+<li>Start only after at least <strong>1 hour of fluids</strong> and when K is above 3.0 mmol/L.</li>
+<li>IV regular insulin <strong>0.05–0.1 unit/kg/h</strong>; 0.05 is often adequate.</li>
+<li>Do not give a pediatric insulin bolus.</li>
+<li>Stop an insulin pump when IV insulin begins; inspect pump, cannula and site.</li>
+</ul>
+<div id="pi" class="dose">Calculated range: —</div>
+</div>
+
+<div class="step"><h3>F. Pediatric dextrose</h3>
+<ul>
+<li>Avoid glucose decline faster than about 5 mmol/L/h or 90 mg/dL/h.</li>
+<li>Add dextrose when glucose reaches approximately 15–17 mmol/L or 270–300 mg/dL, or sooner if falling rapidly.</li>
+<li>Adjust dextrose to maintain about 7–11 mmol/L or 126–198 mg/dL while insulin continues.</li>
+<li>Use a locally approved two-bag system when available.</li>
+</ul></div>
+
+<div class="step"><h3>G. Pediatric bicarbonate</h3>
+<p>No routine bicarbonate. Consider only during CPR, life-threatening hyperkalemia,
+or exceptional severe acidosis with impaired myocardial contractility after PICU consultation.</p>
+</div>
+</section>
+
+<section id="monitoring" class="card">
+<h2>4. Monitoring</h2>
+<div class="grid">
+<div class="span2">
+<h3>Hourly/continuous</h3>
+<div class="check"><input type="checkbox"><label>Glucose every hour</label></div>
+<div class="check"><input type="checkbox"><label>HR, BP, RR, SpO₂ and temperature</label></div>
+<div class="check"><input type="checkbox"><label>Neurologic status/GCS; more often in high-risk children</label></div>
+<div class="check"><input type="checkbox"><label>Fluid input, urine output and cumulative balance</label></div>
+<div class="check"><input type="checkbox"><label>Inspect insulin pump, tubing and IV access</label></div>
+</div>
+<div class="span2">
+<h3>Laboratory</h3>
+<div class="check"><input type="checkbox"><label>Adult K at baseline, 2 hours after insulin, then every 4 hours</label></div>
+<div class="check"><input type="checkbox"><label>Adult electrolytes, creatinine, BHB and VBG every 4 hours</label></div>
+<div class="check"><input type="checkbox"><label>Pediatric glucose hourly and labs every 2–4 hours by severity</label></div>
+<div class="check"><input type="checkbox"><label>Pediatric BHB every 1–2 hours when available</label></div>
+<div class="check"><input type="checkbox"><label>Track corrected Na, osmolality, Mg, phosphate and calcium</label></div>
+</div>
+</div>
+
+<h3>Expected response</h3>
+<ul>
+<li>Consistent BHB decline; some protocols target ≥0.5 mmol/L/h.</li>
+<li>Improving pH and rising bicarbonate.</li>
+<li>Adult glucose decline generally 50–75 mg/dL/h.</li>
+<li>Maintain adult K approximately 4–5 mmol/L.</li>
+<li>If not improving: check diagnosis, perfusion, pump/tubing, insulin preparation, IV access, dosing, infection, MI, pancreatitis, toxins and mixed acid-base disorders.</li>
+</ul>
+</section>
+
+<section id="complications" class="card">
+<h2>5. Complications and special situations</h2>
+
+<details open><summary>Pediatric cerebral injury—treat before imaging</summary><div>
+<p><strong>Warning signs:</strong> worsening headache, irritability, recurrent vomiting,
+declining consciousness, unexpected bradycardia, rising BP, respiratory depression,
+cranial nerve palsy, unequal pupils, seizure or posturing.</p>
+<ol>
+<li>Call PICU/anesthesia/senior pediatrician.</li>
+<li>Head elevated 30°, midline; minimize movement.</li>
+<li>Use isotonic fluid and reassess fluid rate.</li>
+<li>3% saline <strong>5 mL/kg over 10–15 min, maximum 250 mL</strong>, OR</li>
+<li>Mannitol <strong>0.5–1 g/kg over 15–20 min, maximum 100 g</strong>.</li>
+<li>Do not delay osmotherapy for CT. Avoid intubation if possible; if required, preserve compensatory minute ventilation.</li>
+</ol>
+<div id="cd" class="dose">Calculated cerebral-injury doses: —</div>
+</div></details>
+
+<details><summary>Hypoglycemia or hypokalemia</summary><div>
+<ul>
+<li>Hypoglycemia: increase dextrose, recheck promptly and continue sufficient insulin to suppress ketosis when possible.</li>
+<li>Unexpected glucose result: confirm with laboratory measurement.</li>
+<li>Hypokalemia: stop/postpone insulin at the age-specific threshold, use ECG monitoring, replace K and check Mg/renal function.</li>
+</ul></div></details>
+
+<details><summary>Hyperchloremic acidosis</summary><div>
+Persistent low bicarbonate after BHB clearance may reflect chloride-rich fluids rather
+than ongoing DKA. Review BHB and chloride. It usually resolves without bicarbonate
+and should not unnecessarily delay transition.
+</div></details>
+
+<details><summary>Euglycemic DKA/SGLT2 inhibitor</summary><div>
+Confirm BHB and acidosis, stop the SGLT2 inhibitor, use insulin after the potassium
+safety check and begin dextrose early. Evaluate fasting, pregnancy, infection,
+surgery and insulin reduction.
+</div></details>
+
+<details><summary>Mixed DKA/HHS</summary><div>
+Marked hyperosmolality with significant ketonemia/acidosis should be treated as DKA
+with ICU-level monitoring when severe. Avoid rapid glucose, sodium or osmolality
+shifts.
+</div></details>
+
+<details><summary>Pregnancy, heart failure, CKD or dialysis</summary><div>
+Obtain specialist input early. Pregnancy-associated DKA may occur at lower glucose.
+In cardiac/renal disease, use small fluid aliquots with repeated assessment; do not
+automatically add potassium, and recognize reduced insulin clearance.
+</div></details>
+
+<div class="alert yellow">
+<strong>Infection:</strong> Antibiotics are not routine DKA treatment. Give them only
+when infection is clinically suspected, using local sepsis and antimicrobial guidance.
+Routine pantoprazole, sucralfate or 24-hour NPO status is not part of DKA treatment.
+</div>
+</section>
+
+<section id="transition" class="card">
+<h2>6. Resolution, transition and discharge</h2>
+
+<h3>Adult resolution</h3>
+<ul>
+<li>Plasma BHB &lt;0.6 mmol/L, and</li>
+<li>Venous pH ≥7.3 or bicarbonate ≥18 mmol/L, with clinical stability.</li>
+<li>Do not use glucose normalization alone.</li>
+<li>Anion-gap normalization is not required when quantitative BHB confirms resolution.</li>
+</ul>
+
+<h3>Pediatric transition readiness</h3>
+<ul>
+<li>BHB approximately &lt;1 mmol/L and falling.</li>
+<li>Acidosis resolved or clearly resolving without significant ketonemia.</li>
+<li>Alert, neurologically stable and tolerating oral intake.</li>
+</ul>
+
+<h3>IV to subcutaneous insulin</h3>
+<ol>
+<li>Confirm biochemical resolution and clinical stability.</li>
+<li>Select a basal-bolus regimen with the diabetes team.</li>
+<li>Give basal insulin 1–2 hours before stopping IV insulin unless already continued.</li>
+<li>Maintain institutionally required overlap with rapid-acting insulin, generally at least 30–60 minutes.</li>
+<li>For pump users, replace insulin, reservoir, tubing, cannula and site before restarting.</li>
+</ol>
+
+<p class="hard">Never stop IV insulin without effective subcutaneous insulin coverage.
+Do not transition a patient with type 1 diabetes to “sliding-scale only” insulin.</p>
+
+<h3>Discharge checklist</h3>
+<ul>
+<li>Precipitant identified: missed insulin, pump failure, infection, vascular event, pancreatitis, pregnancy, medication, substance use or psychosocial cause.</li>
+<li>Diabetes specialist review and early follow-up.</li>
+<li>Observed insulin/pump technique.</li>
+<li>Written sick-day and ketone-testing rules.</li>
+<li>Supply of insulin, needles, glucose and ketone testing equipment.</li>
+<li>Assess insulin/food insecurity, depression, eating disorder, safeguarding and recurrent-DKA risk.</li>
+</ul>
+</section>
+
+<section id="tools" class="card">
+<h2>7. Required clinical tools</h2>
+<div class="grid">
+<div><h3>Monitoring</h3><ul><li>Glucose/BHB meters</li><li>VBG access</li><li>ECG/SpO₂/BP monitoring</li><li>Pediatric GCS chart</li><li>Accurate scales</li></ul></div>
+<div><h3>Access/infusion</h3><ul><li>IV/IO equipment</li><li>Smart pumps</li><li>Syringe drivers</li><li>Dedicated insulin tubing</li><li>Fluid-balance chart</li></ul></div>
+<div><h3>Fluids</h3><ul><li>0.9% saline</li><li>Balanced crystalloid</li><li>D5/D10</li><li>Two-bag fluids</li><li>Approved K fluids</li></ul></div>
+<div><h3>Emergency</h3><ul><li>3% saline</li><li>Mannitol</li><li>Hypoglycemia kit</li><li>Airway/suction equipment</li><li>Resuscitation cart</li></ul></div>
+</div>
+<div class="alert red">
+Insulin, concentrated potassium, bicarbonate and hypertonic saline are high-alert
+medications. Require standardized concentrations, independent double-checks and
+approved smart-pump limits.
+</div>
+</section>
+
+<section class="card">
+<h2>References</h2>
+<ol>
+<li><a href="https://diabetesjournals.org/care/article/47/8/1257/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A">International consensus: Hyperglycemic Crises in Adults With Diabetes</a>.</li>
+<li><a href="https://www.ispad.org/resource/chapter-11-diabetic-ketoacidosis.html">ISPAD: Pediatric DKA and HHS</a>.</li>
+<li><a href="https://cps.ca/en/documents/position/current-recommendations-for-management-of-paediatric-diabetic-ketoacidosis">Canadian Paediatric Society DKA recommendations</a>.</li>
+<li><a href="https://www.bsped.org.uk/clinical-resources/bsped-dka-guidelines/">BSPED pediatric DKA resources</a>.</li>
+<li><a href="https://www.diabetes.org.uk/for-professionals/improving-care/good-practice/inpatient-and-hospital-care/joint-british-diabetes-society-for-inpatient-care">JBDS inpatient DKA resources</a>.</li>
+</ol>
+</section>
+</main>
+
+<footer>
+<p>DKA clinical pathway prototype. Verify all calculations, doses, contraindications,
+fluid rates and medication preparations independently before use.</p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const x=parseFloat($(id).value);return Number.isFinite(x)?x:null};
+const r=(x,d=1)=>Number.isFinite(x)?Math.round(x*10**d)/10**d:"—";
+
+function glucose(){
+  const x=n("glu");
+  if(x===null)return{mg:null,mmol:null};
+  return $("gu").value==="mg"?{mg:x,mmol:x/18}:{mg:x*18,mmol:x};
+}
+
+function calculate(){
+  const g=glucose(),w=n("wt"),b=n("bhb"),p=n("ph"),h=n("hco"),
+        na=n("na"),k=n("k"),cl=n("cl"),u=n("urea");
+  const known=$("known").value==="yes",ket=b!==null?b>=3:$("uk").value==="p";
+  const acid=(p!==null&&p<7.3)||(h!==null&&h<18);
+  const dcrit=known||(g.mg!==null&&g.mg>=200);
+  const dka=dcrit&&ket&&acid;
+  let text=dka?"DKA criteria are met.":"Available data do not yet confirm all DKA criteria.";
+  if(ket&&acid&&g.mg!==null&&g.mg<200)text+=" Possible euglycemic DKA—do not withhold treatment because glucose is low.";
+  if(g.mg!==null&&g.mg>=600)text+=" Screen urgently for HHS/mixed DKA-HHS.";
+  if($("hemo").value==="shock"||$("mental").value==="coma")text+=" CRITICAL-CARE/ICU escalation indicated.";
+  if($("type").value==="adult"&&dka){
+    if((p!==null&&p<7)||(h!==null&&h<10)||(b!==null&&b>6))text+=" Severe adult DKA likely.";
+    else if((p!==null&&p<=7.25)||(h!==null&&h<15))text+=" Moderate adult DKA likely.";
+    else text+=" Mild adult DKA likely; disposition still depends on clinical status.";
+  }
+  $("out").textContent=text;
+
+  if(na!==null&&g.mg!==null){
+    const corr=na+1.6*Math.max(0,(g.mg-100)/100);
+    $("cna").textContent=r(corr)+" mmol/L";
+    $("eosm").textContent=r(2*na+g.mg/18)+" mOsm/kg";
+    $("tosm").textContent=u!==null?r(2*na+g.mg/18+u)+" mOsm/kg":"Enter urea";
+  }
+  if(na!==null&&cl!==null&&h!==null)$("ag").textContent=r(na-cl-h)+" mmol/L";
+
+  if(w!==null){
+    $("ai").textContent=`0.1 U/kg/h: ${r(.1*w,2)} U/h | 0.05 U/kg/h: ${r(.05*w,2)} U/h`;
+    $("pf").textContent=`10–20 mL/kg: ${r(10*w,0)}–${r(Math.min(20*w,1000),0)} mL`;
+    $("pi").textContent=`0.05–0.1 U/kg/h: ${r(.05*w,2)}–${r(.1*w,2)} U/h`;
+    let rate=w<5?null:w<10?6.5*w:w<20?6*w:w<40?5*w:Math.min(4*w,250);
+    $("pr").textContent=rate===null?"Weight <5 kg: specialist/neonatal calculation required.":`Approximate total rate: ${r(rate,0)} mL/h`;
+    $("cd").textContent=`3% saline: ${r(Math.min(5*w,250),0)} mL | Mannitol: ${r(.5*w,1)}–${r(Math.min(w,100),1)} g`;
+  }
+
+  if(k!==null){
+    $("ak").textContent=k<3.5
+      ?"HOLD insulin. Begin monitored K replacement, commonly 10 mmol/h, until K >3.5."
+      :k<5
+      ?"Begin K replacement, commonly 20–30 mmol/L IV fluid, targeting K 4–5."
+      :"Do not initially add K. Check K frequently; begin replacement when below 5 if renal function permits.";
+
+    $("pk").textContent=k<=3
+      ?"HOLD insulin; urgent senior/PICU review and K replacement until K >3.0."
+      :k<5
+      ?"Add approximately 40 mmol/L K to ongoing fluid after confirming urine output/renal function."
+      :"Do not initially add K; recheck frequently and add when K falls below 5 if renal function permits.";
+  }
+}
+
+function resetAll(){
+  document.querySelectorAll("input").forEach(x=>{
+    if(x.type==="checkbox")x.checked=false;else x.value="";
+  });
+  document.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
+  ["out","cna","ag","eosm","tosm","ak","ai","pf","pr","pk","pi","cd"]
+    .forEach(id=>$(id).textContent="—");
+  $("out").textContent="Enter available findings and calculate.";
+}
+
+document.querySelectorAll("input,select").forEach(x=>
+  x.addEventListener("change",()=>{if(x.type!=="checkbox")calculate()})
+);
+</script>
+</body>
+</html>

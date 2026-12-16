@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endocrine Lab Interpreter — India</title>
+<style>
+:root{
+  --blue:#0d6efd;--blue-d:#0a58ca;--ink:#1c2b3a;--muted:#5b6b7b;
+  --line:#dde6ef;--bg:#eef3f8;--card:#fff;--radius:14px;
+  --low:#e74c3c;--normal:#27ae60;--high:#e67e22;--border:#f1c40f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);
+  color:var(--ink);padding:16px;line-height:1.55}
+.container{max-width:760px;margin:auto;background:var(--card);border-radius:var(--radius);
+  padding:0;box-shadow:0 6px 26px rgba(13,60,110,.12);overflow:hidden}
+.head{background:linear-gradient(120deg,#0a2540,#0d6efd);color:#fff;padding:22px 24px}
+.head h1{font-size:21px;font-weight:800}
+.head p{font-size:12.5px;opacity:.9;margin-top:4px}
+.body{padding:22px 24px}
+label{font-weight:600;font-size:13px;display:block;margin:12px 0 4px;color:var(--blue-d)}
+select,input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+  font-size:15px;background:#fbfcfe;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{margin-top:16px;width:100%;padding:13px;background:var(--blue);color:#fff;border:none;
+  border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--blue-d)}
+.btn.sec{background:#eef3f8;color:var(--blue-d);border:1px solid var(--line)}
+.btn.sec:hover{background:#e0e9f4}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:20px;padding:16px 18px;border-radius:12px;font-size:14.5px;display:none}
+.result.show{display:block}
+.result h3{font-size:17px;margin-bottom:6px}
+.result .val{font-family:"SF Mono",Consolas,monospace;font-size:13.5px;margin:8px 0}
+.result .advice{margin-top:8px;font-weight:500}
+.res-low{background:#fdecea;border:1px solid #f5b7b1;color:#a5281a}
+.res-normal{background:#eafaf1;border:1px solid #a9dfbf;color:#1d7a45}
+.res-high{background:#fef5e7;border:1px solid #f8d488;color:#9a6209}
+.res-border{background:#fffbe6;border:1px solid #f4e29a;color:#8a6d00}
+.res-info{background:#eaf2fb;border:1px solid #b8d4f0;color:#0a58ca}
+.note{font-size:11.5px;color:var(--muted);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.disclaimer{background:#fffbe9;border:1px solid #ffe9a8;border-radius:9px;padding:10px 12px;
+  font-size:11.5px;color:#7a5c00;margin-top:14px}
+#extra,#arrBox,#pedBox{display:none}
+.subhead{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);
+  margin-top:6px;font-weight:700}
+.ped-line{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ped-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:6px}
+.tag-low{background:#fdecea;color:#a5281a}
+.tag-normal{background:#eafaf1;color:#1d7a45}
+.tag-high{background:#fef5e7;color:#9a6209}
+.tag-na{background:#eef1f5;color:#5b6b7b}
+.ped-result-line{margin:6px 0;font-size:14px}
+@media(max-width:560px){.row,.actions,.ped-line{grid-template-columns:1fr}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="head">
+    <h1>🧪 Endocrine Lab Interpreter</h1>
+    <p>Quick reference for common endocrine investigations · pituitary & gonadal axis (male/female) · auto unit conversion · dynamic tests · ARR · pregnancy TSH · paediatric/neonatal thyroid panel · downloadable report</p>
+  </div>
+  <div class="body">
+
+    <label>Select Test</label>
+    <select id="test" onchange="onTestChange()">
+      <optgroup label="Pituitary Hormones">
+        <option value="prolactin">Prolactin</option>
+        <option value="acth">ACTH (baseline, plasma)</option>
+        <option value="lh">LH (Luteinising Hormone)</option>
+        <option value="fsh">FSH (Follicle-Stimulating Hormone)</option>
+      </optgroup>
+      <optgroup label="Gonadal Axis — Male">
+        <option value="testosterone">Total Testosterone (male)</option>
+      </optgroup>
+      <optgroup label="Gonadal Axis — Female">
+        <option value="testosterone_f">Total Testosterone (female)</option>
+        <option value="estradiol">Estradiol (E2)</option>
+        <option value="progesterone">Progesterone</option>
+        <option value="amh">AMH (Anti-Müllerian Hormone)</option>
+      </optgroup>
+      <optgroup label="Growth Axis">
+        <option value="igf1">IGF-1 (age/sex SDS)</option>
+        <option value="igfbp3">IGFBP-3</option>
+      </optgroup>
+      <optgroup label="Adrenal — Basal & Dynamic">
+        <option value="cortisol">Morning Cortisol (baseline)</option>
+        <option value="cortisol_stim">Cortisol — ACTH stimulated (peak)</option>
+        <option value="ohp17">17-OH Progesterone (baseline)</option>
+        <option value="ohp17_stim">17-OHP — ACTH stimulated (peak)</option>
+        <option value="metanephrine">Plasma Free Metanephrines</option>
+        <option value="arr">Aldosterone : Renin Ratio (ARR)</option>
+      </optgroup>
+      <optgroup label="Thyroid">
+        <option value="tsh">TSH (non-pregnant)</option>
+        <option value="tsh_preg">TSH — Pregnancy (trimester)</option>
+        <option value="ft4">Free T4</option>
+        <option value="ft3">Free T3</option>
+      </optgroup>
+      <optgroup label="Paediatric / Neonatal Thyroid">
+        <option value="ped_thyroid">Paediatric TFT Panel (T4 + FT4 + TSH)</option>
+      </optgroup>
+      <optgroup label="Metabolic / Bone">
+        <option value="hba1c">HbA1c</option>
+        <option value="vitd">25-OH Vitamin D</option>
+        <option value="calcium">Corrected/Total Calcium</option>
+        <option value="pth">Intact PTH</option>
+      </optgroup>
+    </select>
+
+    <div class="row">
+      <div id="ageWrap">
+        <label>Age (years)</label>
+        <input type="number" id="age" step="0.1" placeholder="e.g. 14">
+      </div>
+      <div id="sexWrap">
+        <label>Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="extra">
+      <label id="anaLabel">Option</label>
+      <select id="analyte"></select>
+    </div>
+
+    <!-- Standard single-value input -->
+    <div id="singleBox">
+      <div class="row">
+        <div>
+          <label>Value</label>
+          <input type="number" id="value" step="any" placeholder="Enter result">
+        </div>
+        <div>
+          <label>Unit</label>
+          <select id="unit"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARR two-value input -->
+    <div id="arrBox">
+      <div class="subhead">Plasma Aldosterone (PAC)</div>
+      <div class="row">
+        <div><label>Aldosterone value</label><input type="number" id="aldoVal" step="any" placeholder="e.g. 25"></div>
+        <div><label>Unit</label>
+          <select id="aldoUnit"><option value="ngdl">ng/dL</option><option value="pmol">pmol/L</option></select>
+        </div>
+      </div>
+      <div class="subhead">Renin</div>
+      <div class="row">
+        <div><label>Renin value</label><input type="number" id="reninVal" step="any" placeholder="e.g. 0.5"></div>
+        <div><label>Renin type / unit</label>
+          <select id="reninUnit">
+            <option value="pra">PRA (ng/mL/h)</option>
+            <option value="drc">Direct Renin (mIU/L)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paediatric TFT panel: T4 + FT4 + TSH together -->
+    <div id="pedBox">
+      <label>Age band</label>
+      <select id="pedBand"></select>
+
+      <div class="subhead" style="margin-top:14px">Total T4</div>
+      <div class="ped-line">
+        <div><input type="number" id="pT4Val" step="any" placeholder="T4 value (optional)"></div>
+        <div><select id="pT4Unit"><option value="0">nmol/L</option><option value="1">µg/dL</option></select></div>
+      </div>
+
+      <div class="subhead" style="margin-top:12px">Free T4 (FT4)</div>
+      <div class="ped-line">
+        <div><input type="number" id="pFT4Val" step="any" placeholder="FT4 value (optional)"></div>
+        <div><select id="pFT4Unit"><option value="0">pmol/L</option><option value="1">ng/dL</option></select></div>
+      </div>
+
+      <div class="subhead" style="margin-top:12px">TSH</div>
+      <div class="ped-line">
+        <div><input type="number" id="pTSHVal" step="any" placeholder="TSH value (optional)"></div>
+        <div><select id="pTSHUnit"><option value="0">mIU/L (µIU/mL)</option></select></div>
+      </div>
+      <div class="note" style="border-top:none;padding-top:6px">Enter any combination — leave a field blank to skip it.</div>
+    </div>
+
+    <button class="btn" onclick="interpret()">Interpret</button>
+
+    <div id="output" class="result"></div>
+
+    <div class="actions" id="dlActions" style="display:none">
+      <button class="btn sec" onclick="downloadTxt()">⬇ Download Report (.txt)</button>
+      <button class="btn sec" onclick="copyTxt(event)">📋 Copy Report</button>
+    </div>
+
+    <div class="disclaimer">
+      <b>Disclaimer:</b> Reference ranges are assay- and lab-dependent. These are commonly cited
+      international ranges for general guidance and clinical teaching only. <b>Always interpret against your own
+      laboratory's reference intervals and the full clinical picture.</b> This tool does not replace
+      clinical judgement.<br><br>
+      <b>On Indian standards:</b> large-scale, assay-standardised, India-specific reference intervals
+      are published for only a few analytes (e.g. ICMR vitamin D guidance, ISPAE-linked paediatric
+      growth/IGF-1 data) and are noted where used. For most hormones (gonadotropins, sex steroids,
+      ACTH, AMH, IGFBP-3) no large validated Indian normative dataset is in general use, so
+      internationally-cited ranges are shown — confirm against your reporting lab's own reference range.
+    </div>
+  </div>
+</div>
+
+<script>
+let lastReport = "";
+
+/* ============ TEST DEFINITIONS ============ */
+const TESTS = {
+
+ testosterone:{
+   name:"Total Testosterone (male)", canon:"nmol/L", needAge:true, needSex:false,
+   units:[{l:"nmol/L",f:1},{l:"ng/dL",f:0.0347}],
+   note:"Male age-based ranges (Tanner-linked). Morning sample. Confirm low values with repeat + LH/FSH.",
+   eval(v,ctx){
+     const R={"4-5":[0.08,0.15],"6":[0.08,0.15],"7":[0.08,0.2],"8":[0.08,0.2],
+       "9":[0.08,0.2],"10":[0.08,5.13],"11":[0.08,12.9],"12":[0.08,14.8],
+       "13":[0.09,21.8],"14":[0.23,23.8],"15":[0.25,24.6],"16":[0.25,26.6],
+       "17":[0.25,26.6],"adult":[8.6,29.0]};
+     const a=ctx.age; let key; if(a>=18)key="adult"; else if(a<=5)key="4-5"; else key=String(Math.floor(a));
+     const [low,high]=R[key]||R["adult"];
+     return bandLH(v,low,high,"nmol/L",`Age band: ${key}`);
+   }
+ },
+
+ testosterone_f:{
+   name:"Total Testosterone (female)", canon:"ng/dL", needAge:true, needSex:false,
+   units:[{l:"ng/dL",f:1},{l:"nmol/L",f:1/0.0347}],
+   note:"Morning sample. Total testosterone alone is insensitive at the low end and non-specific at the high end — pair with SHBG/free androgen index where hyperandrogenism is suspected (e.g., PCOS work-up).",
+   eval(v,ctx){
+     const a=ctx.age;
+     let lo,hi,label;
+     if(a<10){lo=0;hi=10;label="Prepubertal";}
+     else if(a<18){lo=5;hi=45;label="Adolescent (peripubertal, rising)";}
+     else if(a<50){lo=15;hi=70;label="Adult, reproductive age";}
+     else {lo=10;hi=50;label="Postmenopausal";}
+     const line=`Age band: ${label} (${lo}–${hi} ng/dL).`;
+     if(v<lo) return band("res-low",`LOW for age`,v,"ng/dL",`${line} → Non-specific; correlate with clinical picture (androgen insufficiency is not a well-validated syndrome in women). Usually not independently actionable.`);
+     if(v<=hi) return band("res-normal",`NORMAL for age`,v,"ng/dL",line);
+     if(v<=150) return band("res-border",`ELEVATED for age`,v,"ng/dL",`${line} → Consider PCOS (most common cause, especially if adolescent/adult), insulin resistance, or mild non-classic CAH. Assess for hirsutism/oligomenorrhoea; consider 17-OHP, DHEAS.`);
+     return band("res-high",`MARKEDLY ELEVATED`,v,"ng/dL",`${line} → Rapid-onset or severe virilisation with values this high should prompt evaluation for an androgen-secreting ovarian or adrenal tumour — imaging indicated.`);
+   }
+ },
+
+ estradiol:{
+   name:"Estradiol (E2)", canon:"pg/mL", needAge:true, needSex:false,
+   units:[{l:"pg/mL",f:1},{l:"pmol/L",f:1/3.671}],
+   analytes:[
+     {v:"prepub",l:"Prepubertal (Tanner I)"},
+     {v:"male_adult",l:"Adult Male"},
+     {v:"fem_follicular",l:"Female — Follicular phase"},
+     {v:"fem_midcycle",l:"Female — Midcycle (pre-ovulatory peak)"},
+     {v:"fem_luteal",l:"Female — Luteal phase"},
+     {v:"fem_post",l:"Female — Postmenopausal"}
+   ],
+   note:"Highly assay-dependent (immunoassay vs LC-MS/MS differ, especially at low male/paediatric/postmenopausal levels) — confirm against your own lab. Interpret together with LH/FSH. Enter age to flag category/age mismatches (e.g. a 'follicular phase' selection at age 60).",
+   eval(v,ctx){
+     const R={prepub:[0,15],male_adult:[7.6,42.6],fem_follicular:[12.5,166],
+       fem_midcycle:[85.8,498],fem_luteal:[43.8,211],fem_post:[0,32.2]};
+     const [low,high]=R[ctx.analyte]||R.male_adult;
+     const label={prepub:"Prepubertal",male_adult:"Adult male",fem_follicular:"Female, follicular",
+       fem_midcycle:"Female, midcycle",fem_luteal:"Female, luteal",fem_post:"Postmenopausal female"}[ctx.analyte];
+     let ageFlag="";
+     const a=ctx.age;
+     if(ctx.analyte.startsWith("fem_")&&ctx.analyte!=="fem_post"&&a>=55) ageFlag=" ⚠ Age suggests likely postmenopausal — recheck cycle status; consider re-running as 'Postmenopausal' category.";
+     if(ctx.analyte==="fem_post"&&a<45) ageFlag=" ⚠ Age is young for a postmenopausal category — confirm menopausal status (surgical/premature ovarian insufficiency vs entry error).";
+     if(ctx.analyte==="prepub"&&a>=14) ageFlag=" ⚠ Age suggests puberty should have started — if truly prepubertal at this age, consider delayed puberty work-up.";
+     const extra="→ LOW E2 + HIGH LH/FSH = primary ovarian insufficiency/menopause. LOW E2 + LOW/normal LH/FSH = hypothalamic-pituitary cause. In men, unexpectedly HIGH E2 → consider obesity/increased peripheral aromatisation, testicular or adrenal tumour, or hepatic disease.";
+     return bandLH(v,low,high,"pg/mL",`Category: ${label}.${ageFlag} ${extra}`);
+   }
+ },
+
+ progesterone:{
+   name:"Progesterone", canon:"ng/mL", needAge:true, needSex:false,
+   units:[{l:"ng/mL",f:1},{l:"nmol/L",f:1/3.18}],
+   analytes:[
+     {v:"fem_follicular",l:"Female — Follicular phase"},
+     {v:"fem_luteal",l:"Female — Mid-luteal (day ~21) — ovulation check"},
+     {v:"fem_post",l:"Female — Postmenopausal"},
+     {v:"preg_t1",l:"Pregnancy — 1st Trimester"},
+     {v:"preg_t2",l:"Pregnancy — 2nd Trimester"},
+     {v:"preg_t3",l:"Pregnancy — 3rd Trimester"},
+     {v:"male_adult",l:"Adult Male (non-specific)"}
+   ],
+   note:"Mid-luteal (~day 21 of a 28-day cycle) progesterone is the standard way to confirm ovulation — time the sample ~7 days before expected menses, not by calendar day alone. Age entered is used only to flag category mismatches.",
+   eval(v,ctx){
+     const R={fem_follicular:[0,1.5],fem_luteal:[3,25],fem_post:[0,0.9],
+       preg_t1:[11.2,90],preg_t2:[25.6,89.4],preg_t3:[48.4,422.5],male_adult:[0.2,1.4]};
+     const [low,high]=R[ctx.analyte]||R.fem_luteal;
+     const label={fem_follicular:"Female, follicular",fem_luteal:"Female, mid-luteal",fem_post:"Postmenopausal female",
+       preg_t1:"Pregnancy T1",preg_t2:"Pregnancy T2",preg_t3:"Pregnancy T3",male_adult:"Adult male"}[ctx.analyte];
+     const a=ctx.age;
+     let ageFlag="";
+     if((ctx.analyte==="fem_follicular"||ctx.analyte==="fem_luteal"||ctx.analyte.startsWith("preg"))&&a>=55) ageFlag=" ⚠ Age suggests likely postmenopausal/low fertility — confirm cycle/pregnancy status.";
+     if(ctx.analyte==="fem_post"&&a<45) ageFlag=" ⚠ Age is young for postmenopausal — confirm menopausal status.";
+     let extra=`Category: ${label}.${ageFlag}`;
+     if(ctx.analyte==="fem_luteal") extra+= v>=3 ? " → ≥3 ng/mL is generally consistent with ovulation having occurred." : " → <3 ng/mL suggests anovulation in this cycle if timing was correct; repeat with better-timed sampling.";
+     return bandLH(v,low,high,"ng/mL",extra);
+   }
+ },
+
+ amh:{
+   name:"AMH (Anti-Müllerian Hormone)", canon:"ng/mL", needAge:true, needSex:false,
+   units:[{l:"ng/mL",f:1},{l:"pmol/L",f:1/7.14}],
+   analytes:[
+     {v:"fem_repro",l:"Female — Reproductive age (ovarian reserve)"},
+     {v:"male",l:"Male — Sertoli cell marker (DSD/prepubertal work-up)"}
+   ],
+   note:"Declines physiologically with female age — interpret against age-specific norms where possible, not a single fixed cut-off. Assay-to-assay variability is significant; trend with the same assay when serial.",
+   eval(v,ctx){
+     if(ctx.analyte==="male"){
+       if(v<1.0) return band("res-low","LOW/UNDETECTABLE",v,"ng/mL","→ In a boy with ambiguous genitalia/cryptorchidism/suspected DSD: consider absent or non-functioning testicular tissue (anorchia, complete testicular regression) or advanced Sertoli cell maturation post-puberty (physiologically low after puberty). Interpret with LH/FSH/testosterone and clinical context.");
+       return band("res-normal","DETECTABLE / WITHIN EXPECTED RANGE",v,"ng/mL","→ Consistent with presence of functioning Sertoli cells / testicular tissue. Adult male levels are physiologically lower than prepubertal.");
+     }
+     const a=ctx.age;
+     let low,high,note2;
+     if(a<25){low=1.5;high=6.0;note2="Typical reproductive-age range (varies with age — younger women trend higher).";}
+     else if(a<35){low=1.0;high=5.0;note2="Typical range for early-to-mid reproductive years.";}
+     else if(a<40){low=0.5;high=3.5;note2="Age-related decline expected.";}
+     else {low=0.1;high=2.0;note2="Marked age-related decline expected approaching menopause.";}
+     if(v<low) return band("res-low",`LOW for age (< ${low} ng/mL)`,v,"ng/mL",`${note2} → Suggests diminished ovarian reserve. Interpret with antral follicle count and clinical/fertility context — AMH predicts ovarian response, not natural fecundability or pregnancy chance per se.`);
+     if(v<=high) return band("res-normal","WITHIN EXPECTED RANGE FOR AGE",v,"ng/mL",`${note2}`);
+     return band("res-high",`HIGH for age (> ${high} ng/mL)`,v,"ng/mL",`${note2} → Consider PCOS (elevated AMH is common, reflects increased small antral follicle number), especially with oligomenorrhoea/hyperandrogenism.`);
+   }
+ },
+
+ prolactin:{
+   name:"Prolactin", canon:"ng/mL", needAge:true, needSex:true,
+   units:[{l:"ng/mL",f:1},{l:"mIU/L",f:1/21.2}],
+   note:"Mild elevation: repeat, exclude macroprolactin, drugs, stress, hypothyroidism. >100–150 suggests prolactinoma; >250 strongly so. Ref rises through puberty toward adult levels.",
+   eval(v,ctx){
+     const a=ctx.age;
+     let high,label;
+     if(a<10){high=10;label="Prepubertal";}
+     else if(a<18){high=ctx.sex==="male"?15:20;label="Adolescent (pubertal, rising toward adult)";}
+     else {high=ctx.sex==="male"?20:25;label="Adult";}
+     const line=`Age band: ${label} (ref ≤ ${high} ng/mL).`;
+     if(v<=high) return band("res-normal","NORMAL",v,"ng/mL",line);
+     if(v<100) return band("res-border","MILD HYPERPROLACTINAEMIA",v,"ng/mL",`${line} → Exclude macroprolactin, drugs, stress, hypothyroidism, renal failure. Repeat.`);
+     if(v<250) return band("res-high","MODERATE HYPERPROLACTINAEMIA",v,"ng/mL","→ Consider prolactinoma vs stalk effect. MRI pituitary.");
+     return band("res-high","MARKED (>250)",v,"ng/mL","→ Strongly suggestive of macroprolactinoma. MRI pituitary.");
+   }
+ },
+
+ acth:{
+   name:"ACTH (baseline, plasma)", canon:"pg/mL", needAge:true, needSex:false,
+   units:[{l:"pg/mL",f:1},{l:"pmol/L",f:1/0.22}],
+   note:"Collect on ice in EDTA, 8 AM, process promptly (unstable at room temp). ALWAYS interpret paired with a simultaneous cortisol — ACTH alone is not diagnostic. Ref ~7.2–63 pg/mL (assay-dependent); largely age-independent beyond the neonatal period.",
+   eval(v,ctx){
+     const neonatal=ctx.age<0.08; // <~1 month
+     const ageNote=neonatal?" (Neonate: ACTH/cortisol axis is still maturing and values are more variable in the first weeks — interpret cautiously, ideally with paediatric endocrine input.)":"";
+     if(v<7.2) return band("res-low","LOW / SUPPRESSED (< 7.2 pg/mL)",v,"pg/mL",`→ With LOW cortisol: suggests secondary/central adrenal insufficiency (pituitary/hypothalamic). With HIGH cortisol: suggests ACTH-independent (adrenal) Cushing's syndrome.${ageNote}`);
+     if(v<=63) return band("res-normal","WITHIN REFERENCE RANGE",v,"pg/mL",`→ With LOW cortisol: inappropriately 'normal' ACTH still suggests secondary AI. With HIGH cortisol: borderline for ACTH-dependent Cushing's — repeat & correlate.${ageNote}`);
+     return band("res-high","ELEVATED (> 63 pg/mL)",v,"pg/mL",`→ With LOW/inappropriately normal cortisol: primary adrenal insufficiency (Addison's disease). With HIGH cortisol: ACTH-dependent Cushing's (pituitary/Cushing's disease vs ectopic — markedly high ACTH favours ectopic source).${ageNote}`);
+   }
+ },
+
+ lh:{
+   name:"LH (Luteinising Hormone)", canon:"mIU/mL", needAge:true, needSex:false,
+   units:[{l:"mIU/mL (IU/L)",f:1}],
+   analytes:[
+     {v:"prepub",l:"Prepubertal / childhood (uses age band below)"},
+     {v:"male_adult",l:"Adult Male"},
+     {v:"fem_follicular",l:"Female — Follicular phase"},
+     {v:"fem_midcycle",l:"Female — Midcycle (LH surge)"},
+     {v:"fem_luteal",l:"Female — Luteal phase"},
+     {v:"fem_post",l:"Female — Postmenopausal"}
+   ],
+   note:"Pituitary gonadotropin — interpret together with FSH and the relevant sex steroid (testosterone/estradiol), never in isolation. Ranges are assay-dependent (immunoassay-cited values); confirm against local lab. Choosing 'Prepubertal/childhood' uses the age you enter to pick the correct paediatric sub-band (infancy mini-puberty vs childhood nadir vs peripubertal rise).",
+   eval(v,ctx){
+     const a=ctx.age;
+     if(ctx.analyte==="prepub"){
+       const D=[{a:0,label:"0–6 months (mini-puberty — can be transiently elevated)",lo:0.02,hi:7.0},
+         {a:0.5,label:"6 months – 8 years (childhood nadir)",lo:0.02,hi:0.5},
+         {a:8,label:"8–13 years (peripubertal, rising)",lo:0.03,hi:5.0}];
+       let bd=D[0]; for(const d of D){ if(a>=d.a) bd=d; }
+       return bandLH(v,bd.lo,bd.hi,"mIU/mL",`Age band: ${bd.label}. → HIGH LH + LOW sex steroid = primary gonadal failure. LOW/inappropriately normal LH + LOW sex steroid at expected pubertal age = hypogonadotropic (secondary) hypogonadism.`);
+     }
+     const R={male_adult:[1.7,8.6],fem_follicular:[1.9,12.5],
+       fem_midcycle:[8.7,76.3],fem_luteal:[0.5,16.9],fem_post:[15.9,54.0]};
+     const [low,high]=R[ctx.analyte]||R.male_adult;
+     const label={male_adult:"Adult male",fem_follicular:"Female, follicular",
+       fem_midcycle:"Female, midcycle",fem_luteal:"Female, luteal",fem_post:"Postmenopausal female"}[ctx.analyte];
+     let ageFlag="";
+     if(ctx.analyte==="fem_post"&&a<45) ageFlag=" ⚠ Age young for postmenopausal category — confirm menopausal status.";
+     if(ctx.analyte!=="fem_post"&&ctx.analyte!=="male_adult"&&a>=55) ageFlag=" ⚠ Age suggests likely postmenopausal.";
+     const extra="→ HIGH LH + LOW sex steroid = primary gonadal failure (testicular/ovarian). LOW/inappropriately normal LH + LOW sex steroid = hypogonadotropic (secondary) hypogonadism — evaluate pituitary/hypothalamus.";
+     return bandLH(v,low,high,"mIU/mL",`Category: ${label}.${ageFlag} ${extra}`);
+   }
+ },
+
+ fsh:{
+   name:"FSH (Follicle-Stimulating Hormone)", canon:"mIU/mL", needAge:true, needSex:false,
+   units:[{l:"mIU/mL (IU/L)",f:1}],
+   analytes:[
+     {v:"prepub",l:"Prepubertal / childhood (uses age band below)"},
+     {v:"male_adult",l:"Adult Male"},
+     {v:"fem_follicular",l:"Female — Follicular phase"},
+     {v:"fem_midcycle",l:"Female — Midcycle (LH surge)"},
+     {v:"fem_luteal",l:"Female — Luteal phase"},
+     {v:"fem_post",l:"Female — Postmenopausal"}
+   ],
+   note:"Pituitary gonadotropin. FSH >25–40 IU/L on two occasions ≥4 weeks apart in a woman <40 yrs supports primary ovarian insufficiency. In men, isolated high FSH with normal LH/testosterone suggests a primary seminiferous tubule (Sertoli cell) defect. Choosing 'Prepubertal/childhood' uses the age you enter for the paediatric sub-band.",
+   eval(v,ctx){
+     const a=ctx.age;
+     if(ctx.analyte==="prepub"){
+       const D=[{a:0,label:"0–6 months (mini-puberty)",lo:0.3,hi:8.0},
+         {a:0.5,label:"6 months – 8 years (childhood nadir)",lo:0.2,hi:2.5},
+         {a:8,label:"8–13 years (peripubertal, rising)",lo:0.3,hi:6.0}];
+       let bd=D[0]; for(const d of D){ if(a>=d.a) bd=d; }
+       return bandLH(v,bd.lo,bd.hi,"mIU/mL",`Age band: ${bd.label}. → HIGH FSH + LOW sex steroid at expected pubertal age = primary gonadal failure. Persistently LOW FSH/LH with delayed puberty = hypogonadotropic hypogonadism.`);
+     }
+     const R={male_adult:[1.5,12.4],fem_follicular:[3.5,12.5],
+       fem_midcycle:[4.7,21.5],fem_luteal:[1.7,7.7],fem_post:[25.8,134.8]};
+     const [low,high]=R[ctx.analyte]||R.male_adult;
+     const label={male_adult:"Adult male",fem_follicular:"Female, follicular",
+       fem_midcycle:"Female, midcycle",fem_luteal:"Female, luteal",fem_post:"Postmenopausal female"}[ctx.analyte];
+     let ageFlag="";
+     if(ctx.analyte==="fem_post"&&a<45) ageFlag=" ⚠ Age young for postmenopausal category — confirm menopausal status (consider premature ovarian insufficiency if genuinely postmenopausal pattern).";
+     if(ctx.analyte!=="fem_post"&&ctx.analyte!=="male_adult"&&a>=55) ageFlag=" ⚠ Age suggests likely postmenopausal.";
+     const extra="→ HIGH FSH + LOW sex steroid = primary gonadal failure (menopause/POI in women; primary testicular failure in men — consider karyotype/Klinefelter). LOW/normal FSH + LOW sex steroid = hypogonadotropic hypogonadism — evaluate pituitary/hypothalamus.";
+     return bandLH(v,low,high,"mIU/mL",`Category: ${label}.${ageFlag} ${extra}`);
+   }
+ },
+
+ igf1:{
+   name:"IGF-1 (SDS)", canon:"ng/mL", needAge:true, needSex:true,
+   units:[{l:"ng/mL",f:1},{l:"nmol/L",f:1/0.131}],
+   note:"Age-interpolated Z-score (SDS). Confirm GHD/acromegaly with dynamic testing.",
+   eval(v,ctx){
+     const D=[{a:1,m:75,s:15},{a:5,m:165,s:30},{a:10,m:227,s:40},{a:13,m:295,s:45},
+       {a:15,m:269,s:45},{a:18,m:244,s:40},{a:20,m:317,s:50},{a:25,m:191,s:40},
+       {a:30,m:211,s:40},{a:40,m:190,s:35},{a:50,m:150,s:30},{a:60,m:130,s:25},{a:70,m:124,s:20}];
+     const a=ctx.age; let lo=D[0],hi=D[D.length-1];
+     for(let i=0;i<D.length-1;i++){if(a>=D[i].a&&a<=D[i+1].a){lo=D[i];hi=D[i+1];break;}}
+     const r=(a-lo.a)/(hi.a-lo.a), mean=lo.m+r*(hi.m-lo.m), sd=lo.s+r*(hi.s-lo.s), z=(v-mean)/sd;
+     const line=`SDS (Z) = ${z.toFixed(2)} | Mean ${mean.toFixed(0)} ± ${sd.toFixed(0)} ng/mL`;
+     if(z<-2) return band("res-low","LOW IGF-1 (SDS < −2)",v,"ng/mL",line+" → Suggestive of GH deficiency. Consider GH stimulation testing.");
+     if(z>2) return band("res-high","HIGH IGF-1 (SDS > +2)",v,"ng/mL",line+" → Suggestive of GH excess. Confirm with OGTT-GH suppression.");
+     return band("res-normal","NORMAL IGF-1",v,"ng/mL",line+" → Within expected age range.");
+   }
+ },
+
+ igfbp3:{
+   name:"IGFBP-3", canon:"µg/mL", needAge:true, needSex:false,
+   units:[{l:"µg/mL (mg/L)",f:1}],
+   note:"Less pubertal/nutrition variability than IGF-1; particularly useful in infants/toddlers (where IGF-1 is often too low to interpret) and to corroborate suspected GH deficiency/excess. Ranges below are approximate age-band values pooled from commonly cited assay literature — verify against your own kit insert. Indian population-specific paediatric normative data is limited; where available (e.g., ISPAE-linked growth studies) it broadly overlaps these ranges.",
+   eval(v,ctx){
+     const D=[{a:0,label:"0–1 yr",lo:0.7,hi:3.6},{a:1,label:"1–3 yr",lo:1.1,hi:4.5},
+       {a:3,label:"3–6 yr",lo:1.3,hi:4.8},{a:6,label:"6–9 yr",lo:1.4,hi:5.5},
+       {a:9,label:"9–12 yr",lo:1.6,hi:6.5},{a:12,label:"12–15 yr",lo:2.2,hi:8.2},
+       {a:15,label:"15–18 yr",lo:2.4,hi:7.8},{a:18,label:"Adult",lo:2.2,hi:6.5}];
+     const a=ctx.age; let band_=D[0]; for(const d of D){ if(a>=d.a) band_=d; }
+     const {label,lo,hi}=band_;
+     const line=`Age band: ${label}. ${(a<3)?"In infants, a low IGFBP-3 with a low/unreadable IGF-1 supports GH deficiency or malnutrition; a normal IGFBP-3 argues against severe GHD.":"Interpret alongside IGF-1 — concordant low IGF-1 + low IGFBP-3 strengthens suspicion of GH deficiency/GH insensitivity; discordant results warrant dynamic GH testing."}`;
+     return bandLH(v,lo,hi,"µg/mL",line);
+   }
+ },
+
+ cortisol:{
+   name:"Morning Cortisol (baseline)", canon:"µg/dL", needAge:true, needSex:false,
+   units:[{l:"µg/dL",f:1},{l:"nmol/L",f:1/27.6}],
+   note:"8 AM sample. <3 µg/dL suggests AI; >15–18 makes it unlikely. Intermediate → ACTH stimulation test. Diurnal rhythm is not fully established until ~2–3 months of age.",
+   eval(v,ctx){
+     const a=ctx.age;
+     const ageNote = a<0.25 ? " (Infant <3 months: cortisol diurnal rhythm is still maturing — a single 8 AM value is harder to interpret in isolation; correlate closely with clinical status and involve paediatric endocrinology.)" : (a<2 ? " (Young child: rhythm usually established by ~2–3 months, but confirm sample timing carefully.)" : "");
+     if(v<3) return band("res-low","LOW (8 AM < 3 µg/dL)",v,"µg/dL",`→ Adrenal insufficiency likely. Check ACTH; proceed to ACTH stimulation test.${ageNote}`);
+     if(v<15) return band("res-border","INDETERMINATE (3–15 µg/dL)",v,"µg/dL",`→ Cannot confirm/exclude AI. Perform ACTH (Synacthen) stimulation test.${ageNote}`);
+     if(v<=25) return band("res-normal","NORMAL / ADEQUATE",v,"µg/dL",`→ Adrenal insufficiency unlikely on basal value.${ageNote}`);
+     return band("res-high","ELEVATED",v,"µg/dL",`→ Consider stress/acute illness or hypercortisolism. Correlate clinically.${ageNote}`);
+   }
+ },
+
+ cortisol_stim:{
+   name:"Cortisol — ACTH stimulated (peak)", canon:"µg/dL", needAge:true, needSex:false,
+   units:[{l:"µg/dL",f:1},{l:"nmol/L",f:1/27.6}],
+   note:"Peak value at 30–60 min after 250 µg cosyntropin. Peak ≥18 µg/dL (500 nmol/L) excludes primary AI (older assays). Newer specific assays may use lower cutoffs (~14–15 µg/dL). Some paediatric protocols use a slightly lower peak cutoff (~15 µg/dL) — check your unit's protocol.",
+   eval(v,ctx){
+     const ped=ctx.age<18;
+     const cutHigh=18, cutLow=ped?15:14;
+     const ageNote=ped?" (Paediatric patient — some protocols accept a peak ≥15 µg/dL as adequate; confirm against your unit's assay-specific cutoff.)":"";
+     if(v>=cutHigh) return band("res-normal","NORMAL RESPONSE (peak ≥ 18 µg/dL)",v,"µg/dL",`→ Adequate adrenal reserve. Primary adrenal insufficiency excluded.${ageNote}`);
+     if(v>=cutLow) return band("res-border",`BORDERLINE (${cutLow}–18 µg/dL)`,v,"µg/dL",`→ Equivocal. With newer specific (LC-MS/immuno) assays this may be adequate; interpret with assay cutoff & clinical context.${ageNote}`);
+     return band("res-low",`INADEQUATE (peak < ${cutLow} µg/dL)`,v,"µg/dL",`→ Consistent with adrenal insufficiency. Distinguish primary vs central with ACTH; start replacement.${ageNote}`);
+   }
+ },
+
+ ohp17:{
+   name:"17-OH Progesterone (baseline)", canon:"ng/mL", needAge:true, needSex:false,
+   units:[{l:"ng/mL",f:1},{l:"nmol/L",f:1/3.03}],
+   note:"Early-morning, follicular phase (if applicable). Screening for 21-hydroxylase deficiency. Confirm intermediate values with ACTH stimulation. Physiologically higher in the first days of life, especially preterm/stressed neonates.",
+   eval(v,ctx){
+     const neonatal=ctx.age<0.08;
+     const ageNote=neonatal?" (Neonate: 17-OHP is physiologically higher in the first few days of life — more so if preterm, low birth weight, or acutely unwell. Interpret cautiously and consider repeating after the first week; newborn screening cutoffs differ from these diagnostic serum ranges.)":"";
+     if(v<2) return band("res-normal","NORMAL (< 2 ng/mL)",v,"ng/mL",`→ Classic CAH unlikely. NCCAH not fully excluded if strong suspicion.${ageNote}`);
+     if(v<10) return band("res-border","INTERMEDIATE (2–10 ng/mL)",v,"ng/mL",`→ Perform ACTH (Synacthen) stimulation test to clarify.${ageNote}`);
+     return band("res-high","ELEVATED (> 10 ng/mL)",v,"ng/mL",`→ Highly suggestive of 21-hydroxylase deficiency. Correlate & genotype (CYP21A2).${ageNote}`);
+   }
+ },
+
+ ohp17_stim:{
+   name:"17-OHP — ACTH stimulated (peak)", canon:"ng/mL", needAge:true, needSex:false,
+   units:[{l:"ng/mL",f:1},{l:"nmol/L",f:1/3.03}],
+   note:"Peak 17-OHP 60 min after 250 µg cosyntropin. Cutoffs: <10 ng/mL (30 nmol/L) normal/heterozygote; >10 non-classic CAH; often >100 ng/mL in classic CAH. Neonatal peaks run physiologically higher.",
+   eval(v,ctx){
+     const neonatal=ctx.age<0.08;
+     const ageNote=neonatal?" (Neonate: interpret peak cautiously — physiologic elevation possible in the first days of life, especially if preterm/stressed.)":"";
+     if(v<10) return band("res-normal","NORMAL / CARRIER (peak < 10 ng/mL)",v,"ng/mL",`→ 21-hydroxylase deficiency unlikely. Heterozygote carriers usually below this cutoff.${ageNote}`);
+     if(v<100) return band("res-high","NON-CLASSIC CAH (10–100 ng/mL)",v,"ng/mL",`→ Consistent with non-classic 21-hydroxylase deficiency. Genotype CYP21A2; counsel.${ageNote}`);
+     return band("res-high","CLASSIC CAH RANGE (> 100 ng/mL)",v,"ng/mL",`→ Suggestive of classic 21-hydroxylase deficiency. Confirm & manage accordingly.${ageNote}`);
+   }
+ },
+
+ metanephrine:{
+   name:"Plasma Free Metanephrines", canon:"pmol/L", needAge:true, needSex:false,
+   units:[{l:"pmol/L",f:1},{l:"pg/mL(NMN)",f:5.46},{l:"pg/mL(MN)",f:5.07},{l:"pg/mL(3-MT)",f:6.0}],
+   analytes:[{v:"nmn",l:"Normetanephrine (NMN)"},{v:"mn",l:"Metanephrine (MN)"},{v:"mt",l:"3-Methoxytyramine (3-MT)"}],
+   note:"Supine, rest 30 min, off confounders (stress, caffeine, TCAs). >3–4× ULN strongly suggests PPGL. Age-adjusted ULN for NMN.",
+   eval(v,ctx){
+     const R={nmn:[{a:1,u:1400},{a:5,u:500},{a:10,u:380},{a:18,u:360}],
+       mn:[{a:1,u:400},{a:5,u:230},{a:10,u:220},{a:18,u:210}],
+       mt:[{a:1,u:780},{a:5,u:150},{a:10,u:130},{a:18,u:120}]};
+     const arr=R[ctx.analyte]||R.nmn; const a=Math.min(ctx.age,18); let lo=arr[0],hi=arr[arr.length-1];
+     for(let i=0;i<arr.length-1;i++){if(a>=arr[i].a&&a<=arr[i+1].a){lo=arr[i];hi=arr[i+1];break;}}
+     const r=(a-lo.a)/(hi.a-lo.a||1), uln=lo.u+r*(hi.u-lo.u), ratio=v/uln;
+     const line=`ULN ≈ ${uln.toFixed(0)} pmol/L | Ratio ${ratio.toFixed(2)}× ULN`;
+     if(ratio<1) return band("res-normal","NORMAL",v,"pmol/L",line+" → Within reference; PPGL unlikely if all fractions normal.");
+     if(ratio<3) return band("res-border","BORDERLINE (1–3× ULN)",v,"pmol/L",line+" → Repeat under optimal conditions (supine, off confounders).");
+     return band("res-high","MARKED (>3× ULN)",v,"pmol/L",line+" → Strongly suggestive of phaeochromocytoma/paraganglioma. Proceed to imaging.");
+   }
+ },
+
+ arr:{
+   name:"Aldosterone : Renin Ratio (ARR)", custom:true, needAge:true, needSex:false,
+   note:"Screening for primary aldosteronism. Sample mid-morning, seated, correct hypokalaemia, stop interfering drugs (MRAs, etc.) where feasible. Classic positive: ARR > 20–30 (PAC ng/dL / PRA ng/mL/h) WITH PAC ≥ 15 ng/dL. Confirmatory testing needed. Primary aldosteronism is predominantly an adult-onset diagnosis (typically screened age ≥18, most often 30–60) — paediatric hypertension work-up follows a different pathway (renal/renovascular causes more likely) and elderly patients have physiologically lower renin, which can inflate the ratio.",
+ },
+
+ tsh:{
+   name:"TSH (non-pregnant)", canon:"mIU/L", needAge:true, needSex:false,
+   units:[{l:"mIU/L (µIU/mL)",f:1}],
+   note:"Adult non-pregnant ~0.4–4.5 mIU/L. Interpret with FT4. For patients <18 years, use the dedicated 'Paediatric / Neonatal TFT Panel' test instead — TSH reference ranges in infancy/childhood differ substantially (postnatal TSH surge, gradual decline through childhood) from these adult cutoffs.",
+   eval(v,ctx){
+     const a=ctx.age;
+     if(a<18) return band("res-border","USE PAEDIATRIC PANEL",v,"mIU/L","→ This patient is under 18 — adult TSH cutoffs shown here are NOT appropriate. Please re-run using the 'Paediatric / Neonatal TFT Panel' test for an age-band-specific reference range.");
+     const elderlyNote = a>=70 ? " In patients ≥70 years, mildly elevated TSH is common and normal upper limits trend slightly higher; treatment thresholds are often more conservative — correlate clinically before treating mild/subclinical elevation." : "";
+     if(v<0.4) return band("res-low","SUPPRESSED / LOW",v,"mIU/L","→ Consider hyperthyroidism (check FT4/FT3) or central hypothyroidism if FT4 low.");
+     if(v<=4.5) return band("res-normal","NORMAL",v,"mIU/L",`→ Euthyroid range.${elderlyNote}`);
+     if(v<=10) return band("res-border","MILD ELEVATION (4.5–10)",v,"mIU/L",`→ Subclinical hypothyroidism if FT4 normal. Repeat + TPO antibodies.${elderlyNote}`);
+     return band("res-high","ELEVATED (>10)",v,"mIU/L","→ Suggestive of primary hypothyroidism. Confirm with FT4.");
+   }
+ },
+
+ tsh_preg:{
+   name:"TSH — Pregnancy", canon:"mIU/L", needAge:false, needSex:false,
+   units:[{l:"mIU/L (µIU/mL)",f:1}],
+   analytes:[{v:"t1",l:"1st Trimester"},{v:"t2",l:"2nd Trimester"},{v:"t3",l:"3rd Trimester"}],
+   note:"Use population/trimester-specific ranges if your lab provides them. ATA fixed intervals used here: T1 0.1–2.5, T2 0.2–3.0, T3 0.3–3.0 mIU/L. Interpret with FT4 & TPO status. Trimester (gestational stage), not maternal age, drives this reference range — maternal age does not materially shift these cutoffs.",
+   eval(v,ctx){
+     const R={t1:[0.1,2.5],t2:[0.2,3.0],t3:[0.3,3.0]};
+     const [low,high]=R[ctx.analyte]||R.t1;
+     const tri={t1:"1st",t2:"2nd",t3:"3rd"}[ctx.analyte];
+     if(v<low) return band("res-low","LOW for trimester",v,"mIU/L",`${tri} trimester ref ${low}–${high}. → Consider gestational thyrotoxicosis / hCG effect / hyperthyroidism. Check FT4.`);
+     if(v<=high) return band("res-normal","NORMAL for trimester",v,"mIU/L",`${tri} trimester ref ${low}–${high} mIU/L.`);
+     return band("res-high","HIGH for trimester",v,"mIU/L",`${tri} trimester ref ${low}–${high}. → Consider (subclinical) hypothyroidism. Check FT4 & TPO antibodies; treat per guidelines.`);
+   }
+ },
+
+ ft4:{
+   name:"Free T4", canon:"ng/dL", needAge:true, needSex:false,
+   units:[{l:"ng/dL",f:1},{l:"pmol/L",f:1/12.87}],
+   note:"Typical adult ~0.8–1.8 ng/dL (assay-dependent). Pair with TSH. For patients <18 years, use the dedicated 'Paediatric / Neonatal TFT Panel' test instead — FT4 reference ranges differ substantially by age in infancy/childhood.",
+   eval(v,ctx){
+     if(ctx.age<18) return band("res-border","USE PAEDIATRIC PANEL",v,"ng/dL","→ This patient is under 18 — adult FT4 cutoffs shown here are NOT appropriate. Please re-run using the 'Paediatric / Neonatal TFT Panel' test.");
+     if(v<0.8) return band("res-low","LOW",v,"ng/dL","→ Hypothyroidism (primary if TSH high; central if TSH low/normal).");
+     if(v<=1.8) return band("res-normal","NORMAL",v,"ng/dL","→ Within reference range.");
+     return band("res-high","HIGH",v,"ng/dL","→ Hyperthyroidism (check TSH, FT3).");
+   }
+ },
+
+ ft3:{
+   name:"Free T3", canon:"pg/mL", needAge:true, needSex:false,
+   units:[{l:"pg/mL",f:1},{l:"pmol/L",f:1/1.536}],
+   note:"Typical adult ~2.3–4.2 pg/mL (assay-dependent). For patients <18 years, paediatric-specific ranges should be used; this tool's Paediatric TFT Panel does not include FT3, so interpret cautiously and correlate with TSH/FT4 (or your local paediatric lab's FT3 range) in that age group.",
+   eval(v,ctx){
+     const ped = ctx.age<18;
+     const ageNote = ped ? " (Patient <18 years: this reference range is adult-derived — FT3 tends to be relatively higher in children/adolescents than in adults. Interpret cautiously and prefer TSH + FT4 via the Paediatric TFT Panel as the primary paediatric work-up.)" : "";
+     if(v<2.3) return band("res-low","LOW",v,"pg/mL",`→ May reflect hypothyroidism or non-thyroidal illness.${ageNote}`);
+     if(v<=4.2) return band("res-normal","NORMAL",v,"pg/mL",`→ Within reference range.${ageNote}`);
+     return band("res-high","HIGH",v,"pg/mL",`→ Consider hyperthyroidism / T3-toxicosis (check TSH, FT4).${ageNote}`);
+   }
+ },
+
+ /* ============ PAEDIATRIC / NEONATAL THYROID PANEL ============ */
+ /* Ranges from Tables 2 & 3. T4 nmol/L · FT4 pmol/L · TSH mIU/L         */
+ ped_thyroid:{
+   name:"Paediatric / Neonatal TFT Panel", pediatric:true, needAge:false, needSex:false,
+   // unit factors (raw × f = canonical)
+   unitFactors:{
+     t4:[1, 12.87],      // nmol/L , µg/dL
+     ft4:[1, 12.87],     // pmol/L , ng/dL
+     tsh:[1]             // mIU/L
+   },
+   unitLabels:{ t4:["nmol/L","µg/dL"], ft4:["pmol/L","ng/dL"], tsh:["mIU/L"] },
+   bands:[
+     {key:"cord",  label:"Cord blood",   t4:[100,170], ft4:[13.8,26],  tsh:[2.22,10.66]},
+     {key:"1d",    label:"1st day",      t4:[130,269], ft4:[15.4,33.5],tsh:[2.69,26.5]},
+     {key:"3d",    label:"3rd day",      t4:[127,227], ft4:[15.4,42.5],tsh:[2.8,18.6]},
+     {key:"7d",    label:"7th day",      t4:[104,260], ft4:[14.5,35],  tsh:[1.34,12.08]},
+     {key:"10d",   label:"10th day",     t4:[119,248], ft4:[15.2,32],  tsh:[1.19,10.72]},
+     {key:"14d",   label:"14th day",     t4:[125,281], ft4:[14.5,29],  tsh:[1.72,7.87]},
+     {key:"28d",   label:"28th day",     t4:[103,216], ft4:[16,25],    tsh:[2.02,4.9]},
+     {key:"1-3mo", label:"1–3 months",   t4:[82,235],  ft4:[13.4,44],  tsh:[0.58,5.57]},
+     {key:"3-12mo",label:"3–12 months",  t4:[91,219],  ft4:[14,31],    tsh:[0.57,5.54]},
+     {key:"1-5y",  label:"1–5 years",    t4:[91,192],  ft4:[14,26],    tsh:[0.56,5.41]},
+     {key:"5-8y",  label:"5–8 years",    t4:[74,166],  ft4:[13.4,25],  tsh:[0.55,5.31]},
+     {key:"8-12y", label:"8–12 years",   t4:[65,150],  ft4:[12.7,24],  tsh:[0.53,5.16]},
+     {key:"12-18y",label:"12–18 years",  t4:[62,136],  ft4:[12,23],    tsh:[0.51,4.93]},
+     {key:"preterm",label:"Preterm (28–40 wk PCA)", t4:null, ft4:[10,33], tsh:[0.8,12]}
+   ],
+   note:"Age-wise paediatric/neonatal TFT reference ranges (Tables 2 & 3). Enter any combination of T4, FT4, TSH. Ranges are highly age-dependent and assay-specific, especially in the neonatal period (postnatal TSH surge). Preterm block (28–40 wk PCA) provides FT4 & TSH only. Interpret TSH together with FT4/T4.",
+   getBand(key){ return this.bands.find(b=>b.key===key)||this.bands[0]; }
+ },
+
+ hba1c:{
+   name:"HbA1c", canon:"%", needAge:true, needSex:false,
+   units:[{l:"%",f:1},{l:"mmol/mol",f:null}],
+   note:"ADA criteria. Confounded by anaemia, haemoglobinopathy, transfusion, pregnancy. Confirm diagnosis. Diagnostic HbA1c thresholds are the same numeric cutoffs across adult ages, but interpretation context changes with age.",
+   eval(v,ctx){
+     const a=ctx.age;
+     const ageNote = a<18 ? " (Patient <18 years: HbA1c is less well-validated for diagnosing diabetes in children — type 1 diabetes in particular is usually diagnosed by symptoms + plasma glucose rather than HbA1c alone; use with caution and correlate with glucose testing.)" :
+       (a>=65 ? " (Patient ≥65 years: glycaemic targets are often individualised/relaxed in older adults, especially with comorbidity or hypoglycaemia risk — a result in the 'diabetes range' still needs clinical correlation for target-setting.)" : "");
+     if(v<5.7) return band("res-normal","NORMAL",v,"%",`(${((v-2.15)*10.929).toFixed(0)} mmol/mol) → Normoglycaemia.${ageNote}`);
+     if(v<6.5) return band("res-border","PREDIABETES (5.7–6.4%)",v,"%",`(${((v-2.15)*10.929).toFixed(0)} mmol/mol) → Lifestyle intervention; monitor.${ageNote}`);
+     return band("res-high","DIABETES RANGE (≥ 6.5%)",v,"%",`(${((v-2.15)*10.929).toFixed(0)} mmol/mol) → Meets HbA1c threshold. Confirm per protocol.${ageNote}`);
+   }
+ },
+
+ vitd:{
+   name:"25-OH Vitamin D", canon:"ng/mL", needAge:true, needSex:false,
+   units:[{l:"ng/mL",f:1},{l:"nmol/L",f:1/2.5}],
+   note:"Endocrine Society cutoffs (same numeric thresholds used across children and adults). High deficiency prevalence in India (ICMR guidance).",
+   eval(v,ctx){
+     const infant = ctx.age<1;
+     const ageNote = infant ? " (Infant <1 year: if deficient/insufficient, screen for rickets clinically and with calcium, phosphate, and alkaline phosphatase; consider wrist/knee X-ray if clinically indicated.)" : "";
+     if(v<20) return band("res-low","DEFICIENT (< 20 ng/mL)",v,"ng/mL",`→ Vitamin D deficiency. Loading + maintenance.${ageNote}`);
+     if(v<30) return band("res-border","INSUFFICIENT (20–29 ng/mL)",v,"ng/mL",`→ Suboptimal. Supplement to ≥30 ng/mL.${ageNote}`);
+     if(v<=100) return band("res-normal","SUFFICIENT (30–100 ng/mL)",v,"ng/mL","→ Adequate.");
+     return band("res-high","POSSIBLE TOXICITY (>100 ng/mL)",v,"ng/mL","→ Review supplementation; check calcium.");
+   }
+ },
+
+ calcium:{
+   name:"Total / Corrected Calcium", canon:"mg/dL", needAge:true, needSex:false,
+   units:[{l:"mg/dL",f:1},{l:"mmol/L",f:1/0.25}],
+   note:"Corrected Ca = measured Ca + 0.8 × (4 − albumin g/dL). Normal range is genuinely age-dependent — growing children run physiologically higher than adults.",
+   eval(v,ctx){
+     const a=ctx.age;
+     let lo,hi,label;
+     if(a<1){lo=9.0;hi=11.0;label="Infant (<1 yr)";}
+     else if(a<18){lo=8.8;hi=10.8;label="Child/adolescent (1–18 yr)";}
+     else {lo=8.5;hi=10.5;label="Adult";}
+     const line=`Age band: ${label} (${lo}–${hi} mg/dL).`;
+     if(v<lo) return band("res-low","HYPOCALCAEMIA",v,"mg/dL",`${line} → Check albumin, PTH, magnesium, vitamin D, renal function.`);
+     if(v<=hi) return band("res-normal","NORMAL",v,"mg/dL",line);
+     return band("res-high","HYPERCALCAEMIA",v,"mg/dL",`${line} → Check PTH first (PTH-dependent vs independent). Consider PHPT, malignancy.`);
+   }
+ },
+
+ pth:{
+   name:"Intact PTH", canon:"pg/mL", needAge:true, needSex:false,
+   units:[{l:"pg/mL",f:1},{l:"pmol/L",f:1/0.106}],
+   note:"Interpret ALWAYS with serum calcium. Typical ~15–65 pg/mL (assay-dependent). Neonatal PTH is physiologically lower/more variable in the first days of life; beyond the neonatal period the adult-type range is generally applied.",
+   eval(v,ctx){
+     const neonatal = ctx.age<0.08;
+     const ageNote = neonatal ? " (Neonate <1 month: PTH is physiologically low/suppressed in the first days of life due to the maternal-fetal calcium supply switching off — interpret with serial calcium and, if hypocalcaemic beyond the first few days, consider transient or permanent neonatal hypoparathyroidism.)" : "";
+     if(v<15) return band("res-low","LOW",v,"pg/mL",`→ If ↑Ca → non-PTH-mediated hypercalcaemia. If ↓Ca → hypoparathyroidism.${ageNote}`);
+     if(v<=65) return band("res-normal","NORMAL RANGE",v,"pg/mL",`→ Interpret with calcium (normal PTH with ↑Ca is inappropriate → consider PHPT).${ageNote}`);
+     return band("res-high","ELEVATED",v,"pg/mL",`→ If ↑Ca → primary hyperparathyroidism. If normal/↓Ca → secondary (vit D deficiency, CKD).${ageNote}`);
+   }
+ }
+
+};
+
+/* ============ HELPERS ============ */
+function band(cls,title,v,unit,advice){return {cls,title,val:`${fmt(v)} ${unit}`,advice};}
+function bandLH(v,low,high,unit,extra){
+  if(v<low) return {cls:"res-low",title:"LOW",val:`${fmt(v)} ${unit}`,advice:`Ref ${low}–${high} ${unit}. ${extra}`};
+  if(v>high) return {cls:"res-high",title:"HIGH",val:`${fmt(v)} ${unit}`,advice:`Ref ${low}–${high} ${unit}. ${extra}`};
+  return {cls:"res-normal",title:"NORMAL",val:`${fmt(v)} ${unit}`,advice:`Ref ${low}–${high} ${unit}. ${extra}`};
+}
+function fmt(n){return (Math.round(n*100)/100).toString();}
+
+/* ============ UI WIRING ============ */
+function onTestChange(){
+  const key=document.getElementById("test").value;
+  const t=TESTS[key];
+  document.getElementById("ageWrap").style.display=t.needAge?"":"none";
+  document.getElementById("sexWrap").style.display=t.needSex?"":"none";
+  document.getElementById("arrBox").style.display=t.custom?"block":"none";
+  document.getElementById("pedBox").style.display=t.pediatric?"block":"none";
+  document.getElementById("singleBox").style.display=(t.custom||t.pediatric)?"none":"block";
+
+  const ex=document.getElementById("extra");
+
+  if(t.pediatric){
+    ex.style.display="none";
+    document.getElementById("pedBand").innerHTML=
+      t.bands.map(b=>`<option value="${b.key}">${b.label}</option>`).join("");
+  } else if(t.analytes){
+    ex.style.display="";
+    document.getElementById("anaLabel").textContent =
+      (key==="tsh_preg")?"Trimester":
+      (key==="metanephrine")?"Analyte":
+      (key==="lh"||key==="fsh"||key==="estradiol"||key==="progesterone")?"Category (sex / phase)":
+      (key==="amh")?"Category":"Option";
+    document.getElementById("analyte").innerHTML=t.analytes.map(a=>`<option value="${a.v}">${a.l}</option>`).join("");
+  } else ex.style.display="none";
+
+  if(!t.custom && !t.pediatric){
+    document.getElementById("unit").innerHTML=t.units.map((x,i)=>`<option value="${i}">${x.l}</option>`).join("");
+  }
+
+  document.getElementById("output").classList.remove("show");
+  document.getElementById("dlActions").style.display="none";
+}
+
+/* ============ INTERPRET ============ */
+function interpret(){
+  const key=document.getElementById("test").value;
+  const t=TESTS[key];
+  const out=document.getElementById("output");
+
+  /* ---- ARR ---- */
+  if(t.custom && key==="arr"){
+    let aldo=parseFloat(document.getElementById("aldoVal").value);
+    let renin=parseFloat(document.getElementById("reninVal").value);
+    const aUnit=document.getElementById("aldoUnit").value;
+    const rUnit=document.getElementById("reninUnit").value;
+    if(isNaN(aldo)||isNaN(renin)||renin<=0){show(out,"res-info","Enter valid aldosterone and renin (renin > 0).");return;}
+    let aldoNgdl = aUnit==="pmol" ? aldo/27.7 : aldo;
+    let pra = rUnit==="drc" ? renin/8.2 : renin;
+    const arr = aldoNgdl / pra;
+    let r;
+    if(arr>=30 && aldoNgdl>=15)
+      r={cls:"res-high",title:"POSITIVE SCREEN (ARR ≥ 30 & PAC ≥ 15)",
+         val:`ARR ${arr.toFixed(1)} | PAC ${aldoNgdl.toFixed(1)} ng/dL | PRA ${pra.toFixed(2)} ng/mL/h`,
+         advice:"→ Suggestive of primary aldosteronism. Proceed to a confirmatory test (saline infusion, captopril, or fludrocortisone suppression)."};
+    else if(arr>=20 && aldoNgdl>=15)
+      r={cls:"res-border",title:"BORDERLINE / PROBABLE (ARR 20–30 & PAC ≥ 15)",
+         val:`ARR ${arr.toFixed(1)} | PAC ${aldoNgdl.toFixed(1)} ng/dL | PRA ${pra.toFixed(2)} ng/mL/h`,
+         advice:"→ Possible primary aldosteronism (cutoffs vary by centre 20–40). Confirm conditions & consider confirmatory testing."};
+    else if(arr>=20 && aldoNgdl<15)
+      r={cls:"res-border",title:"HIGH RATIO but LOW PAC",
+         val:`ARR ${arr.toFixed(1)} | PAC ${aldoNgdl.toFixed(1)} ng/dL | PRA ${pra.toFixed(2)} ng/mL/h`,
+         advice:"→ Elevated ratio driven by suppressed renin with non-elevated aldosterone. Less specific; interpret cautiously (low-renin state)."};
+    else
+      r={cls:"res-normal",title:"NEGATIVE SCREEN",
+         val:`ARR ${arr.toFixed(1)} | PAC ${aldoNgdl.toFixed(1)} ng/dL | PRA ${pra.toFixed(2)} ng/mL/h`,
+         advice:"→ Primary aldosteronism unlikely on this screen (ensure sampling conditions & drugs were optimised)."};
+    renderReport(t,r,`Aldosterone ${aldo} ${aUnit==="pmol"?"pmol/L":"ng/dL"}, Renin ${renin} ${rUnit==="drc"?"mIU/L (DRC)":"ng/mL/h (PRA)"}`,null,null,out);
+    return;
+  }
+
+  /* ---- Paediatric TFT panel (multi-analyte) ---- */
+  if(t.pediatric){
+    interpretPed(t,out);
+    return;
+  }
+
+  /* ---- Standard tests ---- */
+  const raw=parseFloat(document.getElementById("value").value);
+  const unitIdx=parseInt(document.getElementById("unit").value);
+  const age=parseFloat(document.getElementById("age").value);
+  const sex=document.getElementById("sex").value;
+  const analyte=t.analytes?document.getElementById("analyte").value:null;
+
+  if(isNaN(raw)){show(out,"res-info","Please enter a valid numeric value.");return;}
+  if(t.needAge && isNaN(age)){show(out,"res-info","Please enter the patient's age.");return;}
+
+  let v; const uSel=t.units[unitIdx];
+  if(key==="hba1c" && uSel.l==="mmol/mol"){v=raw/10.929+2.15;}
+  else if(uSel.f===null){v=raw;}
+  else {v=raw*uSel.f;}
+
+  const r=t.eval(v,{age,sex,analyte});
+  const anaLabel = analyte ? t.analytes.find(a=>a.v===analyte).l : null;
+  renderReport(t,r,`${raw} ${uSel.l}`,anaLabel,{age:t.needAge?age:null,sex:t.needSex?sex:null},out);
+}
+
+/* ---- Dedicated paediatric multi-analyte interpretation ---- */
+function interpretPed(t,out){
+  const bandKey=document.getElementById("pedBand").value;
+  const bandDef=t.getBand(bandKey);
+
+  const inputs=[
+    {code:"t4",  label:"Total T4", valId:"pT4Val",  unitId:"pT4Unit"},
+    {code:"ft4", label:"FT4",      valId:"pFT4Val", unitId:"pFT4Unit"},
+    {code:"tsh", label:"TSH",      valId:"pTSHVal", unitId:"pTSHUnit"}
+  ];
+
+  const rows=[];       // for on-screen HTML
+  const reportLines=[];// for downloadable report
+  let anyEntered=false;
+  let anyAbnormal=false;
+
+  inputs.forEach(inp=>{
+    const raw=parseFloat(document.getElementById(inp.valId).value);
+    if(isNaN(raw)) return;             // skip blank fields
+    anyEntered=true;
+
+    const uIdx=parseInt(document.getElementById(inp.unitId).value)||0;
+    const uLabel=t.unitLabels[inp.code][uIdx];
+    const factor=t.unitFactors[inp.code][uIdx];
+    const canon=raw*factor;
+    const range=bandDef[inp.code];
+
+    if(range===null){
+      rows.push(`<div class="ped-result-line"><span class="ped-tag tag-na">N/A</span><b>${inp.label}:</b> ${fmt(raw)} ${uLabel} — no reference for this age block (preterm has FT4 & TSH only).</div>`);
+      reportLines.push(`${inp.label.padEnd(9)}: ${fmt(raw)} ${uLabel}  → N/A for this age block`);
+      return;
+    }
+
+    const [low,high]=range;
+    const canonUnit=t.unitLabels[inp.code][0];
+    let status,tagCls;
+    if(canon<low){status="LOW";tagCls="tag-low";anyAbnormal=true;}
+    else if(canon>high){status="HIGH";tagCls="tag-high";anyAbnormal=true;}
+    else {status="NORMAL";tagCls="tag-normal";}
+
+    const conv = uIdx===0 ? "" : ` (= ${fmt(canon)} ${canonUnit})`;
+    rows.push(`<div class="ped-result-line"><span class="ped-tag ${tagCls}">${status}</span><b>${inp.label}:</b> ${fmt(raw)} ${uLabel}${conv} · Ref ${low}–${high} ${canonUnit}</div>`);
+    reportLines.push(`${inp.label.padEnd(9)}: ${fmt(raw)} ${uLabel}${conv}  [${status}]  Ref ${low}–${high} ${canonUnit}`);
+  });
+
+  if(!anyEntered){show(out,"res-info","Enter at least one value (T4, FT4, or TSH).");return;}
+
+  // Combined pattern interpretation (when both TSH and a T4 measure present)
+  const tshRaw=parseFloat(document.getElementById("pTSHVal").value);
+  const ft4Raw=parseFloat(document.getElementById("pFT4Val").value);
+  const t4Raw=parseFloat(document.getElementById("pT4Val").value);
+  let pattern="";
+  function statusOf(code,raw,unitId){
+    if(isNaN(raw)) return null;
+    const range=bandDef[code]; if(range===null) return null;
+    const uIdx=parseInt(document.getElementById(unitId).value)||0;
+    const canon=raw*t.unitFactors[code][uIdx];
+    if(canon<range[0]) return "LOW";
+    if(canon>range[1]) return "HIGH";
+    return "NORMAL";
+  }
+  const sTSH=statusOf("tsh",tshRaw,"pTSHUnit");
+  const sFT4=statusOf("ft4",ft4Raw,"pFT4Unit");
+  const sT4 =statusOf("t4", t4Raw, "pT4Unit");
+  const thyStatus = sFT4 || sT4; // prefer FT4
+
+  if(sTSH && thyStatus){
+    if(sTSH==="HIGH" && thyStatus==="LOW") pattern="→ Pattern: high TSH + low thyroid hormone = PRIMARY HYPOTHYROIDISM (consider congenital/acquired; confirm & treat).";
+    else if(sTSH==="HIGH" && thyStatus==="NORMAL") pattern="→ Pattern: high TSH + normal thyroid hormone = SUBCLINICAL HYPOTHYROIDISM. Repeat & correlate.";
+    else if(sTSH==="LOW" && thyStatus==="HIGH") pattern="→ Pattern: low TSH + high thyroid hormone = HYPERTHYROIDISM (e.g., neonatal thyrotoxicosis). Correlate clinically.";
+    else if(sTSH==="LOW" && thyStatus==="LOW") pattern="→ Pattern: low TSH + low thyroid hormone = suggestive of CENTRAL HYPOTHYROIDISM. Evaluate pituitary/hypothalamic axis.";
+    else if(sTSH==="NORMAL" && thyStatus==="NORMAL") pattern="→ Pattern: TSH and thyroid hormone both normal for age = euthyroid.";
+    else pattern="→ Mixed/borderline pattern — correlate clinically and repeat.";
+  } else if(sTSH && !thyStatus){
+    pattern="→ Only TSH interpreted against age range. Add FT4/T4 for a full pattern.";
+  }
+
+  const cls = anyAbnormal ? "res-high" : "res-normal";
+  const title = anyAbnormal ? `ABNORMAL — ${bandDef.label}` : `ALL NORMAL — ${bandDef.label}`;
+
+  // build report text
+  const now=new Date().toLocaleString();
+  lastReport=
+`ENDOCRINE LAB INTERPRETATION — PAEDIATRIC TFT PANEL
+===================================================
+Date        : ${now}
+Test        : ${t.name}
+Age band    : ${bandDef.label}
+---------------------------------------------------
+${reportLines.join("\n")}
+---------------------------------------------------
+${pattern?pattern+"\n":""}Note: ${t.note}
+
+DISCLAIMER: Reference ranges are assay/lab dependent. For clinical
+guidance and teaching only. Always confirm against your own lab's
+reference intervals and the full clinical context.`;
+
+  out.className="result show "+cls;
+  out.innerHTML=`<h3>${title}</h3>
+     ${rows.join("")}
+     ${pattern?`<div class="advice" style="margin-top:10px">${pattern}</div>`:""}
+     <div class="note">ℹ️ ${t.note}</div>`;
+  document.getElementById("dlActions").style.display="grid";
+}
+
+/* ============ RENDER + REPORT (single-value tests) ============ */
+function renderReport(t,r,entered,anaLabel,demo,out){
+  const now=new Date().toLocaleString();
+  lastReport=
+`ENDOCRINE LAB INTERPRETATION
+============================
+Date        : ${now}
+Test        : ${t.name}${anaLabel?" · "+anaLabel:""}
+${demo&&demo.age!=null?"Age         : "+demo.age+" yr\n":""}${demo&&demo.sex!=null?"Sex         : "+demo.sex+"\n":""}Entered     : ${entered}
+Converted   : ${r.val}
+----------------------------
+RESULT      : ${r.title}
+INTERP.     : ${r.advice}
+----------------------------
+Note: ${t.note}
+
+DISCLAIMER: Reference ranges are assay/lab dependent. For clinical
+guidance and teaching only. Always confirm against your own lab's
+reference intervals and the full clinical context.`;
+
+  out.className="result show "+r.cls;
+  out.innerHTML=`<h3>${r.title}</h3>
+     <div class="val">${r.val}</div>
+     <div class="advice">${r.advice}</div>
+     <div class="note">ℹ️ ${t.note}</div>`;
+  document.getElementById("dlActions").style.display="grid";
+}
+
+function show(out,cls,msg){
+  out.className="result show "+cls;
+  out.innerHTML=`<div>${msg}</div>`;
+  document.getElementById("dlActions").style.display="none";
+}
+
+/* ============ DOWNLOAD / COPY ============ */
+function downloadTxt(){
+  if(!lastReport) return;
+  const blob=new Blob([lastReport],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="endocrine-lab-report.txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+}
+function copyTxt(e){
+  if(!lastReport) return;
+  navigator.clipboard.writeText(lastReport).then(()=>{
+    const b=e.target;const o=b.textContent;b.textContent="✓ Copied!";
+    setTimeout(()=>b.textContent=o,1500);
+  });
+}
+
+onTestChange();
+</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endocrine Clinical Decision-Support Suite</title>
+<style>
+  :root{
+    --bg:#0f1720; --card:#182430; --card2:#1e2d3b; --accent:#2dd4bf;
+    --accent2:#38bdf8; --text:#e6edf3; --muted:#93a4b3; --border:#2a3a4a;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#60a5fa;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0b1219,#0f1720); color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    padding:28px 20px 18px; text-align:center;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#132030,#0f1720);
+  }
+  header h1{margin:0 0 6px; font-size:1.7rem; letter-spacing:.3px;}
+  header p{margin:0; color:var(--muted); font-size:.92rem;}
+  .filters{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    padding:16px; max-width:1200px; margin:0 auto;
+  }
+  .chip{
+    background:var(--card); border:1px solid var(--border); color:var(--muted);
+    padding:6px 14px; border-radius:20px; cursor:pointer; font-size:.85rem;
+    transition:.2s;
+  }
+  .chip:hover{color:var(--text);}
+  .chip.active{background:var(--accent); color:#03201c; border-color:var(--accent); font-weight:600;}
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:18px; max-width:1200px; margin:0 auto; padding:10px 18px 40px;
+  }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px; display:flex; flex-direction:column;
+    box-shadow:0 4px 20px rgba(0,0,0,.3);
+  }
+  .tag{
+    align-self:flex-start; font-size:.68rem; text-transform:uppercase;
+    letter-spacing:.6px; padding:3px 9px; border-radius:6px; margin-bottom:8px;
+    font-weight:700;
+  }
+  .tag.Thyroid{background:#0e3a4a; color:#5fd6f0;}
+  .tag.Metabolic{background:#3a2a0e; color:#f0c85f;}
+  .tag.Adrenal{background:#3a0e2a; color:#f05fb0;}
+  .tag.Reproductive{background:#2a0e3a; color:#b05ff0;}
+  .card h2{margin:0 0 6px; font-size:1.12rem;}
+  .card .desc{color:var(--muted); font-size:.82rem; margin:0 0 14px;}
+  .field{margin-bottom:11px;}
+  .field label{display:block; font-size:.8rem; margin-bottom:4px; color:var(--text);}
+  .field .hint{color:var(--muted); font-size:.72rem;}
+  .field input, .field select{
+    width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border);
+    background:var(--card2); color:var(--text); font-size:.9rem;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--accent);}
+  .btnrow{display:flex; gap:8px; margin-top:6px;}
+  button{
+    flex:1; padding:10px; border-radius:8px; border:none; cursor:pointer;
+    font-size:.9rem; font-weight:600; transition:.15s;
+  }
+  .calc{background:var(--accent); color:#03201c;}
+  .calc:hover{background:#3ee7d3;}
+  .reset{background:var(--card2); color:var(--muted); border:1px solid var(--border);}
+  .reset:hover{color:var(--text);}
+  .result{
+    margin-top:14px; padding:0; border-radius:10px; font-size:.86rem;
+    overflow:hidden; display:none;
+  }
+  .result.show{display:block;}
+  .result .rhead{padding:10px 12px; font-weight:700; font-size:.9rem;}
+  .result .rbody{padding:12px; background:var(--card2); border:1px solid var(--border); border-top:none; border-radius:0 0 10px 10px;}
+  .rhead.ok{background:var(--ok); color:#04240f;}
+  .rhead.warn{background:var(--warn); color:#2b1c00;}
+  .rhead.bad{background:var(--bad); color:#2b0505;}
+  .rhead.info{background:var(--info); color:#04162b;}
+  .result ul{margin:8px 0 0; padding-left:18px;}
+  .result li{margin-bottom:4px;}
+  .result .metric{
+    display:inline-block; background:#0e1a26; border:1px solid var(--border);
+    padding:3px 8px; border-radius:6px; margin:4px 6px 0 0; font-size:.8rem;
+  }
+  .ref{margin-top:12px; font-size:.72rem; color:var(--muted); font-style:italic;}
+  .disclaimer{
+    max-width:1000px; margin:0 auto 40px; padding:16px 20px;
+    background:#241a0e; border:1px solid #4a3a1a; border-radius:12px;
+    color:#e8d5a8; font-size:.82rem;
+  }
+  .disclaimer strong{color:#f0c85f;}
+  footer{text-align:center; padding:20px; color:var(--muted); font-size:.78rem; border-top:1px solid var(--border);}
+  .hidden{display:none !important;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>Endocrine Clinical Decision-Support Suite</h1>
+  <p>Interpretive calculators for thyroid, metabolic, adrenal &amp; reproductive endocrinology</p>
+</header>
+
+<div class="filters" id="filters">
+  <div class="chip active" data-cat="all">All</div>
+  <div class="chip" data-cat="Thyroid">Thyroid</div>
+  <div class="chip" data-cat="Metabolic">Metabolic</div>
+  <div class="chip" data-cat="Adrenal">Adrenal</div>
+  <div class="chip" data-cat="Reproductive">Reproductive</div>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- 1. THYROID FUNCTION INTERPRETER -->
+  <div class="card" data-cat="Thyroid">
+    <span class="tag Thyroid">Thyroid</span>
+    <h2>Thyroid Function Interpreter</h2>
+    <p class="desc">Interprets TSH, Free T4 and Free T3 patterns with clinical context and differential diagnosis guidance.</p>
+    <div class="field"><label>TSH (mIU/L) <span class="hint">Ref 0.4–4.0</span></label><input type="number" step="any" id="tf_tsh" placeholder="e.g. 2.5"></div>
+    <div class="field"><label>Free T4 (pmol/L) <span class="hint">Ref 12–22</span></label><input type="number" step="any" id="tf_ft4" placeholder="e.g. 16"></div>
+    <div class="field"><label>Free T3 (pmol/L) <span class="hint">Ref 3.5–6.5</span></label><input type="number" step="any" id="tf_ft3" placeholder="e.g. 5"></div>
+    <div class="btnrow"><button class="calc" onclick="calcThyroid()">Calculate</button><button class="reset" onclick="resetCard(this,['tf_tsh','tf_ft4','tf_ft3'],'tf_res')">Reset</button></div>
+    <div class="result" id="tf_res"></div>
+    <div class="ref">Ref: ATA Guidelines 2023</div>
+  </div>
+
+  <!-- 2. HOMA-IR -->
+  <div class="card" data-cat="Metabolic">
+    <span class="tag Metabolic">Metabolic</span>
+    <h2>HOMA-IR Calculator</h2>
+    <p class="desc">Quantifies insulin resistance from fasting glucose and insulin. HOMA-IR ≥ 2.5 suggests significant insulin resistance.</p>
+    <div class="field"><label>Fasting Glucose (mmol/L) <span class="hint">Ref 3.9–5.5</span></label><input type="number" step="any" id="hm_glu" placeholder="e.g. 5.0"></div>
+    <div class="field"><label>Fasting Insulin (mIU/L) <span class="hint">Ref 2–25</span></label><input type="number" step="any" id="hm_ins" placeholder="e.g. 8"></div>
+    <div class="btnrow"><button class="calc" onclick="calcHoma()">Calculate</button><button class="reset" onclick="resetCard(this,['hm_glu','hm_ins'],'hm_res')">Reset</button></div>
+    <div class="result" id="hm_res"></div>
+    <div class="ref">Ref: Matthews et al., Diabetologia 1985</div>
+  </div>
+
+  <!-- 3. CUSHING'S PROBABILITY -->
+  <div class="card" data-cat="Adrenal">
+    <span class="tag Adrenal">Adrenal</span>
+    <h2>Cushing's Probability Score</h2>
+    <p class="desc">Stepwise clinical probability assessment for hypercortisolism based on features and biochemistry.</p>
+    <div class="field"><label>24h UFC (nmol/day) <span class="hint">&lt; 120 normal</span></label><input type="number" step="any" id="cu_ufc" placeholder="e.g. 150"></div>
+    <div class="field"><label>Late-night Salivary Cortisol (nmol/L) <span class="hint">&lt; 4.3 normal</span></label><input type="number" step="any" id="cu_lnsc" placeholder="e.g. 5"></div>
+    <div class="field"><label>1mg ONDST Cortisol (nmol/L) <span class="hint">&lt; 50 suppressed</span></label><input type="number" step="any" id="cu_dst" placeholder="e.g. 60"></div>
+    <div class="btnrow"><button class="calc" onclick="calcCushing()">Calculate</button><button class="reset" onclick="resetCard(this,['cu_ufc','cu_lnsc','cu_dst'],'cu_res')">Reset</button></div>
+    <div class="result" id="cu_res"></div>
+    <div class="ref">Ref: Endocrine Society Guidelines 2022</div>
+  </div>
+
+  <!-- 4. PCOS -->
+  <div class="card" data-cat="Reproductive">
+    <span class="tag Reproductive">Reproductive</span>
+    <h2>PCOS Diagnostic Tool</h2>
+    <p class="desc">Rotterdam 2003 criteria-based PCOS evaluation. Requires 2 of 3: oligo-anovulation, clinical/biochemical hyperandrogenism, polycystic ovaries.</p>
+    <div class="field"><label>LH (IU/L) <span class="hint">Normal 2–15</span></label><input type="number" step="any" id="pc_lh" placeholder="e.g. 12"></div>
+    <div class="field"><label>FSH (IU/L) <span class="hint">Normal 3–10</span></label><input type="number" step="any" id="pc_fsh" placeholder="e.g. 5"></div>
+    <div class="field"><label>Total Testosterone (nmol/L) <span class="hint">Normal F 0.5–2.6</span></label><input type="number" step="any" id="pc_test" placeholder="e.g. 2.8"></div>
+    <div class="field"><label>Oligo/anovulation?</label><select id="pc_ovul"><option value="0">No / regular cycles</option><option value="1">Yes (oligo/amenorrhoea)</option></select></div>
+    <div class="field"><label>Clinical hyperandrogenism (hirsutism/acne)?</label><select id="pc_clin"><option value="0">No</option><option value="1">Yes</option></select></div>
+    <div class="field"><label>Polycystic ovaries on ultrasound?</label><select id="pc_us"><option value="0">No / not done</option><option value="1">Yes (≥12 follicles or ovary ≥10mL)</option></select></div>
+    <div class="btnrow"><button class="calc" onclick="calcPcos()">Calculate</button><button class="reset" onclick="resetCard(this,['pc_lh','pc_fsh','pc_test'],'pc_res',['pc_ovul','pc_clin','pc_us'])">Reset</button></div>
+    <div class="result" id="pc_res"></div>
+    <div class="ref">Ref: Rotterdam ESHRE/ASRM 2003</div>
+  </div>
+
+  <!-- 5. ADRENAL INSUFFICIENCY -->
+  <div class="card" data-cat="Adrenal">
+    <span class="tag Adrenal">Adrenal</span>
+    <h2>Adrenal Insufficiency Algorithm</h2>
+    <p class="desc">Interprets short Synacthen test results and morning cortisol for adrenal insufficiency screening.</p>
+    <div class="field"><label>Morning Cortisol (nmol/L) <span class="hint">Normal 140–700</span></label><input type="number" step="any" id="ai_am" placeholder="e.g. 250"></div>
+    <div class="field"><label>Peak Cortisol post-SST (nmol/L) <span class="hint">Normal &gt; 500</span></label><input type="number" step="any" id="ai_peak" placeholder="e.g. 450"></div>
+    <div class="field"><label>Plasma ACTH (pg/mL) <span class="hint">Normal 10–60</span></label><input type="number" step="any" id="ai_acth" placeholder="e.g. 80"></div>
+    <div class="btnrow"><button class="calc" onclick="calcAdrenal()">Calculate</button><button class="reset" onclick="resetCard(this,['ai_am','ai_peak','ai_acth'],'ai_res')">Reset</button></div>
+    <div class="result" id="ai_res"></div>
+    <div class="ref">Ref: Endocrine Society 2016</div>
+  </div>
+
+  <!-- 6. DIABETES DECISION TREE -->
+  <div class="card" data-cat="Metabolic">
+    <span class="tag Metabolic">Metabolic</span>
+    <h2>Diabetes Management Decision Tree</h2>
+    <p class="desc">Individualised glycaemic target and drug-selection framework based on HbA1c, comorbidities and patient profile.</p>
+    <div class="field"><label>HbA1c (%) <span class="hint">Target &lt; 7.0</span></label><input type="number" step="any" id="db_a1c" placeholder="e.g. 8.2"></div>
+    <div class="field"><label>eGFR (mL/min/1.73m²) <span class="hint">Normal &gt; 60</span></label><input type="number" step="any" id="db_egfr" placeholder="e.g. 75"></div>
+    <div class="field"><label>Diabetes Duration (years)</label><input type="number" step="any" id="db_dur" placeholder="e.g. 5"></div>
+    <div class="field"><label>Established ASCVD / Heart Failure?</label><select id="db_cvd"><option value="0">No</option><option value="1">Yes</option></select></div>
+    <div class="field"><label>Weight priority / obesity?</label><select id="db_wt"><option value="0">Neutral</option><option value="1">Weight loss desirable</option></select></div>
+    <div class="btnrow"><button class="calc" onclick="calcDiabetes()">Calculate</button><button class="reset" onclick="resetCard(this,['db_a1c','db_egfr','db_dur'],'db_res',['db_cvd','db_wt'])">Reset</button></div>
+    <div class="result" id="db_res"></div>
+    <div class="ref">Ref: ADA Standards of Care 2024 / RSSDI 2023</div>
+  </div>
+
+  <!-- 7. BMI -->
+  <div class="card" data-cat="Metabolic">
+    <span class="tag Metabolic">Metabolic</span>
+    <h2>BMI &amp; Obesity Classification</h2>
+    <p class="desc">Calculates BMI and classifies obesity using WHO and Asian-specific cut-offs relevant to Indian patients.</p>
+    <div class="field"><label>Weight (kg)</label><input type="number" step="any" id="bm_wt" placeholder="e.g. 70"></div>
+    <div class="field"><label>Height (cm)</label><input type="number" step="any" id="bm_ht" placeholder="e.g. 170"></div>
+    <div class="btnrow"><button class="calc" onclick="calcBmi()">Calculate</button><button class="reset" onclick="resetCard(this,['bm_wt','bm_ht'],'bm_res')">Reset</button></div>
+    <div class="result" id="bm_res"></div>
+    <div class="ref">Ref: WHO 2004 / ICMR-INDIAB</div>
+  </div>
+
+  <!-- 8. TSH TARGET (THYROID CANCER) -->
+  <div class="card" data-cat="Thyroid">
+    <span class="tag Thyroid">Thyroid</span>
+    <h2>TSH Target Calculator (Thyroid Cancer)</h2>
+    <p class="desc">Determines appropriate TSH suppression target in differentiated thyroid cancer based on ATA risk stratification.</p>
+    <div class="field"><label>ATA Risk Category</label><select id="tc_risk"><option value="1">1 – Low</option><option value="2">2 – Intermediate</option><option value="3">3 – High</option></select></div>
+    <div class="field"><label>Response to Therapy</label><select id="tc_resp"><option value="1">1 – Excellent</option><option value="2">2 – Biochemical Incomplete</option><option value="3">3 – Structural Incomplete</option></select></div>
+    <div class="btnrow"><button class="calc" onclick="calcTshTarget()">Calculate</button><button class="reset" onclick="resetCard(this,[],'tc_res',['tc_risk','tc_resp'])">Reset</button></div>
+    <div class="result" id="tc_res"></div>
+    <div class="ref">Ref: ATA DTC Guidelines 2015 (updated 2023)</div>
+  </div>
+
+</div>
+
+<div class="disclaimer">
+  <strong>Clinical Disclaimer:</strong> All tools on this platform are intended for use by qualified healthcare professionals as decision-support aids only. They do not replace clinical judgement, institutional protocols, or current evidence-based guidelines. Always verify results against the original reference and apply individual patient context.
+</div>
+
+<footer>Endocrine Clinical Decision-Support Suite · For professional educational use</footer>
+
+<script>
+/* ---------- Helpers ---------- */
+function num(id){const v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v;}
+function sel(id){return parseInt(document.getElementById(id).value);}
+function show(id,cls,title,html){
+  const el=document.getElementById(id);
+  el.innerHTML='<div class="rhead '+cls+'">'+title+'</div><div class="rbody">'+html+'</div>';
+  el.classList.add('show');
+}
+function err(id,msg){show(id,'warn','Input required',msg);}
+function resetCard(btn,inputs,resId,selects){
+  (inputs||[]).forEach(i=>document.getElementById(i).value='');
+  (selects||[]).forEach(s=>document.getElementById(s).selectedIndex=0);
+  document.getElementById(resId).classList.remove('show');
+}
+function metrics(arr){return arr.map(m=>'<span class="metric">'+m+'</span>').join('');}
+
+/* ---------- Category filter ---------- */
+document.getElementById('filters').addEventListener('click',e=>{
+  if(!e.target.classList.contains('chip'))return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  const cat=e.target.dataset.cat;
+  document.querySelectorAll('.card').forEach(card=>{
+    card.classList.toggle('hidden', cat!=='all' && card.dataset.cat!==cat);
+  });
+});
+
+/* ---------- 1. Thyroid Function Interpreter ---------- */
+function calcThyroid(){
+  const tsh=num('tf_tsh'), ft4=num('tf_ft4'), ft3=num('tf_ft3');
+  if(tsh===null||ft4===null){return err('tf_res','Enter at least TSH and Free T4.');}
+  const R={tshLo:0.4,tshHi:4.0,ft4Lo:12,ft4Hi:22,ft3Lo:3.5,ft3Hi:6.5};
+  const tshLow=tsh<R.tshLo, tshHigh=tsh>R.tshHi;
+  const ft4Low=ft4<R.ft4Lo, ft4High=ft4>R.ft4Hi;
+  const ft3Low=(ft3!==null)&&ft3<R.ft3Lo, ft3High=(ft3!==null)&&ft3>R.ft3Hi;
+  let title,cls,pattern,dd=[];
+
+  if(tshHigh && ft4Low){
+    title='Primary Hypothyroidism'; cls='bad';
+    pattern='High TSH with low Free T4 — overt primary hypothyroidism.';
+    dd=['Hashimoto\'s thyroiditis (check anti-TPO)','Post-ablative / post-surgical','Iodine deficiency or drug-induced (amiodarone, lithium)','Consider levothyroxine replacement'];
+  } else if(tshHigh && !ft4Low && !ft4High){
+    title='Subclinical Hypothyroidism'; cls='warn';
+    pattern='Elevated TSH with normal Free T4.';
+    dd=['Repeat in 6–12 weeks with anti-TPO','Treat if TSH >10, symptomatic, pregnant, or positive antibodies','Early autoimmune thyroiditis'];
+  } else if(tshLow && ft4High){
+    title='Primary Hyperthyroidism / Thyrotoxicosis'; cls='bad';
+    pattern='Suppressed TSH with high Free T4'+(ft3High?' and high Free T3':'')+'.';
+    dd=['Graves\' disease (check TRAb)','Toxic multinodular goitre / adenoma','Thyroiditis (radioiodine uptake to differentiate)','Assess for T3-toxicosis if FT3 disproportionately high'];
+  } else if(tshLow && ft4High===false && ft4Low===false && ft3High){
+    title='T3 Toxicosis'; cls='bad';
+    pattern='Suppressed TSH, normal Free T4, elevated Free T3.';
+    dd=['Early Graves\' disease','Autonomously functioning nodule','Check antibodies and uptake scan'];
+  } else if(tshLow && !ft4High && !ft4Low && !ft3High){
+    title='Subclinical Hyperthyroidism'; cls='warn';
+    pattern='Suppressed TSH with normal Free T4 and Free T3.';
+    dd=['Repeat in 6–12 weeks','Exclude exogenous thyroxine / non-thyroidal illness','Risk of AF and osteoporosis if TSH <0.1 persistently'];
+  } else if(tshHigh && ft4High){
+    title='TSH-secreting Adenoma or Thyroid Hormone Resistance'; cls='info';
+    pattern='High TSH with high Free T4 — inappropriate TSH secretion.';
+    dd=['TSHoma (pituitary MRI, alpha-subunit)','Resistance to thyroid hormone (THRB mutation)','Assay interference / heterophile antibodies'];
+  } else if(tshLow && ft4Low){
+    title='Central Hypothyroidism'; cls='info';
+    pattern='Low/normal TSH with low Free T4 — suspect central (secondary) hypothyroidism.';
+    dd=['Pituitary/hypothalamic disease — image the pituitary','Assess other pituitary axes before starting levothyroxine','Non-thyroidal illness (sick euthyroid) — recheck when well'];
+  } else if(!tshLow && !tshHigh && !ft4Low && !ft4High && !ft3High && !ft3Low){
+    title='Euthyroid'; cls='ok';
+    pattern='All indices within reference range — biochemically euthyroid.';
+    dd=['No action needed if asymptomatic','Correlate with symptoms and antibodies if clinically indicated'];
+  } else {
+    title='Discordant / Non-classical Pattern'; cls='info';
+    pattern='Pattern does not fit a classic profile — consider assay interference, non-thyroidal illness, recent treatment, or biotin interference.';
+    dd=['Recheck on a different platform','Consider non-thyroidal illness syndrome','Review medications (biotin, amiodarone, steroids)'];
+  }
+
+  const m=['TSH '+tsh+' '+(tshHigh?'↑':tshLow?'↓':'normal'),
+           'FT4 '+ft4+' '+(ft4High?'↑':ft4Low?'↓':'normal')];
+  if(ft3!==null)m.push('FT3 '+ft3+' '+(ft3High?'↑':ft3Low?'↓':'normal'));
+  show('tf_res',cls,title,'<p>'+pattern+'</p>'+metrics(m)+'<ul>'+dd.map(d=>'<li>'+d+'</li>').join('')+'</ul>');
+}
+
+/* ---------- 2. HOMA-IR ---------- */
+function calcHoma(){
+  const glu=num('hm_glu'), ins=num('hm_ins');
+  if(glu===null||ins===null){return err('hm_res','Enter fasting glucose and insulin.');}
+  const homa=(glu*ins)/22.5;
+  const beta=(20*ins)/(glu-3.5); // approximate %B
+  let cls,title,note;
+  if(homa<2.0){cls='ok';title='Normal Insulin Sensitivity';note='HOMA-IR below the insulin-resistance threshold. No evidence of significant insulin resistance.';}
+  else if(homa<2.5){cls='ok';title='Borderline';note='HOMA-IR in the upper-normal range. Monitor if metabolic risk factors are present.';}
+  else if(homa<4.0){cls='warn';title='Significant Insulin Resistance';note='HOMA-IR ≥ 2.5 indicates significant insulin resistance. Assess for metabolic syndrome, MASLD/NAFLD and pre-diabetes.';}
+  else {cls='bad';title='Marked Insulin Resistance';note='Substantial insulin resistance. High cardiometabolic risk — evaluate lifestyle, consider insulin-sensitising strategies.';}
+  show('hm_res',cls,title,'<p>'+note+'</p>'+
+    metrics(['HOMA-IR '+homa.toFixed(2), 'HOMA-%B ≈ '+(isFinite(beta)&&beta>0?beta.toFixed(0)+'%':'n/a'), 'Threshold 2.5'])+
+    '<ul><li>Formula: (Glucose × Insulin) / 22.5, glucose in mmol/L.</li><li>Cut-offs are population-dependent; validate locally.</li></ul>');
+}
+
+/* ---------- 3. Cushing's Probability ---------- */
+function calcCushing(){
+  const ufc=num('cu_ufc'), lnsc=num('cu_lnsc'), dst=num('cu_dst');
+  if(ufc===null&&lnsc===null&&dst===null){return err('cu_res','Enter at least one biochemical test.');}
+  let positives=0, done=0, lines=[];
+  if(ufc!==null){done++; if(ufc>120){positives++; lines.push('24h UFC elevated ('+ufc+' nmol/day) — abnormal.');} else lines.push('24h UFC normal ('+ufc+' nmol/day).');}
+  if(lnsc!==null){done++; if(lnsc>4.3){positives++; lines.push('Late-night salivary cortisol elevated ('+lnsc+' nmol/L) — loss of circadian rhythm.');} else lines.push('Late-night salivary cortisol normal ('+lnsc+' nmol/L).');}
+  if(dst!==null){done++; if(dst>50){positives++; lines.push('1mg ONDST cortisol NOT suppressed ('+dst+' nmol/L) — abnormal (>50).');} else lines.push('1mg ONDST cortisol suppressed ('+dst+' nmol/L) — normal.');}
+  let cls,title,note;
+  if(positives===0){cls='ok';title='Low Probability of Cushing\'s Syndrome';note='All available first-line tests are normal. Hypercortisolism unlikely; reassess if clinical suspicion persists.';}
+  else if(positives===1){cls='warn';title='Indeterminate — Repeat / Add Tests';note='One abnormal first-line test. Endocrine Society recommends 2 concordant abnormal tests. Repeat or perform an alternative test.';}
+  else if(positives>=2){cls='bad';title='High Probability of Hypercortisolism';note=positives+' of '+done+' first-line tests abnormal — supports Cushing\'s syndrome. Proceed to confirm and determine ACTH-dependence (plasma ACTH, then localisation).';}
+  lines.push('Exclude pseudo-Cushing states (alcohol, depression, obesity, poorly controlled diabetes) and exogenous steroids.');
+  show('cu_res',cls,title,'<p>'+note+'</p>'+metrics(['Abnormal tests: '+positives+'/'+done])+'<ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul>');
+}
+
+/* ---------- 4. PCOS ---------- */
+function calcPcos(){
+  const lh=num('pc_lh'), fsh=num('pc_fsh'), test=num('pc_test');
+  const ovul=sel('pc_ovul'), clin=sel('pc_clin'), us=sel('pc_us');
+  let criteria=0, notes=[];
+  // Criterion 1: oligo/anovulation
+  const c1 = ovul===1;
+  if(c1){criteria++; notes.push('✔ Oligo-/anovulation present.');} else notes.push('�’ No ovulatory dysfunction reported.');
+  // Criterion 2: hyperandrogenism (clinical or biochemical)
+  const biochem = (test!==null && test>2.6);
+  const c2 = clin===1 || biochem;
+  if(c2){criteria++; notes.push('✔ Hyperandrogenism ('+(clin===1?'clinical':'')+(clin===1&&biochem?' + ':'')+(biochem?'biochemical, T '+test+' nmol/L':'')+').');}
+  else notes.push('✗ No clinical or biochemical hyperandrogenism.');
+  // Criterion 3: polycystic ovaries
+  const c3 = us===1;
+  if(c3){criteria++; notes.push('✔ Polycystic ovarian morphology on ultrasound.');} else notes.push('✗ Polycystic ovarian morphology not confirmed.');
+
+  if(lh!==null&&fsh!==null&&fsh>0){
+    const ratio=(lh/fsh);
+    notes.push('LH/FSH ratio '+ratio.toFixed(2)+(ratio>=2?' (elevated — supportive but not diagnostic).':' (not elevated).'));
+  }
+  let cls,title;
+  if(criteria>=2){cls='bad';title='Rotterdam Criteria MET ('+criteria+'/3)'; notes.unshift('PCOS diagnosis supported after exclusion of mimics.');}
+  else {cls='warn';title='Criteria NOT met ('+criteria+'/3)'; notes.unshift('Fewer than 2 criteria — PCOS not established on current data.');}
+  notes.push('Mandatory: exclude thyroid dysfunction, hyperprolactinaemia, non-classical CAH (17-OHP) and Cushing\'s.');
+  show('pc_res',cls,title,'<ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>');
+}
+
+/* ---------- 5. Adrenal Insufficiency ---------- */
+function calcAdrenal(){
+  const am=num('ai_am'), peak=num('ai_peak'), acth=num('ai_acth');
+  if(am===null&&peak===null){return err('ai_res','Enter morning cortisol and/or peak post-SST cortisol.');}
+  let cls,title,lines=[];
+  let insufficient=null;
+
+  if(am!==null){
+    if(am>=400){lines.push('Morning cortisol ≥400 nmol/L — adrenal insufficiency effectively excluded.'); insufficient=false;}
+    else if(am<100){lines.push('Morning cortisol <100 nmol/L — strongly suggests adrenal insufficiency.'); insufficient=true;}
+    else lines.push('Morning cortisol '+am+' nmol/L — indeterminate; dynamic testing required.');
+  }
+  if(peak!==null){
+    if(peak>=500){lines.push('Peak post-SST cortisol ≥500 nmol/L — normal adrenal reserve, AI excluded.'); insufficient=false;}
+    else {lines.push('Peak post-SST cortisol <500 nmol/L — subnormal response, consistent with adrenal insufficiency.'); insufficient=true;}
+  }
+
+  // Localise using ACTH if AI likely
+  if(insufficient===true){
+    if(acth!==null){
+      if(acth>60){lines.push('ACTH elevated ('+acth+' pg/mL) → PRIMARY adrenal insufficiency (Addison\'s). Check 21-hydroxylase Ab, renin, electrolytes.');}
+      else if(acth<10){lines.push('ACTH low/inappropriately normal ('+acth+' pg/mL) → SECONDARY (central) adrenal insufficiency. Assess pituitary axes & imaging.');}
+      else lines.push('ACTH mid-range ('+acth+' pg/mL) — correlate; secondary AI possible if disproportionately low for cortisol.');
+    } else lines.push('Measure plasma ACTH to distinguish primary vs secondary AI.');
+    cls='bad'; title='Adrenal Insufficiency Likely';
+  } else if(insufficient===false){
+    cls='ok'; title='Adrenal Insufficiency Excluded';
+  } else {
+    cls='warn'; title='Indeterminate — Proceed to SST';
+    lines.push('Perform a 250 µg short Synacthen test; consider CBG effects (oestrogen, critical illness, hypoproteinaemia).');
+  }
+  show('ai_res',cls,title,'<ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul>');
+}
+
+/* ---------- 6. Diabetes Decision Tree ---------- */
+function calcDiabetes(){
+  const a1c=num('db_a1c'), egfr=num('db_egfr'), dur=num('db_dur');
+  const cvd=sel('db_cvd'), wt=sel('db_wt');
+  if(a1c===null){return err('db_res','Enter HbA1c.');}
+  let target,cls,lines=[];
+  // Individualised target
+  if((dur!==null&&dur>10) || (egfr!==null&&egfr<45)){target='< 8.0%';}
+  else if(dur!==null&&dur<5){target='< 6.5% (if achievable without hypoglycaemia)';}
+  else target='< 7.0%';
+
+  if(a1c<=7.0){cls='ok'; lines.push('HbA1c at or below the general target — reinforce lifestyle & adherence, continue current therapy.');}
+  else if(a1c<9.0){cls='warn'; lines.push('HbA1c above target — intensify therapy and address adherence/lifestyle.');}
+  else {cls='bad'; lines.push('HbA1c ≥9% — consider dual therapy up-front; if ≥10% or symptomatic/catabolic, consider early insulin.');}
+
+  // Drug selection
+  let drugs=['Metformin remains first-line unless contraindicated'];
+  if(egfr!==null){
+    if(egfr<30) drugs=['eGFR <30: AVOID metformin & most SGLT2i for glycaemia; prefer DPP-4i (dose-adjusted), or insulin. Some SGLT2i retained for cardio-renal benefit per label.'];
+    else if(egfr<45) drugs.push('eGFR 30–45: use metformin cautiously (max 1 g/day), review regularly');
+  }
+  if(cvd===1) drugs.push('Established ASCVD/HF: add GLP-1 RA (ASCVD) and/or SGLT2 inhibitor (HF/CKD) with proven benefit, independent of HbA1c');
+  if(egfr!==null && egfr>=20 && egfr<60) drugs.push('CKD: SGLT2 inhibitor for renal protection if eGFR permits per label');
+  if(wt===1) drugs.push('Weight-loss priority: prefer GLP-1 RA (or dual GIP/GLP-1) and SGLT2i; avoid sulfonylureas & insulin where possible');
+
+  lines.push('Individualised glycaemic target: <strong>'+target+'</strong>');
+  show('db_res',cls,'Glycaemic Target &amp; Drug Framework',
+    '<ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul><p style="margin:8px 0 2px;color:var(--muted)">Suggested therapy considerations:</p><ul>'+drugs.map(d=>'<li>'+d+'</li>').join('')+'</ul>');
+}
+
+/* ---------- 7. BMI ---------- */
+function calcBmi(){
+  const wt=num('bm_wt'), ht=num('bm_ht');
+  if(wt===null||ht===null||ht<=0){return err('bm_res','Enter valid weight and height.');}
+  const m=ht/100, bmi=wt/(m*m);
+  // WHO
+  let who,asian,cls;
+  if(bmi<18.5){who='Underweight';}
+  else if(bmi<25){who='Normal';}
+  else if(bmi<30){who='Overweight';}
+  else if(bmi<35){who='Obese Class I';}
+  else if(bmi<40){who='Obese Class II';}
+  else {who='Obese Class III';}
+  // Asian / ICMR
+  if(bmi<18.5){asian='Underweight'; cls='warn';}
+  else if(bmi<23){asian='Normal'; cls='ok';}
+  else if(bmi<25){asian='Overweight (at risk)'; cls='warn';}
+  else if(bmi<30){asian='Obese Class I'; cls='bad';}
+  else {asian='Obese Class II'; cls='bad';}
+  show('bm_res',cls,'BMI '+bmi.toFixed(1)+' kg/m²',
+    metrics(['WHO: '+who,'Asian/ICMR: '+asian])+
+    '<ul><li>Asian-Indian cut-offs: overweight ≥23, obesity ≥25 kg/m².</li><li>Assess waist circumference (Asian-Indian: ♂ ≥90 cm, ♀ ≥80 cm) for central obesity.</li></ul>');
+}
+
+/* ---------- 8. TSH Target (Thyroid Cancer) ---------- */
+function calcTshTarget(){
+  const risk=sel('tc_risk'), resp=sel('tc_resp');
+  let target,cls,note;
+  // Response to therapy dominates once known
+  if(resp===1){ // excellent
+    target='0.5 – 2.0 mIU/L (low-normal)'; cls='ok';
+    note='Excellent response — de-escalate suppression to a low-normal TSH. Ongoing aggressive suppression is unnecessary and carries cardiac/bone risk.';
+  } else if(resp===2){ // biochemical incomplete
+    target='0.1 – 0.5 mIU/L'; cls='warn';
+    note='Biochemical incomplete response — mild suppression while investigating; balance against comorbidity.';
+  } else { // structural incomplete
+    target='< 0.1 mIU/L'; cls='bad';
+    note='Structural incomplete response — maintain TSH <0.1 mIU/L (in absence of contraindications) alongside directed therapy.';
+  }
+  // Baseline by risk (pre-response) shown for context
+  let base;
+  if(risk===1) base='Low risk baseline: 0.5–2.0 mIU/L';
+  else if(risk===2) base='Intermediate risk baseline: 0.1–0.5 mIU/L';
+  else base='High risk baseline: <0.1 mIU/L';
+  show('tc_res',cls,'TSH Target: '+target,
+    '<p>'+note+'</p>'+metrics([base,'Response-adapted target applied'])+
+    '<ul><li>Response-to-therapy reclassification takes precedence over initial ATA risk over time.</li><li>Modify targets for age, cardiovascular disease, arrhythmia and osteoporosis risk.</li></ul>');
+}
+</script>
+</body>
+</html>
+

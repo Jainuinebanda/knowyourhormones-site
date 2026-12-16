@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Incretin Axis — GLP-1 · GIP · Glucagon | Interactive Teaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,300..800;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F1;
+  --card:#FFFFFF;
+  --ink:#0E2A2B;
+  --ink-soft:#3E5451;
+  --muted:#68766F;
+  --line:#D8DED6;
+  --line-soft:#E6EAE3;
+  --glp:#0E7C7B;      --glp-soft:#E1EFEE;  --glp-deep:#0A5958;
+  --gip:#C97B1E;      --gip-soft:#F7ECDB;  --gip-deep:#9A5D12;
+  --glu:#C2452F;      --glu-soft:#F8E6E1;  --glu-deep:#93331F;
+  --ok:#2E7D4F;       --ok-soft:#E3F1E8;
+  --bad:#B3362C;      --bad-soft:#F9E7E4;
+  --dark:#0E2A2B;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(14,42,43,.05),0 8px 24px -12px rgba(14,42,43,.18);
+  --shadow-lg:0 2px 4px rgba(14,42,43,.06),0 18px 44px -16px rgba(14,42,43,.28);
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- app shell ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(243,245,241,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1240px;margin:0 auto;
+  display:flex;align-items:center;gap:14px;
+  padding:10px 22px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--dark);color:#fff;
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  letter-spacing:-.5px;
+}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:-.2px}
+.brand-sub{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.chips{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chip{
+  font-family:var(--font-mono);font-size:11px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 12px;background:var(--card);color:var(--ink-soft);
+  white-space:nowrap;
+}
+.chip b{color:var(--ink)}
+.chip.score{border-color:var(--glp);color:var(--glp-deep);background:var(--glp-soft)}
+.progress-track{height:3px;background:var(--line-soft)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--glp),var(--gip),var(--glu));transition:width .35s ease}
+.stage{max-width:1240px;margin:0 auto;padding:26px 22px 40px;min-height:calc(100vh - 120px)}
+/* ---------- chapter frame ---------- */
+.chapter{display:none;animation:fadein .4s ease}
+.chapter.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;
+}
+.eyebrow .dots{display:inline-flex;gap:4px}
+.eyebrow .dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
+h1.display{
+  font-family:var(--font-display);
+  font-size:clamp(34px,5.4vw,60px);
+  line-height:1.04;font-weight:700;letter-spacing:-1.6px;
+}
+h2.head{
+  font-family:var(--font-display);
+  font-size:clamp(26px,3.6vw,40px);
+  line-height:1.1;font-weight:700;letter-spacing:-1px;
+  max-width:22ch;
+}
+.lede{font-size:clamp(16px,1.6vw,19px);color:var(--ink-soft);max-width:62ch;margin-top:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);
+}
+.card h3{font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--ink-soft)}
+.mono{font-family:var(--font-mono)}
+.tag{
+  display:inline-block;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:1.2px;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;
+}
+.tag.glp{background:var(--glp-soft);color:var(--glp-deep)}
+.tag.gip{background:var(--gip-soft);color:var(--gip-deep)}
+.tag.glu{background:var(--glu-soft);color:var(--glu-deep)}
+.tag.neutral{background:#EDF0EB;color:var(--muted)}
+.stat .num{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(34px,3.4vw,46px);letter-spacing:-1.5px;line-height:1;
+}
+.stat .lbl{font-size:13px;font-weight:700;margin-top:6px}
+.stat .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.banner{
+  border-radius:var(--radius);padding:18px 22px;
+  font-size:15px;line-height:1.5;
+}
+.banner.dark{background:var(--dark);color:#EAF0EC}
+.banner.dark b{color:#fff}
+.banner.qlong{border-left:5px solid var(--gip);background:var(--gip-soft)}
+.banner.note{border-left:5px solid var(--glp);background:var(--glp-soft)}
+.banner.warn{border-left:5px solid var(--glu);background:var(--glu-soft)}
+.banner .bt{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.4px;
+  text-transform:uppercase;opacity:.75;display:block;margin-bottom:6px;
+}
+.footer-note{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:10.5px;color:var(--muted);
+  letter-spacing:.4px;line-height:1.7;
+}
+/* ---------- nav rail ---------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:218px;z-index:40;
+  background:var(--dark);color:#B9C6BE;
+  display:flex;flex-direction:column;
+  padding:20px 0 14px;
+  transform:translateX(-100%);transition:transform .3s ease;
+}
+.rail.open{transform:none;box-shadow:var(--shadow-lg)}
+.rail-toggle{
+  position:fixed;left:0;top:78px;z-index:41;
+  background:var(--dark);color:#fff;border:none;cursor:pointer;
+  border-radius:0 10px 10px 0;padding:12px 9px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1px;
+  writing-mode:vertical-rl;
+}
+.rail-toggle:hover .arr{transform:translateX(2px)}
+.rail-head{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1.6px;
+  text-transform:uppercase;padding:0 20px 12px;color:#7E948A;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.rail ol{list-style:none;overflow-y:auto;flex:1;padding:8px 0}
+.rail button{
+  display:flex;gap:10px;align-items:baseline;width:100%;
+  background:none;border:none;cursor:pointer;text-align:left;
+  color:#B9C6BE;font-family:var(--font-body);font-size:13px;
+  padding:8px 20px;line-height:1.3;
+}
+.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.rail button.current{color:#fff;background:rgba(255,255,255,.1);font-weight:700}
+.rail button .n{font-family:var(--font-mono);font-size:10px;color:#7E948A;flex:0 0 20px}
+.rail-foot{padding:12px 20px 0;border-top:1px solid rgba(255,255,255,.09);font-family:var(--font-mono);font-size:10px;color:#7E948A;line-height:1.7}
+.with-rail .topbar-inner,.with-rail .stage{margin-left:218px;max-width:1240px}
+.rail-kbd{margin-top:6px}
+kbd{
+  font-family:var(--font-mono);font-size:10px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:1px 5px;color:#DDE6E0;
+}
+/* ---------- pager ---------- */
+.pager{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+}
+.pbtn{
+  font-family:var(--font-display);font-weight:700;font-size:14px;
+  border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:11px 22px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .15s ease;
+}
+.pbtn:hover{background:var(--ink);color:#fff}
+.pbtn.primary{background:var(--ink);color:#fff}
+.pbtn.primary:hover{background:var(--glp-deep);border-color:var(--glp-deep)}
+.pbtn:disabled{opacity:.35;cursor:default}
+.pbtn:disabled:hover{background:var(--card);color:var(--ink)}
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);
+  background:#FAFBF9;
+}
+td{padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+.trial-name{font-family:var(--font-mono);font-weight:600;font-size:12.5px;color:var(--ink)}
+hr.dot{border:none;border-top:1px dashed var(--line);margin:14px 0}
+.mcq{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.mcq-head{display:flex;gap:12px;align-items:baseline;padding:16px 20px 0}
+.mcq-qnum{font-family:var(--font-mono);font-size:11px;color:var(--muted);flex:0 0 auto;letter-spacing:1px}
+.mcq-q{font-family:var(--font-display);font-weight:700;font-size:16.5px;letter-spacing:-.2px;line-height:1.35}
+.mcq-body{padding:14px 20px 20px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  border:1.5px solid var(--line);background:#FBFCFA;border-radius:10px;
+  padding:11px 14px;margin-top:8px;cursor:pointer;
+  font-family:var(--font-body);font-size:14px;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--glp);background:var(--glp-soft)}
+.opt .key{
+  font-family:var(--font-mono);font-size:11px;flex:0 0 22px;height:22px;
+  display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;
+  background:#fff;color:var(--muted);
+}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.5}
+.ex-src{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:11px;line-height:1.5;color:#5B7268;letter-spacing:.2px}
+.explain{
+  margin-top:12px;border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.55;
+  display:none;
+}
+.explain.show{display:block;animation:fadein .3s ease}
+.explain.good{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.explain.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.explain b{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px}
+/* ---------- scenario ---------- */
+.scenario{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.scen-vignette{background:var(--dark);color:#DDE6E0;padding:20px 24px}
+.scen-vignette .stag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#8FB5A9;display:block;margin-bottom:8px}
+.scen-vignette p{font-size:14.5px;line-height:1.6;color:#C9D6CE}
+.scen-vignette b{color:#fff}
+.scen-body{padding:18px 24px 24px}
+.scen-q{font-family:var(--font-display);font-weight:700;font-size:16px;margin-bottom:4px}
+/* ---------- misc ---------- */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+ul.clean{list-style:none}
+ul.clean li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-soft);padding:5px 0}
+ul.clean li::before{content:"";width:7px;height:7px;border-radius:50%;flex:0 0 auto;margin-top:8px;background:var(--glp)}
+ul.clean.amber li::before{background:var(--gip)}
+ul.clean.coral li::before{background:var(--glu)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;background:var(--card);color:var(--ink-soft);
+}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.t-item{position:relative;padding:0 0 18px}
+.t-item::before{
+  content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--glp);
+}
+.t-item:nth-child(2)::before{border-color:var(--gip)}
+.t-item:nth-child(3)::before{border-color:var(--glu)}
+.t-item:nth-child(4)::before{border-color:var(--glp)}
+.t-item:nth-child(5)::before{border-color:var(--gip)}
+.t-item:nth-child(6)::before{border-color:var(--glu)}
+.t-item:nth-child(7)::before{border-color:var(--glp)}
+.t-item .yr{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.t-item .tt{font-weight:700;font-size:15px}
+.t-item .dd{font-size:13.5px;color:var(--ink-soft)}
+.cover-hero{
+  border-radius:20px;background:var(--dark);color:#fff;
+  padding:clamp(28px,5vw,64px);position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.cover-hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,124,123,.5),transparent 65%);
+}
+.cover-hero::before{
+  content:"";position:absolute;right:60px;bottom:-160px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,69,47,.35),transparent 65%);
+}
+.venn{position:relative;width:min(320px,80%);margin:0 auto;aspect-ratio:1}
+.venn .c{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:#fff}
+.venn .c1{background:rgba(14,124,123,.85);top:0;left:19%}
+.venn .c2{background:rgba(201,123,30,.85);top:27%;left:4%}
+.venn .c3{background:rgba(194,69,47,.85);top:27%;right:4%}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8FB5A9}
+.link-pill{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:760px){
+  .rail{width:250px}
+  .with-rail .topbar-inner,.with-rail .stage{margin-left:0}
+  .brand-sub{display:none}
+  .stage{padding:20px 14px 60px}
+}
+.quiz-progress{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.bar-mini{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:6px}
+.bar-mini i{display:block;height:100%;background:var(--glp);width:0;transition:width .3s}
+
+/* ---------- mechanism lab ---------- */
+#mechSvg{width:100%;height:auto;display:block}
+#mechSvg [data-step]{opacity:0;transition:opacity .7s ease}
+#mechSvg [data-step].on{opacity:1}
+#mechSvg .off{opacity:0!important;transition:opacity .5s ease}
+#mechSvg .zone{fill:#fff;stroke:var(--line);stroke-width:1.5}
+#mechSvg .zone-lbl{font-family:"Bricolage Grotesque";font-weight:700;font-size:15px;fill:var(--ink)}
+#mechSvg .lbl{font-family:Figtree;font-size:11.5px;fill:#3E5451}
+#mechSvg .mlbl{font-family:"IBM Plex Mono";font-size:9.5px;fill:#fff;font-weight:600}
+#mechSvg .mono{font-family:"IBM Plex Mono";font-size:10px;fill:var(--muted)}
+#mechSvg .blood{fill:#E1EFEE;stroke:var(--glp);stroke-dasharray:5 4;stroke-width:1.5}
+#mechSvg .chipbox{stroke-width:1.2}
+#mechSvg .arrow{stroke-width:2.5;fill:none}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body class="with-rail">
+
+<button class="rail-toggle" id="railToggle" aria-label="Toggle chapter menu">☰&nbsp;C&nbsp;H&nbsp;A&nbsp;P&nbsp;T&nbsp;E&nbsp;R&nbsp;S</button>
+
+<nav class="rail" id="rail" aria-label="Chapters">
+  <div class="rail-head">The Incretin Axis · 19 chapters</div>
+  <ol id="railList"></ol>
+  <div class="rail-foot">Dr. Rohil Jain · DM Endocrinology<br>AIMS Kochi · @rohiljaindr<br>Evidence cut-off 15 Nov 2026<br><span class="rail-kbd"><kbd>←</kbd> <kbd>→</kbd> to navigate</span></div>
+</nav>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">iA</div>
+      <div>
+        <div class="brand-name">The Incretin Axis</div>
+        <div class="brand-sub">GLP-1 · GIP · Glucagon — MBBS teaching</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip quiz-progress" id="quizChip">Quiz <b>0/19</b></span>
+      <span class="chip score">Score <b id="scoreVal">0</b></span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+</header>
+
+<main class="stage" id="stage">
+
+<!-- ══════════ 0 · COVER ══════════ -->
+<section class="chapter active" id="ch0">
+  <div class="cover-hero">
+    <span class="kicker">Teaching deck · MBBS · Endocrinology</span>
+    <h1 class="display" style="margin-top:14px;color:#fff">Newer GLP-1 &amp; Incretin Therapies</h1>
+    <p style="max-width:56ch;margin-top:16px;color:#C9D6CE;font-size:17px">
+      From one hormone to three: pathophysiology, landmark trials, safety — and how to choose the right lever for the right patient.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:30px">
+      <div class="venn" aria-hidden="true">
+        <div class="c c1">GLP-1</div>
+        <div class="c c2">GIP</div>
+        <div class="c c3">GLUCAGON</div>
+      </div>
+      <div style="max-width:40ch">
+        <p style="font-size:14px;color:#C9D6CE;line-height:1.7">
+          <b style="color:#fff">How to use this page</b><br>
+          Move with <kbd style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:1px 6px">→</kbd> or the buttons below. Answer every <b style="color:#fff">checkpoint MCQ</b> and work through the <b style="color:#fff">clinical scenarios</b> — your score is tracked at the top.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card" style="border-top:4px solid var(--glp)"><h3>Physiology first</h3><p>One gut hormone became three drug classes. Understand the receptor, and the trial numbers stop being arbitrary.</p></div>
+    <div class="card" style="border-top:4px solid var(--gip)"><h3>Evidence second</h3><p>Every headline number carries its population, dose and duration.</p></div>
+    <div class="card" style="border-top:4px solid var(--glu)"><h3>Clinic last</h3><p>ADA 2026 organ-first selection, key safety points, and clinical scenarios.</p></div>
+  </div>
+  <div class="footer-note">EVIDENCE CUT-OFF · 15 NOVEMBER 2026 · BASED ON THE TEACHING DECK OF DR. ROHIL JAIN, DM ENDOCRINOLOGY, AIMS KOCHI · TRIAL DATA FROM STEP-1, SURMOUNT-1, SELECT, FLOW, LEADER, SUSTAIN-6 AND OTHERS (NEJM)</div>
+  <div class="pager">
+    <span></span>
+    <button class="pbtn primary" onclick="go(1)">Start — why this matters →</button>
+  </div>
+</section>
+
+<!-- ══════════ 1 · WHY IT MATTERS ══════════ -->
+<section class="chapter" id="ch1">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> One hormone pathway · 01</div>
+  <h2 class="head">One pathway now moves glucose, weight, heart, kidney and liver</h2>
+  <p class="lede">More than a billion people live with obesity worldwide. The question has shifted from <i>"does it work?"</i> to <i>which drug, for whom, and for how long?</i> Four numbers define the era:</p>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card stat"><span class="num" style="color:var(--glp)">−14.9%</span><div class="lbl">Body weight</div><div class="sub">Semaglutide 2.4 mg · STEP-1 · 68 wk · overweight/obesity without diabetes (placebo −2.4%)</div></div>
+    <div class="card stat"><span class="num" style="color:var(--gip)">−20.9%</span><div class="lbl">Body weight</div><div class="sub">Tirzepatide 15 mg · SURMOUNT-1 · 72 wk · obesity without diabetes (placebo −3.1%)</div></div>
+    <div class="card stat"><span class="num" style="color:var(--glp)">HR 0.80</span><div class="lbl">Major CV events</div><div class="sub">Semaglutide 2.4 mg · SELECT · established CVD, no diabetes — a 20% relative reduction</div></div>
+    <div class="card stat"><span class="num" style="color:var(--glp)">HR 0.76</span><div class="lbl">Kidney &amp; CV death</div><div class="sub">Semaglutide 1 mg · FLOW · T2D with CKD · median follow-up 3.4 yr — 24% relative reduction</div></div>
+  </div>
+  <div class="banner dark" style="margin-top:18px"><span class="bt">Teaching point</span>Each number answers a <b>different question in a different population</b> — weight in obesity, MACE in established CVD, kidney events in T2D-CKD. Quote the population with the number, always.</div>
+  <div class="footer-note">SOURCES: STEP-1, SURMOUNT-1, SELECT, FLOW (NEJM)</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(0)">← Cover</button>
+    <button class="pbtn primary" onclick="go(2)">A century of steps →</button>
+  </div>
+</section>
+
+<!-- ══════════ 2 · TIMELINE ══════════ -->
+<section class="chapter" id="ch2">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> A century of steps · 02</div>
+  <h2 class="head">From insulin to incretins</h2>
+  <p class="lede">Each step added a lever: DPP-4 survival, weekly dosing, dual agonism, oral molecules, triple receptors. Decades became years.</p>
+  <div class="two-col" style="margin-top:22px">
+    <div class="card">
+      <div class="timeline">
+        <div class="t-item"><div class="yr">1921–22</div><div class="tt">Insulin isolated</div><div class="dd">Banting and Best turn diabetes from a death sentence into a chronic disease.</div></div>
+        <div class="t-item"><div class="yr">1990s</div><div class="tt">GLP-1 and exendin</div><div class="dd">GLP-1 found in gut L-cells; exendin-4 discovered in Gila-monster venom.</div></div>
+        <div class="t-item"><div class="yr">2005</div><div class="tt">Exenatide</div><div class="dd">First incretin analogue approved for type 2 diabetes.</div></div>
+        <div class="t-item"><div class="yr">2014</div><div class="tt">Liraglutide</div><div class="dd">First GLP-1 RA approved for obesity (Saxenda).</div></div>
+        <div class="t-item"><div class="yr">2021</div><div class="tt">Semaglutide 2.4 mg</div><div class="dd">Approved for obesity after STEP (Wegovy).</div></div>
+        <div class="t-item"><div class="yr">2022–23</div><div class="tt">Tirzepatide</div><div class="dd">Approved for T2D (Mounjaro), then obesity (Zepbound, Nov 2023).</div></div>
+        <div class="t-item"><div class="yr">2026</div><div class="tt">Oral era opens</div><div class="dd">Orforglipron FDA-approved (Apr); retatrutide &amp; CagriSema pending.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="banner dark"><span class="bt">The arc of the story</span>1921: one hormone, injected, life-saving. 2026: <b>three native hormones, engineered into weekly pens and daily pills</b>, delivering 15–24% weight loss and organ protection. Ask your students: which discovery was luck (venom), which was logic (DPP-4), and which was design (triple agonism)?</div>
+      <div class="card" style="margin-top:16px">
+        <h3>Point to remember</h3>
+        <p>The incretin effect: oral glucose → <b>more insulin</b> than IV glucose at the same glycaemia. ~50–70% of postprandial insulin response is attributable to incretins. Lost early in T2D — which is why replacing it works.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">SOURCES: ROSEN &amp; HIGASHIKAWA, NEJM 2023; FDA APPROVAL DATES AS SUMMARISED IN RESEARCH BRIEF (APR 2026)</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(1)">← Why it matters</button>
+    <button class="pbtn primary" onclick="go(3)">The incretin axis (interactive) →</button>
+  </div>
+</section>
+
+<!-- ══════════ 3 · INTERACTIVE AXIS ══════════ -->
+<section class="chapter" id="ch3">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Pathophysiology · 03</div>
+  <h2 class="head">The incretin axis — pick a hormone, watch it act</h2>
+  <p class="lede">Click a hormone (or "all three") to light up its source organ, its targets, and its signature effects. This map is the skeleton of everything that follows.</p>
+
+  <div class="pill-row" style="margin:18px 0" id="axisTabs">
+    <button class="opt" style="width:auto;margin:0" data-h="glp" onclick="setHormone('glp')"><span class="key" style="background:var(--glp);color:#fff;border-color:var(--glp)">◉</span> GLP-1 — the glucose gatekeeper</button>
+    <button class="opt" style="width:auto;margin:0" data-h="gip" onclick="setHormone('gip')"><span class="key" style="background:var(--gip);color:#fff;border-color:var(--gip)">◉</span> GIP — the fat courier</button>
+    <button class="opt" style="width:auto;margin:0" data-h="glu" onclick="setHormone('glu')"><span class="key" style="background:var(--glu);color:#fff;border-color:var(--glu)">◉</span> Glucagon — the furnace</button>
+    <button class="opt" style="width:auto;margin:0" data-h="all" onclick="setHormone('all')"><span class="key">◉</span> All three</button>
+  </div>
+
+  <div class="card" style="padding:14px">
+    <svg id="axisSvg" viewBox="0 0 900 470" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive map of incretin hormone pathways">
+      <defs>
+        <marker id="arr-glp" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--glp)"/></marker>
+        <marker id="arr-gip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--gip)"/></marker>
+        <marker id="arr-glu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--glu)"/></marker>
+      </defs>
+      <g id="ax-gut">
+        <rect x="40" y="180" width="170" height="110" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="55" y="208" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Gut</text>
+        <text x="55" y="230" font-family="Figtree" font-size="12.5" fill="#3E5451">Meal arrives →</text>
+        <text x="55" y="248" font-family="Figtree" font-size="12.5" fill="#3E5451">nutrient sensing</text>
+        <circle cx="170" cy="210" r="7" fill="var(--glp)"/><text x="182" y="214" font-family="IBM Plex Mono" font-size="10" fill="var(--glp-deep)">L-cell</text>
+        <circle cx="170" cy="240" r="7" fill="var(--gip)"/><text x="182" y="244" font-family="IBM Plex Mono" font-size="10" fill="var(--gip-deep)">K-cell</text>
+      </g>
+      <g id="ax-panc">
+        <rect x="370" y="330" width="180" height="110" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="385" y="358" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Pancreas</text>
+        <circle cx="420" cy="390" r="8" fill="var(--glp)"/><text x="434" y="394" font-family="IBM Plex Mono" font-size="10" fill="var(--glp-deep)">β-cell ↑insulin</text>
+        <circle cx="420" cy="418" r="8" fill="var(--glu)"/><text x="434" y="422" font-family="IBM Plex Mono" font-size="10" fill="var(--glu-deep)">α-cell ↓glucagon</text>
+      </g>
+      <g id="ax-brain">
+        <rect x="370" y="30" width="180" height="100" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="385" y="58" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Brain</text>
+        <text x="385" y="80" font-family="Figtree" font-size="12.5" fill="#3E5451">Hypothalamus &amp;</text>
+        <text x="385" y="98" font-family="Figtree" font-size="12.5" fill="#3E5451">brainstem: satiety</text>
+      </g>
+      <g id="ax-liver">
+        <rect x="700" y="330" width="160" height="110" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="715" y="358" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Liver</text>
+        <text x="715" y="380" font-family="Figtree" font-size="12.5" fill="#3E5451">Hepatic glucose</text>
+        <text x="715" y="398" font-family="Figtree" font-size="12.5" fill="#3E5451">output &amp; fat</text>
+        <text x="715" y="416" font-family="Figtree" font-size="12.5" fill="#3E5451">oxidation</text>
+      </g>
+      <g id="ax-adip">
+        <rect x="700" y="30" width="160" height="100" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="715" y="58" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Adipose</text>
+        <text x="715" y="80" font-family="Figtree" font-size="12.5" fill="#3E5451">LPL-mediated</text>
+        <text x="715" y="98" font-family="Figtree" font-size="12.5" fill="#3E5451">lipid storage</text>
+      </g>
+      <g id="ax-heart">
+        <rect x="60" y="330" width="170" height="110" rx="14" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="75" y="358" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="var(--ink)">Heart · Kidney</text>
+        <text x="75" y="380" font-family="Figtree" font-size="12.5" fill="#3E5451">Secondary benefit —</text>
+        <text x="75" y="398" font-family="Figtree" font-size="12.5" fill="#3E5451">weight, BP, glycaemia</text>
+      </g>
+      <path id="p-glp-1" d="M210,210 C300,200 320,110 370,85" fill="none" stroke="var(--glp)" stroke-width="3" marker-end="url(#arr-glp)"/>
+      <path id="p-glp-2" d="M210,225 C280,260 300,330 370,390" fill="none" stroke="var(--glp)" stroke-width="3" marker-end="url(#arr-glp)"/>
+      <path id="p-gip-1" d="M210,240 C290,290 320,340 370,395" fill="none" stroke="var(--gip)" stroke-width="3" marker-end="url(#arr-gip)"/>
+      <path id="p-gip-2" d="M210,235 C420,180 540,120 700,85" fill="none" stroke="var(--gip)" stroke-width="3" marker-end="url(#arr-gip)"/>
+      <path id="p-glu-1" d="M450,330 L450,130" fill="none" stroke="var(--glu)" stroke-width="3" marker-end="url(#arr-glu)"/>
+      <path id="p-glu-2" d="M550,400 C610,400 640,395 700,392" fill="none" stroke="var(--glu)" stroke-width="3" marker-end="url(#arr-glu)"/>
+      <path id="p-glu-3" d="M560,60 C610,65 640,70 700,78" fill="none" stroke="var(--glu)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-glu)"/>
+      <path id="p-glp-3" d="M210,215 C440,300 560,370 700,395" fill="none" stroke="var(--glp)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-glp)"/>
+    </svg>
+  </div>
+  <div class="banner note" id="axisCaption" style="margin-top:14px"></div>
+  <div class="footer-note">DPP-4 DEGRADES NATIVE GLP-1 AND GIP WITHIN 1–2 MINUTES — THE REASON DRUGS ARE EITHER DPP-4-RESISTANT ANALOGUES OR DPP-4 INHIBITORS.</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(2)">← Timeline</button>
+    <button class="pbtn primary" onclick="go(4)">GLP-1 in depth →</button>
+  </div>
+</section>
+
+<!-- ══════════ 4 · GLP-1 ══════════ -->
+<section class="chapter" id="ch4">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i></span> Pathophysiology · 04 · <span class="tag glp">GLP-1</span></div>
+  <h2 class="head">GLP-1: the glucose-dependent multitasker</h2>
+  <div class="two-col" style="margin-top:18px">
+    <div class="card">
+      <h3>Native physiology</h3>
+      <ul class="clean">
+        <li><b>Source:</b> enteroendocrine L-cells of the ileum and colon, plus α-cells (in rodents); secreted within minutes of a meal.</li>
+        <li><b>Half-life:</b> 1–2 minutes — degraded by <b>DPP-4</b>. Two drug strategies follow: DPP-4-resistant analogues, or DPP-4 inhibitors.</li>
+        <li><b>Pancreas:</b> glucose-dependent insulin secretion (β-cell) and suppressed glucagon (α-cell) — insulin release switches off when glucose normalises. <b>This is why hypoglycaemia is rare</b> without insulin/sulfonylurea.</li>
+        <li><b>Brain:</b> acts on hypothalamus and brainstem → satiety, reduced appetite, delayed gastric emptying (nausea is a pharmacodynamic effect, not allergy).</li>
+        <li><b>Elsewhere:</b> improves lipids and BP modestly; the CV and kidney benefits are drug-specific trial results, not class promises.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="border-left:5px solid var(--glp)">
+        <h3>Why the glycaemic effect is elegant</h3>
+        <p>Insulin secretion is <b>glucose-dependent</b>: the higher the glucose, the harder GLP-1 drives insulin; at euglycaemia the drive fades. Risk of hypoglycaemia rises <b>only</b> when stacked with insulin or a sulfonylurea — cut those doses on starting.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Glycaemic efficacy (T2D)</h3>
+        <div style="display:flex;gap:10px;align-items:flex-end;margin-top:10px;height:130px">
+          <div style="flex:1;text-align:center"><div style="background:var(--gip);height:100px;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:12px;padding:4px">−2.3</div><div class="mono" style="font-size:10px;margin-top:4px">Tirzepatide 15 mg</div></div>
+          <div style="flex:1;text-align:center"><div style="background:#8a5a44;height:83px;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:12px;padding:4px">−2.0</div><div class="mono" style="font-size:10px;margin-top:4px">Retatrutide 12 mg</div></div>
+          <div style="flex:1;text-align:center"><div style="background:var(--glp);height:78px;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:12px;padding:4px">−1.9</div><div class="mono" style="font-size:10px;margin-top:4px">Semaglutide 1 mg</div></div>
+        </div>
+        <p style="margin-top:8px;font-size:12.5px;color:var(--muted)">HbA1c change (percentage points). SURPASS-2, SUSTAIN-2, retatrutide phase 2 — different populations; not head-to-head.</p>
+      </div>
+    </div>
+  </div>
+  <div class="banner dark" style="margin-top:16px"><span class="bt">Checkpoint MCQ</span>Answer below — the score chip on top is counting.</div>
+  <div id="mcq-glp" class="mcq-mount" style="margin-top:12px"></div>
+
+  <h2 class="head" style="font-size:clamp(20px,2.4vw,28px);margin-top:28px">The GLP-1 RA family — how the members differ</h2>
+  <div class="tbl-wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Drug</th><th>Route &amp; dosing</th><th>HbA1c ↓</th><th>Weight ↓</th><th>CV outcome evidence</th><th>Key differences to remember</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dulaglutide</b></td><td>Weekly SC, prefilled pen (no reconstitution)</td><td>−1.5 to −1.8 pts</td><td>Mild (~2–3 kg)</td><td>REWIND HR 0.88 (12% MACE ↓)</td><td>Easiest device; higher CV risk reduction than exenatide/lixisenatide</td></tr>
+        <tr><td><b>Exenatide ER</b></td><td>Weekly SC</td><td>−0.8 to −1.0 pt</td><td>Mild</td><td>EXSCEL HR 0.91 — neutral (NS)</td><td>The original (Gila-monster exendin-4); renally cleared — dose caution in CKD</td></tr>
+        <tr><td><b>Lixisenatide</b></td><td>Daily SC</td><td>−0.5 to −0.9 pt</td><td>Mild</td><td>ELIXA HR 1.02 — neutral</td><td>Short-acting: mainly postprandial effect; more nausea; not for CV protection</td></tr>
+        <tr><td><b>Liraglutide</b></td><td>Daily SC (1.8 mg T2D · 3.0 mg obesity)</td><td>−1.3 to −1.6 pts</td><td>−5 to −8%</td><td>LEADER HR 0.87 (13% MACE ↓)</td><td>First obesity-approved GLP-1 RA (Saxenda); daily injection burden</td></tr>
+        <tr><td><b>Semaglutide SC</b></td><td>Weekly SC (1.0 mg T2D · 2.4 mg obesity/CV)</td><td>−1.5 to −1.8 pts</td><td>−14.9% (STEP-1, 2.4 mg)</td><td>SUSTAIN-6 HR 0.74 (26% MACE ↓) · SELECT HR 0.80 · FLOW HR 0.76 (kidney)</td><td>Deepest outcome portfolio of the class; Aib⁸ at position 8 → DPP-4-resistant; titrate slowly</td></tr>
+        <tr><td><b>Semaglutide oral (Rybelsus)</b></td><td>Daily oral — <b>fasted, with ≤120 mL water, 30 min before food</b></td><td>−1.0 to −1.4 pts</td><td>−3 to −7% (T2D)</td><td>PIONEER-6 HR 0.79 (NI) · SOUL HR 0.86 (14% MACE ↓)</td><td>First oral peptide GLP-1 RA (SNAC absorption enhancer); strict food rules; no needle</td></tr>
+        <tr><td><b>Tirzepatide</b> <span class="tag gip" style="margin-left:4px">dual</span></td><td>Weekly SC, start 2.5 → max 15 mg</td><td>−2.0 to −2.3 pts</td><td>−20.9% (SURMOUNT-1)</td><td>SURPASS-CVOT HR 0.92 — non-inferior, not superior</td><td>GIP + GLP-1 dual — top-tier glycaemic and weight efficacy; OSA label</td></tr>
+        <tr><td><b>Orforglipron</b> <span class="tag glp" style="margin-left:4px">FDA Apr 2026</span></td><td>Daily oral — non-peptide, <b>no food/water rules</b></td><td>−1.3 to −1.6 pts</td><td>−11.2% (ATTAIN-1, 36 mg)</td><td>Ongoing (oral small-molecule programme)</td><td>Small molecule: no fasting rules, no cold chain — the scale play</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="banner note" style="margin-top:12px"><span class="bt">Points to remember</span>Different trials, populations and durations — not head-to-head. Short-acting agents (lixisenatide) act mainly on postprandial glucose; long-acting agents (semaglutide, dulaglutide) act on fasting glucose and HbA1c. CV benefit is proven per-drug, not per-class.</div>
+
+  <div class="footer-note">SOURCES: SURPASS-2 (NEJM 2021); SUSTAIN-2 (NEJM 2017); RETATRUTIDE PHASE 2</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(3)">← The incretin axis</button>
+    <button class="pbtn primary" onclick="go(5)">GIP &amp; the paradox →</button>
+  </div>
+</section>
+
+<!-- ══════════ 5 · GIP ══════════ -->
+<section class="chapter" id="ch5">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--gip)"></i></span> Pathophysiology · 05 · <span class="tag gip">GIP</span></div>
+  <h2 class="head">GIP and the paradox: agonise it or block it — both can cause weight loss</h2>
+  <p class="lede">Native GIP promotes fat storage; drugs that mimic it and drugs that block it both reduce weight. The resolution is tissue-biased signalling and context.</p>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card" style="border-top:4px solid var(--gip)">
+      <span class="tag gip">Agonist route</span>
+      <h3 style="margin-top:10px">GIP agonism: tirzepatide</h3>
+      <ul class="clean amber">
+        <li><b>Native GIP:</b> K-cell secreted; promotes lipid storage via LPL; chronically raised in obesity.</li>
+        <li><b>Drug design:</b> acylated peptide acts as a <b>biased agonist</b>.</li>
+        <li><b>Result:</b> favours central appetite circuits over fat-storing pathways, and avoids the desensitisation that blunts native GIP.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--glu)">
+      <span class="tag glu">Antagonist route</span>
+      <h3 style="margin-top:10px">GIP antagonism: maridebart cafraglutide (AMG 133 / MariTide)</h3>
+      <ul class="clean coral">
+        <li><b>Design:</b> GIP-blocking antibody fused to GLP-1 peptides, monthly SC.</li>
+        <li><b>Idea:</b> block lipid storage and lift a central "brake" on GLP-1 signalling.</li>
+        <li><b>Status:</b> phase 2 (NEJM) — substantial weight loss; phase 3 ongoing.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="banner qlong" style="margin-top:16px"><span class="bt">Teaching point</span><b>Pharmacology is not always directional.</b> Context and tissue-biased signalling decide whether a receptor is better activated or blocked. Both strategies remain open questions.</div>
+  <div id="mcq-gip" class="mcq-mount" style="margin-top:14px"></div>
+  <div class="footer-note">SOURCES: JENSEN &amp; RICHELSEN-STYLE GIP REVIEWS (NEJM 2026 TABLE 2); AMG 133 PHASE 2 TRIAL (NEJM)</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(4)">← GLP-1</button>
+    <button class="pbtn primary" onclick="go(6)">Glucagon →</button>
+  </div>
+</section>
+
+<!-- ══════════ 6 · GLUCAGON ══════════ -->
+<section class="chapter" id="ch6">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glu)"></i></span> Pathophysiology · 06 · <span class="tag glu">Glucagon</span></div>
+  <h2 class="head">Glucagon: the villain of T2D, recruited as an ally</h2>
+  <div class="two-col" style="margin-top:18px">
+    <div class="card">
+      <h3>Native physiology</h3>
+      <ul class="clean coral">
+        <li><b>Source:</b> pancreatic α-cells; classically the "fasting hormone" — hepatic glycogenolysis and gluconeogenesis raise glucose.</li>
+        <li><b>In T2D:</b> inappropriate α-cell hypersecretion (intra-islet insulin lack) contributes to fasting hyperglycaemia. In the old model, glucagon = the enemy.</li>
+        <li><b>The twist:</b> glucagon receptor signalling also raises <b>energy expenditure</b> and promotes <b>hepatic fat oxidation</b> — an attractive lever for obesity.</li>
+        <li><b>The guard-rail:</b> co-agonism works because GLP-1's insulinotropic effect offsets glucagon's glucose-raising drive.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="border-left:5px solid var(--glu)">
+        <h3>Why add glucagon to the cocktail?</h3>
+        <p>Retatrutide (GIP+GLP-1+glucagon) reached <b class="mono">−24.2%</b> weight in phase 2 (12 mg, 48 wk; placebo −2.1%) and <b class="mono">−20.8%</b> in T2D with obesity at 80 wk (TRIUMPH-2). The glucagon arm flexibly raises hepatic fat oxidation and energy expenditure while GLP-1/GIP contain the glycaemic risk.</p>
+        <p style="margin-top:8px"><b>Watch:</b> dose-related GI events, heart-rate rise to week 24, AF signal at escalation, dysphagia ~6–7%. Net effect, not proof of safety.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Side-note: amylin is not an incretin</h3>
+        <p>Co-secreted with insulin; acts in the hypothalamus and slows gastric emptying. CagriSema = cagrilintide (amylin analogue) + semaglutide: <b class="mono">−20.4%</b> in REDEFINE 1. Amylin biology is tested next to incretins but is a separate axis.</p>
+      </div>
+    </div>
+  </div>
+  <div id="mcq-glu" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="footer-note">SOURCES: RETATRUTIDE PHASE 2 (NEJM 2022); TRIUMPH-2 PHASE 3 (LILLY-SUPPLIED, NOV 2026); REDEFINE 1</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(5)">← GIP</button>
+    <button class="pbtn primary" onclick="go(7)">Mechanism lab →</button>
+  </div>
+</section>
+
+<!-- ══════════ 7 · MECHANISM LAB ══════════ -->
+<section class="chapter" id="ch6b">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Mechanism lab · 07</div>
+  <h2 class="head">Watch the drug act — receptor mechanisms, click by click</h2>
+  <p class="lede">Follow the molecule itself: gut → blood → receptor → second messengers → action. Use <b>Next step</b> to advance one event at a time; switch mechanisms with the tabs. (Nothing here is hidden — every step adds a piece.)</p>
+
+  <div class="pill-row" id="mechTabs" style="margin:16px 0">
+    <button class="opt" style="width:auto;margin:0" data-m="glp" onclick="setMech('glp')"><span class="key" style="background:var(--glp);color:#fff;border-color:var(--glp)">◉</span> GLP-1 receptor</button>
+    <button class="opt" style="width:auto;margin:0" data-m="gip" onclick="setMech('gip')"><span class="key" style="background:var(--gip);color:#fff;border-color:var(--gip)">◉</span> GIP receptor</button>
+    <button class="opt" style="width:auto;margin:0" data-m="glu" onclick="setMech('glu')"><span class="key" style="background:var(--glu);color:#fff;border-color:var(--glu)">◉</span> Glucagon receptor</button>
+    <button class="opt" style="width:auto;margin:0" data-m="sglt" onclick="setMech('sglt')"><span class="key">◉</span> SGLT2</button>
+  </div>
+
+  <div class="card" style="padding:12px">
+    <svg id="mechSvg" viewBox="0 0 900 480" role="img" aria-label="Animated mechanism diagrams">
+      <defs>
+        <marker id="ma-glp" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--glp)"/></marker>
+        <marker id="ma-gip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--gip)"/></marker>
+        <marker id="ma-glu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--glu)"/></marker>
+        <marker id="ma-ink" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:#3E5451"/></marker>
+      </defs>
+
+      <!-- ══════ GLP-1R ══════ -->
+      <g data-mech="glp">
+        <rect x="20" y="110" width="190" height="140" rx="14" class="zone"/>
+        <text x="35" y="135" class="zone-lbl">Gut — ileum</text>
+        <text x="35" y="155" class="lbl">L-cell senses nutrients</text>
+        <rect x="70" y="170" width="90" height="62" rx="10" style="fill:var(--glp-soft);stroke:var(--glp)"/><text x="86" y="206" class="lbl" style="font-weight:700">L-cell</text>
+        <g data-step="1"><circle cx="60" cy="80" r="16" style="fill:var(--gip-soft);stroke:var(--gip)"/><text x="44" y="108" class="mono">meal</text></g>
+        <rect x="225" y="205" width="400" height="95" rx="45" class="blood"/>
+        <text x="242" y="228" class="mono">capillary blood</text>
+        <g data-step="2"><text x="440" y="232" class="mono" style="font-size:15px">✂</text><text x="456" y="232" class="lbl">DPP-4 cleaves native GLP-1 (1–2 min)</text></g>
+        <g data-step="2"><circle cx="470" cy="262" r="6" style="fill:var(--glp);opacity:.55"/><circle cx="498" cy="270" r="6" style="fill:var(--glp);opacity:.4"/><text x="510" y="275" class="mono">fragments</text></g>
+        <rect x="645" y="70" width="230" height="350" rx="16" class="zone"/>
+        <text x="660" y="95" class="zone-lbl">β-cell</text>
+        <rect x="760" y="52" width="24" height="20" rx="4" style="fill:#fff;stroke:var(--ink)"/><text x="790" y="66" class="lbl">GLUT</text>
+        <text x="700" y="128" class="lbl">glucose must be high — the "go" signal</text>
+        <rect x="633" y="245" width="20" height="48" rx="10" style="fill:var(--glp);stroke:#fff;stroke-width:1.5"/>
+        <text x="586" y="315" class="lbl">GLP-1R (GPCR)</text>
+        <g data-step="4"><circle cx="676" cy="288" r="9" style="fill:var(--dark)"/><text x="669" y="292" class="mlbl">Gs</text>
+          <rect x="664" y="316" width="44" height="16" rx="6" style="fill:var(--glp-soft);stroke:var(--glp)"/><text x="670" y="328" class="mono" style="font-size:8.5px;fill:var(--glp-deep)">AC</text>
+          <circle cx="690" cy="300" r="4" style="fill:var(--glp)"/><circle cx="704" cy="306" r="4" style="fill:var(--glp)"/><circle cx="718" cy="300" r="4" style="fill:var(--glp)"/>
+          <text x="664" y="350" class="lbl">ATP → cAMP ↑ · PKA / Epac2</text></g>
+        <rect x="633" y="368" width="18" height="28" rx="4" style="fill:#fff;stroke:var(--ink)"/><text x="655" y="386" class="lbl">K-ATP</text>
+        <rect x="633" y="396" width="18" height="20" rx="4" style="fill:#fff;stroke:var(--ink)"/><text x="655" y="410" class="lbl">Ca</text>
+        <circle cx="740" cy="370" r="12" style="fill:var(--glu-soft);stroke:var(--glu)"/><circle cx="775" cy="395" r="12" style="fill:var(--glu-soft);stroke:var(--glu)"/><text x="735" y="425" class="mono">insulin granules</text>
+        <g data-step="5"><circle cx="622" cy="428" r="5" style="fill:var(--glu)"/><path d="M612,428 L600,428" class="arrow" style="stroke:var(--glu)" marker-end="url(#ma-glu)"/><text x="565" y="445" class="mono">Ca²⁺ in</text></g>
+        <g data-step="5"><path d="M735,368 C700,400 660,380 620,340" class="arrow" style="stroke:var(--glp-deep);stroke-dasharray:4 3" marker-end="url(#ma-glp)"/><text x="600" y="330" class="mono">exocytosis</text></g>
+        <g data-step="6"><rect x="250" y="335" width="190" height="76" rx="10" style="fill:var(--glu-soft);stroke:var(--glu)" class="chipbox"/><text x="264" y="358" class="zone-lbl" style="font-size:13px">α-cell</text><text x="264" y="376" class="lbl">glucagon secretion ↓</text><text x="264" y="394" class="lbl">hepatic glucose output ↓</text></g>
+        <g data-step="7"><rect x="460" y="335" width="190" height="76" rx="10" style="fill:var(--glp-soft);stroke:var(--glp)" class="chipbox"/><text x="474" y="356" class="zone-lbl" style="font-size:13px">Hypothalamus · vagus</text><text x="474" y="374" class="lbl">satiety ↑ · gastric emptying ↓</text><text x="474" y="392" class="lbl">(nausea = pharmacodynamics)</text></g>
+        <g class="mol" data-route="110,190;300,250" data-bx="110" data-by="190" transform="translate(110,190)" data-step="1" data-off="2"><circle r="14" style="fill:var(--glp);stroke:#fff;stroke-width:2"/><text y="3.5" text-anchor="middle" class="mlbl">GLP-1</text></g>
+        <g class="mol" data-route="265,258;430,260;560,275;610,269" data-bx="265" data-by="258" transform="translate(265,258)" data-step="1"><rect x="-20" y="-9" width="40" height="18" rx="9" style="fill:var(--glp-deep);stroke:#fff;stroke-width:1.5"/><text y="3.5" text-anchor="middle" class="mlbl">drug</text></g>
+        <g class="mol" data-route="740,370;690,395;620,340;560,300" data-bx="740" data-by="370" transform="translate(740,370)" data-step="5"><circle r="12" style="fill:#fff;stroke:var(--glp-deep);stroke-width:2"/><text y="3" text-anchor="middle" class="mono" style="fill:var(--glp-deep)">ins</text></g>
+      </g>
+
+      <!-- ══════ GIPR ══════ -->
+      <g data-mech="gip" style="display:none">
+        <rect x="20" y="110" width="190" height="140" rx="14" class="zone"/>
+        <text x="35" y="135" class="zone-lbl">K-cell — duodenum</text>
+        <text x="35" y="155" class="lbl">senses glucose &amp; fat</text>
+        <rect x="225" y="205" width="390" height="95" rx="45" class="blood"/>
+        <text x="242" y="228" class="mono">capillary blood</text>
+        <rect x="635" y="55" width="240" height="190" rx="16" class="zone"/>
+        <text x="650" y="80" class="zone-lbl">Adipocyte</text>
+        <rect x="623" y="135" width="20" height="48" rx="10" style="fill:var(--gip);stroke:#fff;stroke-width:1.5"/>
+        <text x="560" y="205" class="lbl">GIPR (GPCR)</text>
+        <circle cx="790" cy="160" r="22" style="fill:var(--gip-soft);stroke:var(--gip)"/><text x="768" y="197" class="mono">lipid store</text>
+        <g data-step="2"><path d="M655,160 C700,158 730,158 762,158" class="arrow" style="stroke:var(--gip);stroke-dasharray:5 4" marker-end="url(#ma-gip)"/><text x="668" y="146" class="mono">LPL: lipid storage ↑</text></g>
+        <g data-step="2"><rect x="655" y="95" width="180" height="24" rx="12" style="fill:var(--bad-soft);stroke:var(--bad)"/><text x="666" y="111" class="mono" style="fill:var(--bad)">chronically raised → desensitised</text></g>
+        <rect x="635" y="285" width="240" height="160" rx="16" class="zone"/>
+        <text x="650" y="310" class="zone-lbl">β-cell</text>
+        <rect x="623" y="345" width="20" height="48" rx="10" style="fill:var(--gip);stroke:#fff;stroke-width:1.5"/>
+        <text x="585" y="415" class="lbl">GIPR</text>
+        <g data-step="5"><circle cx="676" cy="375" r="4" style="fill:var(--gip)"/><circle cx="690" cy="381" r="4" style="fill:var(--gip)"/><text x="700" y="385" class="lbl">cAMP ↑ (glucose-dependent insulin)</text></g>
+        <g data-step="3"><rect x="420" y="300" width="195" height="66" rx="10" style="fill:#fff;stroke:var(--gip)" class="chipbox"/><text x="434" y="322" class="zone-lbl" style="font-size:13px">Biased agonism</text><text x="434" y="340" class="lbl">β-arrestin ✗ — no desensitisation</text><text x="434" y="356" class="lbl">cAMP-first signalling</text></g>
+        <g data-step="6"><rect x="240" y="335" width="160" height="76" rx="10" style="fill:var(--gip-soft);stroke:var(--gip)" class="chipbox"/><text x="254" y="358" class="zone-lbl" style="font-size:13px">Brain</text><text x="254" y="376" class="lbl">GIPR + GLP-1R together:</text><text x="254" y="394" class="lbl">satiety signal amplified</text></g>
+        <g data-step="4"><rect x="420" y="390" width="195" height="60" rx="10" style="fill:var(--gip-soft);stroke:var(--gip)" class="chipbox"/><text x="434" y="412" class="zone-lbl" style="font-size:13px">Adipose</text><text x="434" y="430" class="lbl">storage drive quieter</text><text x="434" y="444" class="lbl">insulin sensitivity ↑</text></g>
+        <g class="mol" data-route="140,200;300,250" data-bx="140" data-by="200" transform="translate(140,200)" data-step="1" data-off="3"><circle r="14" style="fill:var(--gip);stroke:#fff;stroke-width:2"/><text y="3.5" text-anchor="middle" class="mlbl">GIP</text></g>
+        <g class="mol" data-route="280,258;430,255;560,195;598,162" data-bx="280" data-by="258" transform="translate(280,258)" data-step="3"><circle cx="-6" r="13" style="fill:var(--glp);stroke:#fff;stroke-width:1.5"/><circle cx="6" r="13" style="fill:var(--gip);stroke:#fff;stroke-width:1.5;fill-opacity:.85"/><text y="3.5" text-anchor="middle" class="mlbl">TZD</text></g>
+      </g>
+
+      <!-- ══════ GCGR ══════ -->
+      <g data-mech="glu" style="display:none">
+        <rect x="20" y="140" width="180" height="130" rx="14" class="zone"/>
+        <text x="35" y="165" class="zone-lbl">α-cell</text>
+        <text x="35" y="185" class="lbl">the "fasting hormone"</text>
+        <rect x="215" y="205" width="380" height="95" rx="45" class="blood"/>
+        <text x="232" y="228" class="mono">capillary blood</text>
+        <rect x="615" y="45" width="260" height="370" rx="16" class="zone"/>
+        <text x="630" y="70" class="zone-lbl">Hepatocyte</text>
+        <rect x="603" y="175" width="20" height="48" rx="10" style="fill:var(--glu);stroke:#fff;stroke-width:1.5"/>
+        <text x="556" y="245" class="lbl">GCGR (GPCR)</text>
+        <circle cx="730" cy="120" r="20" style="fill:var(--glu-soft);stroke:var(--glu)"/><text x="706" y="158" class="mono">glycogen</text>
+        <g data-step="2"><text x="640" y="215" class="lbl">GCGR → Gs → cAMP → PKA</text><text x="640" y="233" class="lbl">glycogenolysis · gluconeogenesis</text></g>
+        <g data-step="2"><path d="M700,100 C650,150 620,200 590,235" class="arrow" style="stroke:var(--glu);stroke-dasharray:5 4" marker-end="url(#ma-glu)"/><text x="470" y="190" class="mono" style="fill:var(--glu)">glucose output ↑</text></g>
+        <g data-step="4"><ellipse cx="760" cy="300" rx="42" ry="22" style="fill:#fff;stroke:var(--glu)" class="chipbox"/><text x="730" y="304" class="mono" style="fill:var(--glu)">mito</text><text x="640" y="345" class="lbl">🔥 hepatic fat oxidation ↑ · energy expenditure ↑</text></g>
+        <g data-step="5"><rect x="240" y="335" width="190" height="80" rx="10" style="fill:var(--glp-soft);stroke:var(--glp)" class="chipbox"/><text x="254" y="358" class="zone-lbl" style="font-size:13px">GLP-1 arm</text><text x="254" y="376" class="lbl">glucose-dependent insulin ↑</text><text x="254" y="394" class="lbl">offsets the glycaemic push</text></g>
+        <g data-step="6"><rect x="450" y="335" width="200" height="80" rx="10" style="fill:var(--glu-soft);stroke:var(--glu)" class="chipbox"/><text x="464" y="356" class="zone-lbl" style="font-size:13px">Watch-fors</text><text x="464" y="374" class="lbl">HR ↑ to wk 24 · GI events</text><text x="464" y="390" class="lbl">AF at escalation · dysphagia</text><text x="464" y="406" class="lbl">net effect ≠ proof of safety</text></g>
+        <g class="mol" data-route="130,205;330,250;540,205;578,200" data-bx="130" data-by="205" transform="translate(130,205)" data-step="1"><circle r="14" style="fill:var(--glu);stroke:#fff;stroke-width:2"/><text y="3.5" text-anchor="middle" class="mlbl">glucagon</text></g>
+        <g class="mol" data-route="290,300;450,265;568,205" data-bx="290" data-by="300" transform="translate(290,300)" data-step="3"><circle cx="-7" r="12" style="fill:var(--glp);stroke:#fff;stroke-width:1.5"/><circle cx="0" cy="-6" r="12" style="fill:var(--gip);stroke:#fff;stroke-width:1.5;fill-opacity:.85"/><circle cx="7" r="12" style="fill:var(--glu);stroke:#fff;stroke-width:1.5;fill-opacity:.7"/><text y="3.5" text-anchor="middle" class="mlbl">RTX</text></g>
+        <g class="mol" data-route="700,110;600,220;480,250" data-bx="700" data-by="110" transform="translate(700,110)" data-step="2"><circle r="15" style="fill:#fff;stroke:var(--glu);stroke-width:2"/><text y="3.5" text-anchor="middle" class="mono" style="fill:var(--glu)">glc</text></g>
+      </g>
+
+      <!-- ══════ SGLT2 ══════ -->
+      <g data-mech="sglt" style="display:none">
+        <circle cx="105" cy="150" r="52" class="zone"/>
+        <text x="70" y="225" class="zone-lbl" style="font-size:13px">Glomerulus</text>
+        <text x="40" y="245" class="mono">filter: ~180 g/day</text>
+        <path d="M15,150 L50,150" class="arrow" style="stroke:#3E5451" marker-end="url(#ma-ink)"/><text x="8" y="138" class="mono">afferent</text>
+        <rect x="230" y="110" width="420" height="64" rx="32" style="fill:var(--gip-soft);stroke:var(--gip);stroke-dasharray:6 4;stroke-width:1.5"/>
+        <text x="245" y="135" class="mono" style="fill:var(--gip-deep)">tubule lumen (S1/S2)</text>
+        <rect x="230" y="174" width="420" height="80" rx="8" class="zone"/>
+        <text x="245" y="196" class="zone-lbl" style="font-size:13px">PCT cell</text>
+        <rect x="410" y="164" width="10" height="20" style="fill:var(--gip)"/><rect x="424" y="164" width="10" height="20" style="fill:var(--gip)"/>
+        <text x="440" y="95" class="mono">SGLT2 — reabsorbs ~90% of filtered glucose (with Na⁺)</text>
+        <rect x="500" y="254" width="34" height="12" style="fill:#fff;stroke:var(--ink)"/><text x="480" y="282" class="mono">Na⁺/K⁺-ATPase</text>
+        <rect x="380" y="254" width="30" height="12" style="fill:#fff;stroke:var(--ink)"/><text x="352" y="282" class="mono">GLUT2 → blood</text>
+        <g data-step="1"><text x="255" y="165" class="mono">normal reabsorption</text></g>
+        <g data-step="2"><rect x="446" y="140" width="170" height="20" rx="10" style="fill:var(--bad-soft);stroke:var(--bad)"/><text x="455" y="154" class="mono" style="fill:var(--bad)">glucose pocket plugged ✗</text></g>
+        <g data-step="3"><text x="560" y="120" class="lbl">💧 water follows</text><rect x="655" y="112" width="80" height="56" rx="10" style="fill:var(--glp-soft);stroke:var(--glp)" class="chipbox"/><text x="664" y="132" class="mono" style="fill:var(--glp-deep)">urine</text><text x="664" y="148" class="mono" style="fill:var(--glp-deep)">~60–80 g/day</text></g>
+        <g data-step="4"><rect x="240" y="310" width="230" height="86" rx="10" style="fill:var(--gip-soft);stroke:var(--gip)" class="chipbox"/><text x="254" y="332" class="zone-lbl" style="font-size:13px">Macula densa</text><text x="254" y="350" class="lbl">NaCl ↑ → adenosine ↑</text><text x="254" y="368" class="lbl">afferent arteriole constricts</text><text x="254" y="384" class="lbl">(tubuloglomerular feedback)</text></g>
+        <g data-step="4"><rect x="490" y="310" width="230" height="86" rx="10" style="fill:var(--glp-soft);stroke:var(--glp)" class="chipbox"/><text x="504" y="332" class="zone-lbl" style="font-size:13px">Kidney protection</text><text x="504" y="350" class="lbl">intraglomerular pressure ↓</text><text x="504" y="368" class="lbl">albuminuria ↓</text><text x="504" y="384" class="lbl">haemodynamic — not damage</text></g>
+        <g data-step="5"><rect x="240" y="406" width="480" height="56" rx="10" style="fill:#fff;stroke:var(--glu)" class="chipbox"/><text x="254" y="428" class="lbl">Natriuresis → preload/afterload ↓ (HF benefit) · BP ↓</text><text x="254" y="448" class="lbl">myocardial fuel switch → ketones (β-hydroxybutyrate)</text></g>
+        <g data-step="6" data-off="7"><rect x="240" y="406" width="480" height="56" rx="10" style="fill:var(--bad-soft);stroke:var(--bad)" class="chipbox"/><text x="254" y="428" class="lbl">eGFR dip ~3–4 mL/min/1.73 m² at wk 2–4 — expected, then decline slows</text><text x="254" y="448" class="lbl">do NOT stop for creatinine rise ≤30% without volume depletion</text></g>
+        <g data-step="7"><rect x="240" y="406" width="480" height="56" rx="10" style="fill:var(--dark);stroke:var(--dark)" class="chipbox"/><text x="254" y="428" style="fill:#fff" class="lbl">Start eGFR ≥20 · continue to dialysis · hold on sick days</text><text x="254" y="448" style="fill:#C9D6CE" class="lbl">counsel: genital mycosis · check ketones if unwell (euglycaemic DKA)</text></g>
+        <g class="mol" data-route="330,140;420,168;420,200;395,240" data-bx="330" data-by="140" transform="translate(330,140)" data-step="1" data-off="3"><circle r="11" style="fill:#fff;stroke:var(--gip);stroke-width:2"/><text y="3" text-anchor="middle" class="mono" style="fill:var(--gip-deep)">glc</text></g>
+        <g class="mol" data-route="365,140;432,166;438,200;516,244" data-bx="365" data-by="140" transform="translate(365,140)" data-step="1" data-off="3"><circle r="9" style="fill:var(--gip)"/><text y="3" text-anchor="middle" class="mlbl">Na</text></g>
+        <g class="mol" data-route="285,60;365,112;417,150" data-bx="285" data-by="60" transform="translate(285,60)" data-step="2"><rect x="-19" y="-9" width="38" height="18" rx="9" style="fill:var(--glu);stroke:#fff;stroke-width:1.5"/><text y="3.5" text-anchor="middle" class="mlbl">drug</text></g>
+        <g class="mol" data-route="465,145;560,140;645,140" data-bx="465" data-by="145" transform="translate(465,145)" data-step="3"><circle r="11" style="fill:#fff;stroke:var(--gip);stroke-width:2"/><text y="3" text-anchor="middle" class="mono" style="fill:var(--gip-deep)">glc</text></g>
+        <g class="mol" data-route="480,158;570,156;648,156" data-bx="480" data-by="158" transform="translate(480,158)" data-step="3"><circle r="8" style="fill:var(--gip)"/><text y="3" text-anchor="middle" class="mlbl">Na</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card" style="margin-top:12px" id="mechNarr"></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+    <button class="pbtn" id="mechPrev" onclick="mechNav(-1)">← Back</button>
+    <button class="pbtn primary" id="mechNext" onclick="mechNav(1)">Next step — watch what happens →</button>
+    <button class="pbtn" onclick="setMech(mCur)">↺ Restart</button>
+    <span id="mechDots" style="margin-left:6px"></span>
+  </div>
+
+  <h2 class="head" style="font-size:clamp(20px,2.4vw,28px);margin-top:28px">Mechanism checkpoints</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div id="mcq-m1" class="mcq-mount"></div>
+    <div id="mcq-m2" class="mcq-mount"></div>
+    <div id="mcq-m3" class="mcq-mount"></div>
+    <div id="mcq-m4" class="mcq-mount"></div>
+  </div>
+
+  <div class="pager">
+    <button class="pbtn" onclick="go(6)">← Glucagon</button>
+    <button class="pbtn primary" onclick="go(8)">Receptor levers →</button>
+  </div>
+</section>
+
+<!-- ══════════ 8 · LEVERS ══════════ -->
+<section class="chapter" id="ch7">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Pharmacology · 07</div>
+  <h2 class="head">Each added receptor adds a lever: GLP-1 first, then GIP, then glucagon</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card" style="border-top:4px solid var(--glp)">
+      <span class="tag glp">GLP-1 only</span>
+      <h3 style="margin-top:10px">Mono-agonists</h3>
+      <p>Semaglutide, liraglutide, dulaglutide; oral semaglutide; orforglipron (oral non-peptide).</p>
+      <div class="stat" style="margin-top:12px"><span class="num" style="color:var(--glp)">−14.9%</span><div class="sub">STEP-1 · semaglutide 2.4 mg · 68 wk</div></div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--gip)">
+      <span class="tag gip">GIP + GLP-1</span>
+      <h3 style="margin-top:10px">Dual agonists</h3>
+      <p>Tirzepatide — a separate dual class. GLP-1+glucagon duals: survodutide, mazdutide.</p>
+      <div class="stat" style="margin-top:12px"><span class="num" style="color:var(--gip)">−20.9%</span><div class="sub">SURMOUNT-1 · tirzepatide 15 mg · 72 wk</div></div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--glu)">
+      <span class="tag glu">Triple</span>
+      <h3 style="margin-top:10px">Triple agonists</h3>
+      <p>Retatrutide (investigational). Phase 3 TRIUMPH-2: −20.8% at 80 wk in T2D with obesity.</p>
+      <div class="stat" style="margin-top:12px"><span class="num" style="color:var(--glu)">−24.2%</span><div class="sub">Phase 2 · retatrutide 12 mg · 48 wk</div></div>
+    </div>
+  </div>
+  <div class="banner dark" style="margin-top:16px"><span class="bt">The trade</span>The more receptors you hit, the more energy expenditure rises — <b>but so does the GI side-effect burden</b>. Match the lever to the patient, not the other way around.</div>
+  <div id="mcq-lev" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(6)">← Glucagon</button>
+    <button class="pbtn primary" onclick="go(9)">Evidence: CV &amp; organs →</button>
+  </div>
+</section>
+
+<!-- ══════════ 8 · CV EVIDENCE ══════════ -->
+<section class="chapter" id="ch8">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i></span> Evidence · 08</div>
+  <h2 class="head">Cardiovascular benefit is a drug-specific result, not a class promise</h2>
+  <div class="tbl-wrap" style="margin-top:18px">
+    <table>
+      <thead><tr><th>Trial</th><th>Drug</th><th>Population</th><th>MACE HR</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="trial-name">ELIXA</td><td>Lixisenatide</td><td>T2D after ACS</td><td>1.02</td><td>Neutral</td></tr>
+        <tr><td class="trial-name">EXSCEL</td><td>Exenatide ER</td><td>T2D, broad CV risk</td><td>0.91</td><td>Neutral (NS)</td></tr>
+        <tr><td class="trial-name">LEADER</td><td>Liraglutide</td><td>T2D, high CV risk</td><td>0.87</td><td><b style="color:var(--ok)">13% MACE ↓</b></td></tr>
+        <tr><td class="trial-name">SUSTAIN-6</td><td>Semaglutide SC</td><td>T2D, high CV risk</td><td>0.74</td><td><b style="color:var(--ok)">26% MACE ↓</b></td></tr>
+        <tr><td class="trial-name">PIONEER-6</td><td>Oral semaglutide</td><td>T2D, high CV risk</td><td>0.79</td><td>Non-inferior</td></tr>
+        <tr><td class="trial-name">REWIND</td><td>Dulaglutide</td><td>T2D, 49% without CVD</td><td>0.88</td><td><b style="color:var(--ok)">12% MACE ↓</b></td></tr>
+        <tr><td class="trial-name">SOUL</td><td>Oral semaglutide</td><td>T2D with ASCVD/CKD</td><td>0.86</td><td><b style="color:var(--ok)">14% MACE ↓</b></td></tr>
+        <tr><td class="trial-name">SELECT</td><td>Semaglutide 2.4 mg</td><td>Obesity + CVD, no diabetes</td><td>0.80</td><td><b style="color:var(--ok)">20% MACE ↓</b></td></tr>
+        <tr><td class="trial-name">SURPASS-CVOT</td><td>Tirzepatide vs dulaglutide</td><td>T2D + CVD</td><td>0.92</td><td>Non-inferior, not superior</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" style="border-left:5px solid var(--gip)"><h3>Relative is not absolute</h3><p>SELECT: HR 0.80 is a 20% <b>relative</b> reduction. Event rates 6.5% vs 8.0% — an <b>absolute</b> difference of 1.5 points.</p></div>
+    <div class="card" style="border-left:5px solid var(--glp)"><h3>Non-inferior is not superior</h3><p>SURPASS-CVOT used an <b>active comparator</b> (dulaglutide), not placebo: tirzepatide matched but did not beat it for MACE.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><span class="tag glp">HFpEF</span><h3 style="margin-top:8px">+7.8 KCCQ-CSS points</h3><p>STEP-HFpEF: tirzepatide +16.6 vs placebo +8.7; weight −13.2% vs −2.5% at 52 wk. Limit: HFpEF evidence — do not extend to HFrEF.</p></div>
+    <div class="card"><span class="tag glp">MASH</span><h3 style="margin-top:8px">62% resolution</h3><p>Semaglutide 15 mg in MASH — FDA accelerated approval (2025), fibrosis ≥F3 population. Pioglitazone remains an option.</p></div>
+    <div class="card"><span class="tag gip">Sleep apnoea</span><h3 style="margin-top:8px">AHI −23.8 points</h3><p>SURMOUNT-OSA: tirzepatide reduced AHI with or without PAP; FDA approved for moderate-to-severe OSA with obesity (2024).</p></div>
+  </div>
+  <div id="mcq-cv" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(8)">← Levers</button>
+    <button class="pbtn primary" onclick="go(10)">Kidney &amp; SGLT2 →</button>
+  </div>
+</section>
+
+<!-- ══════════ 9 · KIDNEY & SGLT2 ══════════ -->
+<section class="chapter" id="ch9">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--glu)"></i></span> The other lever · 09</div>
+  <h2 class="head">Kidney &amp; heart: the incretin evidence — and the SGLT2 stack</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card" style="background:var(--dark);color:#DDE6E0;border:none">
+      <span class="tag" style="background:rgba(255,255,255,.14);color:#8FB5A9">FLOW trial</span>
+      <div class="stat" style="margin-top:10px"><span class="num" style="color:#7FC8BF">HR 0.76</span><div class="lbl" style="color:#fff">Kidney + CV-death composite</div><div class="sub" style="color:#9FB3AA">Semaglutide 1 mg in T2D with CKD · 95% CI 0.66–0.88 · 24% reduction</div></div>
+    </div>
+    <div class="card">
+      <h3>Across the class</h3>
+      <p><b>↓18%</b> composite kidney outcomes across GLP-1 RA trials in T2D + metformin. SUSTAIN-6: slower eGFR decline; no nephrotoxicity signal. Tirzepatide: slower eGFR decline in SURPASS-4 analyses (exploratory).</p>
+    </div>
+    <div class="card">
+      <h3>Mechanism of renal benefit</h3>
+      <p>Partly BP-lowering, less proximal tubular reabsorption, reduced intraglomerular pressure, and a tubular metabolic shift. Kidney benefit tracks — but is not identical to — the CV benefit.</p>
+    </div>
+  </div>
+  <hr class="dot" style="margin:22px 0">
+  <h2 class="head" style="font-size:clamp(22px,2.6vw,30px)">How an SGLT2 inhibitor works — and why it pairs rather than competes</h2>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card"><span class="tag neutral">Step 1</span><p style="margin-top:8px">Inhibit SGLT2 — which reabsorbs <b>~90% of filtered glucose</b> in the proximal tubule.</p></div>
+    <div class="card"><span class="tag neutral">Step 2</span><p style="margin-top:8px">Glycosuria pulls water and sodium — an <b>osmotic diuresis</b>.</p></div>
+    <div class="card"><span class="tag neutral">Step 3</span><p style="margin-top:8px">Tubuloglomerular feedback lowers <b>intraglomerular pressure</b>; albuminuria falls.</p></div>
+    <div class="card" style="background:var(--dark);color:#DDE6E0;border:none"><span class="tag" style="background:rgba(255,255,255,.14);color:#8FB5A9">Net effect</span><p style="margin-top:8px;color:#C9D6CE">Modest glucose/BP lowering, ~1–3 kg weight — and <b style="color:#fff">heart &amp; kidney protection largely independent of insulin</b>.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>DAPA-HF · −26%</h3><p>CV death or HF events with dapagliflozin, in HFrEF and HFmrEF — with or without diabetes.</p></div>
+    <div class="card"><h3>Kidney outcome trials</h3><p>CREDENCE −30% kidney-CV composite; DAPA-CKD HR 0.61 (a third had no diabetes); EMPA-KIDNEY HR 0.72 down to eGFR 20.</p></div>
+    <div class="card"><h3>Thresholds &amp; sick days</h3><p>eGFR dip ~3–4 mL/min/1.73 m² at wk 2–4 — haemodynamic, not damage. Start at eGFR ≥20; continue to dialysis. Hold in acute illness (sick-day rule); watch genital mycosis and euglycaemic DKA.</p></div>
+  </div>
+  <div class="banner note" style="margin-top:16px"><span class="bt">Pair, don't swap</span>A GLP-1 RA covers <b>appetite, weight and atherosclerotic risk</b>; an SGLT2i covers <b>volume, pressure, heart failure and kidney</b>. Complementary organs, same patient.</div>
+
+  <h2 class="head" style="font-size:clamp(20px,2.4vw,28px);margin-top:28px">The SGLT2 inhibitor family — how the members differ</h2>
+  <div class="tbl-wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Drug</th><th>Dose (mg)</th><th>HbA1c ↓</th><th>Landmark trial evidence</th><th>Key differences to remember</th></tr></thead>
+      <tbody>
+        <tr><td><b>Empagliflozin</b></td><td>10 · 25 daily</td><td>−0.6 to −0.9 pt</td><td>EMPA-REG: 38% ↓ CV death · EMPA-KIDNEY HR 0.72 (kidney progression/CV death to eGFR 20)</td><td>The strongest mortality signal (EMPA-REG); approved HF (HFrEF) and CKD</td></tr>
+        <tr><td><b>Dapagliflozin</b></td><td>5 · 10 daily</td><td>−0.6 to −0.9 pt</td><td>DAPA-HF −26% CV death/HF events · DAPA-CKD HR 0.61 · DECLARE broad CV safety</td><td>Widest HF label (HFrEF + HFmrEF + HFpEF); HbA1c effect fades at low eGFR — keep giving anyway</td></tr>
+        <tr><td><b>Canagliflozin</b></td><td>100 · 300 daily</td><td>−0.7 to −1.0 pt</td><td>CREDENCE −30% kidney-CV composite · CANVAS: ⚠ amputation signal (toe/foot)</td><td>First kidney-outcome trial (CREDENCE); CANVAS amputation warning and fracture signal</td></tr>
+        <tr><td><b>Ertugliflozin</b></td><td>5 · 15 daily</td><td>−0.7 to −1.0 pt</td><td>VERTIS CV — non-inferior only, no HF/CKD outcome win</td><td>The odd one out: no proven HF or kidney benefit — do not use for organ protection</td></tr>
+        <tr><td><b>Bexagliflozin</b></td><td>20 daily</td><td>−0.8 pt</td><td>No dedicated CVOT</td><td>Late-comer, glycaemia only</td></tr>
+        <tr><td><b>Sotagliflozin</b> <span class="tag glu" style="margin-left:4px">dual</span></td><td>200 · 400 daily</td><td>−0.8 to −1.0 pt</td><td>SCORED/SOLOIST: CV events ↓ in T2D + CKD/HF</td><td>SGLT1 + SGLT2 dual (also slows gut glucose absorption); approved for HF, not primarily a "diabetes pill"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="banner note" style="margin-top:12px"><span class="bt">Points to remember</span>HF and kidney protection are proven for empagliflozin, dapagliflozin and canagliflozin; ertugliflozin showed non-inferiority only, without HF or kidney outcome benefit. Class thresholds: start eGFR ≥20, continue to dialysis, hold on sick days.</div>
+
+  <div id="mcq-sglt" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="footer-note">SOURCES: FLOW (NEJM 2024); DAPA-HF; CREDENCE; DAPA-CKD; EMPA-KIDNEY; ADA 2026 §11.7a</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(9)">← CV evidence</button>
+    <button class="pbtn primary" onclick="go(11)">The landscape →</button>
+  </div>
+</section>
+
+<!-- ══════════ 10 · LANDSCAPE ══════════ -->
+<section class="chapter" id="ch10">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> The landscape · 11</div>
+  <h2 class="head">Seven agents to know — three approved in the US, four still investigational</h2>
+  <p class="lede" style="font-size:14px;color:var(--muted)">Status as of November 2026 — confirm before clinical use.</p>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><span class="tag glp">US approved</span><div class="num" style="margin-top:8px;font-size:24px">Semaglutide</div><p style="font-size:13px;color:var(--ink-soft)">GLP-1 · weekly SC, daily oral</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>STEP-1 −14.9% weight</b> · SELECT MACE HR 0.80 · FLOW HR 0.76 (kidney) · Oral: Rybelsus; SOUL MACE HR 0.86</p></div>
+    <div class="card"><span class="tag gip">US approved</span><div class="num" style="margin-top:8px;font-size:24px">Tirzepatide</div><p style="font-size:13px;color:var(--ink-soft)">GIP + GLP-1 dual · weekly SC</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>SURMOUNT-1 −20.9%</b> · HbA1c −2.3 pts (SURPASS-2) · SURMOUNT-OSA → FDA OSA label · Dose: start 2.5 mg, max 15 mg</p></div>
+    <div class="card"><span class="tag glp">FDA Apr 2026</span><div class="num" style="margin-top:8px;font-size:24px">Orforglipron</div><p style="font-size:13px;color:var(--ink-soft)">Oral non-peptide GLP-1 · daily, no food rules</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>ATTAIN-1 −11.2%</b> (36 mg, 72 wk; placebo −2.1%) · No fasting/water restrictions unlike oral semaglutide · CHMP positive opinion Oct 2026</p></div>
+    <div class="card"><span class="tag glu">Investigational</span><div class="num" style="margin-top:8px;font-size:24px">Retatrutide</div><p style="font-size:13px;color:var(--ink-soft)">GIP + GLP-1 + glucagon · weekly SC</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>Phase 2 −24.2%</b> (12 mg, 48 wk) · TRIUMPH-2: −20.8% in T2D+obesity · BLA expected Q1 2027 · Watch: GI events, HR rise, AF signal</p></div>
+    <div class="card"><span class="tag glu">Investigational</span><div class="num" style="margin-top:8px;font-size:24px">CagriSema</div><p style="font-size:13px;color:var(--ink-soft)">Amylin + GLP-1 · weekly SC</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>REDEFINE 1 −20.4%</b> (68 wk) · REDEFINE 2 (T2D): −13.7% · FDA decision expected Q4 2026 · Amylin: hypothalamic satiety, not an incretin</p></div>
+    <div class="card"><span class="tag gip">Early China data</span><div class="num" style="margin-top:8px;font-size:24px">Mazdutide</div><p style="font-size:13px;color:var(--ink-soft)">GLP-1 / glucagon dual · weekly SC</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>GLORY-1 −14.0%</b> (6 mg, 48 wk, Chinese adults; placebo +0.3%) · Innovent (IBI961) · No FDA/EMA authorisation confirmed</p></div>
+    <div class="card"><span class="tag glu">Investigational</span><div class="num" style="margin-top:8px;font-size:24px">Alioglipron</div><p style="font-size:13px;color:var(--ink-soft)">Oral small-molecule GLP-1 · daily</p><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>ACCESS II: up to ~12%</b> at 36 wk (phase 2b, sponsor-supplied) · Tolerability is dose-limiting (nausea/vomiting) · Company data — not independently confirmed</p></div>
+    <div class="card" style="background:var(--dark);color:#DDE6E0;border:none">
+      <h3 style="color:#fff">Points to remember</h3>
+      <p style="color:#C9D6CE">Status as of November 2026. Regulatory positions may change; confirm before clinical use. Oral small-molecule route removes cold-chain and injection burden — the real adoption question for primary care.</p>
+    </div>
+  </div>
+  <div id="mcq-land" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(10)">← Kidney &amp; SGLT2</button>
+    <button class="pbtn primary" onclick="go(12)">ADA 2026 choice engine →</button>
+  </div>
+</section>
+
+<!-- ══════════ 11 · ADA CHOICE ══════════ -->
+<section class="chapter" id="ch11">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--glu)"></i></span> ADA 2026 · 12</div>
+  <h2 class="head">Comorbidities, not a fixed ladder: decide the drug by the organ at risk</h2>
+  <p class="lede">Two goals run in parallel — protect the organs (Goal A), then reach glucose and weight targets (Goal B). Reassess every 3–6 months to avoid therapeutic inertia.</p>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card" style="border-top:4px solid var(--glu)">
+      <span class="tag glu">Goal A · CV &amp; kidney risk reduction</span>
+      <ul class="clean coral" style="margin-top:10px">
+        <li><b>ASCVD / high CV risk:</b> GLP-1 RA or SGLT2i with proven CVD benefit.</li>
+        <li><b>Heart failure:</b> SGLT2i first (benefit across EF ranges); add GLP-1 RA if HFpEF + obesity.</li>
+        <li><b>CKD (eGFR &lt;60 and/or UACR ≥300):</b> maximise ACEi/ARB, add SGLT2i (± nsMRA if UACR ≥100). Continue to dialysis.</li>
+        <li><b>HFpEF with obesity:</b> semaglutide or tirzepatide (STEP-HFpEF, SUMMIT).</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--gip)">
+      <span class="tag gip">Goal B · weight &amp; glycaemic goals</span>
+      <ul class="clean amber" style="margin-top:10px">
+        <li><b>Weight priority:</b> very high effect — semaglutide, tirzepatide; high — liraglutide.</li>
+        <li><b>Glycaemic efficacy:</b> high — dual GIP/GLP-1, high-dose GLP-1 RA; neutral — metformin, DPP-4i.</li>
+        <li><b>MASLD/MASH:</b> GLP-1 RA or dual agonist; semaglutide accelerated approval; pioglitazone an option.</li>
+        <li><b>Still above goal:</b> add a second mechanism (SGLT2i + GLP-1 RA), consider pioglitazone, then the insulin pathway.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;border-left:5px solid var(--glp)">
+    <h3>Combining drugs — three ADA 2026 cautions</h3>
+    <div class="pill-row" style="margin-top:8px">
+      <span class="pill">Metformin is not an automatic first step anymore</span>
+      <span class="pill">Never stack GLP-1 RA + DPP-4i</span>
+      <span class="pill">Cut insulin / sulfonylurea doses on starting a GLP-1 RA</span>
+    </div>
+  </div>
+  <div id="mcq-ada" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="footer-note">SUMMARISED FROM THE ADA STANDARDS OF CARE IN DIABETES — 2026 · CHECK EXACT WORDING IN THE SOURCE DOCUMENT</div>
+  <div class="card" style="margin-top:16px;border-left:5px solid #8B1A1A">
+    <h3>From the ADA algorithm — the comorbidity branches</h3>
+    <p style="margin-top:6px">Within the ADA 2026 decision cycle, a comorbidity column directs the agent class <b>in addition to</b> the person-centred core choice. The three organ/risk columns from the figure:</p>
+    <div class="grid g3" style="margin-top:12px;gap:12px">
+      <div style="border:2px solid #8B1A1A;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-family:var(--font-display);font-weight:700;color:#8B1A1A;border:2px solid #8B1A1A;border-radius:8px;padding:6px">+ HF</div>
+        <div style="color:#8B1A1A;font-size:16px;line-height:1;margin:4px 0">↓</div>
+        <div style="border:1.5px solid #8B1A1A;border-radius:8px;padding:8px;font-size:12.5px">SGLT2i<sup>‡</sup> with proven HF benefit — in current or prior symptoms of HFrEF or HFpEF</div>
+      </div>
+      <div style="border:2px solid #8B1A1A;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-family:var(--font-display);font-weight:700;color:#8B1A1A;border:2px solid #8B1A1A;border-radius:8px;padding:6px">+ CKD</div>
+        <div style="color:#8B1A1A;font-size:16px;line-height:1;margin:4px 0">↓</div>
+        <div style="border:1.5px solid #8B1A1A;border-radius:8px;padding:8px;font-size:12.5px">eGFR &lt;60 mL/min/1.73 m<sup>2</sup> and/or ACR ≥3.0 mg/mmol (≥30 mg/g) — confirm on repeat measurement</div>
+        <div style="color:#8B1A1A;font-size:16px;line-height:1;margin:4px 0">↓</div>
+        <div style="background:#F8ECEA;border:1.5px solid #8B1A1A;border-radius:8px;padding:8px;font-size:12.5px"><b>+ CKD (on maximally tolerated dose of ACEi/ARB)</b><br>SGLT2i<sup>‡</sup> with evidence of reducing CKD progression<br>• SGLT2i can be continued until dialysis</div>
+      </div>
+      <div style="border:2px solid #8B1A1A;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-family:var(--font-display);font-weight:700;color:#8B1A1A;border:2px solid #8B1A1A;border-radius:8px;padding:6px">+ ASCVD<sup>†</sup></div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:#8B1A1A;margin-top:4px">also: + indicators of high CVD risk</div>
+        <div style="color:#8B1A1A;font-size:16px;line-height:1;margin:4px 0">↓</div>
+        <div style="border:1.5px solid #8B1A1A;border-radius:8px;padding:8px;font-size:12.5px"><b>+ ASCVD / indicators of high CVD risk<sup>*</sup></b>
+          <div style="display:flex;gap:6px;margin-top:6px;text-align:center"><span style="flex:1;border:1px solid #8B1A1A;border-radius:6px;padding:4px;font-size:11px">GLP-1 RA<sup>#</sup> with proven CVD benefit</span><span style="flex:1;border:1px solid #8B1A1A;border-radius:6px;padding:4px;font-size:11px">SGLT2i<sup>‡</sup> with proven CVD benefit</span></div>
+        </div>
+        <div style="color:#8B1A1A;font-size:16px;line-height:1;margin:4px 0">↓</div>
+        <div style="border:1.5px dashed #8B1A1A;border-radius:8px;padding:8px;font-size:12px">If glycemia above goal:<br>• consider adding SGLT2i to GLP-1 RA or vice versa<br>• pioglitazone<sup>^</sup></div>
+      </div>
+    </div>
+    <p style="margin-top:10px;font-family:var(--font-mono);font-size:11px;color:#5B7268">* Use of GLP-1 RA / SGLT2i with proven benefit should be made <b>irrespective of glycemic goal</b> in HF, CKD, established or high-risk CVD. † ASCVD definitions vary across CVOTs (MI, stroke, revascularization ± TIA, unstable angina, amputation); high-risk indicators: ≥55 yr with ≥2 risk factors. # GLP-1 RA CVOTs reduce MACE, CV death, all-cause mortality, MI, stroke and kidney endpoints. ^ Low-dose pioglitazone may be better tolerated and similarly effective.</p>
+    <div style="margin-top:14px;border:2px solid #8B1A1A;border-radius:10px;padding:12px">
+      <div style="font-family:var(--font-display);font-weight:700;color:#8B1A1A">Right side of the figure — weight management (obesity / MDO)</div>
+      <p style="margin-top:6px;font-size:13px">The weight column grades agents by <b>efficacy for weight loss</b>:</p>
+      <div class="grid g4" style="margin-top:8px;gap:10px;text-align:center">
+        <div style="background:#F8ECEA;border:1.5px solid #8B1A1A;border-radius:8px;padding:8px"><b style="font-size:11px;letter-spacing:.5px">VERY HIGH</b><p style="font-size:12.5px;margin-top:4px">Semaglutide, tirzepatide</p></div>
+        <div style="background:#FBF3F0;border:1.5px solid #B5655A;border-radius:8px;padding:8px"><b style="font-size:11px;letter-spacing:.5px">HIGH</b><p style="font-size:12.5px;margin-top:4px">Dulaglutide, liraglutide</p></div>
+        <div style="background:#FCF7F5;border:1.5px solid #C99A92;border-radius:8px;padding:8px"><b style="font-size:11px;letter-spacing:.5px">INTERMEDIATE</b><p style="font-size:12.5px;margin-top:4px">Other GLP-1 RA, SGLT2i</p></div>
+        <div style="background:#FDFBFA;border:1.5px solid #D9C2BC;border-radius:8px;padding:8px"><b style="font-size:11px;letter-spacing:.5px">NEUTRAL</b><p style="font-size:12.5px;margin-top:4px">Metformin, DPP-4i</p></div>
+      </div>
+      <p style="margin-top:8px;font-family:var(--font-mono);font-size:11px;color:#5B7268">MASLD/MASH column (same figure): GLP-1 RA, dual GIP/GLP-1 RA, pioglitazone, or GLP-1 RA + pioglitazone; use insulin in decompensated cirrhosis.</p>
+    </div>
+    <div class="banner note" style="margin-top:12px"><span class="bt">Cost &amp; access</span>The ADA 2026 algorithm figure has <b>no dedicated cost column</b> — cost and access barriers are handled through the SDOH action: “identify and address social determinants of health that affect achievement of treatment goals.” (The dedicated “+Cost → consider SU or TZD” branch appeared in the 2024–2025 figures and was retired.)</div>
+  </div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(11)">← Landscape</button>
+    <button class="pbtn primary" onclick="go(13)">Obesity &amp; insulin pathway →</button>
+  </div>
+</section>
+
+<!-- ══════════ 12 · OBESITY & INSULIN ══════════ -->
+<section class="chapter" id="ch12">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--gip)"></i></span> Long-term care · 13</div>
+  <h2 class="head">Obesity is a chronic disease — and insulin doesn't retire the incretin</h2>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card"><span class="tag neutral">1 · Who qualifies</span><p style="margin-top:8px">BMI ≥30, or ≥27 with a weight-related comorbidity (thresholds vary by country). Adolescents ≥12 yr with BMI ≥95th percentile.</p></div>
+    <div class="card"><span class="tag neutral">2 · Which drug</span><p style="margin-top:8px">Weight: tirzepatide or semaglutide. Also OSA, MASH, established-CV-risk (semaglutide 2.4 mg, SELECT).</p></div>
+    <div class="card"><span class="tag neutral">3 · How long</span><p style="margin-top:8px">Weight returns after stopping (STEP-4, SURMOUNT-4) — a chronic-therapy model. Ideal duration and micro-dosing remain open questions.</p></div>
+    <div class="card" style="background:var(--dark);color:#DDE6E0;border:none"><span class="tag" style="background:rgba(255,255,255,.14);color:#8FB5A9">4 · Safety &amp; monitoring</span><p style="margin-top:8px;color:#C9D6CE">Slow titration for GI effects; pause at bladder symptoms; stop semaglutide ≥2 months before planned pregnancy; track nutrition and lean mass.</p></div>
+  </div>
+  <div class="banner qlong" style="margin-top:16px"><span class="bt">Reframe for your patient</span>You are not "trying a drug for a few months." You are <b>managing a chronic condition with a maintenance therapy</b> — set that expectation at the first visit.</div>
+  <div class="card" style="margin-top:16px;border-left:5px solid var(--glp)">
+    <h3>When insulin is needed — the ADA 2026 insulin pathway</h3>
+    <div class="grid g3" style="margin-top:10px">
+      <div><span class="tag glp">Initiate</span><p style="margin-top:6px">Basal insulin 10 U/day (or 0.1–0.2 U/kg). Consider preference, cost, CGM.</p></div>
+      <div><span class="tag gip">Titrate</span><p style="margin-top:6px">+2 units every 3 days until fasting glucose at goal. Hypoglycaemia → find the cause; if none, cut 10–20%.</p></div>
+      <div><span class="tag glu">Still above goal</span><p style="margin-top:6px">Add prandial insulin at the largest meal, or move to a premixed/split plan.</p></div>
+    </div>
+    <p style="margin-top:12px"><b>The incretin does not stop when insulin starts.</b> Keeping the GLP-1/dual agonist running reduces insulin dose, weight and hypoglycaemia; fixed-ratio combinations are an option when available. Hypoglycaemia — especially with sulfonylureas — is the main new risk once insulin is on board.</p>
+  </div>
+  <div id="mcq-ob" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(12)">← ADA choice engine</button>
+    <button class="pbtn primary" onclick="go(14)">Safety →</button>
+  </div>
+</section>
+
+<!-- ══════════ 13 · SAFETY ══════════ -->
+<section class="chapter" id="ch13">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glu)"></i></span> Safety · 14</div>
+  <h2 class="head">Most side effects are GI and early; a few rare ones need active recognition</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card" style="border-top:4px solid var(--glp)">
+      <span class="tag glp">Common</span>
+      <ul class="clean" style="margin-top:10px">
+        <li><b>GI:</b> nausea, vomiting, diarrhoea, constipation, bloating — mostly in the first weeks of dose escalation. Slow titration.</li>
+        <li><b>Hypoglycaemia:</b> only with insulin or a sulfonylurea on board; otherwise fatigue, dizziness, headache.</li>
+        <li><b>Dropout:</b> ~8–15% in trials, mainly GI.</li>
+        <li><b>Composition of loss:</b> lean mass falls with weight loss — resistance exercise and adequate protein; ~1% BMD loss at femur/spine at 52 wk; long-term muscle-function effects unknown.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--glu)">
+      <span class="tag glu">Serious but rare — recognise and act</span>
+      <ul class="clean coral" style="margin-top:10px">
+        <li><b>Pancreatitis:</b> persistent severe pain + elevated lipase → stop and evaluate. RCTs show no clear class increase.</li>
+        <li><b>Gallbladder:</b> ~1.5–2× risk at 4–5 wk; acute cholecystitis usually early, lower-dose related, reversible.</li>
+        <li><b>Thyroid C-cell tumours:</b> rodent signal; <b>contraindicated</b> with personal/family MTC or MEN2.</li>
+        <li><b>AKI:</b> early worsening in SURPASS-4, linked to rapid glucose fall / volume loss.</li>
+        <li><b>Aspiration:</b> delayed gastric emptying complicates peri-operative plans — hold before anaesthesia per local protocol.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="banner warn" style="margin-top:16px"><span class="bt">Suicidality</span>FDA and EMA reviews found <b>no causal link</b>; the FDA asked for the warning to be removed. Quote the review, not the rumour.</div>
+  <div class="card" style="margin-top:16px">
+    <h3>Pipeline idea worth knowing</h3>
+    <p>Bimagrumab + semaglutide (BELIEVE, phase 2): more fat loss with <b>retained lean mass</b> — the next battleground is organs and muscle, not just the scale.</p>
+  </div>
+  <div id="mcq-safe" class="mcq-mount" style="margin-top:16px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(13)">← Obesity &amp; insulin</button>
+    <button class="pbtn primary" onclick="go(15)">Recall: 7 numbers →</button>
+  </div>
+</section>
+
+<!-- ══════════ 14 · RECALL ══════════ -->
+<section class="chapter" id="ch14">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Recall check · 15</div>
+  <h2 class="head">Seven numbers every MBBS student should be able to explain — with their context</h2>
+  <p class="lede" style="font-size:14px;color:var(--muted)">Trial signals, not a league table — each number carries its population, dose, endpoint and duration.</p>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><div class="num" style="color:var(--glp)">−14.9%</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">Body weight</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>STEP-1</b> — semaglutide 2.4 mg, 68 wk, no diabetes (placebo −2.4%).</p></div>
+    <div class="card"><div class="num" style="color:var(--gip)">−20.9%</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">Body weight</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>SURMOUNT-1</b> — tirzepatide 15 mg, 72 wk (placebo −3.1%).</p></div>
+    <div class="card"><div class="num" style="color:var(--glu)">−24.2%</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">Body weight</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>Retatrutide 12 mg</b>, phase 2, 48 wk (placebo −2.1%) — investigational.</p></div>
+    <div class="card"><div class="num" style="color:var(--gip)">−20.4%</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">Body weight</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>CagriSema</b> — REDEFINE 1, 68 wk (treatment-policy estimate; trial-protocol −22.7%).</p></div>
+    <div class="card"><div class="num" style="color:var(--gip)">−2.3 pts</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">HbA1c</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>SURPASS-2</b> — tirzepatide 15 mg, 40 wk vs semaglutide 1 mg −1.9.</p></div>
+    <div class="card"><div class="num" style="color:var(--glp)">HR 0.80</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">MACE</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>SELECT</b> — 20% relative reduction (6.5% vs 8.0%), an absolute 1.5 points.</p></div>
+    <div class="card"><div class="num" style="color:var(--glp)">+16.6</div><div class="lbl" style="font-weight:700;font-size:13px;margin-top:4px">KCCQ-CSS points</div><hr class="dot" style="margin:10px 0"><p style="font-size:13px"><b>STEP-HFpEF</b> — tirzepatide vs placebo (+8.7); between-group difference +7.8.</p></div>
+    <div class="card" style="background:var(--dark);color:#DDE6E0;border:none;display:flex;flex-direction:column;justify-content:center">
+      <h3 style="color:#fff">Trial signals, not a league table</h3>
+      <p style="color:#C9D6CE">Different trials, populations, durations — never head-to-head. Name the denominator.</p>
+    </div>
+  </div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(14)">← Safety</button>
+    <button class="pbtn primary" onclick="go(16)">MCQ Arena →</button>
+  </div>
+</section>
+
+<!-- ══════════ 15 · MCQ ARENA ══════════ -->
+<section class="chapter" id="ch15">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Self-test · 16</div>
+  <h2 class="head">MCQ Arena — the full bank</h2>
+  <p class="lede">Every checkpoint question from the chapters, plus extras, in one place. One answer per question; explanations unlock after you commit. <span class="mono" id="arenaCount" style="font-size:13px"></span></p>
+  <div style="margin:16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button class="pbtn" onclick="resetQuiz()">↺ Reset all answers</button>
+  </div>
+  <div id="arenaList" class="grid" style="gap:14px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(15)">← Recall</button>
+    <button class="pbtn primary" onclick="go(17)">Clinical scenarios →</button>
+  </div>
+</section>
+
+<!-- ══════════ 16 · SCENARIOS ══════════ -->
+<section class="chapter" id="ch16">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Apply · 17</div>
+  <h2 class="head">Clinical scenarios</h2>
+  <p class="lede">Six vignettes, each mapping to an ADA 2026 or safety principle. Choose, commit, read the reasoning.</p>
+  <div id="scenList" class="grid" style="gap:18px;margin-top:18px"></div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(16)">← MCQ Arena</button>
+    <button class="pbtn primary" onclick="go(18)">Takeaways →</button>
+  </div>
+</section>
+
+<!-- ══════════ 17 · TAKEAWAYS ══════════ -->
+<section class="chapter" id="ch17">
+  <div class="eyebrow"><span class="dots"><i style="background:var(--glp)"></i><i style="background:var(--gip)"></i><i style="background:var(--glu)"></i></span> Close · 18</div>
+  <h2 class="head">Five lines to leave with</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3><span class="mono" style="color:var(--glp)">01</span> · Physiology predicts pharmacology</h3><p>Glucose-dependent insulin release explains why hypoglycaemia is rare; DPP-4's speed explains the analogue designs; tissue-biased signalling explains the GIP paradox.</p></div>
+    <div class="card"><h3><span class="mono" style="color:var(--gip)">02</span> · Receptors are levers</h3><p>GLP-1 → −15%; +GIP → −21%; +glucagon → −24%; +amylin → −20%. Efficacy rises with the GI-burden trade-off. Match lever to patient.</p></div>
+    <div class="card"><h3><span class="mono" style="color:var(--glu)">03</span> · Numbers carry their context</h3><p>SELECT: HR 0.80 = 20% relative, 1.5 points absolute. Non-inferiority is not superiority. Each result carries population, dose, endpoint and duration.</p></div>
+    <div class="card"><h3><span class="mono" style="color:var(--glp)">04</span> · Organ-first selection</h3><p>ADA 2026: pick by the organ at risk — CV benefit, heart failure, CKD, HFpEF, MASH. SGLT2i and incretins pair; they don't compete.</p></div>
+    <div class="card" style="grid-column:1/-1;background:var(--dark);color:#DDE6E0;border:none"><h3 style="color:#fff"><span class="mono" style="color:#8FB5A9">05</span> · Chronic disease, chronic therapy</h3><p style="color:#C9D6CE">Weight regains on stopping (STEP-4, SURMOUNT-4). Protect lean mass and bone, plan for the long term — and keep revising. Keep asking better questions.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;text-align:center">
+    <div class="mono" style="font-size:12px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase">Your session score</div>
+    <div id="finalScore" style="font-family:var(--font-display);font-weight:700;font-size:44px;letter-spacing:-2px;color:var(--glp-deep)">—</div>
+    <div id="finalVerdict" style="font-size:14px;color:var(--ink-soft)"></div>
+  </div>
+  <div class="footer-note">TEACHING AID ONLY · NOT A SUBSTITUTE FOR THE ADA STANDARDS OF CARE 2026 OR APPROVED LABelling · EVIDENCE CUT-OFF 15 NOV 2026 · D. ROHIL JAIN · @ROHILJAINDR · AIMS KOCHI</div>
+  <div class="pager">
+    <button class="pbtn" onclick="go(17)">← Scenarios</button>
+    <button class="pbtn primary" onclick="go(0)">↺ Back to cover</button>
+  </div>
+</section>
+
+</main>
+<script>
+/* ══════════ chapters & navigation ══════════ */
+const CHAPTERS=[
+ "Cover","Why it matters","A century of steps","The incretin axis ⚡","GLP-1 in depth","GIP & the paradox","Glucagon","Mechanism lab ⚡","Receptor levers","CV evidence","Kidney & SGLT2","The landscape (7 agents)","ADA 2026 choice engine","Obesity & insulin pathway","Safety","Recall: 7 numbers","MCQ Arena","Clinical scenarios","Takeaways & score"];
+let cur=0;
+function buildRail(){
+  const ol=document.getElementById('railList');
+  CHAPTERS.forEach((t,i)=>{
+    const li=document.createElement('li');
+    const b=document.createElement('button');
+    b.innerHTML=`<span class="n">${String(i).padStart(2,'0')}</span>${t}`;
+    b.onclick=()=>{go(i);document.getElementById('rail').classList.remove('open');};
+    li.appendChild(b);ol.appendChild(li);
+  });
+}
+function go(i){
+  cur=Math.max(0,Math.min(CHAPTERS.length-1,i));
+  document.querySelectorAll('.chapter').forEach((c,k)=>c.classList.toggle('active',k===cur));
+  document.querySelectorAll('#railList button').forEach((b,k)=>b.classList.toggle('current',k===cur));
+  document.getElementById('progFill').style.width=(cur/(CHAPTERS.length-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+document.getElementById('railToggle').onclick=()=>document.getElementById('rail').classList.toggle('open');
+if(window.innerWidth>900)document.getElementById('rail').classList.add('open');
+
+/* ══════════ interactive hormone axis ══════════ */
+const AXIS={
+  glp:{paths:['p-glp-1','p-glp-2','p-glp-3'],boxes:['ax-gut','ax-brain','ax-panc','ax-heart'],
+    cap:"<b>GLP-1 — the glucose gatekeeper.</b> Secreted by intestinal <b>L-cells</b> within minutes of a meal. Actions: brain (satiety, ↓appetite), β-cell (<b>glucose-dependent</b> insulin ↑), α-cell (glucagon ↓), delayed gastric emptying. Native half-life ~1–2 min (DPP-4) — which is why drugs are DPP-4-resistant analogues. Heart/kidney benefit is downstream of weight + glycaemia and is proven per-drug."},
+  gip:{paths:['p-gip-1','p-gip-2'],boxes:['ax-gut','ax-adip','ax-panc','ax-brain'],
+    cap:"<b>GIP — the fat courier.</b> Secreted by <b>K-cells</b> (duodenum/jejunum). Actions: adipose lipid storage via LPL, β-cell support, brain. Native GIP is <b>chronically raised in obesity</b>. The paradox: biased agonism (tirzepatide) and blockade (AMG 133/MariTide) both produce weight loss — context and tissue-biased signalling, not simple agonism."},
+  glu:{paths:['p-glu-1','p-glu-2','p-glu-3'],boxes:['ax-panc','ax-liver','ax-adip','ax-brain'],
+    cap:"<b>Glucagon — the furnace.</b> Secreted by pancreatic <b>α-cells</b>. Classic action: hepatic glucose output ↑ (the hyperglycaemia villain of T2D). Drug-relevant action: <b>hepatic fat oxidation and energy expenditure ↑</b>. In co-agonists, GLP-1's insulinotropic drive offsets the glucose-raising effect — a net effect, not proof of safety."},
+  all:{paths:['p-glp-1','p-glp-2','p-glp-3','p-gip-1','p-gip-2','p-glu-1','p-glu-2','p-glu-3'],boxes:['ax-gut','ax-panc','ax-brain','ax-liver','ax-adip','ax-heart'],
+    cap:"<b>Three hormones, one axis.</b> Gut senses the meal → GLP-1 (L-cell) and GIP (K-cell) into blood; glucagon from α-cells sets hepatic output. Incretin drugs amplify or re-bias these signals; the overlap between them is where every modern agent on this page lives."}
+};
+function setHormone(h){
+  document.querySelectorAll('#axisSvg [id^="p-"]').forEach(p=>p.style.opacity=.16);
+  document.querySelectorAll('#axisSvg g[id^="ax-"]').forEach(g=>g.style.opacity=.35);
+  (AXIS[h].paths||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.style.opacity=1;});
+  (AXIS[h].boxes||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.style.opacity=1;});
+  document.getElementById('axisCaption').innerHTML='<span class="bt">'+(h==='all'?'All three':h.toUpperCase())+'</span>'+AXIS[h].cap;
+  document.querySelectorAll('#axisTabs .opt').forEach(b=>{
+    const on=b.dataset.h===h;
+    b.style.borderColor=on?'var(--glp)':'var(--line)';
+    b.style.background=on?'var(--glp-soft)':'#FBFCFA';
+  });
+}
+setHormone('all');
+
+/* ══════════ MCQ bank ══════════ */
+const BANK=[
+ {t:"GLP-1",q:"GLP-1 is secreted primarily by which cells, and where?",o:["β-cells of pancreatic islets","α-cells of pancreatic islets","Enteroendocrine L-cells of the ileum and colon","K-cells of the stomach"],a:2,x:"GLP-1 comes from L-cells of the ileum and colon (GIP from K-cells more proximally). Both are degraded within minutes by DPP-4."},
+ {t:"GLP-1",q:"Why do GLP-1 RAs rarely cause hypoglycaemia as monotherapy?",o:["They are fully cleared before meals","Insulin secretion is glucose-dependent — the drive fades at euglycaemia","They block renal glucose reabsorption","They raise hepatic glucose output"],a:1,x:"The β-cell response is glucose-dependent: at normal glucose the insulin drive switches off. Risk appears only when stacked with insulin or a sulfonylurea — reduce those doses on starting.",m:"mcq-glp"},
+ {t:"GLP-1",q:"Native GLP-1 has a half-life of roughly:",o:["1–2 minutes, due to DPP-4 degradation","6–8 hours, due to albumin binding","2–3 days","1 week"],a:0,x:"1–2 minutes. Two drug strategies follow: DPP-4-resistant analogues (semaglutide etc.) or DPP-4 inhibitors (vildagliptin, sitagliptin).",m:"mcq-glp"},
+ {t:"GIP",q:"The 'GIP paradox' refers to the observation that:",o:["GIP has no effect in humans","Both agonising (tirzepatide) and blocking (AMG 133) GIPR can cause weight loss","GIP lowers glucose but raises insulin","GIP is only active at night"],a:1,x:"Resolution: native GIP promotes lipid storage via LPL and desensitises when chronically raised; drugs use biased agonism (central appetite circuits over fat storage) or blockade. Context and tissue-biased signalling decide.",m:"mcq-gip"},
+ {t:"Glucagon",q:"Why add glucagon-receptor agonism to an obesity cocktail (retatrutide)?",o:["It lowers hepatic glucose output further","It raises energy expenditure and hepatic fat oxidation, with GLP-1/GIP offsetting the glucose rise","It suppresses appetite directly like GLP-1","It blocks lipid storage in adipose tissue"],a:1,x:"Glucagon signalling raises energy expenditure and hepatic fat oxidation; GLP-1's glucose-dependent insulin drive contains the hyperglycaemic risk. A net effect — watch GI events, HR rise and the AF signal.",m:"mcq-glu"},
+ {t:"Levers",q:"Tirzepatide is best described as a:",o:["GLP-1 RA with DPP-4 resistance only","Dual GIP + GLP-1 receptor agonist","GLP-1 + glucagon dual agonist","Oral small-molecule GLP-1 RA"],a:1,x:"Tirzepatide = GIP + GLP-1 dual agonist (weekly SC). GLP-1+glucagon duals are survodutide and mazdutide; oral non-peptide GLP-1 RAs are orforglipron and alioglipron.",m:"mcq-lev"},
+ {t:"CV evidence",q:"SELECT reported semaglutide 2.4 mg MACE HR 0.80. The absolute event difference was:",o:["20% in both arms","1.5 percentage points (6.5% vs 8.0%)","No difference — the result was neutral","8 percentage points"],a:1,x:"20% relative = 6.5% vs 8.0% = an absolute 1.5 points.",m:"mcq-cv"},
+ {t:"CV evidence",q:"SURPASS-CVOT (tirzepatide vs dulaglutide, MACE HR 0.92) is best interpreted as:",o:["Tirzepatide superior to dulaglutide","Neutral trial — no effect at all","Non-inferior to an active comparator, not superior","Proof of class-wide CV benefit for dual agonists"],a:2,x:"Active comparator (dulaglutide), not placebo: tirzepatide matched but did not beat it. Non-inferiority ≠ superiority.",m:"mcq-cv"},
+ {t:"Kidney/SGLT2",q:"The early eGFR fall after starting an SGLT2 inhibitor is:",o:["Structural damage — stop the drug","Haemodynamic (tubuloglomerular feedback) — expected, then decline slows","A sign of euglycaemic DKA","Seen only in CKD stage 4"],a:1,x:"~3–4 mL/min/1.73 m² dip at weeks 2–4, then stabilisation with slower decline than placebo. Do not stop for a creatinine rise ≤30% without volume depletion — same logic as ACEi/ARB.",m:"mcq-sglt"},
+ {t:"Kidney/SGLT2",q:"Per ADA 2026, in T2D with CKD an SGLT2i with proven benefit should be:",o:["Started only if eGFR ≥60","Started at eGFR ≥20 and continued safely until kidney failure/dialysis","Stopped once eGFR <45","Used only with insulin"],a:1,x:"ADA 2026 §11.7a: initiate at eGFR ≥20 mL/min/1.73 m² and continue to dialysis. Below ~45 the glucose effect fades but renal/CV benefit persists.",m:"mcq-sglt"},
+ {t:"ADA 2026",q:"T2D + heart failure (any EF): the first-line add-on for organ protection is:",o:["A GLP-1 RA with proven CV benefit","An SGLT2 inhibitor with proven HF benefit","A DPP-4 inhibitor","Basal insulin"],a:1,x:"SGLT2i first across EF ranges; add a GLP-1 RA if weight/HFpEF also drive the picture (STEP-HFpEF, SUMMIT support semaglutide/tirzepatide in HFpEF+obesity).",m:"mcq-ada"},
+ {t:"Obesity",q:"Weight regain after stopping incretin therapy (STEP-4, SURMOUNT-4) supports which model?",o:["Intermittent 3-month courses","Obesity treated as a chronic disease with maintenance therapy","Dose tapering to zero after 1 year","Switching to orlistat on stopping"],a:1,x:"Set the expectation at the first visit: this is a chronic condition and a maintenance therapy. Duration and micro-dosing remain open questions.",m:"mcq-ob"},
+ {t:"Safety",q:"GLP-1 RAs are contraindicated in:",o:["History of gestational diabetes","Personal or family history of medullary thyroid carcinoma / MEN2","Compensated cirrhosis","HbA1c <7.5%"],a:1,x:"The rodent C-cell tumour signal drives the contraindication for MTC/MEN2. Gallbladder risk (~1.5–2×) and peri-operative aspiration are cautions, not contraindications.",m:"mcq-safe"},
+ {t:"Safety",q:"A woman on semaglutide plans pregnancy. The correct advice is:",o:["Continue — it is safe in pregnancy","Stop semaglutide at least 2 months before conception","Switch to liraglutide and continue","Halve the dose at conception"],a:1,x:"Stop at least 2 months before planned conception. Also counsel: insulin/SU co-therapy raises hypoglycaemia risk; severe abdominal pain needs urgent pancreatitis evaluation.",m:"mcq-safe"},
+ {t:"History",q:"Exendin-4, the template for exenatide, was discovered in:",o:["Bacterial filtrates","Gila-monster venom","Frog skin","Pancreatic extracts"],a:1,x:"Gila-monster venom (1990s) → exenatide (2005), the first incretin analogue. Luck, logic and design all played their part.",m:null},
+ {t:"Agents",q:"Orforglipron differs from oral semaglutide because it:",o:["Is a peptide requiring weekly injection","Is a non-peptide small molecule with no fasting/food/water restrictions","Requires DPP-4 co-administration","ActsonGIPonly"],a:1,x:"Orforglipron: once-daily oral non-peptide GLP-1 RA, no food rules (ATTAIN-1 −11.2%). Oral semaglutide needs overnight fasting and water restrictions.",m:null},
+ {t:"Agents",q:"CagriSema combines semaglutide with cagrilintide, an analogue of:",o:["GIP","Glucagon","Amylin","Oxyntomodulin"],a:2,x:"Amylin is co-secreted with insulin, acts in the hypothalamus and slows gastric emptying — it is not an incretin. REDEFINE 1: −20.4%.",m:null},
+ {t:"Physiology",q:"The 'incretin effect' means:",o:["IV glucose raises insulin more than oral glucose","Oral glucose raises insulin more than isocaloric IV glucose at the same glycaemia","Gut hormones suppress insulin after meals","Insulin secretion is independent of glucose"],a:1,x:"~50–70% of postprandial insulin response is incretin-driven, and the effect is blunted early in T2D — the rationale for incretin-based therapy.",m:null},
+ {t:"Agents",q:"Mazdutide is best characterised as:",o:["An oral GIP antagonist","A GLP-1/glucagon dual agonist with early phase 3 data from China","A monthly GIPR-blocking antibody","A DPP-4 inhibitor"],a:1,x:"Mazdutide (IBI961, Innovent): weekly GLP-1/glucagon dual. GLORY-1: −14.0% (6 mg, 48 wk, Chinese adults; placebo +0.3%). No FDA/EMA authorisation confirmed.",m:null}
+];
+const SCENARIOS=[
+ {tag:"Case 1 · Choose the add-on",v:"A 56-year-old man with 10-year T2D on metformin, HbA1c 8.2%. He had a stent for anterior STEMI last year (established ASCVD). BMI 31. No heart failure, eGFR 78.",
+  q:"Which add-on best serves the organ at risk?",o:["Sitagliptin","Semaglutide","Pioglitazone","Glimepiride"],a:1,x:"ADA 2026: established ASCVD → GLP-1 RA or SGLT2i with proven CVD benefit. DPP-4i are CV-neutral and must never be stacked on a GLP-1 RA; SU carries hypoglycaemia risk; pioglitazone adds weight and HF risk."},
+ {tag:"Case 2 · HFpEF + obesity",v:"A 48-year-old woman, BMI 38, no diabetes, with HFpEF (EF 55%), NYHA II symptoms and significant effort intolerance despite diuretics.",
+  q:"Which agent has trial evidence for symptom benefit here?",o:["Liraglutide 3.0 mg","Metformin","Tirzepatide","Orlistat"],a:2,x:"STEP-HFpEF (semaglutide) and SUMMIT (tirzepatide) showed improved KCCQ-CSS (+7.8 between-group) with ~13% weight loss. Limit: HFpEF evidence — do not extend to HFrEF. An SGLT2i is also reasonable for HF itself."},
+ {tag:"Case 3 · The kidney decides",v:"A 62-year-old man, T2D, CKD: eGFR 42, UACR 600 mg/g, on maximised ACEi, BP 138/84. HbA1c 7.9%. Currently on metformin + DPP-4i.",
+  q:"What is the best next step?",o:["Add an SGLT2 inhibitor","Stop the ACE inhibitor","Add a sulfonylurea","Refer for dialysis planning"],a:0,x:"CKD + albuminuria → SGLT2i (start at eGFR ≥20, continue to dialysis; ADA 2026 §11.7a), ± a GLP-1 RA with renal benefit (FLOW: HR 0.76). Expect the benign 2–4-week eGFR dip. Also drop the DPP-4i if you start a GLP-1 RA — never stack them."},
+ {tag:"Case 4 · Peri-conception counselling",v:"A 34-year-old woman on semaglutide 2.4 mg weekly for obesity tells you she plans to conceive in about 3 months. Her cycles are regular; she takes folic acid.",
+  q:"What is the correct plan?",o:["Continue semaglutide through pregnancy","Stop semaglutide 2 months before conception","Switch to tirzepatide","Reduce the dose by half"],a:1,x:"Stop ≥2 months before planned conception. Reassure with a plan: weight often partially regains — plan diet, activity and postpartum resumption. Also recall delayed gastric emptying for any peri-operative plans."},
+ {tag:"Case 5 · Severe pain on escalation",v:"A 58-year-old woman, 4 weeks into semaglutide dose escalation, presents with severe persistent epigastric pain radiating to the back, with vomiting. Lipase is 3× the upper limit of normal.",
+  q:"What do you do?",o:["Reassure and review in 4 weeks","Continue semaglutide with an antiemetic","Stop semaglutide and evaluate for acute pancreatitis","Switch to a DPP-4 inhibitor"],a:2,x:"Persistent severe pain + lipase 3× ULN → stop and evaluate for pancreatitis urgently (RCTs show no clear class increase, but recognition saves lives). Common GI effects are mild and early — this presentation is not that."},
+ {tag:"Case 6 · The hypoglycaemia culprit",v:"A 60-year-old man on tirzepatide 7.5 mg + glimepiride + basal insulin develops recurrent symptomatic hypoglycaemia, mostly before lunch. His HbA1c has fallen from 8.6% to 6.9%.",
+  q:"What is the most likely driver and the right fix?",o:["Tirzepatide","Glimepiride and/or basal insulin","Renal failure","A bedtime snack"],a:1,x:"Incretins alone are glucose-dependent — hypoglycaemia appears when insulin or a sulfonylurea is on board. ADA 2026: cut those doses when starting; keep the incretin running (it lowers insulin dose, weight and hypo risk)."}
+];
+const SRC=[
+"Physiology: Holst JJ, incretin reviews (NEJM/Lancet); ADA Standards of Care 2026 \u00a72",
+"ADA Standards of Care 2026 \u00a79; Drucker & Nauck, Lancet 2006",
+"Deacon et al., JCEM 1995 (DPP-4 cleavage of native GLP-1); semaglutide t\u00bd \u2248185 h per FDA label",
+"SURMOUNT-1/2 (tirzepatide, NEJM 2022/23); SUPPRESS (AMG 133/MariTide, NEJM 2023)",
+"Retatrutide phase 2 (NEJM 2023); TRIUMPH-2 phase 3",
+"SURPASS program; Mounjaro/Zepbound FDA label (dual GIP/GLP-1 agonist)",
+"SELECT (Lincoff et al., NEJM 2023)",
+"SURPASS-CVOT (NEJM 2025) \u2014 active comparator dulaglutide",
+"EMPA-REG / CREDENCE early-eGFR-drop analyses; KDIGO 2024 CKD guideline",
+"ADA Standards of Care 2026 \u00a711.7a; FLOW (NEJM 2024)",
+"ADA Standards of Care 2026 \u00a79\u201310; DAPA-HF, EMPEROR-Reduced/Preserved",
+"STEP-4 (Diabetes Obes Metab 2022); SURMOUNT-4 (JAMA 2023)",
+"FDA labels (Ozempic/Wegovy): boxed warning derived from rodent C-cell tumour data",
+"Wegovy FDA label (discontinue \u22652 months before conception); ADA Standards of Care 2026 \u00a715",
+"Exenatide FDA approval 2005, from exendin-4 (Gila-monster venom)",
+"ATTAIN-1 (NEJM 2025, oral orforglipron)",
+"REDEFINE 1 (NEJM 2025, CagriSema)",
+"Nauck et al., Diabetologia 1986 (oral vs IV glucose clamp)",
+"GLORY-1 (NEJM 2025, mazdutide phase 3)",
+"ADA Standards of Care 2026 \u00a79; SELECT, SUSTAIN-6, SOUL (oral semaglutide CVOT)",
+"STEP-HFpEF (NEJM 2023); SUMMIT (NEJM 2024, tirzepatide in HFpEF)",
+"ADA Standards of Care 2026 \u00a711.7a; FLOW (NEJM 2024); DAPA-CKD, CREDENCE",
+"Wegovy FDA label; ADA Standards of Care 2026 \u00a715 (pregnancy)",
+"FDA GLP-1 labels (pancreatitis warning); SUSTAIN-6 / LEADER adjudicated analyses",
+"ADA Standards of Care 2026 \u00a79 (reduce SU/insulin when starting an incretin); SURPASS program hypoglycaemia data"
+];
+function exSrc(i){return '<div class="ex-src">\ud83d\udcda ' + SRC[i] + '</div>';}
+/* ══════════ quiz engine ══════════ */
+const answered={},correct={};let score=0,totalQ=BANK.length+SCENARIOS.length;
+function updateScore(){
+  const done=Object.keys(answered).length;
+  document.getElementById('quizChip').innerHTML=`Correct <b>${score}/${totalQ}</b> · answered ${done}`;
+  document.getElementById('scoreVal').textContent=score;
+  const fs=document.getElementById('finalScore');
+  if(fs){fs.textContent=`${score} / ${totalQ}`;
+    const fv=document.getElementById('finalVerdict');
+    if(done===totalQ)fv.textContent=score>=totalQ*0.8?"Outstanding — you could teach this session back.":score>=totalQ*0.6?"Solid. Revisit the chapters where points were lost.":"Good start. Re-run the physiology chapters (03–06); the numbers follow the mechanism.";
+    else fv.textContent=`${done} of ${totalQ} answered — finish the Arena and the scenarios to complete your score.`;}
+}
+function renderMCQ(item,idx,mountId){
+  const holder=document.getElementById(mountId);if(!holder)return;
+  holder.innerHTML=mcqHTML(item,idx,true);
+}
+function mcqHTML(item,idx,lettered){
+  const wrap=document.createElement('div');wrap.className='mcq';
+  const letters=['A','B','C','D'];
+  wrap.innerHTML=`<div class="mcq-head"><span class="mcq-qnum">Q${idx+1} · ${item.t}</span><div class="mcq-q">${item.q}</div></div>
+  <div class="mcq-body">${item.o.map((o,i)=>`<button class="opt" data-i="${i}" onclick="answerQ(${idx},${i})"><span class="key">${letters[i]}</span><span>${o}</span></button>`).join('')}
+  <div class="explain" id="ex-${idx}"></div></div>`;
+  const prev=answered[idx];
+  if(prev!==undefined){
+    wrap.querySelectorAll('.opt').forEach((b,i)=>{
+      b.disabled=true;
+      if(i===item.a)b.classList.add('correct');
+      else if(i===prev)b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    const ex=wrap.querySelector('.explain');ex.classList.add('show',prev===item.a?'good':'bad');
+    ex.innerHTML=`<b>${prev===item.a?'Correct':'Not quite'}</b>${item.x}`+exSrc(idx);
+  }
+  return wrap.outerHTML;
+}
+function answerQ(idx,choice){
+  if(answered[idx]!==undefined)return;
+  const item=idx<BANK.length?BANK[idx]:SCENARIOS[idx-BANK.length];
+  answered[idx]=choice;
+  if(choice===item.a)score++;
+  const scopes=idx<BANK.length?[idx]:[idx];
+  scopes.forEach(i=>refreshInstances(i));
+  updateScore();
+}
+function refreshInstances(idx){
+  const item=idx<BANK.length?BANK[idx]:SCENARIOS[idx-BANK.length];
+  document.querySelectorAll(`[data-i]`).forEach(()=>{});
+  document.querySelectorAll('.mcq').forEach(m=>{
+    const qn=m.querySelector('.mcq-qnum');
+    if(!qn)return;
+    const mIdx=parseInt(qn.textContent.match(/Q(\d+)/)[1])-1;
+    if(mIdx!==idx)return;
+    m.querySelectorAll('.opt').forEach((b,i)=>{
+      b.disabled=true;
+      if(i===item.a)b.classList.add('correct');
+      else if(i===answered[idx])b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    const ex=m.querySelector('.explain');ex.classList.add('show',answered[idx]===item.a?'good':'bad');
+    ex.innerHTML=`<b>${answered[idx]===item.a?'Correct':'Not quite'}</b>${item.x}`+exSrc(idx);
+  });
+  const body=document.querySelector(`.scen-body[data-sidx="${idx}"]`);
+  if(body){
+    const s2=SCENARIOS[idx-BANK.length];
+    body.querySelectorAll('.opt').forEach((b,i)=>{
+      b.disabled=true;
+      if(i===item.a)b.classList.add('correct');
+      else if(i===answered[idx])b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    const ex=body.querySelector('.explain');ex.classList.add('show',answered[idx]===item.a?'good':'bad');
+    ex.innerHTML=`<b>${answered[idx]===item.a?'Correct':'Not quite'}</b>${s2.x}`+exSrc(idx);
+  }
+}
+function renderAll(){
+  BANK.forEach((item,i)=>{
+    if(item.m)renderMCQ(item,i,item.m);
+  });
+  const arena=document.getElementById('arenaList');
+  arena.innerHTML='';
+  BANK.forEach((item,i)=>{arena.insertAdjacentHTML('beforeend',mcqHTML(item,i,true));});
+  const sl=document.getElementById('scenList');sl.innerHTML='';
+  SCENARIOS.forEach((s,i)=>{
+    const idx=BANK.length+i;
+    const box=document.createElement('div');box.className='scenario';
+    box.innerHTML=`<div class="scen-vignette"><span class="stag">${s.tag}</span><p>${s.v}</p></div>
+    <div class="scen-body" data-sidx="${idx}"><div class="scen-q">${s.q}</div>
+    ${s.o.map((o,j)=>`<button class="opt" onclick="answerQ(${idx},${j})"><span class="key">${String.fromCharCode(65+j)}</span><span>${o}</span></button>`).join('')}
+    <div class="explain" id="ex-${idx}"></div></div>`;
+    if(answered[idx]!==undefined){
+      box.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===s.a)b.classList.add('correct');else if(j===answered[idx])b.classList.add('wrong');else b.classList.add('dim');});
+      const ex=box.querySelector('.explain');ex.classList.add('show',answered[idx]===s.a?'good':'bad');
+      ex.innerHTML=`<b>${answered[idx]===s.a?'Correct':'Not quite'}</b>${s.x}`+exSrc(idx);
+    }
+    sl.appendChild(box);
+  });
+  document.getElementById('arenaCount').textContent=`${BANK.length} MCQs + ${SCENARIOS.length} scenarios.`;
+  updateScore();
+}
+function resetQuiz(){
+  for(const k in answered)delete answered[k];score=0;renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════ mechanism lab ══════════ */
+const MECH={
+ glp:{name:"GLP-1 receptor · semaglutide",steps:[
+  {t:"The meal arrives",d:"Glucose and fat in the ileum trigger enteroendocrine L-cells. Within minutes they secrete GLP-1 into the bloodstream — the native 'incretin' signal that makes oral glucose a stronger insulin stimulus than IV glucose at the same glycaemia."},
+  {t:"DPP-4 strikes native GLP-1 — not the drug",d:"DPP-4 on capillary endothelium clips the N-terminal His⁷-Ala⁸ dipeptide of native GLP-1, leaving inactive fragments within 1–2 minutes. Semaglutide carries α-aminoisobutyric acid (Aib) at position 8 instead of alanine — the enzyme has nothing to cleave, so the drug is not a substrate and survives about a week, albumin-bound via its fatty-diacid side chain. (The rival strategy: inhibit DPP-4 itself — vildagliptin, sitagliptin.)"},
+  {t:"Docking at GLP-1R",d:"The drug binds GLP-1R, a 7-transmembrane G-protein-coupled receptor on the β-cell. Peptide agonists occupy the extracellular domain and transmembrane pocket; orforglipron's small molecule reaches the same pocket from a different angle."},
+  {t:"Gs → adenylyl cyclase → cAMP",d:"The receptor flips its Gs α-subunit: adenylyl cyclase converts ATP to cAMP. cAMP activates PKA and Epac2 — the amplification cascade behind everything that follows."},
+  {t:"Exocytosis — but only if glucose is high",d:"PKA closes K-ATP channels → depolarisation → voltage-gated Ca²⁺ channels open → insulin granules fuse with the membrane. Glucose entry through GLUT sets the 'go' signal, so insulin release fades as glucose normalises. This is why hypoglycaemia is rare without insulin or a sulfonylurea."},
+  {t:"The α-cell hears it too",d:"GLP-1R on α-cells suppresses glucagon secretion — less inappropriate fasting hepatic glucose output. A quiet but real contributor to the HbA1c fall."},
+  {t:"Brain and stomach",d:"GLP-1R in the hypothalamus, brainstem and vagal afferents raises satiety and cuts appetite; gastric emptying slows. Nausea is pharmacodynamics, not allergy — and it fades with slow titration."},
+  {t:"Net effect",d:"Glucose-dependent insulin, suppressed glucagon, reduced appetite: HbA1c −1.5 to −1.8 pts, weight −15%, hypoglycaemia rare as monotherapy. CV and kidney benefit are drug-specific trial results (LEADER, SUSTAIN-6, SELECT, FLOW) — not class promises."}]},
+ gip:{name:"GIP receptor · tirzepatide (biased agonism)",steps:[
+  {t:"K-cells answer fat and glucose",d:"Duodenal K-cells secrete GIP within minutes of oral fat and glucose — historically 'gastric inhibitory polypeptide', functionally the glucose-dependent insulinotropic partner of GLP-1."},
+  {t:"In obesity, GIP is chronically high",d:"Obesity keeps GIP elevated; the receptor desensitises, and native GIP drives lipid storage in adipose tissue via lipoprotein lipase. Naively, more GIP should mean more fat."},
+  {t:"Tirzepatide docks — a biased agonist",d:"Tirzepatide binds GIPR with biased agonism: strong Gs/cAMP signalling with reduced β-arrestin recruitment. It favours central appetite circuits and avoids the desensitisation that blunts native GIP."},
+  {t:"The fat-storing signal goes quiet",d:"At the adipocyte, storage-side signalling is less driven and insulin sensitivity improves. Agonist-side logic: re-bias the receptor, don't just switch it on."},
+  {t:"β-cell support — still glucose-dependent",d:"GIPR potentiates glucose-dependent insulin secretion like GLP-1R, adding glycaemic power: tirzepatide lowers HbA1c by up to −2.3 points."},
+  {t:"The brain: an appetite amplifier",d:"GIPR action in the CNS amplifies the satiety effect of the GLP-1 arm — the likely reason dual agonism beats mono-agonism on weight."},
+  {t:"The paradox, resolved",d:"Blocking GIPR (maridebart cafraglutide / MariTide, monthly SC) also produces substantial weight loss. Tissue-biased signalling and context decide whether a receptor is better agonised or blocked — an open question."}]},
+ glu:{name:"Glucagon receptor · retatrutide (co-agonism)",steps:[
+  {t:"α-cells ship glucagon",d:"Pancreatic α-cells release glucagon between meals — the fasting hormone that defends blood glucose."},
+  {t:"The classic villain in T2D",d:"GCGR (a GPCR) → Gs → cAMP → PKA → glycogenolysis and gluconeogenesis. In T2D the α-cell fires inappropriately: fasting hyperglycaemia. Textbook glucagon = the enemy."},
+  {t:"Recruit it: the co-agonist docks",d:"Retatrutide's glucagon arm binds GCGR deliberately — the first use of this 'villain' as a drug lever in obesity."},
+  {t:"The furnace turns on",d:"GCGR signalling raises hepatic fat oxidation and energy expenditure — mitochondria burn more, resting expenditure climbs. This is the lever GLP-1 never had."},
+  {t:"The GLP-1 arm holds the glucose line",d:"Whatever glucose the glucagon arm threatens to raise, the GLP-1 arm offsets with glucose-dependent insulin and glucagon suppression. Co-agonism is a balance, not a free lunch."},
+  {t:"Watch-fors",d:"Heart rate rises to about week 24; GI events are dose-related; an AF signal appeared at escalation (TRIUMPH-2/3); dysphagia ~6–7% at 12 mg. A net effect is not proof of safety."},
+  {t:"Net: the strongest lever yet — investigational",d:"−24.2% (phase 2, 12 mg, 48 wk); TRIUMPH-2: −20.8% at 80 wk in T2D with obesity. BLA expected Q1 2027. Watch this space."}]},
+ sglt:{name:"SGLT2 · empagliflozin (the other lever)",steps:[
+  {t:"Filter, then reclaim",d:"The glomerulus filters ~180 g of glucose a day. SGLT2 cotransporters on the apical membrane of the proximal tubule (S1/S2) reclaim ~90% of it — with sodium, powered by basolateral Na⁺/K⁺-ATPase."},
+  {t:"The drug plugs the transporter",d:"Empagliflozin (a C-glucoside) arrives in the lumen and sits in the glucose pocket of SGLT2 — competitive blockade. SGLT1 downstream reclaims most of the rest, which is why the glycaemic effect stays modest."},
+  {t:"Glycosuria and osmotic diuresis",d:"Glucose and Na⁺ stay in the lumen; water follows osmotically. Roughly 60–80 g of glucose leaves in urine daily — modest glucose lowering and weight loss (~1–3 kg), plus a natriuresis that does far more than the sugar ever could."},
+  {t:"Tubuloglomerular feedback — the kidney benefit",d:"More NaCl reaches the macula densa → adenosine → afferent arteriole constricts → intraglomerular pressure falls → albuminuria falls. The early eGFR dip is this mechanism — not damage."},
+  {t:"Beyond glucose: heart and vasculature",d:"Natriuresis shrinks preload and afterload (DAPA-HF: −26% CV death/HF events); BP falls; the myocardium shifts toward ketone (β-hydroxybutyrate) fuel. Benefits persist even when the glucose effect fades at low eGFR."},
+  {t:"The eGFR dip is expected",d:"~3–4 mL/min/1.73 m² within weeks, then slower decline than placebo. Do not stop for a creatinine rise ≤30% without volume depletion — same logic as ACEi/ARB."},
+  {t:"Thresholds and rules",d:"Start at eGFR ≥20, continue until dialysis (ADA 2026 §11.7a); hold during acute illness (sick-day rule); counsel on genital mycosis; check ketones if unwell — euglycaemic DKA is rare but real. Pair with a GLP-1 RA; don't swap."}]}
+};
+let mCur='glp',mStep=1;
+function setMech(m){
+  mCur=m;mStep=1;
+  document.querySelectorAll('#mechSvg g[data-mech]').forEach(g=>g.style.display=g.dataset.mech===m?'block':'none');
+  const g=document.querySelector(`#mechSvg g[data-mech="${m}"]`);
+  g.querySelectorAll('[data-route]').forEach(el=>{el.dataset.fx=el.dataset.bx;el.dataset.fy=el.dataset.by;el.setAttribute('transform','translate('+el.dataset.bx+','+el.dataset.by+')');});
+  document.querySelectorAll('#mechTabs .opt').forEach(b=>{const on=b.dataset.m===m;b.style.borderColor=on?'var(--glp)':'var(--line)';b.style.background=on?'var(--glp-soft)':'#FBFCFA';});
+  applyMech(false);
+}
+function mechNav(d){const n=Math.max(1,Math.min(MECH[mCur].steps.length,mStep+d));if(n!==mStep){mStep=n;applyMech(d>0);}}
+function moveMol(el,t,animate){
+  const fx=+(el.dataset.fx!==undefined?el.dataset.fx:el.dataset.bx),fy=+(el.dataset.fy!==undefined?el.dataset.fy:el.dataset.by);
+  el.dataset.fx=t[0];el.dataset.fy=t[1];
+  if(el._raf){cancelAnimationFrame(el._raf);el._raf=0;}
+  if(!animate||(fx===t[0]&&fy===t[1])){el.setAttribute('transform',`translate(${t[0]},${t[1]})`);return;}
+  const t0=performance.now(),dur=850;
+  const frame=n=>{const p=Math.min(1,(n-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    el.setAttribute('transform',`translate(${fx+(t[0]-fx)*e},${fy+(t[1]-fy)*e})`);
+    if(p<1)el._raf=requestAnimationFrame(frame);else el._raf=0;};
+  el._raf=requestAnimationFrame(frame);
+}
+function applyMech(animate){
+  const g=document.querySelector(`#mechSvg g[data-mech="${mCur}"]`);
+  g.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('on',+el.getAttribute('data-step')<=mStep));
+  g.querySelectorAll('[data-off]').forEach(el=>el.classList.toggle('off',+el.getAttribute('data-off')<=mStep));
+  g.querySelectorAll('[data-route]').forEach(el=>{
+    const pts=el.getAttribute('data-route').split(';').map(p=>p.split(',').map(Number));
+    moveMol(el,pts[Math.min(mStep-1,pts.length-1)],animate);
+  });
+  const st=MECH[mCur].steps[mStep-1];
+  document.getElementById('mechNarr').innerHTML=`<span class="bt" style="display:block;margin-bottom:6px">Step ${mStep} / ${MECH[mCur].steps.length} · ${MECH[mCur].name}</span><b style="font-family:var(--font-display);font-size:17px">${st.t}</b><p style="margin-top:6px;color:var(--ink-soft);font-size:14px">${st.d}</p>`;
+  document.getElementById('mechPrev').disabled=mStep===1;
+  document.getElementById('mechNext').disabled=mStep===MECH[mCur].steps.length;
+  document.getElementById('mechNext').style.opacity=mStep===MECH[mCur].steps.length?'.45':'1';
+  document.getElementById('mechDots').innerHTML=MECH[mCur].steps.map((_,i)=>`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:${i<mStep?'var(--glp)':'var(--line)'}"></i>`).join('');
+}
+setMech('glp');
+
+buildRail();renderAll();go(0);
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

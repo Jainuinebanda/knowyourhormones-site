@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcium Disorders — Combined Diagnostic Algorithm</title>
+<style>
+  :root{--bg:#0e1220;--panel:#161c2c;--panel2:#1e2638;--line:#2a3550;--text:#e7edf6;--muted:#95a4bd;--accent:#4a9eff;--accent2:#38c172;--warn:#f6ad55;--danger:#f56565;--violet:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:14.5px}
+  header{background:linear-gradient(135deg,#12203a,#1a2f52);padding:26px 20px;border-bottom:3px solid var(--accent)}
+  header .in{max-width:1180px;margin:0 auto}
+  header h1{margin:0;font-size:1.45rem}
+  header p{color:var(--muted);margin:6px 0 0;font-size:.86rem;max-width:900px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  .disc{background:#2a2214;border:1px solid var(--warn);color:#ffd8a8;padding:11px 15px;border-radius:10px;font-size:.8rem;margin-bottom:18px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tab{padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--muted);user-select:none;transition:.15s}
+  .tab:hover{background:var(--panel2);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{display:none}.panel.active{display:block}
+  h2.sec{font-size:1.2rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:7px}
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 14px;margin:16px 0;overflow-x:auto}
+  .flow-title{color:var(--accent);font-weight:600;text-align:center;margin-bottom:16px}
+  .node{min-width:900px;margin:0 auto;text-align:center}
+  .step{display:inline-block;padding:10px 16px;border-radius:9px;font-size:.82rem;border:1.5px solid var(--line);background:var(--panel2);margin:2px;max-width:340px}
+  .step.start{background:#1a3350;border-color:var(--accent);font-weight:600}
+  .step.decision{background:#2e2617;border-color:var(--warn);border-radius:22px}
+  .step.hi{background:#2a1717;border-color:var(--danger)}
+  .step.lo{background:#12261b;border-color:var(--accent2)}
+  .step.result{background:#20193a;border-color:var(--violet);font-size:.78rem}
+  .arrow{color:var(--muted);font-size:1.2rem;margin:2px 0}
+  .branch{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0;align-items:flex-start}
+  .col{flex:1;min-width:230px;max-width:420px;border:1px dashed var(--line);border-radius:10px;padding:10px 8px}
+  .col.hi{border-color:#5a2a2a}.col.lo{border-color:#2a5a3a}
+  .lbl{font-size:.72rem;color:var(--warn);font-weight:600;margin-bottom:4px}
+  .walker{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;min-height:120px}
+  .qtext{font-size:1rem;color:var(--accent2);font-weight:600;margin-bottom:12px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:9px;cursor:pointer;font-size:.9rem;transition:.15s;text-align:left}
+  .opt:hover{background:#25344f;border-color:var(--accent)}
+  .field{display:inline-flex;flex-direction:column;gap:4px;margin-right:12px}
+  .field label{font-size:.78rem;color:var(--muted)}
+  .field input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font-size:.9rem;width:150px}
+  .btn{background:var(--accent);color:#fff;border:none;padding:10px 22px;border-radius:9px;font-size:.9rem;font-weight:600;cursor:pointer}
+  .btn:hover{background:#3a8ae0}
+  .btn.sec{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  .trail{margin:14px 0;display:flex;flex-wrap:wrap;gap:6px}
+  .crumb{font-size:.74rem;background:#22304a;padding:4px 10px;border-radius:14px;color:var(--muted)}
+  .crumb b{color:var(--text)}
+  .verdict{margin-top:16px;padding:16px;border-radius:11px;border-left:5px solid var(--accent2);background:#12261b}
+  .verdict.hi{border-left-color:var(--danger);background:#2a1717}
+  .verdict h4{margin:0 0 8px;font-size:1.1rem}
+  .verdict ul{margin:8px 0;padding-left:20px}.verdict li{margin:5px 0;font-size:.86rem}
+  .verdict .tag{display:inline-block;font-size:.7rem;background:#22304a;padding:2px 9px;border-radius:12px;margin-left:6px}
+  .verdict .nt{color:var(--warn);font-size:.85rem;margin-top:6px}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:4px solid var(--accent);background:var(--panel)}
+  .box.warn{border-color:var(--warn);background:#2a2214}
+  .box.tip{border-color:var(--violet);background:#20193a}
+  .tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:600px}
+  caption{caption-side:top;text-align:left;font-weight:600;color:var(--warn);padding:9px 12px;background:var(--panel2)}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#22304a;font-weight:600}
+  tbody tr:nth-child(even){background:#141a29}
+  .gene{color:var(--violet);font-style:italic;font-weight:600}
+  footer{color:var(--muted);font-size:.76rem;border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+  @media print{.tabs,.btn,.opt{display:none}.panel{display:block!important}body{background:#fff;color:#000}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Calcium Disorders — Combined Diagnostic Algorithm</h1>
+  <p>A unified pathway starting at the first serum calcium: confirm → correct for albumin → grade → PTH branch point → specific hyper-/hypocalcemic cause (acquired &amp; genetic).</p>
+</div></header>
+
+<div class="wrap">
+<div class="disc"><b>⚠ Educational decision-support only.</b> Not a substitute for clinical judgment. Prefer ionized calcium where available; confirm genetic diagnoses molecularly.</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="walk">🔎 Step-by-step Walker</div>
+  <div class="tab" data-tab="chart">🗺 Full Flowchart</div>
+  <div class="tab" data-tab="panel">First-line Panel</div>
+  <div class="tab" data-tab="ref">Cause Reference</div>
+</div>
+
+<!-- WALKER -->
+<div class="panel active" id="walk">
+  <h2 class="sec">🔎 Interactive Diagnostic Walker</h2>
+  <div class="box tip">Enter the first calcium result. The walker mirrors the real workflow: <b>confirm → correct → grade → measure PTH → branch</b> to a working diagnosis with next steps.</div>
+  <div class="trail" id="trail"></div>
+  <div class="walker" id="walker"></div>
+  <button class="btn sec" data-act="restart" style="margin-top:8px">↺ Restart</button>
+</div>
+
+<!-- FULL FLOWCHART -->
+<div class="panel" id="chart">
+  <h2 class="sec">🗺 Full Diagnostic Flowchart</h2>
+  <div class="flow"><div class="node">
+    <div class="flow-title">STEP 1 — Confirm &amp; correct</div>
+    <div class="step start">Serum total calcium measured</div>
+    <div class="arrow">↓</div>
+    <div class="step">Repeat · correct for albumin [Ca + 0.8×(4−albumin)] or ionized Ca · review drugs (thiazide, lithium, Ca/Vit D, antacids)</div>
+    <div class="arrow">↓</div>
+    <div class="step decision">Corrected / ionized calcium?</div>
+    <div class="branch">
+      <div class="col hi"><div class="lbl">HIGH — hypercalcemia</div>
+        <div class="step hi">Grade: mild &lt;12 · moderate 12–14 · severe &gt;14 mg/dL</div>
+        <div class="arrow">↓</div><div class="step decision">Measure intact PTH</div>
+        <div class="branch">
+          <div class="col hi"><div class="lbl">PTH ↑/normal (PTH-dependent)</div>
+            <div class="step decision">Urine Ca/Cr ratio</div>
+            <div class="branch">
+              <div class="col"><div class="lbl">Low &lt;0.01</div><div class="step result">FHH1 (CASR) · FHH2 (GNA11) · FHH3 (AP2S1) · NSHPT (biallelic CASR)</div></div>
+              <div class="col"><div class="lbl">&gt;0.02</div><div class="step result">Primary HPT · MEN1 · MEN2A · MEN4 · HPT-JT (CDC73) · FIHP · lithium/tertiary</div></div>
+            </div></div>
+          <div class="col hi"><div class="lbl">PTH ↓ (PTH-independent)</div>
+            <div class="step">PTHrP · 25-OH-D · 1,25-D · SPEP/UPEP · TSH · ALP</div>
+            <div class="branch">
+              <div class="col"><div class="lbl">↑PTHrP</div><div class="step result">Humoral malignancy</div></div>
+              <div class="col"><div class="lbl">↑1,25-D</div><div class="step result">Granuloma/lymphoma · CYP24A1 (normal PO₄) · SLC34A1 (low PO₄)</div></div>
+              <div class="col"><div class="lbl">↑25-OH-D</div><div class="step result">Vit D intoxication</div></div>
+              <div class="col"><div class="lbl">Syndromic</div><div class="step result">Williams · Jansen (PTH1R) · low ALP → hypophosphatasia</div></div>
+            </div></div>
+        </div></div>
+      <div class="col lo"><div class="lbl">LOW — hypocalcemia</div>
+        <div class="step lo">Exclude pseudohypocalcemia (low albumin) · ECG · grade mild 7.5–8.5 / severe &lt;7.5</div>
+        <div class="arrow">↓</div><div class="step decision">Check Magnesium first</div>
+        <div class="branch">
+          <div class="col"><div class="lbl">Mg low</div><div class="step result">Hypomagnesemia — correct Mg</div></div>
+          <div class="col lo"><div class="lbl">Mg normal → PTH</div>
+            <div class="step decision">Serum PTH?</div>
+            <div class="branch">
+              <div class="col"><div class="lbl">PTH ↓ (hypoPTH)</div><div class="step result">Post-surgical · APECED · isolated (PTH/GCM2/SOX3) · ADH1 (CASR, hypercalciuric) · ADH2 (GNA11) · DiGeorge · HDR · Sanjad-Sakati/Kenny-Caffey</div></div>
+              <div class="col"><div class="lbl">PTH ↑</div><div class="step result">Vit D deficiency (↓/N PO₄) · CKD (↑PO₄) · pseudohypoPTH (GNAS) · PTH1R defects</div></div>
+            </div></div>
+        </div></div>
+    </div>
+  </div></div>
+  <div class="box warn"><b>ADH1 trap:</b> low-PTH hypocalcemia + <b>hypercalciuria</b> = activating CASR — standard Ca/vit D worsens hypercalciuria. Test CASR.</div>
+  <div class="box tip"><b>Gene duality:</b> <span class="gene">CASR</span> (inactivating→FHH/NSHPT; activating→ADH1) · <span class="gene">GNA11</span> (FHH2/ADH2) · <span class="gene">GCM2</span> (GOF→hyperPTH; LOF→hypoPTH) · <span class="gene">PTH1R</span> (Jansen/Blomstrand).</div>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+  <h2 class="sec">First-line &amp; Second-line Investigations</h2>
+  <div class="tblwrap"><table><caption>Core initial panel (any abnormal calcium)</caption>
+    <thead><tr><th>Test</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td>Repeat Ca + albumin / ionized Ca</td><td>Confirm; correct binding; exclude pseudo-hypo/hyper</td></tr>
+      <tr><td>Intact PTH (with Ca)</td><td><b>Pivotal branch</b> — PTH-dependent vs independent</td></tr>
+      <tr><td>Phosphate</td><td>PTH-driven → low; vit-D/CKD → high</td></tr>
+      <tr><td>Magnesium</td><td>Low → refractory hypocalcemia; also low in ADH1</td></tr>
+      <tr><td>Creatinine / eGFR</td><td>CKD → secondary/tertiary HPT</td></tr>
+      <tr><td>25-OH vitamin D</td><td>Deficiency (hypoCa) or intoxication (hyperCa)</td></tr>
+      <tr><td>ECG</td><td>Short QT (hyperCa) / prolonged QT (hypoCa)</td></tr>
+    </tbody></table></div>
+  <div class="tblwrap"><table><caption>Second-line (context-directed)</caption>
+    <thead><tr><th>Scenario</th><th>Add</th></tr></thead><tbody>
+      <tr><td>HyperCa, PTH high</td><td>24-h urine Ca/Cr ratio; neck US/sestamibi; gene panel if young/multigland/familial</td></tr>
+      <tr><td>HyperCa, PTH low</td><td>PTHrP, 1,25-D, SPEP/UPEP + light chains, TSH, ALP, imaging</td></tr>
+      <tr><td>HyperCa infant</td><td>24,25-D/25-D ratio (CYP24A1), PO₄ (SLC34A1), microarray (Williams), ALP (hypophosphatasia)</td></tr>
+      <tr><td>HypoCa, PTH low</td><td>Urine Ca (ADH1), APECED screen, gene panel, echo/immune (DiGeorge)</td></tr>
+      <tr><td>HypoCa, PTH high</td><td>25-OH-D, PO₄, renal function, GNAS analysis</td></tr>
+    </tbody></table></div>
+</div>
+
+<!-- CAUSE REFERENCE -->
+<div class="panel" id="ref">
+  <h2 class="sec">Cause Reference</h2>
+  <div class="tblwrap"><table><caption>Hypercalcemia by PTH &amp; urine calcium</caption>
+    <thead><tr><th>PTH</th><th>Urine Ca</th><th>Causes</th></tr></thead><tbody>
+      <tr><td>High/normal</td><td>Hypocalciuric</td><td>FHH1 <span class="gene">CASR</span>, FHH2 <span class="gene">GNA11</span>, FHH3 <span class="gene">AP2S1</span>, NSHPT (biallelic <span class="gene">CASR</span>)</td></tr>
+      <tr><td>High/normal</td><td>Normal/high</td><td>Sporadic PHPT; MEN1; MEN2A <span class="gene">RET</span>; MEN4 <span class="gene">CDKN1B</span>; HPT-JT <span class="gene">CDC73</span>; FIHP; <span class="gene">GCM2</span>-GOF; lithium; tertiary</td></tr>
+      <tr><td>Low</td><td>—</td><td>Malignancy (PTHrP/osteolytic/1,25-D); vit D intoxication; granuloma; CYP24A1 &amp; SLC34A1; Williams; Jansen <span class="gene">PTH1R</span>; hypophosphatasia <span class="gene">ALPL</span>; thyrotoxicosis; immobilisation</td></tr>
+    </tbody></table></div>
+  <div class="tblwrap"><table><caption>Hypocalcemia by PTH</caption>
+    <thead><tr><th>PTH</th><th>Phosphate</th><th>Causes</th></tr></thead><tbody>
+      <tr><td>Low (hypoPTH)</td><td>High</td><td>Post-surgical; APECED <span class="gene">AIRE</span>; isolated (<span class="gene">PTH, GCM2, SOX3</span>); ADH1 <span class="gene">CASR</span>; ADH2 <span class="gene">GNA11</span>; DiGeorge <span class="gene">TBX1</span>; HDR <span class="gene">GATA3</span>; Sanjad-Sakati/Kenny-Caffey <span class="gene">TBCE/FAM111A</span></td></tr>
+      <tr><td>High</td><td>Low/normal</td><td>Vitamin D deficiency; malabsorption</td></tr>
+      <tr><td>High</td><td>High</td><td>CKD; pseudohypoPTH <span class="gene">GNAS</span>; PTH1R defects</td></tr>
+      <tr><td>Variable</td><td>Variable</td><td>Hypomagnesemia; pancreatitis; tumour lysis; citrate; drugs</td></tr>
+    </tbody></table></div>
+</div>
+
+<footer>References: Carroll &amp; Schade (AFP 2003); Goltzman (Endotext); Gorvin (Pediatr Nephrol 2022); Gordon &amp; Levine (2018); Simonds/Wasserman (hereditary HPT); Marx (NSHPT); Williams 14e; GeneReviews. Educational tool.</footer>
+</div>
+
+<script>
+/* Tabs */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+var trail=[];
+var W=document.getElementById('walker');
+var T=document.getElementById('trail');
+
+function renderTrail(){
+  T.innerHTML=trail.map(function(c){return '<span class="crumb">'+c.q+': <b>'+c.a+'</b></span>';}).join('');
+}
+function push(q,a){trail.push({q:q,a:a});}
+
+/* Build option buttons from an array of [label, stepId] */
+function question(qtext, options){
+  var html='<div class="qtext">'+qtext+'</div><div class="opts">';
+  options.forEach(function(o){
+    html+='<button class="opt" data-go="'+o[1]+'">'+o[0]+'</button>';
+  });
+  html+='</div>';
+  W.innerHTML=html; renderTrail();
+  W.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function verdict(name,cls,gene,points,test){
+  var li=points.map(function(p){return '<li>'+p+'</li>';}).join('');
+  W.innerHTML='<div class="verdict '+cls+'"><h4>'+name+' <span class="tag">'+gene+'</span></h4>'+
+    '<ul>'+li+'</ul><div class="nt">➤ Confirm with: '+test+'</div></div>'+
+    '<div style="margin-top:12px"><button class="opt" data-go="restart">↺ Start over</button></div>';
+  renderTrail();
+}
+
+/* ---- Steps registry ---- */
+var STEPS={
+  restart:function(){
+    trail=[];
+    W.innerHTML='<div class="qtext">Step 1 · Enter the first calcium result</div>'+
+      '<div class="field"><label>Measured total Ca (mg/dL)</label><input id="w_ca" type="number" step="0.1" value="15.2"></div>'+
+      '<div class="field"><label>Serum albumin (g/dL)</label><input id="w_alb" type="number" step="0.1" value="4.0"></div>'+
+      '<div style="margin-top:12px"><button class="btn" data-go="confirm">Confirm &amp; correct →</button></div>';
+    renderTrail();
+  },
+  confirm:function(){
+    var ca=parseFloat(document.getElementById('w_ca').value);
+    var alb=parseFloat(document.getElementById('w_alb').value);
+    if(isNaN(ca)||isNaN(alb)){alert('Enter calcium and albumin');return;}
+    var cc=Math.round((ca+0.8*(4.0-alb))*100)/100;
+    push('Corrected Ca',cc+' mg/dL');
+    if(cc>10.5){
+      var g=cc<12?'MILD (<12)':(cc<=14?'MODERATE (12–14)':'SEVERE (>14)');
+      push('Direction','Hypercalcemia'); push('Grade',g);
+      STEPS._hiEmerg=cc>14;
+      STEPS.hyperPTH();
+    } else if(cc<8.5){
+      var g2=cc>=7.5?'MILD (7.5–8.5)':'SEVERE (<7.5)';
+      push('Direction','Hypocalcemia'); push('Grade',g2);
+      STEPS._loSevere=cc<7.5;
+      STEPS.hypoMg();
+    } else {
+      W.innerHTML='<div class="verdict"><h4>Corrected Ca '+cc+' mg/dL — normal (8.5–10.5)</h4>'+
+        '<p>No calcium disorder by corrected value. Verify with ionized Ca if suspicion remains.</p></div>'+
+        '<div style="margin-top:12px"><button class="opt" data-go="restart">← Re-enter</button></div>';
+      renderTrail();
+    }
+  },
+  /* HYPER */
+  hyperPTH:function(){
+    if(STEPS._hiEmerg){
+      W.innerHTML='<div class="box warn"><b>Emergency in parallel:</b> saline 2–4 L/day, calcitonin, bisphosphonate; dialysis if Ca&gt;18 / neuro / renal-cardiac failure.</div>';
+    } else { W.innerHTML=''; }
+    var extra=W.innerHTML;
+    question('Step 2 · Measure intact PTH',[
+      ['PTH HIGH / inappropriately normal','hyperUrine'],
+      ['PTH LOW / suppressed','hyperVitD']
+    ]);
+    W.innerHTML=extra+W.innerHTML;
+    bind();
+  },
+  hyperUrine:function(){push('PTH','High (PTH-dependent)');
+    question('Step 3 · Urinary Ca/Cr clearance ratio',[
+      ['Low (<0.01) — hypocalciuric','fhh'],
+      ['Normal / high (>0.02)','phptGroup']
+    ]);},
+  fhh:function(){push('Urine Ca','Hypocalciuric');
+    question('Step 4 · Age &amp; severity?',[
+      ['Neonate + Ca >4.5 mmol/L, very sick','vNSHPT'],
+      ['Lifelong mild, asymptomatic','vFHH']
+    ]);},
+  vNSHPT:function(){push('Context','Neonatal severe');
+    verdict('Neonatal Severe Hyperparathyroidism','hi','CASR (biallelic inactivating)',
+      ['Ca &gt;4.5 mmol/L, ↑↑PTH, skeletal demineralisation, FTT, respiratory distress.','Urgent parathyroidectomy; cinacalcet/bisphosphonate bridge.'],
+      'CASR sequencing (biallelic); test parents.');},
+  vFHH:function(){push('Context','Lifelong mild');
+    verdict('Familial Hypocalciuric Hypercalcemia (FHH 1/2/3)','','CASR / GNA11 / AP2S1',
+      ['Benign lifelong hypocalciuric hypercalcemia; mostly asymptomatic (FHH3 more severe ± pancreatitis).','<b>Do NOT operate</b> — persists after parathyroidectomy.'],
+      '24-h urine Ca/Cr + CASR → GNA11 → AP2S1 sequencing.');},
+  phptGroup:function(){push('Urine Ca','Normal/high');
+    question('Step 4 · Associated tumours / features?',[
+      ['Pituitary + pancreatic/GI NET','vMEN1'],
+      ['Medullary thyroid Ca + pheochromocytoma','vMEN2A'],
+      ['Pituitary, MEN1-negative','vMEN4'],
+      ['Jaw tumour / parathyroid carcinoma','vHPTJT'],
+      ['None — isolated / familial','vPHPT']
+    ]);},
+  vMEN1:function(){push('Tumours','3-P');verdict('MEN1 (Wermer)','','MEN1 (menin)',['Multigland parathyroid + pituitary adenoma + pancreatic/GI NET.'],'MEN1 sequencing/MLPA.');},
+  vMEN2A:function(){push('Tumours','MTC+pheo');verdict('MEN2A (Sipple)','','RET (activating)',['MTC (~100%) + pheochromocytoma; HPT usually mild.'],'RET sequencing.');},
+  vMEN4:function(){push('Tumours','Pituitary, MEN1-neg');verdict('MEN4','','CDKN1B (p27)',['MEN1-like but MEN1-mutation negative.'],'CDKN1B sequencing.');},
+  vHPTJT:function(){push('Tumours','Jaw/parathyroid Ca');verdict('Hyperparathyroidism–Jaw Tumor (HPT-JT)','hi','CDC73',['Cystic single-gland; ~15–20% parathyroid carcinoma; jaw fibromas; renal/uterine tumours.'],'CDC73 sequencing + deletion analysis.');},
+  vPHPT:function(){push('Tumours','None');verdict('Primary Hyperparathyroidism (sporadic / FIHP)','','sporadic; FIHP panel',['Sporadic adenoma most common. If young/multigland/familial → FIHP or occult MEN1/HPT-JT; also lithium/tertiary.'],'Neck US/sestamibi; gene panel if indicated.');},
+  hyperVitD:function(){push('PTH','Low (PTH-independent)');
+    question('Step 3 · Ancillary labs / phenotype?',[
+      ['↑ PTHrP','vHHM'],
+      ['↑1,25-D, normal phosphate','vCYP'],
+      ['↑1,25-D, LOW phosphate','vSLC'],
+      ['↑ 25-OH-D','vVitDtox'],
+      ['Elfin facies + SVAS','vWilliams'],
+      ['Short-limb dwarfism','vJansen'],
+      ['Very LOW ALP','vHPP'],
+      ['Granuloma / lymphoma / myeloma','vMalig']
+    ]);},
+  vHHM:function(){push('Labs','↑PTHrP');verdict('Humoral Hypercalcemia of Malignancy','hi','PTHrP (acquired)',['Squamous lung/H&amp;N, renal cell.'],'Tumour imaging/work-up.');},
+  vCYP:function(){push('Labs','↑1,25-D, normal PO₄');verdict('Idiopathic Infantile Hypercalcemia type 1','','CYP24A1',['Impaired 1,25-D inactivation; nephrocalcinosis; vit-D-triggered.'],'24,25-D/25-D ratio + CYP24A1.');},
+  vSLC:function(){push('Labs','↑1,25-D, low PO₄');verdict('Idiopathic Infantile Hypercalcemia type 2','','SLC34A1',['Renal phosphate wasting → ↑1,25-D; hypophosphatemia, phosphaturia.'],'SLC34A1 sequencing.');},
+  vVitDtox:function(){push('Labs','↑25-OH-D');verdict('Vitamin D Intoxication','','acquired',['Excess supplementation; ↑25-OH-D, ↑PO₄.'],'Supplement history; steroids if severe.');},
+  vWilliams:function(){push('Phenotype','Elfin+SVAS');verdict('Williams-Beuren Syndrome','','7q11.23 deletion (ELN)',['Elfin facies, stellate iris, SVAS, ID + hypersociable; transient infantile hyperCa.'],'FISH / microarray 7q11.23.');},
+  vJansen:function(){push('Phenotype','Short-limb');verdict('Jansen Metaphyseal Chondrodysplasia','','PTH1R (activating)',['Short-limb dwarfism + metaphyseal flaring; low/undetectable PTH; hypophosphatemia.'],'PTH1R sequencing.');},
+  vHPP:function(){push('Labs','Very low ALP');verdict('Hypophosphatasia (infantile)','hi','ALPL',['Very LOW ALP; defective mineralisation; refractory hyperCa; B6-dependent seizures.'],'Serum ALP + ALPL sequencing.');},
+  vMalig:function(){push('Labs','Granuloma/lymphoma/myeloma');verdict('1,25-D–mediated / osteolytic hypercalcemia','hi','acquired',['Sarcoid/TB/lymphoma (↑1,25-D) or myeloma/breast (osteolytic).'],'SPEP/UPEP, imaging, biopsy; steroids for granuloma/lymphoma.');},
+  /* HYPO */
+  hypoMg:function(){
+    var pre = STEPS._loSevere ? '<div class="box warn"><b>Severe:</b> IV calcium gluconate + cardiac monitoring; ECG for QTc.</div>' : '';
+    question('Step 2 · Exclude pseudohypocalcemia, then check Magnesium',[
+      ['Mg LOW','vHypoMg'],
+      ['Mg normal → measure PTH','hypoPTH']
+    ]);
+    W.innerHTML=pre+W.innerHTML; bind();
+  },
+  vHypoMg:function(){push('Mg','Low');verdict('Hypomagnesemia','','acquired',['Impairs PTH secretion &amp; action; refractory to Ca alone.','Correct Mg — resolves within minutes.'],'Serum Mg; identify Mg-loss cause.');},
+  hypoPTH:function(){push('Mg','Normal');
+    question('Step 3 · Serum PTH (with Vit D, PO₄, creatinine)',[
+      ['PTH LOW / low-normal (hypoPTH)','hypoLow'],
+      ['PTH HIGH','hypoHigh']
+    ]);},
+  hypoLow:function(){push('PTH','Low (hypoPTH)');
+    question('Step 4 · Urine Ca &amp; associated features?',[
+      ['HYPERcalciuria','vADH'],
+      ['Post-neck surgery / RT','vPostop'],
+      ['Candidiasis + Addison disease','vAPECED'],
+      ['Cardiac + immunodeficiency + cleft','vDiGeorge'],
+      ['Deafness + renal dysplasia','vHDR'],
+      ['Growth retardation / dysmorphism','vSanjad'],
+      ['Isolated, no syndromic features','vIsolated']
+    ]);},
+  vADH:function(){push('Urine Ca','Hypercalciuric');verdict('Autosomal Dominant Hypocalcemia (ADH1/2)','hi','CASR (ADH1) / GNA11 (ADH2)',['Low PTH + hypercalciuria. ADH2 also short stature.','<b>Trap:</b> Ca/vit D worsens hypercalciuria → nephrocalcinosis; consider calcilytics.'],'CASR then GNA11 sequencing.');},
+  vPostop:function(){push('History','Post-neck surgery/RT');verdict('Post-surgical / post-RT hypoparathyroidism','','acquired',['Commonest cause of hypoPTH. Monitor corrected Ca; treat per post-op protocol.'],'Serial Ca ± day-1 PTH.');},
+  vAPECED:function(){push('Features','Candidiasis+Addison');verdict('APECED / APS-1','','AIRE',['Triad: candidiasis → hypoPTH → Addison disease. Anti-NALP5 / anti-CaSR antibodies.'],'AIRE sequencing; autoantibody + endocrine screen.');},
+  vDiGeorge:function(){push('Features','Cardiac+immune+cleft');verdict('DiGeorge / 22q11.2 deletion','','TBX1',['Thymic hypoplasia + T-cell immunodeficiency, conotruncal cardiac defects, cleft palate.'],'FISH / microarray 22q11.2; echo + immune studies.');},
+  vHDR:function(){push('Features','Deafness+renal');verdict('HDR / Barakat syndrome','','GATA3',['HypoPTH + sensorineural deafness + renal dysplasia.'],'GATA3 sequencing; audiology + renal US.');},
+  vSanjad:function(){push('Features','Growth retardation/dysmorphism');verdict('Sanjad-Sakati / Kenny-Caffey','','TBCE (AR) / FAM111A (AD)',['Growth retardation, dysmorphism ± medullary bone stenosis; KCS type 2 = normal intellect.'],'TBCE / FAM111A sequencing.');},
+  vIsolated:function(){push('Features','Isolated');verdict('Isolated hypoparathyroidism','','PTH / GCM2 (LOF) / SOX3',['Pure hypoPTH. GCM2 commonest genetic; SOX3 → boys with seizures.'],'PTH / GCM2 / SOX3 panel.');},
+  hypoHigh:function(){push('PTH','High');
+    question('Step 4 · Phosphate &amp; features?',[
+      ['Low / normal phosphate','vVitDdef'],
+      ['High phosphate + renal failure','vCKD'],
+      ['High phosphate + AHO/brachydactyly','vPHP']
+    ]);},
+  vVitDdef:function(){push('PO₄','Low/normal');verdict('Vitamin D deficiency','','acquired',['↑PTH (secondary), low/normal PO₄. Repletion corrects.'],'25-OH-D; vit D repletion.');},
+  vCKD:function(){push('PO₄','High + CKD');verdict('CKD / renal osteodystrophy','','acquired',['↓1-hydroxylation + phosphate retention → secondary HPT.'],'Renal function, PO₄; active vit D ± binders.');},
+  vPHP:function(){push('Features','AHO/brachydactyly');verdict('Pseudohypoparathyroidism','','GNAS (maternal)',['PTH resistance: ↑PTH, ↑PO₄, AHO. Type 1A ↓Gsα.'],'GNAS analysis (methylation + Gsα); urinary cAMP.');}
+};
+
+/* Single delegated click handler for all data-go / data-act buttons */
+function bind(){ /* no-op kept for compatibility with inline re-render */ }
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-go],[data-act]');
+  if(!b) return;
+  var id=b.getAttribute('data-go')||b.getAttribute('data-act');
+  if(STEPS[id]) STEPS[id]();
+});
+
+/* init */
+STEPS.restart();
+</script>
+</body>
+</html>
+

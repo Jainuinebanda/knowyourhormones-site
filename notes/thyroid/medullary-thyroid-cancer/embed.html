@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medullary Thyroid Cancer — Clinical Protocol | @thesugardoc</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap');
+
+  :root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --surface2: #1c2330;
+    --border:   #30363d;
+    --accent:   #c94040;
+    --accent2:  #e87c4e;
+    --gold:     #d4a843;
+    --teal:     #3fb8a8;
+    --violet:   #9b6dd6;
+    --text:     #e6edf3;
+    --muted:    #8b949e;
+    --dim:      #3d444d;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.08em;
+    margin-right: auto;
+  }
+  .nav-pill {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg) 0%, #12080a 60%, #0d1117 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,64,64,0.08) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900; line-height: 1.1;
+    color: var(--text);
+    max-width: 700px;
+    margin-bottom: 18px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 13px; color: var(--muted);
+    max-width: 640px; line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .htag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; padding: 4px 10px;
+    border-radius: 4px; border: 1px solid var(--dim);
+    color: var(--muted);
+  }
+  .htag.red { border-color: rgba(201,64,64,0.4); color: var(--accent); }
+  .htag.gold { border-color: rgba(212,168,67,0.4); color: var(--gold); }
+  .htag.teal { border-color: rgba(63,184,168,0.4); color: var(--teal); }
+
+  /* ── LAYOUT ── */
+  .main-wrap {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px 80px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 36px 0 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .phase-header:first-of-type { margin-top: 40px; }
+  .phase-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.1em;
+    background: rgba(201,64,64,0.08);
+    border: 1px solid rgba(201,64,64,0.3);
+    padding: 4px 10px; border-radius: 4px;
+    white-space: nowrap;
+  }
+  .phase-num.gold  { color: var(--gold);   background: rgba(212,168,67,0.08);  border-color: rgba(212,168,67,0.3); }
+  .phase-num.teal  { color: var(--teal);   background: rgba(63,184,168,0.08);  border-color: rgba(63,184,168,0.3); }
+  .phase-num.violet { color: var(--violet); background: rgba(155,109,214,0.08); border-color: rgba(155,109,214,0.3); }
+  .phase-num.orange { color: var(--accent2); background: rgba(232,124,78,0.08); border-color: rgba(232,124,78,0.3); }
+
+  .phase-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px; font-weight: 700; color: var(--text);
+  }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--dim);
+  }
+  .card.accent-red { border-left: 3px solid var(--accent); }
+  .card.accent-gold { border-left: 3px solid var(--gold); }
+  .card.accent-teal { border-left: 3px solid var(--teal); }
+  .card.accent-violet { border-left: 3px solid var(--violet); }
+  .card.accent-orange { border-left: 3px solid var(--accent2); }
+
+  /* ── ITEMS / BULLETS ── */
+  .item-list { display: flex; flex-direction: column; gap: 7px; }
+  .item {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: #ccd4dc;
+    line-height: 1.5;
+  }
+  .item-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .item-dot.gold { background: var(--gold); }
+  .item-dot.teal { background: var(--teal); }
+  .item-dot.violet { background: var(--violet); }
+  .item-dot.orange { background: var(--accent2); }
+
+  .item strong { color: var(--text); font-weight: 600; }
+  .item em { color: var(--muted); font-style: normal; font-size: 12px; }
+
+  /* ── INLINE BADGE ── */
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 7px; border-radius: 3px; margin-left: 4px;
+    vertical-align: middle;
+  }
+  .badge.crit { background: rgba(201,64,64,0.2); color: var(--accent); }
+  .badge.warn { background: rgba(212,168,67,0.2); color: var(--gold); }
+  .badge.info { background: rgba(63,184,168,0.2); color: var(--teal); }
+  .badge.new  { background: rgba(155,109,214,0.2); color: var(--violet); }
+
+  /* ── WIDE CARD (full-row) ── */
+  .wide-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 22px 24px; margin-bottom: 16px;
+  }
+  .wide-card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    text-align: left; background: var(--surface2);
+  }
+  td {
+    padding: 9px 12px; border-bottom: 1px solid var(--dim);
+    color: #ccd4dc; vertical-align: top; line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td strong { color: var(--text); }
+
+  /* ── CALCITONIN CURVE ── */
+  .ct-row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+  .ct-bar-wrap { flex: 1; height: 12px; background: var(--dim); border-radius: 6px; overflow: hidden; }
+  .ct-bar { height: 100%; border-radius: 6px; }
+  .ct-label { min-width: 140px; font-weight: 600; color: var(--text); }
+  .ct-val { min-width: 90px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .flow-step {
+    display: flex; align-items: flex-start; gap: 16px; padding: 14px 0;
+  }
+  .flow-step:not(:last-child) { border-bottom: 1px dashed var(--dim); }
+  .flow-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0; margin-top: 2px;
+  }
+  .flow-content h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .flow-content p  { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ── GENETIC TABLE HIGHLIGHT ── */
+  .gene-chip {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px;
+    border-radius: 4px; margin: 2px 2px 2px 0;
+  }
+  .gene-chip.men2a { background: rgba(201,64,64,0.15); color: #e06060; }
+  .gene-chip.men2b { background: rgba(212,168,67,0.15); color: var(--gold); }
+  .gene-chip.fmtc  { background: rgba(63,184,168,0.15); color: var(--teal); }
+  .gene-chip.sporadic { background: rgba(139,148,158,0.15); color: var(--muted); }
+
+  /* ── ALGORITHM BOX ── */
+  .algo {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+  }
+  .algo-title {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.1em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .algo-row {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 7px 0; border-bottom: 1px solid var(--dim);
+    font-size: 12.5px;
+  }
+  .algo-row:last-child { border-bottom: none; }
+  .algo-cond { min-width: 200px; font-weight: 600; color: var(--text); }
+  .algo-arrow { color: var(--accent); font-weight: 700; margin: 0 4px; }
+  .algo-action { color: #b5c5d5; }
+
+  /* ── DRUG TABLE ── */
+  .drug-chip {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; padding: 3px 10px; border-radius: 4px;
+    font-weight: 600;
+  }
+  .drug-chip.line1 { background: rgba(201,64,64,0.15); color: #e57373; }
+  .drug-chip.line2 { background: rgba(63,184,168,0.15); color: var(--teal); }
+  .drug-chip.new   { background: rgba(155,109,214,0.15); color: var(--violet); }
+
+  /* ── FOLLOWUP TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+    width: 2px; background: var(--dim); border-radius: 1px;
+  }
+  .tl-item { position: relative; margin-bottom: 18px; }
+  .tl-dot {
+    position: absolute; left: -28px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--accent); background: var(--bg);
+  }
+  .tl-dot.gold { border-color: var(--gold); }
+  .tl-dot.teal { border-color: var(--teal); }
+  .tl-dot.violet { border-color: var(--violet); }
+  .tl-time { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: var(--accent); margin-bottom: 3px; }
+  .tl-time.gold { color: var(--gold); }
+  .tl-time.teal { color: var(--teal); }
+  .tl-time.violet { color: var(--violet); }
+  .tl-body { font-size: 12.5px; color: #ccd4dc; line-height: 1.6; }
+  .tl-body strong { color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 32px;
+    font-size: 11px; color: var(--dim);
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── WARNING BOX ── */
+  .warn-box {
+    background: rgba(212,168,67,0.07); border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 8px; padding: 14px 18px; margin: 12px 0;
+    font-size: 12.5px; color: #d4a843;
+  }
+  .warn-box strong { color: var(--gold); }
+  .info-box {
+    background: rgba(63,184,168,0.07); border: 1px solid rgba(63,184,168,0.3);
+    border-radius: 8px; padding: 14px 18px; margin: 12px 0;
+    font-size: 12.5px; color: var(--teal);
+  }
+  .crit-box {
+    background: rgba(201,64,64,0.07); border: 1px solid rgba(201,64,64,0.3);
+    border-radius: 8px; padding: 14px 18px; margin: 12px 0;
+    font-size: 12.5px; color: var(--accent);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 36px 20px 32px; }
+    .main-wrap { padding: 0 16px 60px; }
+    .algo-row { flex-direction: column; gap: 4px; }
+    .algo-cond { min-width: unset; }
+    .ct-row { flex-direction: column; align-items: flex-start; }
+    .ct-bar-wrap { width: 100%; }
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">MTC // PROTOCOL v2025</div>
+  <a href="#s1" class="nav-pill">Diagnosis</a>
+  <a href="#s2" class="nav-pill">Genetics</a>
+  <a href="#s3" class="nav-pill">Staging</a>
+  <a href="#s4" class="nav-pill">Surgery</a>
+  <a href="#s5" class="nav-pill">Systemic Rx</a>
+  <a href="#s6" class="nav-pill">Follow-Up</a>
+  <a href="#s7" class="nav-pill">Hereditary</a>
+  <a href="#s8" class="nav-pill">Palliation</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">@thesugardoc · AIMS Kochi · Endocrinology</div>
+  <h1>Medullary<br><span>Thyroid Cancer</span><br>Clinical Protocol</h1>
+  <p class="hero-sub">A comprehensive evidence-based management protocol spanning diagnosis, genetic workup, surgical planning, systemic therapy, post-operative surveillance, hereditary MEN2 screening, and end-of-life care — aligned to ATA 2015 MTC Guidelines, ESMO 2022, and ATA 2023 Advanced Thyroid Cancer Update.</p>
+  <div class="hero-tags">
+    <span class="htag red">Calcitonin-driven</span>
+    <span class="htag gold">RET Proto-Oncogene</span>
+    <span class="htag teal">Parafollicular C-cell</span>
+    <span class="htag">75% Sporadic · 25% Hereditary</span>
+    <span class="htag">Cabozantinib · Vandetanib · Selpercatinib</span>
+  </div>
+</header>
+
+<div class="main-wrap">
+
+  <!-- ═══════════════════════ SECTION 1: DIAGNOSIS ═══════════════════════ -->
+  <div id="s1" class="phase-header">
+    <span class="phase-num">PHASE 01</span>
+    <span class="phase-title">Initial Presentation & Diagnostic Workup</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-red">
+      <div class="card-title">Classic Clinical Presentation</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div><strong>Neck mass</strong> — firm, unilateral, occasionally bilateral; rarely tender</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Diarrhoea</strong> — secretory, osmotic-gap negative; due to calcitonin + other peptides (VIP, substance P, prostaglandins)</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Flushing</strong> — episodic, often precipitated by alcohol; correlates with high calcitonin</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Cushing's syndrome</strong> — ectopic ACTH secretion (advanced/metastatic disease)</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Bone pain / pathological fractures</strong> — osteolytic metastases (spine, pelvis, long bones)</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Hoarseness / dysphagia</strong> — RLN / oesophageal invasion; advanced locoregional disease</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Asymptomatic screen-detected</strong> — rising calcitonin or family history (hereditary MTC)</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-gold">
+      <div class="card-title">Initial Biochemical Tests</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot gold"></div><div><strong>Serum Calcitonin (basal)</strong> — single best marker; >100 pg/mL strongly suspicious for MTC <span class="badge warn">KEY</span></div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>CEA (Carcinoembryonic Antigen)</strong> — second tumour marker; elevated in ~90% MTC; correlates with tumour burden and dedifferentiation</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>Calcium (serum total + ionised)</strong> — rule out concurrent hypercalcaemia; may reflect MEN2A-associated PHPT</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>Plasma/24h urine metanephrines</strong> — mandatory to exclude phaeochromocytoma BEFORE any surgery <span class="badge crit">CRITICAL</span></div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>PTH</strong> — if hypercalcaemic; MEN2A co-association</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>Parathyroid hormone-related peptide (PTHrP)</strong> — if hypercalcaemia with low/suppressed PTH</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>ACTH, UFC, LDST</strong> — if Cushingoid features or high suspicion of ectopic ACTH</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-teal">
+      <div class="card-title">Calcitonin Interpretation Guide</div>
+      <div class="ct-row"><span class="ct-label">Normal (Male)</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:5%;background:var(--teal);"></div></div><span class="ct-val">&lt; 11.5 pg/mL</span></div>
+      <div class="ct-row"><span class="ct-label">Normal (Female)</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:3%;background:var(--teal);"></div></div><span class="ct-val">&lt; 4.6 pg/mL</span></div>
+      <div class="ct-row"><span class="ct-label">Grey Zone</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:20%;background:var(--gold);"></div></div><span class="ct-val">10–100 pg/mL</span></div>
+      <div class="ct-row"><span class="ct-label">Suspicious MTC</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:45%;background:var(--accent2);"></div></div><span class="ct-val">100–1000 pg/mL</span></div>
+      <div class="ct-row"><span class="ct-label">Metastatic/Bulky</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:80%;background:var(--accent);"></div></div><span class="ct-val">&gt; 1000 pg/mL</span></div>
+      <div class="ct-row"><span class="ct-label">Ectopic CT sources</span><div class="ct-bar-wrap"><div class="ct-bar" style="width:25%;background:var(--violet);"></div></div><span class="ct-val">Lung SCLC, Carcinoid</span></div>
+      <div style="margin-top:12px;" class="info-box">Doubling time (DT) &lt;6m = rapid progression; DT &gt;24m = indolent. CEA rising faster than CT signals dedifferentiation.</div>
+    </div>
+
+    <div class="card accent-violet">
+      <div class="card-title">Thyroid Imaging & FNA</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot violet"></div><div><strong>USG neck (high-resolution)</strong> — characterise primary: solid, hypoechoic, calcifications (amyloid); assess central/lateral LNs. TIRADS is less relevant — CT calcitonin drives workup</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>FNAC + calcitonin washout</strong> — cytology: plasmacytoid/spindle cells, amyloid stroma, "salt-and-pepper" chromatin. Washout CT from needle rinse adds high sensitivity <span class="badge info">Washout &gt;100 = diagnostic</span></div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Immunohistochemistry on FNAC</strong> — Calcitonin+, CEA+, Chromogranin A+, Synaptophysin+, TTF-1+, Thyroglobulin–</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Congo Red staining</strong> — amyloid (apple-green birefringence) in ~80% MTC on histology</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Ki-67 index</strong> — proliferative index; &gt;5% indicates aggressive biology</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">Staging Imaging — What to Order & When</div>
+    <table>
+      <thead><tr><th>Modality</th><th>Indication</th><th>What It Detects</th><th>Limitations</th></tr></thead>
+      <tbody>
+        <tr><td><strong>USG Neck</strong></td><td>All patients</td><td>Primary tumour, central (VI) & lateral (II–V) LNs, contralateral lobe</td><td>Operator-dependent; poor for retrosternal, mediastinal disease</td></tr>
+        <tr><td><strong>CT Neck + Chest + Abdomen/Pelvis</strong> (with contrast)</td><td>Calcitonin &gt;400 pg/mL or suspicious LNs</td><td>Mediastinal LNs, pulmonary, hepatic metastases, bone lesions</td><td>Radiation; misses small liver mets (use triphasic)</td></tr>
+        <tr><td><strong>MRI Liver</strong> (gadolinium)</td><td>Calcitonin &gt;1000 pg/mL; CT suspicious</td><td>Small hepatic mets (T1/T2 contrast); superior to CT for liver</td><td>Cost, availability</td></tr>
+        <tr><td><strong>MRI Spine</strong></td><td>Bone pain, neurological symptoms</td><td>Epidural extension, cord compression; spinal mets</td><td>Not routine staging</td></tr>
+        <tr><td><strong>¹⁸F-FDG PET/CT</strong></td><td>Rising markers post-op; dedifferentiated MTC; high CT + CEA</td><td>Active metabolic disease; most useful when CT:CEA ratio falling</td><td>Low sensitivity in indolent/low-grade MTC</td></tr>
+        <tr><td><strong>Dotatate PET/CT (⁶⁸Ga-DOTATATE)</strong></td><td>Metastatic MTC; consider for PRRT eligibility</td><td>Somatostatin receptor expression; neuroendocrine metastases</td><td>Lower sensitivity vs NETs; variable MTC uptake</td></tr>
+        <tr><td><strong>⁹⁹ᵐTc-DMSA (V) Scintigraphy</strong></td><td>Persistent/recurrent disease localisation</td><td>MTC-specific uptake; whole-body survey</td><td>Low resolution; mostly replaced by PET</td></tr>
+        <tr><td><strong>¹⁸F-DOPA PET/CT</strong></td><td>Biochemical recurrence, localisation failure</td><td>Highest sensitivity for locoregional MTC recurrence</td><td>Limited availability; not universally available</td></tr>
+        <tr><td><strong>Bone Scan (⁹⁹ᵐTc-MDP)</strong></td><td>Bone pain; suspected skeletal mets</td><td>Osteoblastic reaction; may miss purely osteolytic mets</td><td>Less sensitive for osteolytic MTC mets vs MRI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 2: GENETICS ═══════════════════════ -->
+  <div id="s2" class="phase-header">
+    <span class="phase-num">PHASE 02</span>
+    <span class="phase-title">Genetic Workup & RET Testing</span>
+  </div>
+
+  <div class="crit-box">
+    <strong>ALL patients with MTC must undergo germline RET proto-oncogene mutation testing</strong> — regardless of family history. 25–30% of apparently sporadic cases harbour de novo or hereditary RET mutations. This changes surgical planning, surveillance strategy, and family counselling.
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-red">
+      <div class="card-title">RET Mutation Classification</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>
+          <span class="gene-chip men2a">MEN2A</span>
+          <strong>Codon 634 (C634R/G/F/S/W/Y)</strong> — most common; classical MEN2A phenotype; high penetrance. Also codons 609, 611, 618, 620 (exon 10)
+        </div></div>
+        <div class="item"><div class="item-dot"></div><div>
+          <span class="gene-chip men2b">MEN2B</span>
+          <strong>Codon 918 (M918T)</strong> — most aggressive; earliest onset MTC (infancy); marfanoid habitus, mucosal neuromas, ganglioneuromatosis; highest risk category
+        </div></div>
+        <div class="item"><div class="item-dot"></div><div>
+          <span class="gene-chip fmtc">FMTC</span>
+          <strong>Familial MTC only</strong> — lower risk; may have codons 768, 790, 791, 804, 891; late onset; no phaeochromocytoma or PHPT
+        </div></div>
+        <div class="item"><div class="item-dot"></div><div>
+          <span class="gene-chip sporadic">Sporadic</span>
+          <strong>Somatic RET mutation</strong> — codon 918 in ~50% sporadic MTC (somatic, not germline); also KRAS, NF1, BRAF (rare); no hereditary transmission
+        </div></div>
+      </div>
+    </div>
+
+    <div class="card accent-gold">
+      <div class="card-title">ATA Risk Category (by RET Codon)</div>
+      <table>
+        <thead><tr><th>ATA Risk</th><th>Codons</th><th>Phaeochromocytoma</th><th>Prophylactic Surgery Age</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge crit">HIGHEST</span></td><td><strong>918</strong> (MEN2B)</td><td>40–50%</td><td><strong>&lt;6 months</strong></td></tr>
+          <tr><td><span class="badge warn">HIGH</span></td><td><strong>634, 883</strong></td><td>20–50%</td><td><strong>&lt;5 years</strong></td></tr>
+          <tr><td><span class="badge info">MODERATE</span></td><td>609,611,618,620,630, 768,790,791,804,891</td><td>Low risk (exon 11)<br>Moderate (exon 10)</td><td><strong>&lt;5 years</strong> or calcitonin-guided</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">Genetic Testing Workflow</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-icon" style="background:rgba(201,64,64,0.12);">🧬</div>
+        <div class="flow-content">
+          <h4>Germline RET Testing — All Patients at Diagnosis</h4>
+          <p>Blood-based DNA testing. Next-generation sequencing (NGS) panel preferred — covers all RET exons. Turnaround 2–4 weeks. Pre-test genetic counselling recommended. Do not delay surgery while awaiting results if clinical urgency.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:rgba(212,168,67,0.12);">👨‍👩‍👧</div>
+        <div class="flow-content">
+          <h4>If Germline RET Positive → Family Cascade Testing</h4>
+          <p>First-degree relatives (parents, siblings, children) should be tested for the specific familial RET variant. Children of affected individuals have 50% transmission risk (autosomal dominant). Cascade testing identifies pre-clinical carriers eligible for prophylactic thyroidectomy.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:rgba(63,184,168,0.12);">🔬</div>
+        <div class="flow-content">
+          <h4>Somatic RET Testing — Tumour Tissue (Metastatic/Progressive Disease)</h4>
+          <p>If germline negative or for treatment planning in metastatic disease, perform tumour somatic molecular profiling. RET M918T somatic mutation = selpercatinib eligibility. Broad NGS panel (KRAS, NF1, BRAF, NRAS) may identify additional actionable targets. Liquid biopsy (ctDNA) emerging but not yet standard.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:rgba(155,109,214,0.12);">🏥</div>
+        <div class="flow-content">
+          <h4>MEN2A Workup — Annual Screen</h4>
+          <p>Phaeochromocytoma: plasma/24h urine metanephrines annually. PHPT: serum calcium + PTH annually. Hirschsprung disease: relevant for exon 10 mutations (611, 618, 620). Consider cutaneous lichen amyloidosis (CLA) screening (interscapular area) for codon 634 C634F/W.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 3: STAGING ═══════════════════════ -->
+  <div id="s3" class="phase-header">
+    <span class="phase-num">PHASE 03</span>
+    <span class="phase-title">Staging, Pre-Operative Assessment & Surgical Planning</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-red">
+      <div class="card-title">AJCC 8th Edition TNM Staging — MTC</div>
+      <table>
+        <thead><tr><th>Stage</th><th>TNM</th><th>5-yr Survival</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I</strong></td><td>T1 (≤2cm, intrathyroid) N0 M0</td><td>~98%</td></tr>
+          <tr><td><strong>II</strong></td><td>T2–T3a N0 M0</td><td>~93%</td></tr>
+          <tr><td><strong>III</strong></td><td>T1–3a N1a M0</td><td>~75%</td></tr>
+          <tr><td><strong>IVA</strong></td><td>T4a or N1b M0</td><td>~56%</td></tr>
+          <tr><td><strong>IVB</strong></td><td>T4b (unresectable) M0</td><td>~25%</td></tr>
+          <tr><td><strong>IVC</strong></td><td>Any T, Any N, M1</td><td>~20%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card accent-orange">
+      <div class="card-title">Pre-Operative Mandatory Checklist</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot orange"></div><div><strong>Phaeochromocytoma EXCLUDED</strong> — plasma/urine metanephrines. Operate on MTC only after phaeochromocytoma resected or definitively excluded <span class="badge crit">MUST</span></div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Hypercalcaemia corrected</strong> — if MEN2A/PHPT co-existing; plan concurrent parathyroidectomy during thyroid surgery</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Laryngoscopy (vocal cord assessment)</strong> — if voice change, hoarseness; establishes baseline RLN function; documents pre-existing palsy</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Airway assessment</strong> — if tracheal deviation, retrosternal extension, or bulky nodal disease; ENT/thoracic surgery on standby if needed</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Staging imaging complete</strong> — CT neck/chest/abdomen; no residual imaging gap before surgical consent</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Calcitonin &amp; CEA baseline documented</strong> — critical for post-operative biochemical cure assessment</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>RET testing result reviewed</strong> — influences extent of contralateral prophylactic dissection in hereditary disease</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Parathyroid localisation</strong> — autotransplantation to sternocleidomastoid planned; cryopreservation at tertiary centres</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 4: SURGERY ═══════════════════════ -->
+  <div id="s4" class="phase-header">
+    <span class="phase-num">PHASE 04</span>
+    <span class="phase-title">Surgical Management</span>
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">Surgical Algorithm — Based on Extent of Disease</div>
+    <div class="algo">
+      <div class="algo-title">Decision Framework</div>
+      <div class="algo-row">
+        <span class="algo-cond">Localised MTC (T1–3, N0 on imaging)</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action"><strong>Total thyroidectomy + prophylactic central neck dissection (Level VI)</strong> — ipsilateral at minimum; bilateral if calcitonin &gt;20 pg/mL or bilateral primary</span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">MTC + central LN disease (N1a confirmed)</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action"><strong>Total thyroidectomy + bilateral central neck dissection (VI) + ipsilateral lateral neck dissection (II–V)</strong></span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">MTC + lateral LN disease (N1b confirmed)</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action"><strong>Total thyroidectomy + bilateral central dissection + bilateral lateral neck dissection (II–V)</strong> — radical or functional as dictated by disease extent</span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">Calcitonin &gt;400 pg/mL (high metastatic risk)</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action">Bilateral central + bilateral lateral dissection even if imaging N0 — micrometastatic nodal burden expected</span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">Hereditary MTC (germline RET+), prophylactic</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action"><strong>Total thyroidectomy ± central dissection</strong> guided by ATA risk category + serum calcitonin level at time of surgery</span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">Distant metastases present (M1)</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action">Surgery still indicated for locoregional control (airway, RLN preservation) — not curative; systemic therapy primary goal. Individualise with MDT.</span>
+      </div>
+      <div class="algo-row">
+        <span class="algo-cond">T4b — tracheal/oesophageal invasion</span>
+        <span class="algo-arrow">→</span>
+        <span class="algo-action">Maximal debulking with shave/resection of tracheal perichondrium if resectable; consider preoperative kinase inhibitor to downstage (off-label). Joint ENT/thoracic surgery approach.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-teal">
+      <div class="card-title">Intra-Operative Considerations</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot teal"></div><div><strong>Intraoperative nerve monitoring (IONM)</strong> — RLN identification mandatory; continuous IONM reduces permanent palsy rates</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Parathyroid identification</strong> — preserve &gt;1 gland in situ; auto-implant remainder into SCM/forearm; cryopreserve if bilateral central dissection</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Intra-operative PTH</strong> — not routinely used in MTC but helpful if concurrent PHPT resection</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Thoracic duct ligation</strong> — if left lateral level IV–V dissection; prevents chylous fistula</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Frozen section</strong> — limited utility in MTC (calcitonin IHC needed); useful for nodal confirmation intraoperatively</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Post-op calcitonin</strong> — drawn at 2–3 months (not immediately post-op — falsely elevated from tissue lysis and inflammatory release)</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-violet">
+      <div class="card-title">Biochemical Cure Criteria (Post-Op)</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot violet"></div><div><strong>Structural cure</strong> — no residual disease on imaging; negative post-operative calcitonin</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Biochemical cure</strong> — calcitonin undetectable (&lt;2 pg/mL) AND CEA normalised at 3–6 months post-op. Achieved in only ~20–30% of all-comers (most have LN involvement at diagnosis)</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Biochemical incomplete remission</strong> — detectable calcitonin post-op without structural disease on imaging; most common scenario (~50% patients). Often stable/indolent — watch-and-wait appropriate</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Structural incomplete remission</strong> — residual/recurrent structural disease. Decision: re-operation vs. systemic therapy vs. observation based on pace</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Doubling time monitoring</strong> — serial calcitonin + CEA every 3–6 months; DT &lt;6m signals need for systemic therapy</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 5: SYSTEMIC ═══════════════════════ -->
+  <div id="s5" class="phase-header">
+    <span class="phase-num gold">PHASE 05</span>
+    <span class="phase-title">Systemic Therapy — Advanced/Metastatic MTC</span>
+  </div>
+
+  <div class="warn-box">
+    <strong>Systemic therapy is indicated for:</strong> progressive symptomatic metastatic disease (RECIST progression), calcitonin/CEA doubling time &lt;6 months, symptomatic disease burden, or failed/not amenable to locoregional therapy. Observation is appropriate for stable/indolent metastatic disease.
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">Systemic Therapy Ladder — MTC 2025</div>
+    <table>
+      <thead><tr><th>Line</th><th>Agent</th><th>Target</th><th>Response Rate</th><th>Indication / Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="drug-chip line1">1st Line</span></td>
+          <td><strong>Cabozantinib</strong> 60mg OD</td>
+          <td>RET, VEGFR2, MET, AXL</td>
+          <td>PFS 11.2m vs 4.0m (EXAM trial)</td>
+          <td>FDA approved 2012. Use in all progressive MTC regardless of RET status. Preferred in RET-wildtype and cabozantinib-naïve.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line1">1st Line</span></td>
+          <td><strong>Vandetanib</strong> 300mg OD</td>
+          <td>RET, VEGFR, EGFR</td>
+          <td>PFS 30.5m vs 19.3m (ZETA trial)</td>
+          <td>FDA approved 2011. REMS program (QTc prolongation). Preferred in RET-mutant MTC. Avoid if QTc &gt;450ms.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip new">1st Line (RET+)</span></td>
+          <td><strong>Selpercatinib</strong> 120–160mg BID</td>
+          <td>RET-selective kinase inhibitor</td>
+          <td>ORR 69–73% (LIBRETTO-531)</td>
+          <td>FDA approved 2020 (accelerated), 2023 (regular). PREFERRED for RET-mutant MTC (germline or somatic). Superior PFS vs cabozantinib/vandetanib in RET+ disease. <span class="badge new">1st choice RET+</span></td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip new">1st Line (RET+)</span></td>
+          <td><strong>Pralsetinib</strong> 400mg OD</td>
+          <td>RET-selective kinase inhibitor</td>
+          <td>ORR 71% (ARROW trial)</td>
+          <td>FDA approved 2020. Alternative RET-selective TKI. Use if selpercatinib intolerant. May be less available in India.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line2">2nd Line</span></td>
+          <td><strong>Cabozantinib</strong> (if vandetanib 1st)<br>or <strong>Vandetanib</strong> (if cabo 1st)</td>
+          <td>Cross-TKI</td>
+          <td>Partial; modest activity post-progression</td>
+          <td>Switch to alternate multi-TKI on progression; some cross-resistance. Consider RET-selective TKI if not previously used.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line2">2nd Line</span></td>
+          <td><strong>Selpercatinib</strong> (if not yet used)</td>
+          <td>RET-selective</td>
+          <td>ORR ~70% even post-multi-TKI</td>
+          <td>Highly active even after prior cabozantinib/vandetanib in RET-mutant disease. Best option in RET+ post-multikinase TKI.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line2">Emerging</span></td>
+          <td><strong>Immunotherapy (Pembrolizumab)</strong></td>
+          <td>PD-1</td>
+          <td>Limited data; ORR ~10–15%</td>
+          <td>Low TMB in MTC limits ICI benefit. Consider in MSI-H (rare) or as clinical trial.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line2">Bone Mets</span></td>
+          <td><strong>Denosumab / Zoledronic acid</strong></td>
+          <td>RANKL / Osteoclast</td>
+          <td>Skeletal event reduction</td>
+          <td>Bone-modifying agents for osteolytic metastases. Denosumab preferred (superior prevention of skeletal events). Monitor Ca²⁺, jaw osteonecrosis, HBsAg.</td>
+        </tr>
+        <tr>
+          <td><span class="drug-chip line2">Neuroendocrine</span></td>
+          <td><strong>Octreotide LAR</strong></td>
+          <td>Somatostatin receptor</td>
+          <td>Symptomatic relief; no antiproliferative benefit confirmed</td>
+          <td>Useful for diarrhoea/flushing control. DOTATATE PET positivity does not predict PRRT benefit as reliably as in GEP-NETs.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-red">
+      <div class="card-title">TKI Toxicity Management</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div><strong>Hypertension</strong> (VEGFR effect) — all TKIs; amlodipine preferred; avoid nephrotoxic antihypertensives; target &lt;140/90</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Diarrhoea</strong> — cabozantinib &amp; selpercatinib; loperamide, dietary modification; dose reduce if grade ≥3</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>QTc prolongation</strong> — vandetanib; baseline ECG, electrolytes; avoid concurrent QT-prolonging drugs; hold if QTc &gt;500ms</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Palmar-plantar erythrodysaesthesia (PPE)</strong> — cabozantinib; urea creams, dose modification; grade 2/3 requires hold</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Hepatotoxicity</strong> — selpercatinib; LFTs fortnightly first 3 months; transaminitis in ~15%; usually reversible</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Hypothyroidism worsening</strong> — all TKIs; recheck TFTs monthly; titrate LT4 (TSH target 0.5–2.5 for post-thyroidectomy MTC — not suppressed unlike DTC)</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Wound healing impairment</strong> — VEGFR inhibition; hold TKI 1–2 weeks pre/post surgery; restart after complete wound healing</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-teal">
+      <div class="card-title">Locoregional Non-Surgical Approaches</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot teal"></div><div><strong>External Beam Radiotherapy (EBRT)</strong> — not routinely used; considered for T4b, positive margins, unresectable locoregional disease, or high-risk recurrence. Dose 60–70 Gy. Limited radiosensitivity but offers locoregional control.</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Radiofrequency ablation (RFA) / Microwave ablation (MWA)</strong> — liver mets, small &lt;3cm nodal recurrence; palliative intent; evidence limited but growing</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>TACE (Trans-arterial chemoembolisation)</strong> — hepatic dominant disease; bulky liver mets; palliative intent; calcitonin/diarrhoea reduction</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Stereotactic Body RT (SBRT)</strong> — bone mets (pain control, cord compression prophylaxis); brain mets; single/oligometastatic disease</div></div>
+        <div class="item"><div class="item-dot teal"></div><div><strong>Peptide receptor radionuclide therapy (PRRT — ¹⁷⁷Lu-DOTATATE)</strong> — only if strong DOTATATE uptake; limited evidence base in MTC; consider clinical trial setting</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 6: FOLLOW-UP ═══════════════════════ -->
+  <div id="s6" class="phase-header">
+    <span class="phase-num teal">PHASE 06</span>
+    <span class="phase-title">Post-Operative Surveillance & Long-Term Follow-Up</span>
+  </div>
+
+  <div class="info-box">
+    <strong>TSH target post-thyroidectomy in MTC: 0.5–2.5 mIU/L</strong> — unlike DTC, MTC does not have TSH-responsive disease. No TSH suppression required. LT4 is replacement-only (titrated to symptoms + TSH).
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-teal">
+      <div class="card-title">Surveillance Timeline</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">POD 1–3</div>
+          <div class="tl-body"><strong>Post-op monitoring:</strong> Calcium, PTH, serum phosphate daily. Hypocalcaemia management (IV calcium gluconate PRN, oral calcium + calcitriol). Wound/drain assessment. RLN palsy assessment.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time gold">2–3 MONTHS</div>
+          <div class="tl-body"><strong>First post-op visit:</strong> Calcitonin + CEA (biochemical remission assessment). TFTs + LT4 dose adjustment. USG neck (baseline post-op). If calcitonin undetectable → excellent prognosis; continue 6-monthly monitoring.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">6 MONTHS</div>
+          <div class="tl-body"><strong>Biochemical monitoring:</strong> Calcitonin + CEA. If rising, plot doubling time. If DT &lt;6 months or &gt;150% rise → imaging (CT ± DOPA PET). TFTs. Calcium if prior parathyroid compromise.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">12 MONTHS</div>
+          <div class="tl-body"><strong>Annual review:</strong> Calcitonin, CEA, TFTs, calcium. USG neck annually (first 3 years). If MEN2A: metanephrines + PTH annually. Assess quality of life; diarrhoea/flushing burden. Genetic counselling update for family members.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot violet"></div>
+          <div class="tl-time violet">3–5 YEARS</div>
+          <div class="tl-body"><strong>Long-term stable disease:</strong> 6-monthly calcitonin/CEA, annual USG. If imaging-negative with stable detectable calcitonin — observe; no treatment indicated. Discuss with patient: biochemical incomplete remission with stable disease = watch and wait.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">&gt;5 YEARS — LIFELONG</div>
+          <div class="tl-body"><strong>Annual review indefinitely.</strong> MTC can recur decades later. Continue calcitonin + CEA monitoring annually. Update family cascade genetic screening if not done. Screen for late TKI toxicity if on systemic therapy.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card accent-gold">
+      <div class="card-title">Biochemical Recurrence — Decision Protocol</div>
+      <div class="algo" style="background:transparent;padding:0;border:none;">
+        <div class="algo-row">
+          <span class="algo-cond">Rising CT/CEA, DT &gt;24 months</span>
+          <span class="algo-arrow">→</span>
+          <span class="algo-action">Observe; continue 6-monthly monitoring. No treatment intervention needed.</span>
+        </div>
+        <div class="algo-row">
+          <span class="algo-cond">Rising CT/CEA, DT 12–24 months</span>
+          <span class="algo-arrow">→</span>
+          <span class="algo-action">Annual imaging (USG, CT). Refer MDT. Discuss systemic therapy options proactively. Still may observe if stable structurally.</span>
+        </div>
+        <div class="algo-row">
+          <span class="algo-cond">Rising CT/CEA, DT &lt;6 months</span>
+          <span class="algo-arrow">→</span>
+          <span class="algo-action"><strong>Urgent imaging:</strong> ¹⁸F-DOPA PET/CT ± CT. If localised → re-operation or locoregional therapy. If disseminated → systemic TKI (selpercatinib if RET+; cabozantinib/vandetanib if RET−).</span>
+        </div>
+        <div class="algo-row">
+          <span class="algo-cond">Structural disease + symptomatic</span>
+          <span class="algo-arrow">→</span>
+          <span class="algo-action">MDT decision. Re-operation if resectable; EBRT/ablation; systemic therapy. Symptom-specific management (octreotide for diarrhoea, bone agents for skeletal mets).</span>
+        </div>
+        <div class="algo-row">
+          <span class="algo-cond">CT high but all imaging negative</span>
+          <span class="algo-arrow">→</span>
+          <span class="algo-action">Consider ¹⁸F-DOPA PET/CT (highest sensitivity). If still negative: micrometastatic disease. Observe. Do not treat empirically without structural disease.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 7: HEREDITARY MTC ═══════════════════════ -->
+  <div id="s7" class="phase-header">
+    <span class="phase-num violet">PHASE 07</span>
+    <span class="phase-title">Hereditary MTC & MEN2 Management</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-violet">
+      <div class="card-title">MEN2A — Full Phenotype & Management</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot violet"></div><div><strong>MTC</strong> — 90–95% penetrance; bilateral, multifocal C-cell hyperplasia → MTC. Earlier and more aggressive than FMTC. Manage as per surgical protocol above.</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Phaeochromocytoma</strong> — 40–50% codon 634; usually bilateral; benign (&gt;95%); adrenalectomy first if concurrent MTC surgery planned. Laparoscopic adrenalectomy preferred; cortex-sparing if bilateral.</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Primary Hyperparathyroidism (PHPT)</strong> — 20–30%; often multiglandular; total parathyroidectomy + autotransplantation at time of thyroidectomy OR parathyroidectomy alone if asymptomatic hypercalcaemia</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Cutaneous Lichen Amyloidosis (CLA)</strong> — interscapular pruritic lichenoid lesion; associated with codon 634 (C634F, C634W); diagnostic clue; topical management only</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Hirschsprung disease</strong> — exon 10 mutations (611, 618, 620); assess bowel habit in children; refer paediatric surgery if aganglionic segment suspected</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-red">
+      <div class="card-title">MEN2B — Phenotype & Urgency</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div><strong>Most aggressive MTC</strong> — M918T; MTC may develop in first year of life; prophylactic thyroidectomy recommended within 6 months of birth <span class="badge crit">URGENT</span></div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Marfanoid habitus</strong> — tall, thin, long limbs, scoliosis, pes cavus; suspected MEN2B in any child with marfanoid build + family history</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Mucosal neuromas</strong> — tongue tip, lips, eyelids (conjunctival); thickened, bumpy lips. May be first phenotypic clue in infant. Ophthalmology referral (prominent corneal nerves).</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Ganglioneuromatosis of GI tract</strong> — dysmotility, constipation, diarrhoea, megacolon; may present before MTC. Biopsy of submucosal ganglia shows ganglioneuromas.</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Phaeochromocytoma</strong> — 40–50%; screen with metanephrines from age 8. No PHPT (unlike MEN2A).</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Prognosis</strong> — 5-year survival significantly lower than MEN2A; early diagnosis critical. Register all MEN2B families at tertiary endocrine centre.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">Prophylactic Thyroidectomy — Timing & Extent (ATA Guidelines)</div>
+    <table>
+      <thead><tr><th>ATA Risk</th><th>RET Codon</th><th>Recommended Timing</th><th>Pre-op Calcitonin Threshold</th><th>Central Dissection</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge crit">HIGHEST</span></td>
+          <td>918 (MEN2B)</td>
+          <td><strong>Within 6 months of birth</strong></td>
+          <td>Any elevated level = proceed</td>
+          <td>If calcitonin elevated or USG abnormal</td>
+        </tr>
+        <tr>
+          <td><span class="badge warn">HIGH</span></td>
+          <td>634, 883</td>
+          <td><strong>Before age 5 years</strong></td>
+          <td>If calcitonin normal AND USG normal → can defer with q6m CT monitoring</td>
+          <td>Bilateral central dissection if calcitonin elevated</td>
+        </tr>
+        <tr>
+          <td><span class="badge info">MODERATE</span></td>
+          <td>609,611,618,620,630,768,790,791,804,891</td>
+          <td><strong>Before age 5</strong> OR calcitonin-guided (when CT rises above age-adjusted normal)</td>
+          <td>CT normal + USG normal → shared decision; may defer to adult hood in low-penetrance codons (768, 804)</td>
+          <td>Central dissection only if calcitonin elevated or LN suspicious</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════ SECTION 8: PALLIATION ═══════════════════════ -->
+  <div id="s8" class="phase-header">
+    <span class="phase-num orange">PHASE 08</span>
+    <span class="phase-title">Palliative Care, Symptom Management & End-of-Life</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-orange">
+      <div class="card-title">Symptom-Specific Palliative Management</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot orange"></div><div><strong>Diarrhoea</strong> — Loperamide (first-line, 2–4mg up to QID); Octreotide LAR 20–30mg/4 weekly (if refractory); cholestyramine (bile acid component); dietary: low-fat, low-residue; hydration</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Flushing</strong> — Octreotide LAR; avoid alcohol triggers; low-dose prednisolone in refractory cases; clonidine 0.1mg BID as add-on</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Bone pain</strong> — Denosumab 120mg SC q4 weekly (superior to zoledronate for skeletal events); SBRT for painful single/oligomets; opioids per WHO ladder; orthopaedic stabilisation if impending fracture</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Ectopic Cushing's syndrome</strong> — Metyrapone ± ketoconazole ± osilodrostat while systemic oncological therapy initiated; bilateral adrenalectomy if uncontrolled hypercortisolism with poor prognosis</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Superior vena cava syndrome</strong> — mediastinal bulk; dexamethasone 16mg/day; endovascular stenting; EBRT if not previously irradiated</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Airway compromise</strong> — tracheostomy (planned/emergency); EBRT for rapid shrinkage; stenting; MDT airway management plan</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Spinal cord compression</strong> — high-dose dexamethasone (16mg/day) + urgent SBRT ± surgical decompression if ECOG 0–2; neurosurgery referral</div></div>
+        <div class="item"><div class="item-dot orange"></div><div><strong>Hypercalcaemia of malignancy</strong> — IV saline + furosemide; zoledronate 4mg IV; denosumab 120mg SC if CKD; address PTHrP-mediated mechanism</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-violet">
+      <div class="card-title">When to Transition to Palliative/Supportive Focus</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot violet"></div><div><strong>ECOG PS ≥3</strong> — TKI benefit minimal; toxicity disproportionate; supportive care and symptom control priority</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>All systemic therapies exhausted or refused</strong> — transition to best supportive care; maintain comfort-focused approach</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Active dying phase</strong> — discontinue all anti-tumour therapies; continue opioids, antiemetics, anxiolytics; involve palliative care team</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Patient-directed goal discussion</strong> — Advanced Care Planning: DNAR/DNACPR, preferred place of death, hydration/nutrition wishes, ventilation preferences — early conversation, not crisis-driven</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Spiritual / psychological support</strong> — MTC is chronic and prolonged; carer burnout, anticipatory grief; social work + chaplaincy referral</div></div>
+        <div class="item"><div class="item-dot violet"></div><div><strong>Family genetic implications</strong> — even at end of life, facilitate family genetic testing and counselling; MTC has preventable hereditary forms</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <div class="wide-card-title">MDT Core Team — MTC Requires Multi-Specialty Coordination</div>
+    <table>
+      <thead><tr><th>Specialty</th><th>Role in MTC Management</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Endocrinology</strong></td><td>Lead diagnosis, calcitonin/CEA monitoring, hereditary workup, MEN2 surveillance, TFT management, hypercalcaemia, Cushing's</td></tr>
+        <tr><td><strong>Endocrine Surgery</strong></td><td>Primary resection, neck dissection, parathyroid autotransplantation, re-operative surgery, IONM</td></tr>
+        <tr><td><strong>Medical Oncology</strong></td><td>Systemic TKI prescribing and toxicity management, clinical trial enrolment</td></tr>
+        <tr><td><strong>Nuclear Medicine</strong></td><td>DOPA PET, DOTATATE PET, staging scans, potential PRRT</td></tr>
+        <tr><td><strong>Radiation Oncology</strong></td><td>EBRT for locoregional control, SBRT for bone/brain mets</td></tr>
+        <tr><td><strong>Radiology (Interventional)</strong></td><td>Liver TACE, RFA/MWA, spinal augmentation, venous stenting</td></tr>
+        <tr><td><strong>Clinical Genetics</strong></td><td>Germline RET counselling, cascade testing logistics, ATA risk classification</td></tr>
+        <tr><td><strong>Paediatric Endocrinology</strong></td><td>MEN2B infant thyroidectomy planning, RET carrier children screening</td></tr>
+        <tr><td><strong>ENT / Head & Neck Surgery</strong></td><td>Airway management, tracheal invasion, laryngoscopy, RLN palsy</td></tr>
+        <tr><td><strong>Palliative Care</strong></td><td>Symptom control, advance care planning, end-of-life coordination</td></tr>
+        <tr><td><strong>Dietitian</strong></td><td>Nutritional support for TKI diarrhoea, post-thyroidectomy needs, cachexia</td></tr>
+        <tr><td><strong>Psycho-oncology</strong></td><td>Diagnosis distress, genetic cancer anxiety, carer support</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="phase-header" style="margin-top:48px;">
+    <span class="phase-num">REF</span>
+    <span class="phase-title">Quick Reference — Key Numbers in MTC</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-red">
+      <div class="card-title">Critical Cut-offs</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Calcitonin <strong>&lt;2 pg/mL</strong> post-op = biochemical cure</div></div>
+        <div class="item"><div class="item-dot"></div><div>Calcitonin <strong>&gt;100 pg/mL</strong> preoperatively = likely N1 disease</div></div>
+        <div class="item"><div class="item-dot"></div><div>Calcitonin <strong>&gt;400 pg/mL</strong> = bilateral central + lateral dissection</div></div>
+        <div class="item"><div class="item-dot"></div><div>Doubling time <strong>&lt;6 months</strong> = urgent systemic therapy decision</div></div>
+        <div class="item"><div class="item-dot"></div><div>QTc <strong>&gt;500ms</strong> = hold vandetanib, urgent ECG review</div></div>
+        <div class="item"><div class="item-dot"></div><div>Ki-67 <strong>&gt;5%</strong> = aggressive biology marker</div></div>
+        <div class="item"><div class="item-dot"></div><div>TSH target post-MTC thyroidectomy: <strong>0.5–2.5</strong> mIU/L (not suppressed)</div></div>
+      </div>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-title">Sources & Guidelines</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot gold"></div><div><strong>ATA 2015</strong> — Revised American Thyroid Association Guidelines for MTC</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>ESMO 2022</strong> — Thyroid Cancer Clinical Practice Guidelines (includes MTC)</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>ATA 2023</strong> — Advanced Thyroid Cancer Management Update</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>LIBRETTO-531</strong> — Selpercatinib vs cabozantinib/vandetanib in RET+ MTC (NEJM 2023)</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>EXAM Trial</strong> — Cabozantinib in progressive MTC (JCO 2013)</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>ZETA Trial</strong> — Vandetanib in unresectable MTC (JCO 2012)</div></div>
+        <div class="item"><div class="item-dot gold"></div><div><strong>ARROW Trial</strong> — Pralsetinib in RET-mutant MTC (Lancet Oncol 2021)</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-wrap -->
+
+<footer>
+  <div><span>@thesugardoc</span> · Dr. Rohil Jain · DM Endocrinology · AIMS Kochi · Ashok Pillai Unit</div>
+  <div style="margin-top:6px;">Medullary Thyroid Cancer Clinical Protocol · Educational Use Only · Aligned to ATA 2015 MTC, ESMO 2022, ATA 2023</div>
+  <div style="margin-top:6px; color:#555;">Always verify with current guidelines before clinical application · knowyourhormones.in</div>
+</footer>
+
+</body>
+</html>

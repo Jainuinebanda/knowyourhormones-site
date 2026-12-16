@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary Amenorrhoea – Mega Flowchart & Approach</title>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --bg:#f7f8fb; --card:#ffffff; --line:#cbd5e1;
+  --q1:#0f766e; --q1l:#ccfbf1;   /* breast+ uterus+ */
+  --q2:#7c3aed; --q2l:#ede9fe;   /* breast+ uterus- */
+  --q3:#b45309; --q3l:#fef3c7;   /* breast- uterus+ */
+  --q4:#be123c; --q4l:#ffe4e6;   /* breast- uterus- */
+  --vir:#1d4ed8; --virl:#dbeafe; /* virilised */
+  --red:#dc2626; --green:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:15px}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#7c3aed);color:#fff;padding:28px 20px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:.3px}
+header p{margin:0;opacity:.85}
+nav{position:sticky;top:0;z-index:20;background:#0f172a;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px}
+nav a{color:#e2e8f0;text-decoration:none;font-size:.82rem;padding:5px 10px;border-radius:999px;background:#1e293b}
+nav a:hover{background:#7c3aed}
+nav button{font-size:.82rem;padding:5px 12px;border-radius:999px;border:0;background:#22c55e;color:#04210f;font-weight:600;cursor:pointer}
+main{max-width:1350px;margin:0 auto;padding:18px}
+section{background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.06),0 6px 18px rgba(15,23,42,.05)}
+h2{margin:0 0 12px;font-size:1.35rem;border-left:6px solid #7c3aed;padding-left:10px}
+h3{margin:14px 0 8px;font-size:1.05rem}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.box h4{margin:0 0 6px;font-size:.95rem}
+.box ul{margin:4px 0 0 18px;padding:0}
+.box li{margin:2px 0}
+.red{color:var(--red);font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
+.c{background:#dcfce7;color:#166534}.u{background:#fef9c3;color:#854d0e}.r{background:#fee2e2;color:#991b1b}
+.pearl{background:#fefce8;border-left:5px solid #eab308;padding:8px 12px;border-radius:8px;margin:8px 0}
+.trap{background:#fef2f2;border-left:5px solid var(--red);padding:8px 12px;border-radius:8px;margin:8px 0}
+
+/* ---------- FLOW ---------- */
+.flow{display:flex;flex-direction:column;align-items:center}
+.node{border-radius:12px;padding:10px 16px;text-align:center;max-width:820px;width:100%;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.start{background:#0f172a;color:#fff;font-size:1.05rem}
+.step{background:#e0e7ff;border:2px solid #6366f1}
+.decide{background:#fff;border:2px dashed #334155;font-weight:700}
+.excl{background:#fee2e2;border:2px solid #f87171}
+.arrow{font-size:1.4rem;color:#64748b;line-height:1;margin:4px 0}
+.quads{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;width:100%;margin-top:6px}
+.quad{border-radius:14px;overflow:hidden;border:2px solid;background:#fff;display:flex;flex-direction:column}
+.quad>.qh{color:#fff;padding:10px 12px;font-weight:700;text-align:center}
+.quad>.qh small{display:block;font-weight:400;opacity:.9}
+.quad .qb{padding:10px;display:flex;flex-direction:column;gap:6px}
+.Q1{border-color:var(--q1)}.Q1 .qh{background:var(--q1)}.Q1 .k{background:var(--q1l)}
+.Q2{border-color:var(--q2)}.Q2 .qh{background:var(--q2)}.Q2 .k{background:var(--q2l)}
+.Q3{border-color:var(--q3)}.Q3 .qh{background:var(--q3)}.Q3 .k{background:var(--q3l)}
+.Q4{border-color:var(--q4)}.Q4 .qh{background:var(--q4)}.Q4 .k{background:var(--q4l)}
+.QV{border-color:var(--vir)}.QV .qh{background:var(--vir)}.QV .k{background:var(--virl)}
+.k{border-radius:8px;padding:6px 9px;font-weight:600;font-size:.9rem;text-align:center}
+.sm{font-size:.75rem;color:var(--muted);text-align:center}
+.br{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.b{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.84rem;background:#fafafa}
+.b .cond{font-weight:700;font-size:.82rem;border-bottom:1px dotted #94a3b8;margin-bottom:4px;padding-bottom:3px}
+.b .dx{font-weight:600}
+.b ul{margin:2px 0 0 15px;padding:0}
+.b li{margin:1px 0}
+.freq{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.freq div{background:#f1f5f9;border-radius:8px;padding:8px;text-align:center}
+.freq b{font-size:1.3rem;display:block;color:#1e3a8a}
+
+/* ---------- TABLES ---------- */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border:1px solid #e2e8f0;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#1e293b;color:#fff;position:sticky;top:0}
+tr:nth-child(even) td{background:#f8fafc}
+td.grp{background:#334155!important;color:#fff;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.controls input{flex:1;min-width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+.controls button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.85rem}
+.controls button.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+@media print{
+  nav,.controls,footer button{display:none!important}
+  body{background:#fff;font-size:11px}
+  section{box-shadow:none;break-inside:avoid-page;border:1px solid #ddd}
+  details{display:block}
+  details>*{display:block}
+  th{position:static}
+}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>Primary Amenorrhoea — The Mega Flowchart</h1>
+  <p>From clinical presentation → stepwise work-up → common to rare causes → management & viva pearls</p>
+</header>
+
+<nav>
+  <a href="#def">Definition</a><a href="#clin">Clinical</a><a href="#labs">First labs</a>
+  <a href="#flow">Master Flowchart</a><a href="#vir">Virilised branch</a><a href="#pattern">Hormone patterns</a>
+  <a href="#mega">Mega table</a><a href="#mgmt">Management</a><a href="#viva">Viva</a>
+  <button onclick="openAllAndPrint()">🖨 Print / PDF</button>
+</nav>
+
+<main>
+
+<!-- ================= DEFINITION ================= -->
+<section id="def">
+<h2>1. Definition & when to evaluate</h2>
+<div class="grid g3">
+  <div class="box"><h4>Evaluate for primary amenorrhoea if:</h4>
+    <ul>
+      <li>No menarche by <b>15 years</b> with normal secondary sexual characteristics</li>
+      <li>No menarche <b>≥3 years after thelarche</b></li>
+      <li><b>No breast development by 13 years</b> (this is really delayed puberty)</li>
+    </ul></div>
+  <div class="box"><h4 class="red">Evaluate EARLIER (don't wait) if:</h4>
+    <ul>
+      <li>Turner stigmata or short stature with falling height velocity</li>
+      <li>Cyclic pelvic pain (outflow obstruction)</li>
+      <li>Virilisation, clitoromegaly or voice change</li>
+      <li>Galactorrhoea, headache, visual field defect or polyuria</li>
+      <li>Anosmia, eating disorder, or chronic illness</li>
+      <li>Inguinal hernia or labial mass in a girl (CAIS)</li>
+      <li>Hypertension with hypokalaemia (17-OHD)</li>
+    </ul></div>
+  <div class="box"><h4>Frequency of causes (Reindollar 1981, classic series)</h4>
+    <div class="freq">
+      <div><b>~43%</b>Gonadal dysgenesis (Turner > others)</div>
+      <div><b>~15%</b>Müllerian agenesis (MRKH)</div>
+      <div><b>~14%</b>Constitutional delay</div>
+      <div><b>~7%</b>PCOS</div>
+      <div><b>~5%</b>Isolated GnRH deficiency</div>
+      <div><b>~3%</b>Transverse septum</div>
+      <div><b>~2%</b>Weight loss or anorexia</div>
+      <div><b>~1–2%</b>AIS, hypopituitarism, PRL</div>
+    </div></div>
+</div>
+<div class="pearl"><b>Two questions solve most cases:</b> (1) Is there <b>breast development</b>? This is your bioassay for estrogen, i.e., ovarian function. (2) Is there a <b>uterus</b>? This tells you about AMH and Müllerian development. Add <b>FSH</b> and <b>karyotype</b> and you can reach almost any diagnosis.</div>
+</section>
+
+<!-- ================= CLINICAL ================= -->
+<section id="clin">
+<h2>2. Clinical evaluation — history & examination</h2>
+<div class="grid g2">
+  <div class="box"><h4>History</h4>
+    <ul>
+      <li><b>Puberty timeline:</b> age at thelarche and pubarche, growth spurt, progression or arrest</li>
+      <li><b>Cyclic pelvic pain</b> (haematocolpos), urinary retention</li>
+      <li><b>Hypothalamic:</b> weight loss, diet, exercise (RED-S), stress, eating disorder screen (SCOFF)</li>
+      <li><b>Chronic disease:</b> coeliac, IBD, CKD, thalassaemia with transfusions, T1DM, TB, CF, cyanotic heart disease</li>
+      <li><b>CNS:</b> headache, visual disturbance, polyuria and polydipsia, head trauma, cranial irradiation</li>
+      <li><b>Smell:</b> anosmia or hyposmia (Kallmann); hearing loss (Perrault, CHARGE)</li>
+      <li><b>Galactorrhoea;</b> drugs (antipsychotics, metoclopramide, OCP, opioids, steroids)</li>
+      <li><b>Androgen excess:</b> acne, hirsutism, voice change, clitoral growth</li>
+      <li><b>Gonadotoxic exposure:</b> chemotherapy (alkylating agents), pelvic or spinal radiotherapy, ovarian surgery</li>
+      <li><b>Neonatal/childhood:</b> hernia repair (CAIS), hypoglycaemia or micropenis in siblings, neonatal jaundice or cataract (galactosaemia), salt-wasting crisis</li>
+      <li><b>Family history:</b> delayed puberty in parents (CDGP), early menopause or POI, fragile X/FXTAS, infertility, consanguinity, an "aunt who never menstruated" (AIS)</li>
+      <li><b>Maternal virilisation in pregnancy</b> (aromatase deficiency)</li>
+    </ul></div>
+  <div class="box"><h4>Examination</h4>
+    <ul>
+      <li><b>Anthropometry:</b> height, weight, BMI, growth velocity, MPH, arm span, upper-to-lower segment ratio (eunuchoid in hypogonadism)</li>
+      <li><b>BP</b> (17-OHD, 11β-OHD, Turner coarctation: check in both upper and a lower limb)</li>
+      <li><b>Tanner staging:</b> breast (estrogen) vs pubic/axillary hair (androgen). Breasts with <b>sparse hair → CAIS</b>.</li>
+      <li><b>Turner stigmata:</b> webbed neck, low hairline, shield chest, cubitus valgus, short 4th metacarpal, naevi, nail dysplasia</li>
+      <li><b>Midline defects:</b> cleft lip/palate, dental agenesis, synkinesia (Kallmann), optic disc hypoplasia (SOD)</li>
+      <li><b>Visual fields, fundus, smell test</b> (UPSIT or bedside)</li>
+      <li><b>Thyroid, galactorrhoea, acanthosis</b>, Cushingoid features, lanugo or bradycardia (anorexia)</li>
+      <li><b>Virilisation:</b> Ferriman-Gallwey score, clitoral index (>35 mm² abnormal), muscle bulk</li>
+      <li><b>External genitalia:</b> bulging bluish hymen, vaginal depth (cotton-tipped probe), inguinal or labial gonads</li>
+      <li>Avoid internal examination in virgo intacta; use <b>transabdominal USG / MRI</b> instead</li>
+    </ul></div>
+</div>
+</section>
+
+<!-- ================= FIRST LABS ================= -->
+<section id="labs">
+<h2>3. First-line investigations (everyone)</h2>
+<div class="grid g3">
+  <div class="box"><h4>Tier 1 — all patients</h4>
+    <ul>
+      <li><b>Urine/serum β-hCG</b>: yes, even in primary amenorrhoea</li>
+      <li><b>FSH, LH, Estradiol</b></li>
+      <li><b>Prolactin</b> (resting, unstressed)</li>
+      <li><b>TSH, FT4</b></li>
+      <li><b>Pelvic USG</b> (transabdominal): uterus present or absent, size, ovaries, haematocolpos</li>
+      <li><b>Bone age</b> (X-ray of the left hand and wrist)</li>
+      <li>CBC, ESR, RFT, LFT, tTG-IgA (if hypogonadotropic or short)</li>
+    </ul></div>
+  <div class="box"><h4>Tier 2 — directed</h4>
+    <ul>
+      <li><b>Karyotype</b>: if FSH is high, uterus absent, short stature, or virilisation. Count 30+ cells, or 50+ if mosaicism is suspected.</li>
+      <li><b>Total testosterone</b>: female vs male range</li>
+      <li>DHEAS, early-morning <b>17-OHP</b>, androstenedione</li>
+      <li><b>MRI pelvis</b>: septum level, cervical agenesis, Müllerian anomalies</li>
+      <li><b>MRI brain/pituitary</b>: if hypogonadotropic without clear functional cause, PRL high, or neurological signs</li>
+      <li>AMH, inhibin B</li>
+    </ul></div>
+  <div class="box"><h4>Tier 3 — special</h4>
+    <ul>
+      <li>FISH for X and SRY; Y-PCR in Turner with a marker chromosome or virilisation</li>
+      <li>FMR1 premutation, 21-hydroxylase antibodies, GALT activity</li>
+      <li>hCG stimulation test (T, DHT, androstenedione ratios)</li>
+      <li>ACTH stimulation (17-OHP), cortisol, DOC, renin, K⁺</li>
+      <li>NGS panel or WES (CHH, POI, DSD genes)</li>
+      <li>Smell test, audiometry, renal USG, echo</li>
+    </ul></div>
+</div>
+<div class="pearl"><b>Cut-offs to remember:</b> FSH <b>&gt;25 IU/L</b> = hypergonadotropic (repeat after about 4 weeks if borderline). E2 <b>&lt;20 pg/mL</b> = hypoestrogenic. PRL <b>&gt;25 ng/mL</b> = raised. Female T about 15–70 ng/dL vs male about 300–1000 ng/dL. T <b>&gt;150–200 ng/dL</b> or DHEAS <b>&gt;700 µg/dL</b> → rule out a tumour. Basal 17-OHP <b>&gt;200 ng/dL</b> → do an ACTH stimulation test (&gt;1000 ng/dL = CAH).</div>
+</section>
+
+<!-- ================= MASTER FLOW ================= -->
+<section id="flow">
+<h2>4. The master flowchart</h2>
+<div class="flow">
+  <div class="node start">Girl with NO MENARCHE (≥15 y, or ≥3 y after thelarche, or no breasts by 13 y)</div>
+  <div class="arrow">▼</div>
+  <div class="node excl"><b>Step 0:</b> Exclude <b>pregnancy</b> (β-hCG) • Check for <b>virilisation / ambiguity</b> → if present, go to the <a href="#vir">Virilised branch</a></div>
+  <div class="arrow">▼</div>
+  <div class="node step"><b>Step 1:</b> Focused history + exam + growth chart + Tanner staging + external genitalia</div>
+  <div class="arrow">▼</div>
+  <div class="node decide">Step 2: BREAST DEVELOPMENT present? &nbsp;×&nbsp; UTERUS present on USG?</div>
+  <div class="arrow">▼</div>
+
+  <div class="quads">
+
+    <!-- Q1 -->
+    <div class="quad Q1">
+      <div class="qh">① Breast ✔ + Uterus ✔<small>Estrogen has been present; Müllerian structures normal. Most common in OPD.</small></div>
+      <div class="qb">
+        <div class="k">A. Is the outflow tract patent? (inspection + USG/MRI)</div>
+        <div class="br">
+          <div class="b"><div class="cond">Obstructed (cyclic pain, haematocolpos)</div>
+            <ul><li class="dx">Imperforate hymen <span class="tag u">U</span>: bulging bluish membrane</li>
+            <li class="dx">Transverse vaginal septum <span class="tag u">U</span>: no bulge; MRI to find the level</li>
+            <li class="dx">Cervical agenesis/dysgenesis <span class="tag r">R</span></li>
+            <li class="dx">Distal vaginal atresia <span class="tag r">R</span></li></ul></div>
+          <div class="b"><div class="cond">Patent → go to B</div>Check hCG, PRL, TSH, FSH, LH, E2, T</div>
+        </div>
+        <div class="arrow" style="text-align:center">▼</div>
+        <div class="k">B. Hormones</div>
+        <div class="br">
+          <div class="b"><div class="cond">PRL ↑</div><span class="dx">Hyperprolactinaemia</span>
+            <ul><li>Repeat; exclude drugs, hypothyroidism, CKD, macroprolactin</li><li>MRI → prolactinoma <span class="tag u">U</span></li></ul></div>
+          <div class="b"><div class="cond">TSH ↑</div><span class="dx">Primary hypothyroidism</span> <span class="tag u">U</span>
+            <ul><li>Van Wyk-Grumbach syndrome if pubertal signs are precocious</li></ul></div>
+          <div class="b"><div class="cond">FSH ↑ (&gt;25), E2 ↓</div><span class="dx">POI after spontaneous thelarche</span> <span class="tag u">U</span>
+            <ul><li>Karyotype: mosaic Turner?</li><li>FMR1, 21-OH Ab, TPO</li><li>Iatrogenic, galactosaemia, genetic causes</li></ul></div>
+          <div class="b"><div class="cond">FSH/LH ↓ or N, E2 ↓</div><span class="dx">Hypothalamic-pituitary</span>
+            <ul><li>FHA: weight, exercise, stress <span class="tag c">C</span></li><li>Anorexia nervosa</li><li>Chronic disease</li><li>Partial CHH</li><li>MRI if unexplained</li></ul></div>
+          <div class="b"><div class="cond">FSH N, LH N/↑, T ↑ / clinical HA</div><span class="dx">PCOS</span> <span class="tag c">C</span>
+            <ul><li>Exclude NC-CAH (17-OHP)</li><li>Exclude tumour (T, DHEAS)</li><li>Exclude Cushing's</li></ul></div>
+          <div class="b"><div class="cond">All normal</div>
+            <ul><li><b>Constitutional delay</b> (&lt;3 y since thelarche) <span class="tag c">C</span></li>
+            <li><b>Genital TB / Asherman</b> <span class="tag u">U</span> (India!): endometrial thin on USG; endometrial biopsy, TB-PCR</li>
+            <li>Progestin challenge test (historical)</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quad Q2">
+      <div class="qh">② Breast ✔ + Uterus ✘<small>Estrogen present, Müllerian structures absent → MRKH vs AIS</small></div>
+      <div class="qb">
+        <div class="k">Karyotype + Total testosterone (+ pubic hair)</div>
+        <div class="br">
+          <div class="b"><div class="cond">46,XX • T female range • normal pubic hair • ovaries seen</div>
+            <span class="dx">MRKH (Müllerian agenesis)</span> <span class="tag c">C</span>
+            <ul><li>Type I: isolated</li><li>Type II: renal (~30%), skeletal (Klippel-Feil), cardiac, hearing (MURCS)</li>
+            <li>→ renal USG, spine X-ray, echo, audiometry</li>
+            <li>WNT4 variant if hyperandrogenism <span class="tag r">R</span></li></ul></div>
+          <div class="b"><div class="cond">46,XY • T male range • LH ↑ • sparse/absent pubic & axillary hair</div>
+            <span class="dx">CAIS</span> <span class="tag u">U</span>
+            <ul><li>Inguinal/labial gonads, hernia</li><li>Blind short vagina</li><li>AMH ↑ (testes) → no uterus</li><li>AR gene sequencing</li></ul></div>
+          <div class="b"><div class="cond">46,XY • T male range • some virilisation (clitoromegaly)</div>
+            <span class="dx">PAIS</span> <span class="tag r">R</span>
+            <ul><li>Higher germ cell tumour risk than CAIS</li></ul></div>
+        </div>
+        <div class="pearl" style="font-size:.82rem"><b>MRKH vs CAIS at the bedside:</b> pubic hair normal (MRKH) vs scanty (CAIS); ovaries on USG (MRKH) vs gonads in the groin (CAIS); T female vs male range. Both have a blind vaginal pouch.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quad Q3">
+      <div class="qh">③ Breast ✘ + Uterus ✔<small>Hypogonadism (no estrogen), Müllerian structures normal → FSH/LH decides</small></div>
+      <div class="qb">
+        <div class="k">FSH / LH</div>
+        <div class="br">
+          <div class="b" style="grid-column:1/-1"><div class="cond">HIGH FSH/LH (hypergonadotropic hypogonadism) → KARYOTYPE</div>
+            <div class="br">
+              <div class="b"><div class="cond">45,X / mosaic / i(Xq) / ring X</div><span class="dx">Turner syndrome</span> <span class="tag c">C</span>
+                <ul><li>Commonest cause overall</li><li>Short stature (SHOX)</li><li>Echo/cMRI, renal USG, audiology, TFT, LFT, coeliac</li><li>Y material? → gonadectomy</li></ul></div>
+              <div class="b"><div class="cond">46,XX</div>
+                <ul><li><b>46,XX gonadal dysgenesis</b> / genetic POI <span class="tag u">U</span> (FSHR, BMP15, NR5A1, STAG3, MCM8/9)</li>
+                <li><b>Perrault</b> (+ deafness) <span class="tag r">R</span></li>
+                <li><b>Iatrogenic</b>: chemo/RT <span class="tag u">U</span></li>
+                <li><b>Galactosaemia</b> <span class="tag r">R</span></li>
+                <li><b>Autoimmune / APS-1</b> <span class="tag r">R</span></li>
+                <li><b>17α-OH deficiency</b> <span class="tag r">R</span>: HTN, hypoK, ↑progesterone, ↑DOC</li>
+                <li><b>Aromatase deficiency</b> <span class="tag r">R</span>: ↑T, ovarian cysts, tall, maternal virilisation</li>
+                <li>FMR1 premutation <span class="tag u">U</span></li></ul></div>
+              <div class="b"><div class="cond">46,XY (uterus present!)</div><span class="dx">Swyer syndrome</span> (46,XY CGD) <span class="tag u">U</span>
+                <ul><li>Streak gonads → no AMH → uterus present</li><li>No T → female phenotype</li><li>SRY, NR5A1, MAP3K1, DHH</li><li><b class="red">Gonadoblastoma 15–35% → gonadectomy at diagnosis</b></li></ul></div>
+            </div></div>
+          <div class="b" style="grid-column:1/-1"><div class="cond">LOW / NORMAL FSH/LH (hypogonadotropic hypogonadism)</div>
+            <div class="br">
+              <div class="b"><div class="cond">Constitutional delay (CDGP)</div><span class="tag c">C</span>
+                <ul><li>Family history of late bloomers</li><li>Bone age delayed, height ≈ bone age</li><li>Diagnosis of exclusion; time is the test</li><li>Inhibin B / GnRHa test may help</li></ul></div>
+              <div class="b"><div class="cond">Functional</div><span class="tag c">C</span>
+                <ul><li>FHA, RED-S, anorexia</li><li>Chronic disease: coeliac, IBD, CKD, thalassaemia, T1DM, TB</li><li>Hypothyroid, ↑PRL, glucocorticoid excess</li></ul></div>
+              <div class="b"><div class="cond">Organic CNS → MRI</div><span class="tag u">U</span>
+                <ul><li><b>Craniopharyngioma</b> (calcified, short, DI)</li><li>Germinoma (DI, ↑β-hCG in CSF)</li><li>Pituitary adenoma, LCH (DI)</li><li>Iron overload (thalassaemia)</li><li>Cranial RT, TBI, hydrocephalus</li></ul></div>
+              <div class="b"><div class="cond">Congenital HH (CHH)</div><span class="tag u">U</span>
+                <ul><li><b>Kallmann</b> (anosmia): ANOS1, FGFR1, PROK2/R, CHD7, SOX10</li><li><b>Normosmic</b>: GNRHR, KISS1R, TAC3/TACR3</li><li>Clues: cleft, dental agenesis, synkinesia, renal agenesis, deafness</li></ul></div>
+              <div class="b"><div class="cond">Syndromic / CPHD</div><span class="tag r">R</span>
+                <ul><li>PROP1, HESX1, LHX3/4 (CPHD)</li><li>Septo-optic dysplasia</li><li>Prader-Willi, Bardet-Biedl</li><li>CHARGE</li><li>Leptin/LEPR, PCSK1 (early severe obesity)</li><li>DAX1 (NR0B1) <span class="tag r">R</span></li></ul></div>
+            </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quad Q4">
+      <div class="qh">④ Breast ✘ + Uterus ✘<small>RARE: no estrogen AND AMH was present in utero → almost always 46,XY with testes that make AMH but no T/E2</small></div>
+      <div class="qb">
+        <div class="k">Karyotype 46,XY → T, LH, adrenal steroids, hCG stimulation</div>
+        <div class="br">
+          <div class="b"><div class="cond">HTN + hypoK, ↓cortisol, ↑DOC, ↑progesterone</div><span class="dx">17α-hydroxylase/17,20-lyase def. (CYP17A1)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↑LH, ↓T, no response to hCG</div><span class="dx">LH receptor inactivation (Leydig cell hypoplasia)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Adrenal insufficiency (infancy), all steroids ↓</div><span class="dx">Lipoid CAH (StAR) / CYP11A1</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↓T:DHT (&gt;10–30 after hCG)</div><span class="dx">5α-reductase type 2 deficiency</span> <span class="tag r">R</span><ul><li>Virilises at puberty, no breasts</li></ul></div>
+          <div class="b"><div class="cond">↓T:androstenedione (&lt;0.8)</div><span class="dx">17β-HSD3 deficiency</span> <span class="tag r">R</span><ul><li>Virilises at puberty ± gynaecomastia</li></ul></div>
+          <div class="b"><div class="cond">No gonads, AMH undetectable, ↑FSH/LH</div><span class="dx">Embryonic testicular regression ("vanishing testes", after 8–10 wk)</span> <span class="tag r">R</span></div>
+        </div>
+        <div class="trap" style="font-size:.82rem"><b>Trap:</b> 17-OHD in a 46,XX girl falls into ③ (uterus present). In a 46,XY individual it falls into ④ (AMH from the testes removes the uterus).</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= VIRILISED ================= -->
+<section id="vir">
+<h2>5. Virilised / hyperandrogenic branch</h2>
+<div class="flow">
+  <div class="node start">Primary amenorrhoea + hirsutism / clitoromegaly / voice change / ambiguous genitalia</div>
+  <div class="arrow">▼</div>
+  <div class="node step">Total T, DHEAS, early-morning 17-OHP, androstenedione, cortisol, LH/FSH, karyotype, pelvic & adrenal imaging</div>
+  <div class="arrow">▼</div>
+  <div class="node decide">Speed of onset? Severity? T &gt;150–200 ng/dL or DHEAS &gt;700 µg/dL?</div>
+  <div class="arrow">▼</div>
+  <div class="quads">
+    <div class="quad QV">
+      <div class="qh">46,XX</div>
+      <div class="qb">
+        <div class="br">
+          <div class="b"><div class="cond">Gradual, mild, T mildly ↑</div><span class="dx">PCOS</span> <span class="tag c">C</span></div>
+          <div class="b"><div class="cond">17-OHP ↑ (ACTH stim &gt;1000 ng/dL)</div><span class="dx">Non-classic / late classic 21-OHD CAH</span> <span class="tag u">U</span></div>
+          <div class="b"><div class="cond">HTN, ↑11-deoxycortisol</div><span class="dx">11β-OHD CAH</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↑DHEA, ↑17-OH-pregnenolone</div><span class="dx">3β-HSD2 deficiency</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Rapid, T &gt;150–200 → ovarian mass</div><span class="dx">Sertoli-Leydig / steroid cell tumour</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">DHEAS &gt;700 → adrenal mass</div><span class="dx">Adrenocortical carcinoma</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Cushingoid, purple striae</div><span class="dx">Cushing's syndrome</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Ovarian cysts, tall, ↑T, ↓E2</div><span class="dx">Aromatase deficiency</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Ovary + testis tissue</div><span class="dx">Ovotesticular DSD</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Absent uterus + HA</div><span class="dx">WNT4 (MRKH variant)</span> <span class="tag r">R</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="quad QV">
+      <div class="qh">46,XY or Y-containing</div>
+      <div class="qb">
+        <div class="br">
+          <div class="b"><div class="cond">↑T:DHT</div><span class="dx">5α-reductase 2 deficiency</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↓T:A4</div><span class="dx">17β-HSD3 deficiency</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↑T, ↑LH, partial response</div><span class="dx">PAIS</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">45,X/46,XY asymmetric gonads</div><span class="dx">Mixed gonadal dysgenesis</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Swyer/Turner-Y now virilising</div><span class="dx">Gonadoblastoma / dysgerminoma secreting androgen</span> <span class="tag r">R</span></div>
+        </div>
+        <div class="pearl" style="font-size:.82rem">In 5-ARD and 17β-HSD3, gender identity often shifts to male at puberty. Involve psychology and a multidisciplinary DSD team <b>before</b> any irreversible surgery.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= PATTERN TABLE ================= -->
+<section id="pattern">
+<h2>6. Hormone pattern quick-decoder</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Pattern</th><th>FSH</th><th>LH</th><th>E2</th><th>T</th><th>PRL</th><th>Think</th></tr></thead>
+<tbody>
+<tr><td>Hypergonadotropic hypogonadism</td><td>↑↑</td><td>↑</td><td>↓</td><td>↓/N</td><td>N</td><td>Turner, Swyer, 46,XX GD, POI, 17-OHD</td></tr>
+<tr><td>Hypogonadotropic hypogonadism</td><td>↓/N</td><td>↓/N</td><td>↓</td><td>↓</td><td>N/↑</td><td>CDGP, FHA, CHH/Kallmann, CNS tumour, ↑PRL</td></tr>
+<tr><td>Eugonadotropic, normoestrogenic</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>Outflow obstruction, MRKH, Asherman/TB</td></tr>
+<tr><td>Eugonadotropic hyperandrogenic</td><td>N</td><td>N/↑</td><td>N</td><td>↑</td><td>N/mild↑</td><td>PCOS, NC-CAH, tumour, Cushing's</td></tr>
+<tr><td>Androgen resistance</td><td>N/↑</td><td>↑</td><td>N/↑ (male)</td><td>↑ male range</td><td>N</td><td>CAIS/PAIS</td></tr>
+<tr><td>Hyperprolactinaemic</td><td>↓/N</td><td>↓</td><td>↓</td><td>N</td><td>↑</td><td>Prolactinoma, drugs, hypothyroid, stalk effect</td></tr>
+<tr><td>Mineralocorticoid excess + hypogonadism</td><td>↑</td><td>↑</td><td>↓</td><td>↓</td><td>N</td><td>17α-OHD (↑DOC, ↑progesterone, ↓renin, ↓K)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ================= MEGA TABLE ================= -->
+<section id="mega">
+<h2>7. Mega table — every cause at a glance</h2>
+<div class="controls">
+  <input id="q" type="text" placeholder="Search (e.g. anosmia, 46,XY, hypertension, gonadectomy)…" oninput="filterTable()">
+  <button class="fbtn on" data-f="all" onclick="setF(this)">All</button>
+  <button class="fbtn" data-f="C" onclick="setF(this)">Common</button>
+  <button class="fbtn" data-f="U" onclick="setF(this)">Uncommon</button>
+  <button class="fbtn" data-f="R" onclick="setF(this)">Rare</button>
+</div>
+<div class="tablewrap">
+<table id="mt">
+<thead><tr><th>Cause</th><th>Freq</th><th>Karyotype</th><th>Breast</th><th>Uterus</th><th>FSH/LH</th><th>Key clinical clues</th><th>Confirmatory test</th><th>Management essentials</th></tr></thead>
+<tbody>
+<tr><td class="grp" colspan="9">A. Outflow tract / anatomical</td></tr>
+<tr data-f="U"><td>Imperforate hymen</td><td>U</td><td>46,XX</td><td>✔</td><td>✔</td><td>N</td><td>Cyclic pain, bulging bluish membrane, urinary retention</td><td>Exam + USG (haematocolpos)</td><td>Cruciate/elliptical hymenotomy</td></tr>
+<tr data-f="U"><td>Transverse vaginal septum</td><td>U</td><td>46,XX</td><td>✔</td><td>✔</td><td>N</td><td>Cyclic pain, no bulge, short vagina</td><td>MRI (level, thickness)</td><td>Excision + end-to-end anastomosis, dilators; endometriosis risk</td></tr>
+<tr data-f="R"><td>Cervical agenesis/dysgenesis</td><td>R</td><td>46,XX</td><td>✔</td><td>✔</td><td>N</td><td>Haematometra without haematocolpos</td><td>MRI</td><td>Suppress menses; uterovaginal anastomosis vs hysterectomy (specialist)</td></tr>
+<tr data-f="C"><td>MRKH (Müllerian agenesis)</td><td>C</td><td>46,XX</td><td>✔</td><td>✘</td><td>N</td><td>Normal pubic hair, blind vaginal dimple, renal/skeletal anomalies</td><td>USG/MRI, karyotype, female T</td><td>Dilators first-line; vaginoplasty (Vecchietti, Davydov, McIndoe); surrogacy, uterus transplant</td></tr>
+<tr data-f="U"><td>Asherman / genital TB</td><td>U</td><td>46,XX</td><td>✔</td><td>✔</td><td>N</td><td>TB contact, thin endometrium (important in India)</td><td>Endometrial biopsy, TB-PCR/GeneXpert, hysteroscopy</td><td>ATT; hysteroscopic adhesiolysis</td></tr>
+
+<tr><td class="grp" colspan="9">B. Gonadal (hypergonadotropic)</td></tr>
+<tr data-f="C"><td>Turner syndrome (45,X & mosaics)</td><td>C</td><td>45,X / mosaic</td><td>✘ (or partial in mosaics)</td><td>✔</td><td>↑↑</td><td>Short, stigmata, coarctation, BAV, horseshoe kidney, otitis</td><td>Karyotype (30+ cells), FISH; Y-PCR if marker</td><td>GH, estrogen induction at 11–12 y, cardiac surveillance, gonadectomy if Y</td></tr>
+<tr data-f="U"><td>46,XX gonadal dysgenesis / genetic POI</td><td>U</td><td>46,XX</td><td>✘ / partial</td><td>✔</td><td>↑↑</td><td>Normal stature, ± family history</td><td>Karyotype, NGS panel/WES</td><td>HRT, fertility counselling (oocyte donation)</td></tr>
+<tr data-f="U"><td>FMR1 premutation</td><td>U</td><td>46,XX</td><td>✔ usually</td><td>✔</td><td>↑</td><td>Family: fragile X, FXTAS, early menopause</td><td>CGG repeats 55–200</td><td>HRT, cascade testing, genetic counselling</td></tr>
+<tr data-f="U"><td>Iatrogenic (chemo/RT)</td><td>U</td><td>46,XX</td><td>variable</td><td>✔</td><td>↑</td><td>Alkylating agents, pelvic/spinal/TBI radiation</td><td>History, AMH</td><td>HRT; prior fertility preservation</td></tr>
+<tr data-f="R"><td>Autoimmune POI / APS-1</td><td>R</td><td>46,XX</td><td>variable</td><td>✔</td><td>↑</td><td>Addison's, hypoparathyroidism, candidiasis</td><td>21-OH Ab, AIRE</td><td>HRT, screen adrenal function</td></tr>
+<tr data-f="R"><td>Classic galactosaemia</td><td>R</td><td>46,XX</td><td>variable</td><td>✔</td><td>↑</td><td>Neonatal jaundice, cataract, E. coli sepsis</td><td>RBC GALT activity / GALT gene</td><td>Diet, HRT</td></tr>
+<tr data-f="R"><td>Perrault syndrome</td><td>R</td><td>46,XX</td><td>✘/partial</td><td>✔</td><td>↑</td><td>Sensorineural deafness ± ataxia</td><td>HSD17B4, HARS2, CLPP, LARS2</td><td>HRT, hearing aids</td></tr>
+<tr data-f="R"><td>BPES type I (FOXL2)</td><td>R</td><td>46,XX</td><td>variable</td><td>✔</td><td>↑</td><td>Blepharophimosis, ptosis, epicanthus inversus</td><td>FOXL2</td><td>HRT, oculoplastic surgery</td></tr>
+<tr data-f="U"><td>Swyer syndrome (46,XY CGD)</td><td>U</td><td>46,XY</td><td>✘</td><td>✔</td><td>↑↑</td><td>Tall-ish, female phenotype, streak gonads</td><td>Karyotype, SRY/NR5A1</td><td class="red">Gonadectomy at diagnosis; HRT; pregnancy possible with donor oocyte</td></tr>
+<tr data-f="R"><td>17α-hydroxylase def. (46,XX)</td><td>R</td><td>46,XX</td><td>✘</td><td>✔</td><td>↑</td><td>HTN, hypoK, no pubic hair</td><td>↑progesterone, ↑DOC, ↑corticosterone, ↓renin; CYP17A1</td><td>Glucocorticoid replacement, HRT, ± spironolactone</td></tr>
+<tr data-f="R"><td>Aromatase deficiency</td><td>R</td><td>46,XX</td><td>✘</td><td>✔</td><td>↑</td><td>Maternal virilisation, clitoromegaly, ovarian cysts, tall, ↓bone age progression</td><td>↑T/A4, ↓E2; CYP19A1</td><td>Estrogen replacement</td></tr>
+<tr data-f="R"><td>FSHR inactivating (resistant ovary)</td><td>R</td><td>46,XX</td><td>partial</td><td>✔</td><td>↑↑</td><td>Follicles present, AMH may be normal</td><td>FSHR gene</td><td>HRT</td></tr>
+
+<tr><td class="grp" colspan="9">C. Hypothalamic-pituitary (hypogonadotropic)</td></tr>
+<tr data-f="C"><td>Constitutional delay (CDGP)</td><td>C</td><td>46,XX</td><td>✘/early</td><td>✔</td><td>↓/N</td><td>Family history, delayed bone age, height tracks bone age</td><td>Exclusion; observation, inhibin B, GnRHa test</td><td>Reassure, ± short low-dose estrogen</td></tr>
+<tr data-f="C"><td>Functional hypothalamic amenorrhoea</td><td>C</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓/N</td><td>Low BMI, athletics/dance, stress, RED-S</td><td>Exclusion; low E2, low-normal LH</td><td>Energy balance, nutrition, CBT; transdermal E2 + cyclic P if persistent</td></tr>
+<tr data-f="U"><td>Anorexia nervosa</td><td>U</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓</td><td>Bradycardia, lanugo, hypothermia, body image issues</td><td>Clinical, SCOFF</td><td>MDT, psychiatry, weight restoration</td></tr>
+<tr data-f="U"><td>Chronic systemic disease</td><td>U</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓</td><td>Coeliac, IBD, CKD, thalassaemia, T1DM, TB, CF</td><td>tTG, ESR/CRP, RFT, ferritin</td><td>Treat underlying cause</td></tr>
+<tr data-f="U"><td>Hyperprolactinaemia / prolactinoma</td><td>U</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓</td><td>Galactorrhoea, headache, visual fields</td><td>PRL, MRI pituitary</td><td>Cabergoline</td></tr>
+<tr data-f="U"><td>Primary hypothyroidism</td><td>U</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓/N</td><td>Growth failure, goitre, ↑PRL</td><td>TSH, FT4</td><td>Levothyroxine</td></tr>
+<tr data-f="U"><td>Kallmann syndrome</td><td>U</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓↓</td><td>Anosmia, cleft, synkinesia, renal agenesis, dental agenesis</td><td>Smell test, MRI olfactory bulbs, genes</td><td>Puberty induction; pulsatile GnRH/gonadotropins for fertility</td></tr>
+<tr data-f="U"><td>Normosmic CHH</td><td>U</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓↓</td><td>Normal smell, ± family history</td><td>GNRHR, KISS1R, TAC3/TACR3</td><td>As above; ~10–20% show reversal</td></tr>
+<tr data-f="U"><td>Craniopharyngioma</td><td>U</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓</td><td>Headache, bitemporal hemianopia, short, DI</td><td>MRI (cystic, calcified)</td><td>Surgery ± RT, replace pituitary hormones</td></tr>
+<tr data-f="R"><td>Germinoma / LCH</td><td>R</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓</td><td>DI, thick stalk, (LCH: lytic lesions, rash)</td><td>MRI, CSF/serum β-hCG & AFP, biopsy</td><td>Oncology</td></tr>
+<tr data-f="R"><td>CPHD (PROP1, HESX1, LHX3/4) / SOD</td><td>R</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓</td><td>GH/TSH/ACTH deficiency, optic nerve hypoplasia, midline defects</td><td>Pituitary panel, MRI, genetics</td><td>Replace all axes</td></tr>
+<tr data-f="R"><td>Iron overload (thalassaemia)</td><td>R</td><td>46,XX</td><td>✘/partial</td><td>✔</td><td>↓</td><td>Multiply transfused</td><td>Ferritin, pituitary T2* MRI</td><td>Chelation, HRT</td></tr>
+<tr data-f="R"><td>Prader-Willi / Bardet-Biedl / leptin defects</td><td>R</td><td>46,XX</td><td>✘</td><td>✔</td><td>↓</td><td>Obesity, hyperphagia, polydactyly, retinal dystrophy</td><td>Methylation / gene testing</td><td>Syndrome-specific care, HRT</td></tr>
+
+<tr><td class="grp" colspan="9">D. 46,XY DSD / androgen disorders</td></tr>
+<tr data-f="U"><td>CAIS</td><td>U</td><td>46,XY</td><td>✔ (from aromatised T)</td><td>✘</td><td>LH ↑</td><td>Scanty pubic/axillary hair, inguinal gonads, tall</td><td>Male-range T, AR gene</td><td>Gonadectomy after puberty (or surveillance), HRT, dilators, sensitive disclosure</td></tr>
+<tr data-f="R"><td>PAIS</td><td>R</td><td>46,XY</td><td>✔/partial</td><td>✘</td><td>LH ↑</td><td>Clitoromegaly, partial labial fusion</td><td>AR gene</td><td>MDT DSD team; earlier gonadectomy if female</td></tr>
+<tr data-f="R"><td>5α-reductase 2 def.</td><td>R</td><td>46,XY</td><td>✘</td><td>✘</td><td>N/↑</td><td>Virilisation at puberty, no breasts</td><td>T:DHT ↑ (after hCG), SRD5A2</td><td>Gender identity-led care</td></tr>
+<tr data-f="R"><td>17β-HSD3 def.</td><td>R</td><td>46,XY</td><td>✘/gynaecomastia</td><td>✘</td><td>↑</td><td>Virilisation at puberty</td><td>T:A4 &lt;0.8, HSD17B3</td><td>Gender identity-led care</td></tr>
+<tr data-f="R"><td>17α-hydroxylase def. (46,XY)</td><td>R</td><td>46,XY</td><td>✘</td><td>✘</td><td>↑</td><td>Female phenotype, HTN, hypoK</td><td>Steroid profile, CYP17A1</td><td>Glucocorticoid, gonadectomy, HRT</td></tr>
+<tr data-f="R"><td>LH receptor inactivation</td><td>R</td><td>46,XY</td><td>✘</td><td>✘</td><td>LH ↑↑</td><td>Female phenotype, no hCG response</td><td>LHCGR gene</td><td>Gonadectomy, HRT</td></tr>
+<tr data-f="R"><td>Testicular regression (vanishing testes)</td><td>R</td><td>46,XY</td><td>✘</td><td>✘</td><td>↑↑</td><td>No palpable gonads</td><td>AMH undetectable, imaging/laparoscopy</td><td>HRT</td></tr>
+<tr data-f="R"><td>Lipoid CAH (StAR) / CYP11A1</td><td>R</td><td>46,XY / 46,XX</td><td>✘</td><td>✘ (XY) / ✔ (XX)</td><td>↑</td><td>Neonatal adrenal crisis</td><td>All steroids ↓, genes</td><td>Gluco + mineralocorticoid, HRT</td></tr>
+
+<tr><td class="grp" colspan="9">E. Hyperandrogenic (46,XX)</td></tr>
+<tr data-f="C"><td>PCOS</td><td>C</td><td>46,XX</td><td>✔</td><td>✔</td><td>N/LH↑</td><td>Acne, hirsutism, obesity, acanthosis</td><td>Exclusion; T, SHBG (adolescent USG criteria unreliable)</td><td>Lifestyle, COC, metformin</td></tr>
+<tr data-f="U"><td>NC-CAH (21-OHD)</td><td>U</td><td>46,XX</td><td>✔</td><td>✔</td><td>N</td><td>Hirsutism, advanced bone age, family history</td><td>17-OHP basal &gt;200, ACTH stim &gt;1000 ng/dL; CYP21A2</td><td>COC/anti-androgen ± glucocorticoid</td></tr>
+<tr data-f="R"><td>Androgen-secreting tumour</td><td>R</td><td>46,XX</td><td>✔</td><td>✔</td><td>↓</td><td>Rapid virilisation, voice change, clitoromegaly</td><td>T &gt;150–200 / DHEAS &gt;700; CT/MRI</td><td>Surgery</td></tr>
+<tr data-f="R"><td>Cushing's syndrome</td><td>R</td><td>46,XX</td><td>variable</td><td>✔</td><td>↓</td><td>Growth failure + weight gain, purple striae</td><td>LNSC, 24h UFC, 1 mg DST</td><td>Surgery per cause</td></tr>
+<tr data-f="R"><td>Ovotesticular DSD</td><td>R</td><td>46,XX (often)</td><td>variable</td><td>variable</td><td>variable</td><td>Ambiguous genitalia, asymmetric gonads</td><td>Gonadal biopsy, hCG test</td><td>MDT DSD team</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ================= MANAGEMENT ================= -->
+<section id="mgmt">
+<h2>8. Management principles</h2>
+<div class="grid g2">
+  <div class="box"><h4>Puberty induction (hypoestrogenic patients)</h4>
+    <table>
+      <thead><tr><th>Time</th><th>Transdermal 17β-E2 (preferred)</th><th>Oral E2 (alternative)</th></tr></thead>
+      <tbody>
+        <tr><td>Start (age 11–12 or at diagnosis)</td><td>3–7 µg/day (1/8–1/4 of a 25 µg patch, often overnight)</td><td>0.25 mg/day (or 5 µg/kg)</td></tr>
+        <tr><td>Every 6 months</td><td>Increase stepwise</td><td>0.5 → 1 mg</td></tr>
+        <tr><td>At 2–3 years</td><td>Adult dose 50–100 µg/day</td><td>1–2(–4) mg/day</td></tr>
+        <tr><td>Add progestogen</td><td colspan="2">After ~2 years, or at first breakthrough bleed: micronised progesterone 200 mg or dydrogesterone 10 mg for 12–14 days each month</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem">Transdermal is preferred: no first-pass hepatic effect, better lipids and IGF-1, lower VTE risk. Avoid ethinyl estradiol and COCs for <i>induction</i>. Continue HRT until ~50 years.</p>
+  </div>
+  <div class="box"><h4>Gonadectomy timing (Y-containing gonads)</h4>
+    <table>
+      <thead><tr><th>Condition</th><th>Germ-cell tumour risk</th><th>Timing</th></tr></thead>
+      <tbody>
+        <tr><td>Swyer (46,XY CGD)</td><td>High (15–35%)</td><td class="red">At diagnosis</td></tr>
+        <tr><td>Turner with Y material</td><td>High (~10–30%)</td><td class="red">At diagnosis</td></tr>
+        <tr><td>Mixed gonadal dysgenesis</td><td>High</td><td>At diagnosis (unless scrotal and monitored)</td></tr>
+        <tr><td>PAIS (raised female)</td><td>Moderate (~15%)</td><td>Early</td></tr>
+        <tr><td>CAIS</td><td>Low pre-pubertally (&lt;2%)</td><td>After puberty, or surveillance (shared decision)</td></tr>
+        <tr><td>5-ARD / 17β-HSD3</td><td>Variable</td><td>Depends on gender identity</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box"><h4>Cause-specific essentials</h4>
+    <ul>
+      <li><b>Outflow obstruction:</b> urgent surgery. Avoid needle aspiration of a haematocolpos (infection risk).</li>
+      <li><b>Vaginal agenesis:</b> self-dilation first-line (~90% success). Surgery if dilation fails.</li>
+      <li><b>Turner:</b> GH early, oxandrolone (selected cases), lifelong cardiac imaging, BP, TFT, LFT, coeliac and hearing checks.</li>
+      <li><b>CHH:</b> estrogen for puberty; gonadotropins or pulsatile GnRH for fertility.</li>
+      <li><b>FHA/anorexia:</b> restore energy availability. OCPs don't protect bone.</li>
+      <li><b>Prolactinoma:</b> cabergoline.</li>
+      <li><b>CAH / 17-OHD:</b> glucocorticoid ± HRT.</li>
+    </ul></div>
+  <div class="box"><h4>Always address</h4>
+    <ul>
+      <li><b>Bone health:</b> DXA (Z-score), calcium and vitamin D, weight-bearing exercise</li>
+      <li><b>Cardiometabolic risk:</b> BP, lipids, glucose, liver</li>
+      <li><b>Fertility counselling:</b> oocyte donation, surrogacy, uterus transplant (MRKH), cryopreservation when feasible</li>
+      <li><b>Psychological support,</b> staged disclosure (DSD), support groups</li>
+      <li><b>Genetic counselling</b> and cascade testing (FMR1, CAIS carriers)</li>
+      <li><b>Sexual health:</b> HRT is not contraception in POI</li>
+    </ul></div>
+</div>
+</section>
+
+<!-- ================= VIVA ================= -->
+<section id="viva">
+<h2>9. Viva pearls, traps & rapid-fire Q&A</h2>
+<div class="grid g2">
+  <div>
+    <div class="pearl"><b>Most common cause of primary amenorrhoea:</b> gonadal dysgenesis (Turner). <b>Second:</b> Müllerian agenesis.</div>
+    <div class="pearl"><b>Breasts but no pubic hair</b> = CAIS until proven otherwise.</div>
+    <div class="pearl"><b>Uterus present means no AMH acted</b> in utero: either XX, or XY with dysgenetic (non-AMH-producing) gonads, as in Swyer.</div>
+    <div class="pearl"><b>Turner with spontaneous breast development</b> suggests mosaicism.</div>
+    <div class="pearl"><b>Short girl with delayed puberty</b> = karyotype mandatory, even without stigmata.</div>
+    <div class="pearl"><b>Hypertension + hypokalaemia + absent puberty</b> = 17α-hydroxylase deficiency.</div>
+    <div class="pearl"><b>Anosmia + delayed puberty</b> = Kallmann. Check renal USG (unilateral renal agenesis with ANOS1).</div>
+    <div class="pearl"><b>CDGP vs CHH:</b> no single test is perfect. Basal inhibin B, GnRHa-stimulated LH, red flags (anosmia, micropenis in brothers, cleft), and time help separate them.</div>
+  </div>
+  <div>
+    <div class="trap"><b>Trap:</b> Plasma galactose to screen for galactosaemia. The correct test is RBC GALT activity.</div>
+    <div class="trap"><b>Trap:</b> A progestin challenge in a girl with a hypoplastic uterus or no estrogen tells you nothing new. Modern practice is hormone-based.</div>
+    <div class="trap"><b>Trap:</b> Calling a 46,XY CAIS patient "male" during counselling. Use the term DSD and centre her female gender identity.</div>
+    <div class="trap"><b>Trap:</b> Starting full-dose estrogen in a short girl. It fuses the epiphyses and costs final height.</div>
+    <div class="trap"><b>Trap:</b> Missing genital TB in India. Normal hormones, a thin endometrium, and a TB history should make you think of it.</div>
+    <div class="trap"><b>Trap:</b> Using adult PCOS USG criteria in adolescents. Don't use follicle count within 8 years of menarche.</div>
+  </div>
+</div>
+
+<details><summary>Rapid-fire Q&A (click to expand)</summary>
+<ol>
+<li><b>Why is FSH higher than LH in ovarian failure?</b> Loss of inhibin B removes the selective negative feedback on FSH.</li>
+<li><b>Why do CAIS patients have breasts?</b> High T is aromatised to E2, and there is no androgen opposition at breast tissue.</li>
+<li><b>Why is there no uterus in CAIS?</b> Sertoli cells produce AMH normally, so the Müllerian ducts regress.</li>
+<li><b>Why is there a short or blind vagina in CAIS?</b> The lower vagina comes from the urogenital sinus; the upper vagina is Müllerian and absent.</li>
+<li><b>MRKH genes?</b> Mostly unknown. WNT4 (with hyperandrogenism), HNF1B, LHX1 and TBX6 are associated.</li>
+<li><b>Most common associated anomaly in MRKH?</b> Renal (unilateral agenesis, ectopic kidney), ~30–40%.</li>
+<li><b>Gonadoblastoma risk locus?</b> GBY region on the Y chromosome (TSPY).</li>
+<li><b>What is the X-chromosome "critical region" for ovarian function?</b> Xq13–q26 (POF1/POF2).</li>
+<li><b>Turner: when to start estrogen?</b> Around 11–12 years with low-dose transdermal E2, without delaying for GH.</li>
+<li><b>Which Turner karyotype is commonest?</b> 45,X (~40–50%). Mosaics and structural variants make up the rest.</li>
+<li><b>Swyer vs CAIS?</b> Swyer: no breasts, uterus present, streak gonads, low T. CAIS: breasts, no uterus, testes, male-range T.</li>
+<li><b>5-ARD vs 17β-HSD3?</b> T:DHT high in 5-ARD; T:A4 low in 17β-HSD3. Both virilise at puberty.</li>
+<li><b>Kallmann inheritance?</b> X-linked (ANOS1), AD (FGFR1, often incomplete penetrance), AR (PROKR2, also oligogenic).</li>
+<li><b>Craniopharyngioma triad in a child?</b> Headache/raised ICP, visual field loss, endocrine deficit (GH, gonadotropins, DI).</li>
+<li><b>Why do athletes have amenorrhoea?</b> Low energy availability → low leptin, low kisspeptin → GnRH suppression (RED-S triad).</li>
+<li><b>Best vaginal creation method?</b> Self-dilation (Frank method) first-line per ACOG; surgery (Vecchietti, Davydov, McIndoe) if dilation fails.</li>
+<li><b>Can Swyer patients conceive?</b> Yes, via donor oocytes, since the uterus is present.</li>
+<li><b>Name two causes of primary amenorrhoea with hypertension.</b> 17α-OHD and 11β-OHD (the latter is virilising). Also Turner (coarctation, renal).</li>
+<li><b>Which cause causes amenorrhoea with tall stature?</b> CAIS, aromatase deficiency, Klinefelter-like states, eunuchoid proportions in HH.</li>
+<li><b>Progestin challenge interpretation?</b> Bleed means adequate estrogen and a patent tract. No bleed means low estrogen, outflow obstruction, or endometrial damage. Follow with E+P challenge to separate them.</li>
+</ol>
+</details>
+
+<details><summary>Mnemonics</summary>
+<ul>
+<li><b>"Breast and Uterus" 2×2:</b> B+U+ = <b>Outflow/Hormonal</b> · B+U− = <b>MRKH vs CAIS</b> · B−U+ = <b>FSH decides (Turner/Swyer vs HH)</b> · B−U− = <b>Rare XY enzyme defects</b>.</li>
+<li><b>HH causes, "KAP-CRAFT":</b> Kallmann, Anorexia, Prolactin, Craniopharyngioma, Radiation, Athletic (FHA), Functional/chronic illness, Thyroid.</li>
+<li><b>POI causes, "GAMES-I":</b> Genetic (Turner, FMR1), Autoimmune, Metabolic (galactosaemia), Enzyme (17-OHD, aromatase), Surgery, Iatrogenic (chemo/RT).</li>
+</ul>
+</details>
+</section>
+
+</main>
+
+<footer>
+Made for teaching and revision. Always check against current guidelines (ESHRE POI 2024, International Turner Guidelines, ACOG, Endocrine Society DSD consensus) and local protocols.
+</footer>
+
+<script>
+let curF='all';
+function setF(btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); curF=btn.dataset.f; filterTable();
+}
+function filterTable(){
+  const q=document.getElementById('q').value.toLowerCase();
+  document.querySelectorAll('#mt tbody tr').forEach(tr=>{
+    if(tr.querySelector('.grp')){tr.style.display='';return;}
+    const okF=(curF==='all'||tr.dataset.f===curF);
+    const okQ=tr.innerText.toLowerCase().includes(q);
+    tr.style.display=(okF&&okQ)?'':'none';
+  });
+}
+function openAllAndPrint(){
+  document.querySelectorAll('details').forEach(d=>d.open=true);
+  window.print();
+}
+</script>
+</body>
+</html>
+

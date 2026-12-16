@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSD Mega Flowchart – 46,XY • 46,XX • Sex Chromosome DSD</title>
+<style>
+:root{
+  --ink:#1f2937;--muted:#6b7280;--bg:#f6f7fb;--card:#fff;--line:#cbd5e1;
+  --xx:#be185d;--xxl:#fce7f3;--xy:#1d4ed8;--xyl:#dbeafe;--sc:#7c3aed;--scl:#ede9fe;
+  --em:#dc2626;--eml:#fee2e2;--ok:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:15px}
+header{background:linear-gradient(135deg,#831843,#1e3a8a 55%,#5b21b6);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.85rem}
+header p{margin:0;opacity:.88}
+nav{position:sticky;top:0;z-index:30;background:#0f172a;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px}
+nav a{color:#e2e8f0;text-decoration:none;font-size:.8rem;padding:5px 10px;border-radius:999px;background:#1e293b}
+nav a:hover{background:#7c3aed}
+nav button{font-size:.8rem;padding:5px 12px;border-radius:999px;border:0;background:#22c55e;font-weight:700;cursor:pointer}
+main{max-width:1400px;margin:0 auto;padding:16px}
+section{background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 22px rgba(15,23,42,.05)}
+h2{margin:0 0 12px;font-size:1.35rem;border-left:6px solid #7c3aed;padding-left:10px}
+h3{margin:14px 0 8px;font-size:1.05rem}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.box h4{margin:0 0 6px;font-size:.95rem}
+.box ul,.box ol{margin:4px 0 0 18px;padding:0}
+.box li{margin:2px 0}
+.red{color:var(--em);font-weight:700}
+.pearl{background:#fefce8;border-left:5px solid #eab308;padding:8px 12px;border-radius:8px;margin:8px 0}
+.trap{background:#fef2f2;border-left:5px solid var(--em);padding:8px 12px;border-radius:8px;margin:8px 0}
+.emerg{background:var(--eml);border:2px solid var(--em);border-radius:12px;padding:10px 14px}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:3px;vertical-align:middle}
+.c{background:#dcfce7;color:#166534}.u{background:#fef9c3;color:#854d0e}.r{background:#fee2e2;color:#991b1b}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:center}
+.node{border-radius:12px;padding:10px 16px;text-align:center;max-width:900px;width:100%;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.start{background:#0f172a;color:#fff;font-size:1.03rem}
+.step{background:#e0e7ff;border:2px solid #6366f1}
+.decide{background:#fff;border:2px dashed #334155;font-weight:700}
+.arrow{font-size:1.4rem;color:#64748b;line-height:1;margin:4px 0;text-align:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;width:100%;margin-top:6px}
+.col{border-radius:14px;overflow:hidden;border:2px solid;background:#fff;display:flex;flex-direction:column}
+.col>.ch{color:#fff;padding:10px 12px;font-weight:700;text-align:center}
+.col>.ch small{display:block;font-weight:400;opacity:.92}
+.col .cb{padding:10px;display:flex;flex-direction:column;gap:6px}
+.XX{border-color:var(--xx)}.XX .ch{background:var(--xx)}.XX .k{background:var(--xxl)}
+.XY{border-color:var(--xy)}.XY .ch{background:var(--xy)}.XY .k{background:var(--xyl)}
+.SC{border-color:var(--sc)}.SC .ch{background:var(--sc)}.SC .k{background:var(--scl)}
+.k{border-radius:8px;padding:6px 9px;font-weight:700;font-size:.88rem;text-align:center}
+.br{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.b{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.83rem;background:#fafafa}
+.b .cond{font-weight:700;font-size:.8rem;border-bottom:1px dotted #94a3b8;margin-bottom:4px;padding-bottom:3px}
+.b .dx{font-weight:700}
+.b ul{margin:2px 0 0 15px;padding:0}
+.full{grid-column:1/-1}
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.83rem}
+th,td{border:1px solid #e2e8f0;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#1e293b;color:#fff;position:sticky;top:0}
+tr:nth-child(even) td{background:#f8fafc}
+td.grp{background:#334155!important;color:#fff;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.controls input{flex:1;min-width:240px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.controls button{padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.83rem}
+.controls button.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+/* steroid pathway */
+.path{display:grid;grid-template-columns:repeat(9,minmax(70px,1fr));gap:4px;font-size:.78rem;text-align:center;align-items:center;min-width:820px}
+.st{background:#f1f5f9;border:1px solid #94a3b8;border-radius:8px;padding:6px 4px;font-weight:700}
+.st.min{background:#dcfce7}.st.glu{background:#fef3c7}.st.and{background:#dbeafe}.st.est{background:#fce7f3}
+.en{color:#b91c1c;font-size:.72rem;font-weight:700}
+.ar{color:#475569;font-size:1rem}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+@media print{nav,.controls{display:none!important}body{background:#fff;font-size:11px}section{box-shadow:none;border:1px solid #ddd;break-inside:avoid-page}th{position:static}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>Differences / Disorders of Sex Development — The Mega Flowchart</h1>
+  <p>46,XX DSD • 46,XY DSD • Sex-chromosome DSD — presentation → emergency → stepwise work-up → common to rare causes → management → viva</p>
+</header>
+
+<nav>
+  <a href="#class">Classification</a><a href="#suspect">When to suspect</a><a href="#exam">Exam & scores</a>
+  <a href="#labs">Labs</a><a href="#flow">Master flow</a><a href="#xx">46,XX flow</a><a href="#xy">46,XY flow</a>
+  <a href="#steroid">Steroid map</a><a href="#cah">CAH table</a><a href="#decode">Decoder</a>
+  <a href="#mega">Mega table</a><a href="#genes">GD genes</a><a href="#mgmt">Management</a><a href="#viva">Viva</a>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true);window.print()">🖨 Print / PDF</button>
+</nav>
+
+<main>
+
+<!-- ============ CLASSIFICATION ============ -->
+<section id="class">
+<h2>1. Classification (Chicago Consensus 2006, updated 2016)</h2>
+<div class="grid g3">
+  <div class="box" style="border-top:5px solid var(--sc)"><h4>Sex-chromosome DSD</h4>
+    <ul><li>45,X Turner &amp; variants</li><li>47,XXY Klinefelter &amp; variants</li><li><b>45,X/46,XY</b> mixed gonadal dysgenesis</li><li>46,XX/46,XY chimerism (ovotesticular)</li></ul></div>
+  <div class="box" style="border-top:5px solid var(--xy)"><h4>46,XY DSD</h4>
+    <ol><li><b>Disorders of gonadal (testis) development:</b> complete/partial GD, ovotesticular, testicular regression</li>
+    <li><b>Disorders of androgen synthesis or action:</b> LHCGR, steroidogenic enzymes, 5α-reductase, AIS</li>
+    <li><b>AMH/AMHR2 defects:</b> PMDS</li>
+    <li><b>Other:</b> severe hypospadias, cloacal exstrophy, syndromic, SGA-associated, CHH</li></ol></div>
+  <div class="box" style="border-top:5px solid var(--xx)"><h4>46,XX DSD</h4>
+    <ol><li><b>Androgen excess:</b> fetal (CAH), fetoplacental (aromatase, POR), maternal (luteoma, tumours, drugs)</li>
+    <li><b>Disorders of gonadal (ovary) development:</b> ovotesticular, testicular DSD (SRY+/−), gonadal dysgenesis</li>
+    <li><b>Other:</b> cloacal exstrophy, MRKH, vaginal atresia, syndromic</li></ol></div>
+</div>
+<div class="pearl"><b>Numbers worth quoting:</b> ambiguous genitalia occur in about 1 in 4,500–5,500 births. <b>21-hydroxylase CAH is the most common single cause</b> of ambiguous genitalia in the newborn (46,XX). Classic 21-OHD is about 1:14,000–18,000 worldwide, and Indian newborn screening pilots suggest a higher rate (about 1:6,000). Even with gene panels or exome sequencing, roughly <b>half of 46,XY DSD remain without a molecular diagnosis</b>.</div>
+<div class="pearl"><b>Terminology:</b> avoid "hermaphrodite", "pseudohermaphrodite", "intersex" (in clinical labels) and "sex reversal". Use karyotype-based terms. Many families and adults prefer "differences of sex development".</div>
+</section>
+
+<!-- ============ WHEN TO SUSPECT ============ -->
+<section id="suspect">
+<h2>2. When to suspect DSD — presentations by age</h2>
+<div class="grid g3">
+  <div class="box"><h4>Newborn</h4>
+    <ul>
+      <li>Overt genital ambiguity (e.g., cloacal anomaly, bladder exstrophy)</li>
+      <li><b>Apparent female:</b> clitoromegaly, posterior labial fusion, inguinal or labial mass</li>
+      <li><b>Apparent male:</b> bilateral non-palpable testes, micropenis, isolated perineal hypospadias, or <b>any hypospadias with an undescended testis</b></li>
+      <li>Family history of DSD (e.g., CAIS)</li>
+      <li><b>Discordance</b> between prenatal karyotype or NIPT and the genital appearance</li>
+      <li>Salt-wasting crisis or hypoglycaemia with genital findings</li>
+    </ul></div>
+  <div class="box"><h4>Childhood</h4>
+    <ul>
+      <li><b>Inguinal hernia in a girl</b>: 1–2% have CAIS, so check karyotype or look for gonads in the hernia sac</li>
+      <li>Uterus or tubes found at orchidopexy or hernia repair (<b>PMDS</b>)</li>
+      <li>Progressive virilisation in a girl (NC-CAH, tumour)</li>
+      <li>Hypertension in a child with atypical genitalia (11β-OHD, 17-OHD)</li>
+      <li>Wilms tumour or nephrotic syndrome with genital anomaly (<b>WT1</b>)</li>
+    </ul></div>
+  <div class="box"><h4>Adolescence / adult</h4>
+    <ul>
+      <li><b>Primary amenorrhoea</b> (CAIS, Swyer, 17-OHD, MRKH)</li>
+      <li><b>Virilisation at puberty in a "girl"</b> (5ARD, 17β-HSD3, PAIS, NR5A1)</li>
+      <li>Absent or delayed puberty (GD, CHH, Klinefelter)</li>
+      <li>Gynaecomastia in a boy (PAIS, Klinefelter, 46,XX testicular DSD, 17β-HSD3)</li>
+      <li>Infertility or azoospermia (Klinefelter, 46,XX testicular DSD, MAIS)</li>
+      <li>Cyclic haematuria in a male (ovotesticular DSD)</li>
+    </ul></div>
+</div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="exam">
+<h2>3. History, examination & scoring systems</h2>
+<div class="grid g2">
+  <div class="box"><h4>History</h4>
+    <ul>
+      <li><b>Consanguinity</b> (autosomal recessive CAH, 5ARD, 17β-HSD3, LHCGR)</li>
+      <li><b>Maternal virilisation in pregnancy</b> (aromatase or POR deficiency, luteoma). <b>Drugs:</b> danazol, testosterone, 19-nortestosterone progestins.</li>
+      <li>Previous <b>unexplained neonatal deaths</b> (salt-wasting CAH)</li>
+      <li>Family history of infertility, amenorrhoea, "aunts without periods" (AIS), hypospadias</li>
+      <li>IUGR or SGA, placental insufficiency (hypospadias)</li>
+      <li>Prenatal USG and karyotype or NIPT result</li>
+      <li>Vomiting, poor feeding, lethargy (adrenal crisis)</li>
+    </ul></div>
+  <div class="box"><h4>Examination</h4>
+    <ul>
+      <li><b>Hydration, BP, glucose, pigmentation</b> (genital and areolar hyperpigmentation suggests high ACTH)</li>
+      <li><b>Gonads:</b> palpable or not, symmetry, position. A palpable gonad below the inguinal ring is almost always testicular tissue, which argues against 46,XX CAH.</li>
+      <li><b>Phallus:</b> stretched penile length (micropenis is &lt;2.5 cm at term, i.e., −2.5 SD), width, chordee</li>
+      <li><b>Urethral meatus position;</b> number of perineal openings (separate vagina or a urogenital sinus)</li>
+      <li>Labioscrotal fusion, rugosity, bifid scrotum; anogenital ratio</li>
+      <li><b>Dysmorphism:</b> Turner stigmata, campomelia, craniosynostosis or radiohumeral synostosis (POR), toe syndactyly (SLO), aniridia (WAGR), midline defects</li>
+    </ul></div>
+</div>
+
+<div class="grid g3" style="margin-top:12px">
+  <div class="box"><h4>Prader staging (virilised 46,XX)</h4>
+    <ol>
+      <li>Isolated clitoromegaly</li>
+      <li>Clitoromegaly + partial posterior labial fusion, separate openings</li>
+      <li>Greater phallus, near-complete labioscrotal fusion, single urogenital sinus opening</li>
+      <li>Phallic structure, complete fusion, UGS opening at the base of the phallus</li>
+      <li>Male-appearing with meatus at the tip, but <b>no palpable gonads</b> (beware: looks like a cryptorchid boy)</li>
+    </ol></div>
+  <div class="box"><h4>External Masculinisation Score (EMS, 0–12)</h4>
+    <table>
+      <tr><th>Feature</th><th>Score</th></tr>
+      <tr><td>Scrotal fusion</td><td>Yes 3 / No 0</td></tr>
+      <tr><td>Micropenis</td><td>No 3 / Yes 0</td></tr>
+      <tr><td>Urethral meatus</td><td>Normal 3, distal 2, mid 1, proximal 0</td></tr>
+      <tr><td>Right gonad</td><td>Scrotal 1.5, inguinal 1, abdominal 0.5, absent 0</td></tr>
+      <tr><td>Left gonad</td><td>Same</td></tr>
+    </table>
+    <p style="font-size:.8rem">A lower score means more undervirilisation. Investigate if EMS is &lt;11, or for isolated proximal hypospadias or bilateral non-palpable testes.</p></div>
+  <div class="box"><h4>Quigley scale (AIS phenotype)</h4>
+    <ol>
+      <li>Normal male (infertility only: MAIS)</li>
+      <li>Male, mild undervirilisation (isolated hypospadias)</li>
+      <li>Predominantly male: micropenis, perineal hypospadias, bifid scrotum</li>
+      <li>Ambiguous</li>
+      <li>Predominantly female: clitoromegaly, separate urethral and vaginal openings</li>
+      <li>Female with pubic and axillary hair at puberty (PAIS)</li>
+      <li>Female, no or sparse pubic and axillary hair (CAIS)</li>
+    </ol></div>
+</div>
+</section>
+
+<!-- ============ LABS ============ -->
+<section id="labs">
+<h2>4. Investigations — what, when, why</h2>
+<div class="emerg"><b>⚠ EMERGENCY FIRST:</b> If the gonads are non-palpable, <b>treat as CAH until proven otherwise</b>. Check Na, K, glucose and BP daily. Salt-wasting crisis typically arrives in <b>days 7–14</b>. If the infant is unstable, draw cortisol, 17-OHP, renin and ACTH <i>before</i> giving hydrocortisone. <b>Don't delay steroids</b> in a sick baby.</div>
+<div class="grid g3" style="margin-top:12px">
+  <div class="box"><h4>Tier 1 (first 24–72 h)</h4>
+    <ul>
+      <li><b>Rapid sex chromosomes:</b> QF-PCR or FISH (X, Y, SRY) in 24–48 h, plus full karyotype (count 30+ cells, more if mosaicism is suspected)</li>
+      <li><b>17-OHP after 36–48 h of life</b> (falsely high in the first day, in prematurity and in sick infants)</li>
+      <li>Electrolytes, glucose (serial)</li>
+      <li><b>Pelvic and abdominal USG</b> by an experienced operator: uterus, gonads, adrenals (enlarged or cerebriform in CAH), kidneys</li>
+      <li>Cortisol, ACTH, renin, aldosterone</li>
+      <li>LH, FSH, testosterone, <b>AMH</b>, inhibin B</li>
+      <li>Androstenedione, DHEAS, 11-deoxycortisol</li>
+    </ul></div>
+  <div class="box"><h4>Tier 2 (directed)</h4>
+    <ul>
+      <li><b>Urinary steroid profile (GC-MS)</b> or <b>serum LC-MS/MS panel</b>: the best tool for enzyme defects (incl. 21-deoxycortisol, 5α/5β metabolite ratio)</li>
+      <li><b>hCG stimulation test</b> (outside mini-puberty), e.g., 1,500 IU IM daily × 3 days; measure T, DHT, androstenedione on day 4. Use a prolonged 3-week course if the response is poor.</li>
+      <li><b>ACTH (Synacthen) stimulation:</b> 17-OHP, cortisol, precursors</li>
+      <li>Genitogram or contrast sinogram, cystoscopy/vaginoscopy (UGS anatomy, confluence level)</li>
+      <li>MRI pelvis</li>
+    </ul></div>
+  <div class="box"><h4>Tier 3</h4>
+    <ul>
+      <li><b>Targeted NGS DSD panel / exome / genome sequencing;</b> chromosomal microarray (CNVs, e.g., SOX9 enhancers, 9p, DAX1 duplication)</li>
+      <li>AR sequencing; SRD5A2, HSD17B3, CYP21A2 (beware the pseudogene, so use dedicated methods)</li>
+      <li><b>Laparoscopy ± gonadal biopsy</b> (definitive for ovotesticular DSD and dysgenesis)</li>
+      <li>Renal function, urine protein (WT1), echo, skeletal survey (POR), 7-dehydrocholesterol (SLO)</li>
+    </ul></div>
+</div>
+<div class="pearl"><b>Mini-puberty window (about 0–6 months; peaks at 1–3 months in boys):</b> LH, FSH, T, AMH and inhibin B are all measurable without stimulation. Use this window! Outside it, the HPG axis is quiescent and you need hCG.</div>
+<div class="pearl"><b>AMH is the key Sertoli cell marker.</b> A high value in a "girl" means testicular tissue is present. An undetectable value in a boy with non-palpable gonads means anorchia. Low AMH with Müllerian structures points to dysgenesis.</div>
+</section>
+
+<!-- ============ MASTER FLOW ============ -->
+<section id="flow">
+<h2>5. Master flowchart</h2>
+<div class="flow">
+  <div class="node start">Atypical genitalia / suspected DSD (newborn, child, or adolescent)</div>
+  <div class="arrow">▼</div>
+  <div class="node" style="background:var(--eml);border:2px solid var(--em)"><b>Step 0 (stabilise):</b> hydration, BP, glucose, Na/K. Non-palpable gonads → assume CAH and monitor. <b>Don't assign sex yet.</b> Avoid naming. Tell the parents: "the genitals are still developing; we'll find out why."</div>
+  <div class="arrow">▼</div>
+  <div class="node step"><b>Step 1:</b> history + exam (Prader / EMS / Quigley), <b>gonads palpable?</b>, dysmorphism</div>
+  <div class="arrow">▼</div>
+  <div class="node step"><b>Step 2:</b> rapid karyotype (QF-PCR/FISH SRY) + USG (uterus? gonads? adrenals?) + 17-OHP (≥36 h) + electrolytes + T, LH, FSH, AMH</div>
+  <div class="arrow">▼</div>
+  <div class="node decide">Step 3: KARYOTYPE decides the branch</div>
+  <div class="arrow">▼</div>
+  <div class="cols">
+    <div class="col XX"><div class="ch">46,XX DSD<small>Most often non-palpable gonads + uterus + virilisation</small></div>
+      <div class="cb"><div class="k">→ Androgen excess (CAH ≫ others) or gonadal (ovotesticular / testicular DSD)</div><div class="b" style="text-align:center"><a href="#xx">Go to the 46,XX flowchart ▼</a></div></div></div>
+    <div class="col XY"><div class="ch">46,XY DSD<small>Undervirilised male / female phenotype</small></div>
+      <div class="cb"><div class="k">→ AMH + T (+ precursors) + Müllerian structures split gonadal dysgenesis vs androgen synthesis vs androgen action</div><div class="b" style="text-align:center"><a href="#xy">Go to the 46,XY flowchart ▼</a></div></div></div>
+    <div class="col SC"><div class="ch">Sex-chromosome DSD<small>Mosaics / aneuploidy</small></div>
+      <div class="cb">
+        <div class="br">
+          <div class="b"><div class="cond">45,X/46,XY</div><span class="dx">Mixed gonadal dysgenesis</span> <span class="tag u">U</span><ul><li>Asymmetric: streak + dysgenetic testis</li><li>Hemi-uterus on the streak side</li><li>Short, Turner features</li><li class="red">High tumour risk</li><li>About 90% detected prenatally have <b>normal male</b> genitalia</li></ul></div>
+          <div class="b"><div class="cond">46,XX/46,XY</div><span class="dx">Chimerism → ovotesticular DSD</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">47,XXY (&amp; 48,XXYY, 49,XXXXY)</div><span class="dx">Klinefelter</span> <span class="tag c">C</span><ul><li>Rarely ambiguous; small firm testes, tall, gynaecomastia, azoospermia</li><li>Higher-grade aneuploidy causes micropenis and ID</li></ul></div>
+          <div class="b"><div class="cond">45,X &amp; variants</div><span class="dx">Turner</span> <span class="tag c">C</span><ul><li>Female genitalia; look for Y material if there's virilisation or a marker chromosome</li></ul></div>
+        </div></div></div>
+  </div>
+</div>
+<div class="pearl"><b>Bedside shortcut:</b> <b>No gonads palpable</b> → 46,XX CAH is the top suspect (but 46,XY with abdominal gonads is still possible). <b>One gonad palpable, one not</b> → think 45,X/46,XY MGD or ovotesticular DSD. <b>Both palpable</b> → 46,XY DSD (or 46,XX testicular DSD).</div>
+</section>
+
+<!-- ============ 46,XX FLOW ============ -->
+<section id="xx">
+<h2>6. 46,XX DSD flowchart</h2>
+<div class="flow">
+  <div class="node start" style="background:var(--xx)">46,XX with virilised / atypical genitalia</div>
+  <div class="arrow">▼</div>
+  <div class="node decide">Gonads palpable? (testicular tissue present?) + Müllerian structures on USG</div>
+  <div class="arrow">▼</div>
+  <div class="cols">
+    <div class="col XX"><div class="ch">A. NON-palpable gonads, uterus present<small>Ovaries present; androgen came from adrenal, placenta or mother</small></div>
+      <div class="cb">
+        <div class="k">17-OHP (≥36 h) ± ACTH stim / LC-MS-MS steroid profile</div>
+        <div class="br">
+          <div class="b"><div class="cond">17-OHP markedly ↑, ↑21-deoxycortisol, ± salt wasting (↓Na ↑K ↑renin)</div><span class="dx">21-hydroxylase deficiency</span> <span class="tag c">C</span><ul><li>About 95% of all CAH</li><li>CYP21A2, AR</li><li>Salt-wasting about 75% of classic cases; simple virilising about 25%</li></ul></div>
+          <div class="b"><div class="cond">↑11-deoxycortisol, ↑DOC, ↓renin, hypertension (later), ± hypoK</div><span class="dx">11β-hydroxylase deficiency</span> <span class="tag u">U</span><ul><li>CYP11B1; about 5–8% of CAH</li><li>17-OHP mildly ↑ (can be misread as 21-OHD)</li></ul></div>
+          <div class="b"><div class="cond">↑DHEA, ↑17-OH-pregnenolone (Δ5:Δ4 ratio ↑), salt wasting</div><span class="dx">3β-HSD2 deficiency</span> <span class="tag r">R</span><ul><li>Only mild clitoromegaly in XX (from peripheral DHEA conversion)</li></ul></div>
+          <div class="b"><div class="cond">↑pregnenolone, ↑progesterone, ↑17-OHP; low androgens postnatally; skeletal malformations; <b>maternal virilisation</b></div><span class="dx">POR deficiency</span> <span class="tag r">R</span><ul><li>Antley-Bixler phenotype</li><li>Backdoor pathway → XX virilised</li><li>Partial cortisol deficiency → stress cover</li></ul></div>
+          <div class="b"><div class="cond">↑cortisol, ↑ACTH, no Cushingoid features, HTN, hypoK</div><span class="dx">Glucocorticoid resistance (NR3C1)</span> <span class="tag r">R</span></div>
+          <div class="b full"><div class="cond">Adrenal steroids NORMAL → maternal history</div>
+            <div class="br">
+              <div class="b"><span class="dx">Aromatase deficiency (CYP19A1)</span> <span class="tag r">R</span><ul><li>Mother virilised in pregnancy, resolves after delivery</li><li>Low maternal estriol</li><li>At puberty: no breasts, ovarian cysts, tall, delayed bone age</li></ul></div>
+              <div class="b"><span class="dx">Maternal luteoma / hyperreactio luteinalis</span> <span class="tag r">R</span><ul><li>Regresses post-partum</li><li>Infant androgens fall quickly</li></ul></div>
+              <div class="b"><span class="dx">Maternal tumour</span> <span class="tag r">R</span><ul><li>Sertoli-Leydig, Krukenberg, adrenal</li></ul></div>
+              <div class="b"><span class="dx">Exogenous androgens</span> <span class="tag r">R</span><ul><li>Danazol, testosterone, 19-nortestosterone progestins (e.g., norethisterone)</li></ul></div>
+              <div class="b"><span class="dx">Uncontrolled maternal CAH</span> <span class="tag r">R</span></div>
+              <div class="b"><span class="dx">Non-hormonal</span><ul><li>Cloacal anomalies, clitoral neurofibroma or haemangioma, MURCS</li></ul></div>
+            </div></div>
+        </div>
+      </div></div>
+
+    <div class="col XX"><div class="ch">B. PALPABLE gonad(s) / AMH ↑ / testicular tissue<small>Disorders of gonadal development in a 46,XX individual</small></div>
+      <div class="cb">
+        <div class="k">FISH/PCR for SRY + AMH, inhibin B, hCG test ± biopsy</div>
+        <div class="br">
+          <div class="b"><div class="cond">SRY positive (80–90%)</div><span class="dx">46,XX testicular DSD (SRY+)</span> <span class="tag u">U</span><ul><li>Yp translocated to X during paternal meiosis</li><li>Usually a normal male; 10–15% have hypospadias or ambiguity</li><li>Small testes, azoospermia (no AZF region → TESE futile), gynaecomastia</li><li>Shorter than Klinefelter</li></ul></div>
+          <div class="b"><div class="cond">SRY negative</div><span class="dx">46,XX testicular DSD (SRY−)</span> <span class="tag r">R</span><ul><li>SOX9 / SOX3 / SOX10 duplication (RevSex enhancer region)</li><li><b>NR5A1 p.R92W</b></li><li><b>RSPO1</b> (palmoplantar hyperkeratosis + SCC)</li><li>WNT4 loss (SERKAL)</li><li>More often ambiguous</li></ul></div>
+          <div class="b"><div class="cond">Ovarian + testicular tissue (often asymmetric), often a hemi-uterus</div><span class="dx">46,XX ovotesticular DSD</span> <span class="tag u">U</span><ul><li>The most common karyotype in OT-DSD; frequent in southern Africa</li><li>Usually SRY−</li><li><b>Diagnosis is histological</b> (follicles + seminiferous tubules)</li><li>Both AMH (testis) and E2 (ovary) responses</li><li>Cyclic haematuria in a male</li></ul></div>
+        </div>
+        <div class="k" style="margin-top:6px">C. Normal female external genitalia (presents later)</div>
+        <div class="br">
+          <div class="b"><span class="dx">46,XX gonadal dysgenesis / POI</span> <span class="tag u">U</span><ul><li>Delayed puberty, high FSH</li><li>FSHR, BMP15, NR5A1, STAG3, MCM8/9, Perrault genes</li></ul></div>
+          <div class="b"><span class="dx">MRKH / MURCS</span> <span class="tag c">C</span><ul><li>Müllerian agenesis; renal/skeletal anomalies</li><li>WNT4 variant with hyperandrogenism</li></ul></div>
+          <div class="b"><span class="dx">NC-CAH</span> <span class="tag c">C</span><ul><li>Normal at birth; precocious pubarche, hirsutism, oligomenorrhoea later</li></ul></div>
+        </div>
+      </div></div>
+  </div>
+</div>
+<div class="trap"><b>Trap:</b> a Prader 5 baby with no palpable gonads is <b>not</b> "a boy with bilateral undescended testes" until karyotype and 17-OHP have been checked. Missing salt-wasting CAH can be fatal.</div>
+</section>
+
+<!-- ============ 46,XY FLOW ============ -->
+<section id="xy">
+<h2>7. 46,XY DSD flowchart</h2>
+<div class="flow">
+  <div class="node start" style="background:var(--xy)">46,XY with undervirilisation / female phenotype</div>
+  <div class="arrow">▼</div>
+  <div class="node step">Measure in mini-puberty (or after hCG): <b>AMH, inhibin B, T, LH, FSH, androstenedione, DHT</b>, adrenal precursors / urine steroid profile. <b>USG for Müllerian structures.</b></div>
+  <div class="arrow">▼</div>
+  <div class="node decide">Is the testis FORMED (AMH/inhibin B normal) or DYSGENETIC (AMH low)?</div>
+  <div class="arrow">▼</div>
+  <div class="cols">
+
+    <!-- Gonadal dysgenesis -->
+    <div class="col XY"><div class="ch">A. AMH ↓, inhibin B ↓, T ↓ ± Müllerian remnants<small>Disorders of testicular development</small></div>
+      <div class="cb">
+        <div class="br">
+          <div class="b"><div class="cond">Female external, uterus present, streak gonads, high FSH at puberty</div><span class="dx">Complete GD (Swyer)</span> <span class="tag u">U</span><ul><li>SRY (10–15%), MAP3K1 (about 15%), NR5A1, DHH, CBX2, GATA4, ZFPM2, DMRT1</li><li class="red">Gonadectomy at diagnosis</li></ul></div>
+          <div class="b"><div class="cond">Ambiguous, variable Müllerian structures</div><span class="dx">Partial GD</span> <span class="tag u">U</span><ul><li>NR5A1, MAP3K1, WT1, DHX37…</li><li>Often asymmetric</li></ul></div>
+          <div class="b"><div class="cond">Spectrum from CGD to hypospadias to infertility ± adrenal insufficiency (rare)</div><span class="dx">NR5A1 (SF-1)</span> <span class="tag u">U</span><ul><li>Among the commonest monogenic causes</li><li>May <b>virilise at puberty</b> (mimics 5ARD/17β-HSD3)</li><li>Progressive gonadal failure</li></ul></div>
+          <div class="b"><div class="cond">+ early nephropathy (diffuse mesangial sclerosis), Wilms</div><span class="dx">Denys-Drash (WT1 exon 8/9)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Female/CGD + FSGS in adolescence, gonadoblastoma</div><span class="dx">Frasier (WT1 intron 9 KTS)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Wilms, aniridia, GU anomaly, ID</div><span class="dx">WAGR (11p13 deletion)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Bowed limbs, Pierre Robin, 11 rib pairs</div><span class="dx">Campomelic dysplasia (SOX9)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">GD + minifascicular neuropathy</div><span class="dx">DHH</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">ID, trigonocephaly</div><span class="dx">9p deletion (DMRT1)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Xp21 duplication</div><span class="dx">DAX1 (NR0B1) duplication</span> <span class="tag r">R</span><ul><li>DAX1 <i>loss</i> instead causes adrenal hypoplasia congenita + HH</li></ul></div>
+          <div class="b"><div class="cond">Lissencephaly, epilepsy</div><span class="dx">ARX (XLAG)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">α-thalassaemia, ID</div><span class="dx">ATRX</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Phenotype depends on timing of loss; AMH undetectable if anorchic</div><span class="dx">Testicular regression / anorchia</span> <span class="tag r">R</span><ul><li>DHX37 in some cases</li><li>Late loss: normal male, empty scrotum</li></ul></div>
+          <div class="b"><div class="cond">Testis + ovary tissue</div><span class="dx">46,XY ovotesticular DSD</span> <span class="tag r">R</span></div>
+        </div></div></div>
+
+    <!-- Androgen synthesis -->
+    <div class="col XY"><div class="ch">B. AMH normal/↑, NO Müllerian, T ↓<small>Testis formed, but androgen not made</small></div>
+      <div class="cb">
+        <div class="k">LH ↑. Look at precursors &amp; cortisol (is the adrenal involved?)</div>
+        <div class="br">
+          <div class="b"><div class="cond">All precursors ↓, no response to hCG, adrenal normal</div><span class="dx">LHCGR inactivation (Leydig hypoplasia)</span> <span class="tag r">R</span><ul><li>Female phenotype to micropenis</li></ul></div>
+          <div class="b"><div class="cond">Adrenal crisis, ALL steroids ↓, huge lipid-laden adrenals</div><span class="dx">Lipoid CAH (StAR)</span> <span class="tag r">R</span><ul><li>Japan, Korea, Palestine</li><li>Female external genitalia</li></ul></div>
+          <div class="b"><div class="cond">As StAR, but adrenals small or normal</div><span class="dx">CYP11A1 (P450scc)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">↑DHEA, ↑17-OH-pregnenolone, salt wasting</div><span class="dx">3β-HSD2</span> <span class="tag r">R</span><ul><li>XY undervirilised; XX mildly virilised</li></ul></div>
+          <div class="b"><div class="cond"><b>HTN + hypoK</b>, ↑DOC, ↑corticosterone, ↑progesterone; no crisis</div><span class="dx">17α-OH / 17,20-lyase (CYP17A1)</span> <span class="tag r">R</span><ul><li>Female phenotype, absent puberty</li></ul></div>
+          <div class="b"><div class="cond">Isolated 17,20-lyase defect + methaemoglobinaemia</div><span class="dx">Cytochrome b5 (CYB5A)</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Mixed CYP17/CYP21 pattern + skeletal anomalies, maternal virilisation</div><span class="dx">POR deficiency</span> <span class="tag r">R</span></div>
+          <div class="b"><div class="cond">Adrenal normal; <b>T:A4 &lt;0.8</b> after hCG</div><span class="dx">17β-HSD3 (HSD17B3)</span> <span class="tag u">U</span><ul><li>Female at birth, often with inguinal testes (mistaken for CAIS)</li><li>Virilises at puberty ± gynaecomastia</li></ul></div>
+          <div class="b"><div class="cond">↓7-dehydrocholesterol reductase: ↑7-DHC, low cholesterol</div><span class="dx">Smith-Lemli-Opitz (DHCR7)</span> <span class="tag r">R</span><ul><li>2–3 toe syndactyly, microcephaly, ID</li></ul></div>
+          <div class="b"><div class="cond">Normal classic pathway, ↓backdoor DHT</div><span class="dx">AKR1C2 / AKR1C4</span> <span class="tag r">R</span></div>
+        </div></div></div>
+
+    <!-- Androgen action + others -->
+    <div class="col XY"><div class="ch">C. AMH normal/↑, NO Müllerian, T normal/↑, LH ↑<small>Androgen made but not converted, or not sensed</small></div>
+      <div class="cb">
+        <div class="k">T:DHT ratio (after hCG) / urinary 5α:5β metabolites</div>
+        <div class="br">
+          <div class="b"><div class="cond">T:DHT ↑ (&gt;10; cut-offs vary)</div><span class="dx">5α-reductase 2 deficiency (SRD5A2)</span> <span class="tag u">U</span><ul><li>Pseudovaginal perineoscrotal hypospadias, blind vaginal pouch</li><li>Virilises at puberty; <b>no gynaecomastia</b>, sparse beard, small prostate</li><li>Dominican Republic "guevedoces", PNG, Turkey, consanguineous Indian families</li><li>Neonatal T:DHT can mislead, so confirm genetically</li></ul></div>
+          <div class="b"><div class="cond">T:DHT normal; Quigley 7 (no pubic hair, breasts at puberty)</div><span class="dx">CAIS (AR, X-linked)</span> <span class="tag u">U</span><ul><li>Inguinal hernia in a "girl"</li><li>Often <b>absent mini-puberty T surge</b></li></ul></div>
+          <div class="b"><div class="cond">T:DHT normal; Quigley 2–6, gynaecomastia at puberty</div><span class="dx">PAIS</span> <span class="tag r">R</span><ul><li>Only about 25–30% of clinical "PAIS" have an AR variant: look for NR5A1, 17β-HSD3, 5ARD mimics</li></ul></div>
+          <div class="b"><div class="cond">Normal male, infertile ± gynaecomastia</div><span class="dx">MAIS</span> <span class="tag r">R</span></div>
+        </div>
+        <div class="k" style="margin-top:6px">D. Everything normal or near-normal</div>
+        <div class="br">
+          <div class="b"><span class="dx">Isolated hypospadias</span> <span class="tag c">C</span><ul><li>About 1 in 200–300 boys</li><li>SGA/IUGR, placental insufficiency, multifactorial</li><li>Investigate if proximal or with cryptorchidism</li></ul></div>
+          <div class="b"><span class="dx">Syndromic</span> <span class="tag r">R</span><ul><li>Robinow, Aarskog, Opitz G/BBB, hand-foot-genital (HOXA13), CHARGE, Fraser</li></ul></div>
+          <div class="b"><span class="dx">Cloacal exstrophy / aphallia</span> <span class="tag r">R</span></div>
+          <div class="b"><span class="dx">Maternal progestins / endocrine disruptors</span> <span class="tag r">R</span></div>
+        </div>
+        <div class="k" style="margin-top:6px">E. Small but WELL-formed penis, LH/FSH/T ↓</div>
+        <div class="br">
+          <div class="b"><span class="dx">CHH / Kallmann / hypopituitarism</span> <span class="tag u">U</span><ul><li>Micropenis ± cryptorchidism</li><li>Hypoglycaemia, prolonged jaundice, midline defects (hypopituitarism)</li><li>Anosmia in an older child (Kallmann)</li></ul></div>
+        </div>
+        <div class="k" style="margin-top:6px">F. Normal male + uterus/tubes</div>
+        <div class="br">
+          <div class="b"><span class="dx">PMDS</span> <span class="tag r">R</span><ul><li><b>AMH gene:</b> AMH ↓</li><li><b>AMHR2:</b> AMH normal/↑</li><li>Hernia uteri inguinalis, transverse testicular ectopia</li><li>Orchidopexy; protect the vasa</li></ul></div>
+        </div>
+      </div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ STEROIDOGENESIS ============ -->
+<section id="steroid">
+<h2>8. Steroidogenesis map (where each block sits)</h2>
+<div class="tablewrap">
+<div class="path">
+  <div class="st">Cholesterol</div><div class="ar">→<br><span class="en">StAR, CYP11A1</span></div><div class="st">Pregnenolone</div><div class="ar">→<br><span class="en">CYP17 (17α-OH)</span></div><div class="st">17-OH-Pregnenolone</div><div class="ar">→<br><span class="en">CYP17 (17,20-lyase) + POR + b5</span></div><div class="st and">DHEA</div><div></div><div></div>
+
+  <div></div><div></div><div class="ar">↓ <span class="en">3β-HSD2</span></div><div></div><div class="ar">↓ <span class="en">3β-HSD2</span></div><div></div><div class="ar">↓ <span class="en">3β-HSD2</span></div><div></div><div></div>
+
+  <div></div><div></div><div class="st">Progesterone</div><div class="ar">→<br><span class="en">CYP17</span></div><div class="st">17-OHP</div><div class="ar">→<br><span class="en">CYP17 lyase (minor in humans)</span></div><div class="st and">Androstenedione</div><div class="ar">→<br><span class="en">17β-HSD3</span></div><div class="st and">Testosterone</div>
+
+  <div></div><div></div><div class="ar">↓ <span class="en">CYP21A2</span></div><div></div><div class="ar">↓ <span class="en">CYP21A2</span></div><div></div><div class="ar">↓ <span class="en">CYP19</span></div><div></div><div class="ar">↓ <span class="en">5α-R2</span> / <span class="en">CYP19</span></div>
+
+  <div></div><div></div><div class="st min">DOC</div><div></div><div class="st glu">11-Deoxycortisol</div><div></div><div class="st est">Estrone</div><div></div><div class="st and">DHT / Estradiol</div>
+
+  <div></div><div></div><div class="ar">↓ <span class="en">CYP11B1/B2</span></div><div></div><div class="ar">↓ <span class="en">CYP11B1</span></div><div></div><div></div><div></div><div></div>
+
+  <div></div><div></div><div class="st min">Corticosterone → (CYP11B2) → Aldosterone</div><div></div><div class="st glu">Cortisol</div><div></div><div></div><div></div><div></div>
+</div>
+</div>
+<div class="pearl"><b>Backdoor pathway:</b> 17-OHP → 17-OH-dihydroprogesterone → androsterone → DHT (via SRD5A1, AKR1C2/4), bypassing testosterone. It explains why 21-OHD and POR deficiency virilise 46,XX fetuses, and why AKR1C2/4 defects undervirilise XY.</div>
+<div class="pearl"><b>Rule of thumb:</b> blocks <b>before</b> CYP21 (StAR, CYP11A1, 3β-HSD2, CYP17, POR) undervirilise XY. Blocks <b>after</b> the androgen branch point (CYP21, CYP11B1) virilise XX. 3β-HSD2 and POR do both.</div>
+</section>
+
+<!-- ============ CAH TABLE ============ -->
+<section id="cah">
+<h2>9. CAH comparison table</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Enzyme (gene)</th><th>46,XX genitalia</th><th>46,XY genitalia</th><th>Salt / BP</th><th>Key elevated markers</th><th>Distinctive clues</th></tr></thead>
+<tbody>
+<tr><td><b>21-OH (CYP21A2)</b></td><td>Virilised (Prader 1–5)</td><td>Normal</td><td>Salt wasting (75% classic), ↓BP</td><td>17-OHP, 21-deoxycortisol, A4, renin</td><td>Most common; hyperpigmentation; crisis on days 7–14</td></tr>
+<tr><td><b>11β-OH (CYP11B1)</b></td><td>Virilised</td><td>Normal</td><td><b>HTN</b>, ↓renin, ± ↓K</td><td>11-deoxycortisol, DOC</td><td>HTN often appears after infancy</td></tr>
+<tr><td><b>3β-HSD2 (HSD3B2)</b></td><td>Mild clitoromegaly</td><td>Undervirilised</td><td>Salt wasting</td><td>DHEA, 17-OH-pregnenolone, Δ5:Δ4 ratio</td><td>Affects both sexes</td></tr>
+<tr><td><b>17α-OH/17,20-lyase (CYP17A1)</b></td><td>Normal (absent puberty)</td><td>Female / undervirilised</td><td><b>HTN, ↓K</b></td><td>DOC, corticosterone, progesterone</td><td>No adrenal crisis (corticosterone covers glucocorticoid needs)</td></tr>
+<tr><td><b>POR</b></td><td>Virilised</td><td>Undervirilised</td><td>Usually normal</td><td>Pregnenolone, progesterone, 17-OHP</td><td>Antley-Bixler; maternal virilisation</td></tr>
+<tr><td><b>StAR (lipoid CAH)</b></td><td>Normal (± spontaneous puberty)</td><td>Female</td><td>Severe salt wasting</td><td>All low; ACTH and renin ↑↑</td><td>Huge lipid-laden adrenals</td></tr>
+<tr><td><b>CYP11A1</b></td><td>Normal</td><td>Female / undervirilised</td><td>Salt wasting</td><td>All low</td><td>Small or normal adrenals</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ DECODER ============ -->
+<section id="decode">
+<h2>10. Lab pattern decoder</h2>
+<h3>46,XY</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>AMH</th><th>T (basal / hCG)</th><th>LH</th><th>Müllerian</th><th>Special</th><th>Think</th></tr></thead>
+<tbody>
+<tr><td>↓</td><td>↓</td><td>↑</td><td>Present/partial</td><td>Inhibin B ↓</td><td>Complete / partial GD, MGD, testicular regression</td></tr>
+<tr><td>Undetectable</td><td>↓</td><td>↑↑</td><td>Absent (late loss)</td><td>No gonads</td><td>Anorchia (vanishing testes)</td></tr>
+<tr><td>N/↑</td><td>↓</td><td>↑</td><td>Absent</td><td>Precursors ↓, no hCG response</td><td>LHCGR inactivation</td></tr>
+<tr><td>N/↑</td><td>↓</td><td>↑</td><td>Absent</td><td>Precursors ↑ / cortisol ↓</td><td>StAR, CYP11A1, 3β-HSD2, CYP17A1, POR</td></tr>
+<tr><td>N/↑</td><td>↓ (A4 ↑)</td><td>↑</td><td>Absent</td><td>T:A4 &lt;0.8</td><td>17β-HSD3</td></tr>
+<tr><td>N/↑</td><td>N/↑</td><td>↑</td><td>Absent</td><td>T:DHT ↑</td><td>5α-reductase 2</td></tr>
+<tr><td>N/↑↑</td><td>N/↑↑</td><td>↑</td><td>Absent</td><td>T:DHT N</td><td>AIS (CAIS/PAIS)</td></tr>
+<tr><td>N (low-N)</td><td>↓</td><td>↓</td><td>Absent</td><td>Well-formed micropenis</td><td>CHH / hypopituitarism</td></tr>
+<tr><td>↓ or N/↑</td><td>N</td><td>N</td><td><b>Present</b> in a normal male</td><td>—</td><td>PMDS (AMH vs AMHR2)</td></tr>
+<tr><td>N</td><td>N</td><td>N</td><td>Absent</td><td>—</td><td>Isolated hypospadias, SGA, syndromic, unknown</td></tr>
+</tbody></table></div>
+<h3>46,XX</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Finding</th><th>Think</th></tr></thead>
+<tbody>
+<tr><td>17-OHP ↑↑, ↑21-deoxycortisol, ↑renin, ↓Na/↑K</td><td>21-OHD CAH</td></tr>
+<tr><td>11-deoxycortisol ↑, DOC ↑, ↓renin, HTN</td><td>11β-OHD</td></tr>
+<tr><td>DHEA, 17-OH-pregnenolone ↑, salt wasting</td><td>3β-HSD2</td></tr>
+<tr><td>Progesterone, pregnenolone, 17-OHP ↑ + skeletal anomalies + maternal virilisation</td><td>POR deficiency</td></tr>
+<tr><td>Normal adrenal steroids + maternal virilisation in pregnancy</td><td>Aromatase deficiency, luteoma, maternal tumour or drugs</td></tr>
+<tr><td>AMH ↑ / inhibin B detectable / T rises with hCG</td><td>Testicular tissue → ovotesticular or testicular DSD (SRY FISH)</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ MEGA TABLE ============ -->
+<section id="mega">
+<h2>11. Mega table — every DSD at a glance</h2>
+<div class="controls">
+  <input id="q" placeholder="Search: hypertension, Wilms, gynaecomastia, gonadectomy, Müllerian, NR5A1…" oninput="ft()">
+  <button class="fb on" data-k="f" data-v="all" onclick="sf(this)">All</button>
+  <button class="fb" data-k="f" data-v="C" onclick="sf(this)">Common</button>
+  <button class="fb" data-k="f" data-v="U" onclick="sf(this)">Uncommon</button>
+  <button class="fb" data-k="f" data-v="R" onclick="sf(this)">Rare</button>
+  <span style="width:10px"></span>
+  <button class="gb on" data-v="all" onclick="sg(this)">All groups</button>
+  <button class="gb" data-v="XX" onclick="sg(this)">46,XX</button>
+  <button class="gb" data-v="XY" onclick="sg(this)">46,XY</button>
+  <button class="gb" data-v="SC" onclick="sg(this)">Sex chrom</button>
+</div>
+<div class="tablewrap">
+<table id="mt">
+<thead><tr><th>Condition</th><th>Freq</th><th>Gene / inheritance</th><th>External genitalia</th><th>Müllerian</th><th>Gonads</th><th>Key labs</th><th>Clinical clues</th><th>Management / tumour risk</th></tr></thead>
+<tbody>
+<tr><td class="grp" colspan="9">46,XX DSD — Androgen excess</td></tr>
+<tr data-f="C" data-g="XX"><td>21-OHD CAH (classic)</td><td>C</td><td>CYP21A2, AR</td><td>Prader 1–5</td><td>Present</td><td>Ovaries</td><td>↑17-OHP, ↑21-deoxycortisol, ↑A4, ↑renin</td><td>Salt crisis on days 7–14, hyperpigmentation</td><td>HC + fludrocortisone + NaCl, stress dosing; usually raised female; fertile</td></tr>
+<tr data-f="U" data-g="XX"><td>11β-OHD CAH</td><td>U</td><td>CYP11B1, AR</td><td>Virilised</td><td>Present</td><td>Ovaries</td><td>↑11-deoxycortisol, ↑DOC, ↓renin</td><td>HTN, hypoK</td><td>HC (suppresses DOC → BP improves)</td></tr>
+<tr data-f="R" data-g="XX"><td>3β-HSD2 deficiency (XX)</td><td>R</td><td>HSD3B2, AR</td><td>Mild clitoromegaly</td><td>Present</td><td>Ovaries</td><td>↑Δ5 steroids</td><td>Salt wasting</td><td>HC + FC</td></tr>
+<tr data-f="R" data-g="XX"><td>POR deficiency (XX)</td><td>R</td><td>POR, AR</td><td>Virilised</td><td>Present</td><td>Ovaries (cysts later)</td><td>↑Preg, ↑Prog, ↑17-OHP</td><td>Antley-Bixler, maternal virilisation</td><td>Stress HC, orthopaedics</td></tr>
+<tr data-f="R" data-g="XX"><td>Glucocorticoid resistance</td><td>R</td><td>NR3C1</td><td>Virilised</td><td>Present</td><td>Ovaries</td><td>↑cortisol, ↑ACTH</td><td>HTN, hypoK, no Cushing's</td><td>Dexamethasone</td></tr>
+<tr data-f="R" data-g="XX"><td>Aromatase deficiency</td><td>R</td><td>CYP19A1, AR</td><td>Virilised</td><td>Present</td><td>Ovaries (cysts)</td><td>↑A4/T, ↓E2, ↑FSH</td><td>Maternal virilisation; tall, no breasts at puberty</td><td>Estrogen replacement</td></tr>
+<tr data-f="R" data-g="XX"><td>Maternal luteoma / hyperreactio luteinalis / tumour</td><td>R</td><td>—</td><td>Virilised</td><td>Present</td><td>Ovaries</td><td>Infant androgens fall post-natally</td><td>Mother virilised</td><td>Observation</td></tr>
+<tr data-f="R" data-g="XX"><td>Exogenous androgens / progestins</td><td>R</td><td>—</td><td>Virilised</td><td>Present</td><td>Ovaries</td><td>Normal</td><td>Drug history</td><td>Non-progressive</td></tr>
+<tr><td class="grp" colspan="9">46,XX DSD — Gonadal development</td></tr>
+<tr data-f="U" data-g="XX"><td>46,XX testicular DSD (SRY+)</td><td>U</td><td>Yp-to-X translocation</td><td>Male (10–15% hypospadias)</td><td>Absent</td><td>Small testes</td><td>↑LH/FSH, ↓T (adult), SRY FISH+</td><td>Infertile, gynaecomastia, shorter than Klinefelter</td><td>Testosterone; TESE futile (no AZF)</td></tr>
+<tr data-f="R" data-g="XX"><td>46,XX testicular DSD (SRY−)</td><td>R</td><td>SOX9/SOX3/SOX10 dup, NR5A1 R92W, RSPO1, WNT4</td><td>Often ambiguous</td><td>±</td><td>Testes / ovotestes</td><td>AMH ↑, SRY−</td><td>Palmoplantar keratoderma (RSPO1)</td><td>MDT; skin SCC surveillance (RSPO1)</td></tr>
+<tr data-f="U" data-g="XX"><td>46,XX ovotesticular DSD</td><td>U</td><td>Mostly unknown, SRY−</td><td>Ambiguous, asymmetric</td><td>Often hemi-uterus</td><td>Ovotestis / ovary + testis</td><td>AMH ↑ + E2 response; biopsy diagnostic</td><td>Cyclic haematuria in a male</td><td>Remove discordant tissue; tumour risk about 3%</td></tr>
+<tr data-f="U" data-g="XX"><td>46,XX gonadal dysgenesis / POI</td><td>U</td><td>FSHR, BMP15, NR5A1, STAG3, MCM8/9</td><td>Normal female</td><td>Present</td><td>Streak</td><td>↑FSH, ↓E2, ↓AMH</td><td>Delayed puberty</td><td>Puberty induction, HRT</td></tr>
+<tr data-f="C" data-g="XX"><td>MRKH / MURCS</td><td>C</td><td>Mostly unknown; WNT4, HNF1B, LHX1, TBX6</td><td>Normal female</td><td>Absent</td><td>Ovaries</td><td>Normal</td><td>Primary amenorrhoea, renal/skeletal anomalies</td><td>Vaginal dilators, surrogacy, uterus transplant</td></tr>
+
+<tr><td class="grp" colspan="9">46,XY DSD — Gonadal development</td></tr>
+<tr data-f="U" data-g="XY"><td>Complete GD (Swyer)</td><td>U</td><td>SRY, MAP3K1, NR5A1, DHH, CBX2, GATA4, ZFPM2</td><td>Female</td><td>Present</td><td>Streak</td><td>↓T, ↓AMH, ↑FSH at puberty</td><td>Primary amenorrhoea, no breasts</td><td class="red">Gonadectomy at diagnosis (15–35%); HRT; donor-oocyte pregnancy possible</td></tr>
+<tr data-f="U" data-g="XY"><td>Partial GD</td><td>U</td><td>NR5A1, MAP3K1, WT1, DHX37</td><td>Ambiguous</td><td>Variable</td><td>Dysgenetic testes</td><td>↓AMH, ↓inhibin B</td><td>Asymmetric</td><td>Abdominal gonads: high risk → remove; scrotal: monitor</td></tr>
+<tr data-f="U" data-g="XY"><td>NR5A1 (SF-1) defects</td><td>U</td><td>AD / de novo</td><td>Female → hypospadias → normal</td><td>±</td><td>Dysgenetic</td><td>Variable; adrenal insufficiency rare</td><td>Virilisation at puberty; male infertility</td><td>Long-term gonadal failure; fertility preservation</td></tr>
+<tr data-f="R" data-g="XY"><td>Denys-Drash</td><td>R</td><td>WT1 exon 8/9</td><td>Ambiguous</td><td>±</td><td>Dysgenetic</td><td>Proteinuria</td><td>Early nephropathy, Wilms</td><td class="red">Gonadectomy (about 40%); renal surveillance</td></tr>
+<tr data-f="R" data-g="XY"><td>Frasier</td><td>R</td><td>WT1 intron 9 (KTS)</td><td>Female</td><td>Present</td><td>Streak</td><td>Proteinuria (FSGS) in adolescence</td><td>Primary amenorrhoea + nephrotic</td><td class="red">Gonadectomy (about 60% gonadoblastoma)</td></tr>
+<tr data-f="R" data-g="XY"><td>WAGR</td><td>R</td><td>11p13 deletion</td><td>Hypospadias / cryptorchid</td><td>Absent</td><td>Testes</td><td>—</td><td>Aniridia, Wilms, ID</td><td>Wilms surveillance</td></tr>
+<tr data-f="R" data-g="XY"><td>Campomelic dysplasia</td><td>R</td><td>SOX9, AD</td><td>Female / ambiguous (about 75%)</td><td>±</td><td>Dysgenetic</td><td>—</td><td>Bowed limbs, Pierre Robin, airway problems</td><td>Often lethal neonatally</td></tr>
+<tr data-f="R" data-g="XY"><td>DHH</td><td>R</td><td>AR</td><td>Female / ambiguous</td><td>Present</td><td>Dysgenetic</td><td>—</td><td>Minifascicular neuropathy</td><td>Gonadectomy</td></tr>
+<tr data-f="R" data-g="XY"><td>9p deletion (DMRT1)</td><td>R</td><td>CNV</td><td>Ambiguous</td><td>±</td><td>Dysgenetic</td><td>Microarray</td><td>ID, trigonocephaly</td><td>MDT</td></tr>
+<tr data-f="R" data-g="XY"><td>DAX1 duplication (Xp21)</td><td>R</td><td>NR0B1 dup</td><td>Female / ambiguous</td><td>Present</td><td>Dysgenetic</td><td>Microarray</td><td>±ID</td><td>Gonadectomy</td></tr>
+<tr data-f="R" data-g="XY"><td>ARX (XLAG) / ATRX</td><td>R</td><td>X-linked</td><td>Ambiguous</td><td>±</td><td>Dysgenetic</td><td>—</td><td>Lissencephaly / α-thal + ID</td><td>Supportive</td></tr>
+<tr data-f="R" data-g="XY"><td>Testicular regression / anorchia</td><td>R</td><td>DHX37 (some)</td><td>Depends on timing</td><td>Absent (if late)</td><td>None</td><td>AMH undetectable, ↑FSH/LH</td><td>Empty scrotum</td><td>Testosterone, prosthesis</td></tr>
+<tr data-f="R" data-g="XY"><td>46,XY ovotesticular DSD</td><td>R</td><td>Various</td><td>Ambiguous</td><td>±</td><td>Ovotestis</td><td>Biopsy</td><td>Asymmetric</td><td>MDT</td></tr>
+
+<tr><td class="grp" colspan="9">46,XY DSD — Androgen synthesis</td></tr>
+<tr data-f="R" data-g="XY"><td>LHCGR inactivation</td><td>R</td><td>AR</td><td>Female → micropenis</td><td>Absent</td><td>Testes (no Leydig cells)</td><td>↑LH, ↓T, no hCG response</td><td>Inguinal testes</td><td>Low tumour risk; sex-of-rearing based</td></tr>
+<tr data-f="R" data-g="XY"><td>Lipoid CAH (StAR)</td><td>R</td><td>STAR, AR</td><td>Female</td><td>Absent</td><td>Testes</td><td>All steroids ↓</td><td>Adrenal crisis, huge adrenals</td><td>HC + FC + NaCl; HRT</td></tr>
+<tr data-f="R" data-g="XY"><td>CYP11A1</td><td>R</td><td>AR</td><td>Female / ambiguous</td><td>Absent</td><td>Testes</td><td>All ↓</td><td>Adrenal insufficiency</td><td>HC + FC</td></tr>
+<tr data-f="R" data-g="XY"><td>3β-HSD2 (XY)</td><td>R</td><td>HSD3B2</td><td>Undervirilised</td><td>Absent</td><td>Testes</td><td>↑Δ5 steroids</td><td>Salt wasting</td><td>HC + FC, T</td></tr>
+<tr data-f="R" data-g="XY"><td>17α-OH / 17,20-lyase (XY)</td><td>R</td><td>CYP17A1</td><td>Female / ambiguous</td><td>Absent</td><td>Testes</td><td>↑DOC, ↑corticosterone, ↑progesterone</td><td>HTN, hypoK, absent puberty</td><td>Glucocorticoid, HRT, gonadectomy if female</td></tr>
+<tr data-f="R" data-g="XY"><td>Cytochrome b5</td><td>R</td><td>CYB5A</td><td>Undervirilised</td><td>Absent</td><td>Testes</td><td>Isolated lyase defect</td><td>Methaemoglobinaemia</td><td>—</td></tr>
+<tr data-f="R" data-g="XY"><td>POR deficiency (XY)</td><td>R</td><td>POR</td><td>Undervirilised</td><td>Absent</td><td>Testes</td><td>Mixed CYP17/21 pattern</td><td>Skeletal anomalies</td><td>Stress HC</td></tr>
+<tr data-f="U" data-g="XY"><td>17β-HSD3 deficiency</td><td>U</td><td>HSD17B3, AR</td><td>Female / ambiguous</td><td>Absent</td><td>Inguinal testes</td><td>T:A4 &lt;0.8</td><td>Virilises at puberty ± gynaecomastia</td><td>Tumour about 28%; gender change in a substantial minority</td></tr>
+<tr data-f="U" data-g="XY"><td>5α-reductase 2 deficiency</td><td>U</td><td>SRD5A2, AR</td><td>Ambiguous / PPSH</td><td>Absent</td><td>Testes</td><td>T:DHT ↑; urinary 5α:5β ↓</td><td>Virilises at puberty, no gynaecomastia</td><td>DHT gel; about 55–65% raised female change to male; fertility possible with ART</td></tr>
+<tr data-f="R" data-g="XY"><td>Smith-Lemli-Opitz</td><td>R</td><td>DHCR7, AR</td><td>Ambiguous</td><td>Absent</td><td>Testes</td><td>↑7-DHC, ↓cholesterol</td><td>2–3 toe syndactyly, microcephaly, ID</td><td>Cholesterol supplementation</td></tr>
+<tr data-f="R" data-g="XY"><td>Backdoor pathway (AKR1C2/4)</td><td>R</td><td>AR</td><td>Undervirilised</td><td>Absent</td><td>Testes</td><td>Normal classic pathway</td><td>—</td><td>—</td></tr>
+
+<tr><td class="grp" colspan="9">46,XY DSD — Androgen action / AMH / other</td></tr>
+<tr data-f="U" data-g="XY"><td>CAIS</td><td>U</td><td>AR, X-linked</td><td>Female, blind vagina</td><td>Absent</td><td>Testes (inguinal/abdominal)</td><td>Male-range T, ↑LH, ↑AMH; may lack mini-puberty surge</td><td>Hernia, sparse hair, breasts at puberty</td><td>Low pre-pubertal risk (about 2%): defer gonadectomy or keep with surveillance; dilators</td></tr>
+<tr data-f="R" data-g="XY"><td>PAIS</td><td>R</td><td>AR</td><td>Quigley 2–6</td><td>Absent</td><td>Testes</td><td>↑T, ↑LH</td><td>Gynaecomastia at puberty</td><td>High-dose T trial; non-scrotal gonads high risk (about 50%)</td></tr>
+<tr data-f="R" data-g="XY"><td>MAIS</td><td>R</td><td>AR</td><td>Normal male</td><td>Absent</td><td>Testes</td><td>↑T, ↑LH</td><td>Infertility, gynaecomastia</td><td>ART</td></tr>
+<tr data-f="R" data-g="XY"><td>PMDS</td><td>R</td><td>AMH / AMHR2, AR</td><td>Normal male</td><td><b>Present</b></td><td>Testes (cryptorchid)</td><td>AMH ↓ (type I) / N-↑ (type II)</td><td>Hernia uteri inguinalis, transverse testicular ectopia</td><td>Orchidopexy, preserve vasa</td></tr>
+<tr data-f="C" data-g="XY"><td>Isolated hypospadias</td><td>C</td><td>Multifactorial</td><td>Hypospadias</td><td>Absent</td><td>Testes</td><td>Usually normal</td><td>SGA/IUGR</td><td>Repair at 6–18 months</td></tr>
+<tr data-f="U" data-g="XY"><td>CHH / hypopituitarism (micropenis)</td><td>U</td><td>ANOS1, FGFR1, PROP1, HESX1…</td><td>Well-formed micropenis</td><td>Absent</td><td>Small / undescended testes</td><td>↓LH/FSH/T in mini-puberty</td><td>Hypoglycaemia, jaundice, midline defects, anosmia</td><td>T enanthate 25 mg IM monthly × 3 (infancy); replace other axes</td></tr>
+<tr data-f="R" data-g="XY"><td>Syndromic (Robinow, Aarskog, Opitz, HOXA13, CHARGE, Fraser)</td><td>R</td><td>Various</td><td>Variable</td><td>Absent</td><td>Testes</td><td>Normal</td><td>Dysmorphism</td><td>Genetics</td></tr>
+<tr data-f="R" data-g="XY"><td>Cloacal exstrophy / aphallia</td><td>R</td><td>—</td><td>Absent or bifid phallus</td><td>—</td><td>Testes</td><td>Normal</td><td>Anatomical</td><td>Many XY individuals develop male identity even if raised female</td></tr>
+
+<tr><td class="grp" colspan="9">Sex-chromosome DSD</td></tr>
+<tr data-f="C" data-g="SC"><td>Turner (45,X & variants)</td><td>C</td><td>Aneuploidy</td><td>Female</td><td>Present</td><td>Streak</td><td>↑FSH</td><td>Short, stigmata, cardiac/renal</td><td>GH, puberty induction; gonadectomy if Y material (about 12%)</td></tr>
+<tr data-f="C" data-g="SC"><td>Klinefelter (47,XXY)</td><td>C</td><td>Aneuploidy</td><td>Male (micropenis in higher-grade)</td><td>Absent</td><td>Small firm testes</td><td>↑FSH/LH, ↓T</td><td>Tall, gynaecomastia, learning issues</td><td>T; micro-TESE</td></tr>
+<tr data-f="U" data-g="SC"><td>45,X/46,XY mixed GD</td><td>U</td><td>Mosaic</td><td>Male → ambiguous → female</td><td>Often hemi-uterus</td><td>Streak + dysgenetic testis</td><td>↓AMH, ↓T response</td><td>Asymmetry, short stature</td><td class="red">High tumour risk (15–35%); GH; cardiac/renal screen</td></tr>
+<tr data-f="R" data-g="SC"><td>46,XX/46,XY chimerism</td><td>R</td><td>Chimera</td><td>Ambiguous</td><td>±</td><td>Ovotestis</td><td>Biopsy</td><td>Patchy</td><td>MDT</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ GENES ============ -->
+<section id="genes">
+<h2>12. Gonadal development genes — mechanism cheat-sheet</h2>
+<div class="grid g3">
+  <div class="box"><h4>Pro-testis (loss → 46,XY GD)</h4>
+    <ul><li><b>SRY</b> (Yp11.3): switches on SOX9</li><li><b>SOX9</b>: Sertoli differentiation; gain → 46,XX testicular DSD</li><li><b>NR5A1/SF-1</b>: gonad + adrenal</li><li><b>WT1</b>: bipotential gonad + kidney</li><li><b>MAP3K1</b> (gain-of-function tilts toward the ovarian pathway)</li><li>GATA4, ZFPM2/FOG2, CBX2, DMRT1, DHH, FGF9, SOX8, DHX37</li></ul></div>
+  <div class="box"><h4>Pro-ovary / anti-testis (gain → 46,XY GD; loss → 46,XX testicular DSD)</h4>
+    <ul><li><b>DAX1 (NR0B1)</b>: duplication → XY GD</li><li><b>WNT4</b>: duplication → XY GD; loss → SERKAL in XX</li><li><b>RSPO1</b>: loss → XX testicular DSD + keratoderma</li><li><b>FOXL2</b>: maintains the ovary (BPES)</li></ul></div>
+  <div class="box"><h4>Remember</h4>
+    <ul><li>Gonad is bipotential until about 6 weeks; SRY acts at about 6–7 weeks</li><li>AMH from Sertoli cells (8–10 weeks) regresses the Müllerian ducts</li><li>T from Leydig cells (8–12 weeks) stabilises the Wolffian ducts (local, high concentration)</li><li>DHT (5α-R2) virilises the external genitalia and prostate</li><li>The masculinisation programming window is about 8–14 weeks; phallic growth happens later in gestation</li></ul></div>
+</div>
+</section>
+
+<!-- ============ MANAGEMENT ============ -->
+<section id="mgmt">
+<h2>13. Management principles</h2>
+<div class="grid g2">
+  <div class="box"><h4>MDT & first conversation</h4>
+    <ul>
+      <li>Team: paediatric endocrinology, urology/surgery, genetics, psychology, neonatology, radiology, biochemistry, gynaecology, ethics, social work</li>
+      <li>Say "your baby", not "he/she" or "it". Explain that genital development is still completing in a way you need to understand.</li>
+      <li>Defer sex assignment and naming until the work-up is done (usually days to weeks). Check local rules on birth registration.</li>
+      <li>One consistent spokesperson; written information; peer-support groups</li>
+    </ul></div>
+  <div class="box"><h4>Sex-of-rearing considerations</h4>
+    <ul>
+      <li>Diagnosis and the <b>expected gender identity outcome</b> from long-term data</li>
+      <li>Genital anatomy and surgical options</li>
+      <li>Fertility potential</li>
+      <li>Need for lifelong hormone replacement and responsiveness to androgens</li>
+      <li>Family's cultural and religious views (important in India)</li>
+    </ul>
+    <table>
+      <tr><th>Condition</th><th>Usual outcome data</th></tr>
+      <tr><td>46,XX CAH</td><td>&gt;90% female identity when raised female (even Prader 4–5)</td></tr>
+      <tr><td>CAIS</td><td>Female identity almost universal</td></tr>
+      <tr><td>5ARD (raised female)</td><td>About 55–65% transition to male</td></tr>
+      <tr><td>17β-HSD3 (raised female)</td><td>About 40–60% transition</td></tr>
+      <tr><td>PAIS</td><td>About 25% dissatisfied with either assigned sex</td></tr>
+      <tr><td>MGD / PGD</td><td>Variable; depends on EMS and gonad function</td></tr>
+    </table></div>
+  <div class="box"><h4>Gonadal germ cell tumour risk (Cools et al. 2006 framework)</h4>
+    <table>
+      <tr><th>Risk</th><th>Condition (approx. %)</th><th>Action</th></tr>
+      <tr><td class="red">High</td><td>GD with Y, intra-abdominal (15–35); PAIS non-scrotal (50); Frasier (60); Denys-Drash (40)</td><td>Gonadectomy (at diagnosis)</td></tr>
+      <tr><td>Intermediate</td><td>Turner with Y (12); 17β-HSD3 (28); GD scrotal; PAIS scrotal</td><td>Gonadectomy vs biopsy + monitoring</td></tr>
+      <tr><td>Low</td><td>CAIS (2); ovotesticular (3); Turner without Y (1)</td><td>Defer / surveillance; remove discordant tissue</td></tr>
+      <tr><td>Uncertain</td><td>5ARD, Leydig cell hypoplasia</td><td>Individualise</td></tr>
+    </table></div>
+  <div class="box"><h4>Hormonal treatment</h4>
+    <ul>
+      <li><b>CAH:</b> hydrocortisone 10–15 mg/m²/day in 3 doses; fludrocortisone 0.05–0.2 mg/day; NaCl 1–2 g/day in infancy</li>
+      <li><b>Stress dosing:</b> 2–3× oral dose when ill. IM hydrocortisone 25 mg (&lt;3 y), 50 mg (3–12 y), 100 mg (adolescent/adult). Give an emergency card and teach the parents.</li>
+      <li><b>Micropenis:</b> T enanthate 25 mg IM every 4 weeks × 3 (infancy). DHT gel for 5ARD. High-dose T trial in PAIS.</li>
+      <li><b>Puberty induction:</b> low-dose transdermal E2 escalated over 2–3 years (raised female); T escalated similarly (raised male)</li>
+      <li><b>Prenatal dexamethasone for CAH:</b> not recommended outside research protocols (Endocrine Society 2018)</li>
+    </ul></div>
+  <div class="box"><h4>Surgery (contested area — know both sides)</h4>
+    <ul>
+      <li><b>Hypospadias repair:</b> 6–18 months; pre-op T/DHT if the phallus is small</li>
+      <li><b>Orchidopexy:</b> 6–12 months (by 18 months)</li>
+      <li><b>Feminising genitoplasty</b> (clitoroplasty, vaginoplasty, UGS mobilisation): timing is debated. Many centres now defer non-essential surgery until the child can participate in the decision. Advocacy groups and some guidelines oppose early irreversible surgery.</li>
+      <li>Vaginal dilation is first-line for a short vagina (CAIS, MRKH) in adolescence</li>
+    </ul></div>
+  <div class="box"><h4>Long-term</h4>
+    <ul>
+      <li>Bone density, cardiometabolic health, fertility (ART, TESE, oocyte donation, cryopreservation)</li>
+      <li>Psychosexual support; <b>staged, honest disclosure</b> of karyotype and diagnosis</li>
+      <li>Transition to adult services; genetic counselling and cascade testing (AIS carriers, CAH siblings)</li>
+      <li>CAH: adrenal rest tumours in males (TARTs), fertility, growth, overtreatment risks</li>
+    </ul></div>
+</div>
+</section>
+
+<!-- ============ VIVA ============ -->
+<section id="viva">
+<h2>14. Viva pearls, traps & rapid-fire</h2>
+<div class="grid g2">
+  <div>
+    <div class="pearl"><b>Most common cause of ambiguous genitalia:</b> 21-OHD CAH in a 46,XX infant.</div>
+    <div class="pearl"><b>Palpable gonad = testicular tissue</b> (ovaries don't descend), almost always.</div>
+    <div class="pearl"><b>Uterus present in a 46,XY individual = no AMH:</b> dysgenesis, or PMDS if the external genitalia are male.</div>
+    <div class="pearl"><b>XY + HTN + hypoK + female phenotype</b> = CYP17A1. <b>XX + HTN + virilisation</b> = CYP11B1.</div>
+    <div class="pearl"><b>Virilisation at puberty in a 46,XY "girl":</b> 5ARD (no breasts), 17β-HSD3 (± breasts), PAIS (breasts), NR5A1.</div>
+    <div class="pearl"><b>Maternal virilisation during pregnancy:</b> aromatase deficiency, POR deficiency, luteoma.</div>
+    <div class="pearl"><b>Nephropathy + DSD:</b> WT1 (Denys-Drash early, Frasier late).</div>
+  </div>
+  <div>
+    <div class="trap">Measuring 17-OHP in the first 24 h or in a sick preterm gives false positives. Repeat, or use LC-MS/MS with 21-deoxycortisol.</div>
+    <div class="trap">Labelling a Prader 5 infant a "cryptorchid boy" without a karyotype.</div>
+    <div class="trap">Assuming every PAIS phenotype is an AR mutation. Most aren't; consider NR5A1, 17β-HSD3, 5ARD.</div>
+    <div class="trap">The neonatal T:DHT ratio can be normal in 5ARD. Urinary steroid profiling and genetics are more reliable.</div>
+    <div class="trap">Missing the absent mini-puberty T surge in CAIS: low T in infancy doesn't exclude AIS.</div>
+    <div class="trap">Doing hCG testing during mini-puberty: you don't need to. Measure basal values.</div>
+  </div>
+</div>
+<details><summary>Rapid-fire Q&amp;A (click to expand)</summary>
+<ol>
+<li><b>Why don't 46,XY CAIS have a uterus?</b> Sertoli cells make AMH normally.</li>
+<li><b>Why do they lack Wolffian structures?</b> Testosterone needs the AR to stabilise the Wolffian ducts.</li>
+<li><b>Why do 5ARD patients have normal Wolffian structures?</b> The Wolffian ducts respond to testosterone directly, not DHT.</li>
+<li><b>Why do 5ARD patients virilise at puberty?</b> High T acts on AR directly, plus residual 5α-R1 activity.</li>
+<li><b>Why is there no adrenal crisis in CYP17A1 deficiency?</b> Excess corticosterone has glucocorticoid activity.</li>
+<li><b>Why does a 46,XX infant with 3β-HSD2 virilise only mildly?</b> Peripheral (3β-HSD1) conversion of excess DHEA.</li>
+<li><b>Why is TESE futile in 46,XX testicular DSD?</b> The AZF regions on Yq are absent.</li>
+<li><b>Most common karyotype in ovotesticular DSD?</b> 46,XX.</li>
+<li><b>Most common gonadal finding in ovotesticular DSD?</b> Ovotestis (often with a contralateral ovary or testis).</li>
+<li><b>Which DSD has the highest gonadoblastoma risk?</b> Frasier syndrome and GD with Y material in an abdominal gonad.</li>
+<li><b>Gonadoblastoma locus?</b> GBY region on Yp/Yq (TSPY).</li>
+<li><b>Name a DSD that virilises the mother.</b> Aromatase deficiency, POR deficiency.</li>
+<li><b>Define micropenis.</b> Stretched penile length &lt;2.5 SD below the mean for age (&lt;2.5 cm at term), with normal structure.</li>
+<li><b>T:A4 vs T:DHT?</b> T:A4 &lt;0.8 suggests 17β-HSD3; a high T:DHT suggests 5ARD.</li>
+<li><b>Why do CAH babies present with salt-wasting crisis at 1–2 weeks?</b> Maternal and placental steroids wash out, and aldosterone deficiency unmasks.</li>
+<li><b>What's characteristic of 11β-OHD?</b> Hypertension from DOC excess with low renin, and virilisation in XX.</li>
+<li><b>PMDS type I vs II?</b> AMH gene (low serum AMH) vs AMHR2 (normal/high AMH).</li>
+<li><b>What is SERKAL?</b> SEx Reversion, Kidneys, Adrenal and Lung dysgenesis (WNT4 loss, 46,XX).</li>
+<li><b>Which genetic test first in 46,XY DSD today?</b> Microarray plus a targeted NGS DSD panel (or exome/genome), guided by the hormone profile.</li>
+<li><b>Dominican Republic "guevedoces"?</b> 5α-reductase 2 deficiency: "penis at twelve".</li>
+</ol>
+</details>
+<details><summary>Mnemonics</summary>
+<ul>
+<li><b>"Palpable = Testis."</b></li>
+<li><b>"AMH tells Müllerian, T tells Wolffian, DHT tells outside."</b></li>
+<li><b>CAH with HTN: "11 and 17 raise the BP"</b> (CYP11B1, CYP17A1).</li>
+<li><b>CAH affecting both sexes: "3-POR"</b> (3β-HSD2, POR).</li>
+<li><b>WT1 sorting: "Denys = Diffuse mesangial, Early; Frasier = FSGS, Female, Further down the road".</b></li>
+</ul>
+</details>
+</section>
+
+</main>
+
+<footer>
+For teaching and revision. Check details against current consensus documents (Chicago 2006 / Global DSD update 2016, Endocrine Society CAH 2018, ESPE/EU-COST DSD guidance) and local protocols.
+</footer>
+
+<script>
+let F='all',G='all';
+function sf(b){document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');F=b.dataset.v;ft();}
+function sg(b){document.querySelectorAll('.gb').forEach(x=>x.classList.remove('on'));b.classList.add('on');G=b.dataset.v;ft();}
+function ft(){
+  const q=document.getElementById('q').value.toLowerCase();
+  document.querySelectorAll('#mt tbody tr').forEach(tr=>{
+    if(tr.querySelector('.grp')){tr.style.display='';return;}
+    const ok=(F==='all'||tr.dataset.f===F)&&(G==='all'||tr.dataset.g===G)&&tr.innerText.toLowerCase().includes(q);
+    tr.style.display=ok?'':'none';
+  });
+}
+</script>
+</body>
+</html>
+

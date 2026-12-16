@@ -1,0 +1,275 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script></head><body>
+<h2 class="sr-only">Comparison of diagnostic modalities for parathyroid adenoma localization</h2>
+
+<style>
+  .mod-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  .mod-table th, .mod-table td { padding: 9px 10px; border: 0.5px solid var(--color-border-tertiary); vertical-align: top; line-height: 1.5; }
+  .mod-table thead th { font-weight: 500; font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); text-align: left; }
+  .mod-table tbody tr:hover td { background: var(--color-background-secondary); }
+  .mod-table td:first-child { font-weight: 500; color: var(--color-text-primary); font-size: 12px; }
+  .badge { display: inline-block; border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+  .b-green { background: #EAF3DE; color: #27500A; }
+  .b-amber { background: #FAEEDA; color: #633806; }
+  .b-red { background: #FCEBEB; color: #791F1F; }
+  .b-blue { background: #E6F1FB; color: #0C447C; }
+  .b-gray { background: #F1EFE8; color: #444441; }
+  .b-teal { background: #E1F5EE; color: #085041; }
+  .section-header td { background: var(--color-background-secondary); font-size: 11px; color: var(--color-text-tertiary); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 10px; }
+  .col-param { width: 13%; }
+  .col-modal { width: 12.5%; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-btn { border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); font-size: 12px; padding: 4px 12px; border-radius: var(--border-radius-md); cursor: pointer; transition: background 0.15s; }
+  .filter-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  @media (prefers-color-scheme: dark) {
+    .b-green { background: #27500A; color: #C0DD97; }
+    .b-amber { background: #633806; color: #FAC775; }
+    .b-red { background: #791F1F; color: #F7C1C1; }
+    .b-blue { background: #0C447C; color: #B5D4F4; }
+    .b-gray { background: #444441; color: #D3D1C7; }
+    .b-teal { background: #085041; color: #9FE1CB; }
+  }
+</style>
+
+<div style="padding: 1rem 0 0;">
+
+  <div class="legend">
+    <span style="font-size:12px; color: var(--color-text-secondary); font-weight:500;">Sensitivity key:</span>
+    <span class="legend-item"><span class="badge b-green">High</span> &gt;85%</span>
+    <span class="legend-item"><span class="badge b-amber">Moderate</span> 60–85%</span>
+    <span class="legend-item"><span class="badge b-red">Low</span> &lt;60%</span>
+    <span class="legend-item"><span class="badge b-teal">Best use</span></span>
+    <span class="legend-item"><span class="badge b-blue">Functional</span></span>
+    <span class="legend-item"><span class="badge b-gray">Anatomical</span></span>
+  </div>
+
+  <div style="overflow-x: auto;">
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th class="col-param">Parameter</th>
+        <th class="col-modal">Tc-99m Sestamibi SPECT/CT</th>
+        <th class="col-modal">4D-CT</th>
+        <th class="col-modal">Ultrasound (USG)</th>
+        <th class="col-modal">MRI</th>
+        <th class="col-modal">¹¹C-Choline PET/CT</th>
+        <th class="col-modal">⁶⁸Ga-DOTATATE PET/CT</th>
+        <th class="col-modal">Selective Venous Sampling (SVS)</th>
+        <th class="col-modal">⁴D-MRI</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="section-header"><td colspan="9">Diagnostic performance</td></tr>
+
+      <tr>
+        <td>Sensitivity (solitary adenoma)</td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">70–90%</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">75–90%</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">65–80%</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">50–85%</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">87–96%</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">60–80%</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">&gt;95% (PTH lateralisation)</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">70–85%</span></td>
+      </tr>
+
+      <tr>
+        <td>Multi-gland disease / hyperplasia</td>
+        <td><span class="badge b-red">Low</span><br><span style="font-size:11px;color:var(--color-text-secondary);">30–50%</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">55–70%</span></td>
+        <td><span class="badge b-red">Low</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Poor</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Variable</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Better than sestamibi</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Limited data</span></td>
+        <td><span class="badge b-teal">Best for</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Localises each gland</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Limited</span></td>
+      </tr>
+
+      <tr>
+        <td>Ectopic / mediastinal adenoma</td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Excellent whole-body survey</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Good for mediastinum</span></td>
+        <td><span class="badge b-red">Low</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Cannot visualise deep structures</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Excellent soft tissue coverage</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Whole-body acquisition</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Variable uptake</span></td>
+        <td><span class="badge b-red">Low</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Cannot localise ectopic</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Emerging</span></td>
+      </tr>
+
+      <tr>
+        <td>Re-operative / persistent PHPT</td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Distorted anatomy limits</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Good for scar tissue context</span></td>
+        <td><span class="badge b-red">Low</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Scar tissue degrades</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">No radiation; preferred</span></td>
+        <td><span class="badge b-green">High</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Superior in negative sestamibi</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Adjunct role</span></td>
+        <td><span class="badge b-teal">First-line</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Biochemical localisation</span></td>
+        <td><span class="badge b-amber">Moderate</span><br><span style="font-size:11px;color:var(--color-text-secondary);">Emerging role</span></td>
+      </tr>
+
+      <tr class="section-header"><td colspan="9">Technical characteristics</td></tr>
+
+      <tr>
+        <td>Imaging type</td>
+        <td><span class="badge b-blue">Functional + Anatomical</span></td>
+        <td><span class="badge b-gray">Anatomical</span></td>
+        <td><span class="badge b-gray">Anatomical</span></td>
+        <td><span class="badge b-gray">Anatomical</span></td>
+        <td><span class="badge b-blue">Functional + Anatomical</span></td>
+        <td><span class="badge b-blue">Functional + Anatomical</span></td>
+        <td><span class="badge b-blue">Functional (biochemical)</span></td>
+        <td><span class="badge b-gray">Anatomical + dynamic</span></td>
+      </tr>
+
+      <tr>
+        <td>Radiation exposure</td>
+        <td style="font-size:12px;">~8–12 mSv</td>
+        <td style="font-size:12px;">~10–20 mSv (highest among anatomical)</td>
+        <td style="font-size:12px;">None</td>
+        <td style="font-size:12px;">None</td>
+        <td style="font-size:12px;">~3–5 mSv</td>
+        <td style="font-size:12px;">~5–7 mSv</td>
+        <td style="font-size:12px;">Fluoroscopy if used; ~5–10 mSv</td>
+        <td style="font-size:12px;">None</td>
+      </tr>
+
+      <tr>
+        <td>Spatial resolution</td>
+        <td style="font-size:12px;">Moderate (SPECT ~8 mm)</td>
+        <td style="font-size:12px;">High (&lt;1 mm isotropic)</td>
+        <td style="font-size:12px;">High (for superficial &lt;5 mm)</td>
+        <td style="font-size:12px;">Moderate–high</td>
+        <td style="font-size:12px;">High (PET ~4 mm)</td>
+        <td style="font-size:12px;">High (PET ~4 mm)</td>
+        <td style="font-size:12px;">N/A (biochemical assay)</td>
+        <td style="font-size:12px;">Moderate</td>
+      </tr>
+
+      <tr>
+        <td>Minimum gland size detectable</td>
+        <td style="font-size:12px;">&gt;500 mg reliably</td>
+        <td style="font-size:12px;">&gt;200–300 mg</td>
+        <td style="font-size:12px;">&gt;300–500 mg (operator-dependent)</td>
+        <td style="font-size:12px;">&gt;500 mg</td>
+        <td style="font-size:12px;">&gt;100–200 mg (emerging data)</td>
+        <td style="font-size:12px;">Variable; receptor-dependent</td>
+        <td style="font-size:12px;">Not size-dependent; PTH gradient-based</td>
+        <td style="font-size:12px;">&gt;400 mg</td>
+      </tr>
+
+      <tr class="section-header"><td colspan="9">Clinical & logistical factors</td></tr>
+
+      <tr>
+        <td>Operator dependency</td>
+        <td style="font-size:12px;">Low–moderate</td>
+        <td style="font-size:12px;">Low</td>
+        <td style="font-size:12px;"><strong>High</strong> — expertise critical</td>
+        <td style="font-size:12px;">Low–moderate</td>
+        <td style="font-size:12px;">Low</td>
+        <td style="font-size:12px;">Low</td>
+        <td style="font-size:12px;"><strong>Very high</strong> — interventional radiologist required</td>
+        <td style="font-size:12px;">Low–moderate</td>
+      </tr>
+
+      <tr>
+        <td>Availability</td>
+        <td style="font-size:12px;">Widely available</td>
+        <td style="font-size:12px;">Widely available</td>
+        <td style="font-size:12px;">Universally available</td>
+        <td style="font-size:12px;">Widely available</td>
+        <td style="font-size:12px;">Limited to PET centres; short t½</td>
+        <td style="font-size:12px;">Moderate availability</td>
+        <td style="font-size:12px;">Specialist centres only</td>
+        <td style="font-size:12px;">Research/specialist centres</td>
+      </tr>
+
+      <tr>
+        <td>Cost (relative)</td>
+        <td style="font-size:12px;">Moderate</td>
+        <td style="font-size:12px;">Moderate</td>
+        <td style="font-size:12px;">Low</td>
+        <td style="font-size:12px;">Moderate–high</td>
+        <td style="font-size:12px;">High</td>
+        <td style="font-size:12px;">High</td>
+        <td style="font-size:12px;">Very high (invasive procedure)</td>
+        <td style="font-size:12px;">High</td>
+      </tr>
+
+      <tr>
+        <td>Contraindications</td>
+        <td style="font-size:12px;">Pregnancy; renal failure (relative)</td>
+        <td style="font-size:12px;">Pregnancy; contrast allergy; CKD</td>
+        <td style="font-size:12px;">None</td>
+        <td style="font-size:12px;">MRI-unsafe implants; claustrophobia</td>
+        <td style="font-size:12px;">Pregnancy; lactation</td>
+        <td style="font-size:12px;">Pregnancy; lactation</td>
+        <td style="font-size:12px;">Coagulopathy; prior neck surgery anatomy</td>
+        <td style="font-size:12px;">MRI-unsafe implants; claustrophobia</td>
+      </tr>
+
+      <tr class="section-header"><td colspan="9">Clinical role & guideline positioning</td></tr>
+
+      <tr>
+        <td>First-line localisation</td>
+        <td><span class="badge b-teal">Yes — standard of care</span></td>
+        <td><span class="badge b-teal">Yes — increasingly co-equal</span></td>
+        <td><span class="badge b-teal">Yes — combined with sestamibi</span></td>
+        <td><span class="badge b-gray">Second-line</span></td>
+        <td><span class="badge b-gray">Emerging first-line where available</span></td>
+        <td><span class="badge b-gray">Adjunct / second-line</span></td>
+        <td><span class="badge b-gray">Third-line / re-operative</span></td>
+        <td><span class="badge b-gray">Research / selected cases</span></td>
+      </tr>
+
+      <tr>
+        <td>Key advantage</td>
+        <td style="font-size:12px;">Functional; whole-body; widely validated</td>
+        <td style="font-size:12px;">Highest anatomical resolution; dynamic phases (arterial/venous)</td>
+        <td style="font-size:12px;">Real-time; no radiation; intraoperative IOUS possible</td>
+        <td style="font-size:12px;">No radiation; superior soft-tissue contrast; best for ectopic intrathyroidal</td>
+        <td style="font-size:12px;">Highest sensitivity; overcomes sestamibi failure</td>
+        <td style="font-size:12px;">Useful in MEN1 and multigland; receptor-based</td>
+        <td style="font-size:12px;">Definitive biochemical lateralisation; gold standard when imaging concordance absent</td>
+        <td style="font-size:12px;">No radiation; dynamic perfusion without iodinated contrast</td>
+      </tr>
+
+      <tr>
+        <td>Key limitation</td>
+        <td style="font-size:12px;">False-negative in multigland disease; thyroid nodule interference</td>
+        <td style="font-size:12px;">Highest radiation; iodinated contrast required; misses functional info</td>
+        <td style="font-size:12px;">Cannot visualise mediastinum; highly operator-dependent</td>
+        <td style="font-size:12px;">Lower sensitivity than 4D-CT; motion artifact</td>
+        <td style="font-size:12px;">11C t½=20 min; requires on-site cyclotron</td>
+        <td style="font-size:12px;">Not all adenomas express SSTR2; false positives from lymph nodes</td>
+        <td style="font-size:12px;">Invasive; risk of haematoma and PTH surge; technical failure in variant anatomy</td>
+        <td style="font-size:12px;">Limited outcome data; long acquisition; not widely validated</td>
+      </tr>
+
+      <tr>
+        <td>Best combined with</td>
+        <td style="font-size:12px;">USG (concordance increases PPV to &gt;97%)</td>
+        <td style="font-size:12px;">Sestamibi or choline-PET for functional correlation</td>
+        <td style="font-size:12px;">Sestamibi SPECT/CT</td>
+        <td style="font-size:12px;">Sestamibi or choline-PET</td>
+        <td style="font-size:12px;">Neck USG</td>
+        <td style="font-size:12px;">4D-CT or MRI for anatomy</td>
+        <td style="font-size:12px;">Any prior cross-sectional imaging</td>
+        <td style="font-size:12px;">USG</td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+
+  <p style="font-size:11px; color: var(--color-text-tertiary); margin-top:12px; line-height:1.6;">
+    PHPT = primary hyperparathyroidism · PPV = positive predictive value · SSTR2 = somatostatin receptor type 2 · 4D-CT = four-dimensional CT (unenhanced + arterial + venous + delayed phases) · SVS = selective venous sampling for PTH · IOUS = intraoperative ultrasound · MEN1 = multiple endocrine neoplasia type 1 · CKD = chronic kidney disease
+  </p>
+</div>
+</body></html>

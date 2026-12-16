@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approach to Genetic Testing in Endocrinology</title>
+<style>
+:root{
+  --blue-900:#0a2540;--blue-800:#12365f;--blue-700:#1b4d7e;--blue-600:#1f6fb2;
+  --blue-500:#2e86de;--blue-400:#54a0e8;--blue-200:#bcdcf7;--blue-100:#e3f0fb;
+  --blue-50:#f2f8fd;--accent:#00b4a0;--accent-d:#00897b;
+  --warn:#e67e22;--danger:#e74c3c;--ok:#27ae60;--vus:#f1c40f;
+  --ink:#1c2b3a;--muted:#5b6b7b;--line:#d9e6f2;--bg:#f6fafe;--card:#ffffff;
+  --shadow:0 4px 18px rgba(16,60,110,.08);--shadow-h:0 10px 30px rgba(16,60,110,.16);
+  --radius:16px;--sidebar:270px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar);height:100vh;
+  background:linear-gradient(180deg,var(--blue-900),var(--blue-700));
+  color:#eaf3fb;padding:22px 16px;overflow-y:auto;z-index:100;
+  box-shadow:2px 0 24px rgba(8,30,60,.25);transition:transform .3s ease}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand .logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--blue-500));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 4px 14px rgba(0,180,160,.4)}
+.brand h1{font-size:16px;font-weight:700;line-height:1.2}
+.brand span{font-size:11px;color:var(--blue-200);font-weight:400}
+.navlist{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:4px}
+.navlist a{display:flex;align-items:center;gap:12px;color:#d6e6f5;text-decoration:none;
+  padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:500;
+  transition:.2s;border:1px solid transparent}
+.navlist a .ico{width:22px;text-align:center;font-size:16px}
+.navlist a:hover{background:rgba(255,255,255,.08);transform:translateX(3px)}
+.navlist a.active{background:linear-gradient(90deg,rgba(0,180,160,.25),rgba(46,134,222,.15));
+  border-color:rgba(84,160,232,.4);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.sidebar-foot{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);
+  font-size:11.5px;color:var(--blue-200)}
+
+/* ---------- Main ---------- */
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  padding:12px 28px;display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:var(--blue-600);color:#fff;border:none;
+  width:40px;height:40px;border-radius:10px;font-size:20px;cursor:pointer}
+.topbar .crumb{font-size:13px;color:var(--muted)}
+.topbar .crumb b{color:var(--blue-700)}
+.wrap{padding:34px 40px 80px;max-width:1080px;margin:0 auto}
+
+.page{display:none;animation:fade .45s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(120deg,var(--blue-800),var(--blue-600) 60%,var(--accent-d));
+  color:#fff;border-radius:22px;padding:40px 38px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-h);margin-bottom:30px}
+.hero::after{content:"🧬";position:absolute;right:-10px;bottom:-30px;font-size:170px;opacity:.12}
+.hero h2{font-size:30px;font-weight:800;margin-bottom:10px;letter-spacing:-.5px}
+.hero p{font-size:16px;max-width:640px;color:#eaf4ff}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:4px 12px;border-radius:20px;font-size:12px;margin-bottom:16px;letter-spacing:.5px}
+
+/* ---------- Section headers ---------- */
+.sec-title{display:flex;align-items:center;gap:12px;margin:34px 0 16px;
+  font-size:21px;font-weight:750;color:var(--blue-800)}
+.sec-title .bar{width:5px;height:26px;border-radius:5px;
+  background:linear-gradient(var(--accent),var(--blue-500))}
+h3.mini{font-size:17px;color:var(--blue-700);margin:20px 0 10px;font-weight:700}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.obj{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;
+  background:var(--blue-50);border:1px solid var(--blue-100);transition:.2s}
+.obj:hover{background:var(--blue-100);transform:translateY(-2px)}
+.obj .n{flex:0 0 34px;height:34px;border-radius:9px;background:var(--blue-600);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* nav buttons */
+.navbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.navbtn{cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px;transition:.25s;box-shadow:var(--shadow)}
+.navbtn:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:var(--blue-400)}
+.navbtn .bico{font-size:26px}
+.navbtn h4{color:var(--blue-700);margin:8px 0 4px;font-size:15.5px}
+.navbtn p{font-size:13px;color:var(--muted)}
+
+/* red flags */
+.flags{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.flag{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;
+  background:#fff5f2;border:1px solid #ffd9cc}
+.flag .fi{color:var(--danger);font-size:18px}
+
+/* ---------- Flowchart ---------- */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.fnode{background:var(--card);border:2px solid var(--blue-300,#8fc0ea);border-radius:14px;
+  padding:14px 22px;min-width:260px;text-align:center;font-weight:600;color:var(--blue-800);
+  box-shadow:var(--shadow);position:relative;cursor:default;transition:.25s}
+.fnode:hover{transform:scale(1.03);box-shadow:var(--shadow-h);border-color:var(--accent)}
+.fnode small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.fnode.start{background:var(--blue-700);color:#fff;border-color:var(--blue-700)}
+.fnode.decision{background:#fff8e8;border-color:var(--warn);color:#8a5300}
+.fnode.end{background:var(--accent-d);color:#fff;border-color:var(--accent-d)}
+.farrow{width:2px;height:26px;background:var(--blue-400);position:relative}
+.farrow::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--blue-400)}
+
+/* ---------- Accordion ---------- */
+.acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+.acc-h{padding:15px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  font-weight:650;color:var(--blue-800);background:var(--blue-50);transition:.2s}
+.acc-h:hover{background:var(--blue-100)}
+.acc-h .chev{transition:transform .3s;color:var(--blue-500)}
+.acc.open .acc-h .chev{transform:rotate(90deg)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 18px}
+.acc.open .acc-b{max-height:1400px;padding:16px 18px}
+
+/* checklist */
+.chk{list-style:none;display:flex;flex-direction:column;gap:9px}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;
+  background:var(--blue-50);cursor:pointer;transition:.2s;border:1px solid transparent}
+.chk li:hover{background:var(--blue-100)}
+.chk li .box{flex:0 0 20px;height:20px;border:2px solid var(--blue-400);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;transition:.2s}
+.chk li.done .box{background:var(--accent);border-color:var(--accent)}
+.chk li.done span{text-decoration:line-through;color:var(--muted)}
+
+/* ---------- Test cards ---------- */
+.testcard{border:1px solid var(--line);border-radius:16px;background:var(--card);
+  box-shadow:var(--shadow);overflow:hidden;transition:.25s;cursor:pointer}
+.testcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.tc-head{padding:18px 20px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(120deg,var(--blue-600),var(--blue-500));color:#fff}
+.tc-head .ti{font-size:26px;background:rgba(255,255,255,.18);width:48px;height:48px;
+  border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
+.tc-head h4{font-size:16.5px}
+.tc-head small{opacity:.85;font-weight:400;font-size:12px}
+.tc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.testcard.open .tc-body{max-height:1200px}
+.tc-inner{padding:18px 20px}
+.tc-row{margin-bottom:14px}
+.tc-row .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--blue-600);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.tc-row p,.tc-row ul{font-size:14px;color:var(--ink)}
+.tc-row ul{padding-left:18px}
+.pill{display:inline-block;background:var(--blue-100);color:var(--blue-700);font-size:12px;
+  padding:3px 10px;border-radius:20px;margin:3px 4px 0 0}
+.eg{background:var(--blue-50);border-left:4px solid var(--accent);padding:10px 14px;
+  border-radius:0 8px 8px 0;font-size:13.5px}
+
+/* ---------- Report reader ---------- */
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.report .r-top{background:var(--blue-800);color:#fff;padding:14px 20px;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center}
+.r-line{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
+.r-line:last-child{border-bottom:none}
+.r-line .k{background:var(--blue-50);padding:12px 16px;font-weight:600;color:var(--blue-700);
+  font-size:13.5px;border-right:1px solid var(--line);position:relative;cursor:pointer}
+.r-line .v{padding:12px 16px;font-size:14px;font-family:"SF Mono",Consolas,monospace}
+.r-line .v em{font-style:normal;color:var(--muted);font-family:inherit;font-size:12.5px}
+.r-line:hover .k{background:var(--blue-100)}
+.hint{display:none;margin-top:8px;font-size:12.5px;color:var(--muted);
+  font-family:-apple-system,sans-serif;background:#fffbe9;border:1px solid #ffe9a8;
+  padding:8px 10px;border-radius:8px}
+.r-line.show .hint{display:block}
+
+/* ACMG bar */
+.acmg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+.acmg .a{border-radius:10px;padding:12px 8px;text-align:center;color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.acmg .a small{display:block;font-weight:400;font-size:11px;opacity:.92;margin-top:3px}
+.acmg .a:hover{transform:translateY(-3px)}
+.a.ben{background:#2ecc71}.a.lben{background:#7bd88f}.a.vus{background:var(--vus);color:#5a4a00}
+.a.lpath{background:#e98b6b}.a.path{background:var(--danger)}
+.acmg-detail{margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--blue-50);
+  border:1px solid var(--blue-100);font-size:14px;min-height:20px}
+
+/* ---------- Disease cards ---------- */
+.dcard{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;
+  box-shadow:var(--shadow);transition:.25s}
+.dcard:hover{box-shadow:var(--shadow-h)}
+.dc-head{padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(120deg,var(--blue-700),var(--accent-d))}
+.dc-head .di{font-size:24px;background:rgba(255,255,255,.2);width:44px;height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.dc-head h4{color:#fff;font-size:16px}
+.dc-head small{color:#dff3ef;font-weight:400;font-size:12px}
+.dc-head .chev{margin-left:auto;color:#fff;transition:.3s}
+.dcard.open .dc-head .chev{transform:rotate(90deg)}
+.dc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.dcard.open .dc-body{max-height:1500px}
+.dc-inner{padding:18px}
+.dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dbox{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:11px;padding:13px 15px}
+.dbox .dl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--blue-600);margin-bottom:5px;display:flex;gap:6px;align-items:center}
+.dbox p,.dbox ul{font-size:13.5px}.dbox ul{padding-left:16px}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:520px}
+th{background:var(--blue-700);color:#fff;padding:12px 14px;text-align:left;font-size:13px;font-weight:600}
+td{padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+tr:nth-child(even) td{background:var(--blue-50)}
+tr:hover td{background:var(--blue-100)}
+.gene{font-family:"SF Mono",Consolas,monospace;font-weight:700;color:var(--blue-700)}
+
+/* take home */
+.takehome{background:linear-gradient(120deg,var(--accent-d),var(--blue-700));color:#fff;
+  border-radius:16px;padding:24px 26px;box-shadow:var(--shadow-h)}
+.takehome h3{color:#fff;margin-bottom:12px;font-size:18px}
+.takehome ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.takehome li{display:flex;gap:10px;align-items:flex-start}
+.takehome li::before{content:"✓";background:rgba(255,255,255,.25);border-radius:6px;
+  width:24px;height:24px;flex:0 0 24px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+.ref{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px dashed var(--line)}
+.note{background:#fffbe9;border:1px solid #ffe9a8;border-radius:10px;padding:12px 15px;
+  font-size:13.5px;color:#7a5c00;margin:12px 0}
+.note b{color:#8a5300}
+
+/* overlay for mobile */
+.overlay{display:none;position:fixed;inset:0;background:rgba(8,25,50,.5);z-index:90}
+
+/* ---------- Responsive ---------- */
+@media(max-width:960px){
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .navbtns{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-btn{display:block}
+  .overlay.show{display:block}
+  .g2,.g3,.g4,.dc-grid,.flags,.navbtns{grid-template-columns:1fr}
+  .acmg{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:22px 16px 60px}
+  .hero{padding:28px 22px}.hero h2{font-size:23px}
+  .r-line{grid-template-columns:1fr}
+  .r-line .k{border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">🧬</div>
+    <div><h1>Genetic Testing</h1><span>in Endocrinology</span></div>
+  </div>
+  <ul class="navlist" id="navlist">
+    <li><a data-page="home" class="active"><span class="ico">🏠</span>Home</a></li>
+    <li><a data-page="approach"><span class="ico">🩺</span>Clinical Approach</a></li>
+    <li><a data-page="tests"><span class="ico">🔬</span>Choosing the Test</a></li>
+    <li><a data-page="report"><span class="ico">📄</span>Reading a Report</a></li>
+    <li><a data-page="disease"><span class="ico">🧩</span>Disease Algorithms</a></li>
+    <li><a data-page="summary"><span class="ico">📌</span>Summary & Reference</a></li>
+  </ul>
+  <div class="sidebar-foot">
+    Educational resource · For teaching &amp; clinical reasoning.
+    Not a substitute for guideline consultation.
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<!-- ============ MAIN ============ -->
+<div class="main">
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="crumb">Endocrine Genetics · <b id="crumb">Home</b></div>
+  </div>
+  <div class="wrap">
+
+  <!-- ========== PAGE 1: HOME ========== -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <span class="tag">CLINICAL TEACHING MODULE</span>
+      <h2>Approach to Genetic Testing in Endocrinology</h2>
+      <p>A structured, practical guide to when and how to use genetic testing in endocrine practice — from clinical suspicion and test selection to interpreting the report and family screening.</p>
+    </div>
+
+    <div class="card">
+      <p><b>Introduction.</b> Genetic disorders underlie a growing share of endocrine disease — from monogenic diabetes and hereditary endocrine tumour syndromes to disorders of sex development and congenital adrenal hyperplasia. The right test, ordered at the right time and correctly interpreted, changes diagnosis, treatment, surveillance and family care. Ordered blindly, it produces cost, confusion and variants of uncertain significance. This module builds a reasoning framework rather than a list of facts.</p>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>Learning Objectives</div>
+    <div class="grid g2">
+      <div class="obj"><div class="n">1</div><div>Recognise clinical <b>red flags</b> that raise suspicion of a monogenic endocrine disorder.</div></div>
+      <div class="obj"><div class="n">2</div><div>Apply a <b>stepwise clinical approach</b>: history, pedigree, examination, and the decision to test.</div></div>
+      <div class="obj"><div class="n">3</div><div>Select the <b>appropriate genetic test</b> (karyotype → WGS) for the clinical question.</div></div>
+      <div class="obj"><div class="n">4</div><div>Read a genetic report: <b>HGVS nomenclature, zygosity, ACMG classification</b>.</div></div>
+      <div class="obj"><div class="n">5</div><div>Use <b>disease-specific algorithms</b> for MEN, PPGL, MODY, DSD, CAH and more.</div></div>
+      <div class="obj"><div class="n">6</div><div>Plan <b>surveillance and cascade family screening</b> after a genetic diagnosis.</div></div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>Clinical Workflow</div>
+    <div class="card">
+      <div class="flow">
+        <div class="fnode start">Clinical presentation<small>Endocrine phenotype</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">History + Family history<small>3-generation pedigree</small></div>
+        <div class="farrow"></div>
+        <div class="fnode decision">Red flags / syndromic features?<small>See list below</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">Decide: is genetic testing indicated?<small>Will it change management?</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">Counsel &amp; consent → choose test<small>Targeted vs broad</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">Interpret report (ACMG)<small>Correlate with phenotype</small></div>
+        <div class="farrow"></div>
+        <div class="fnode end">Management + surveillance + cascade screening</div>
+      </div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>When Should I Suspect a Genetic Disorder? <span style="font-size:14px;color:var(--danger);font-weight:600">(Red Flags)</span></div>
+    <div class="flags">
+      <div class="flag"><span class="fi">⚑</span><div><b>Young age of onset</b> for the condition (e.g. diabetes &lt;6 months, PHPT &lt;40 y, PPGL in a child).</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Positive family history</b> of the same or related endocrine disease across generations.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Multiple endocrine tumours</b> in one patient or multifocal/bilateral disease.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Syndromic features</b> — dysmorphism, developmental delay, characteristic body habitus.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Consanguinity</b> or specific ethnic/founder background.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Atypical presentation</b> — e.g. neonatal diabetes, non-obese diabetes without antibodies.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Ambiguous genitalia</b> or discordance between sex chromosomes and phenotype.</div></div>
+      <div class="flag"><span class="fi">⚑</span><div><b>Bilateral / multiglandular</b> involvement (e.g. bilateral phaeochromocytoma, 4-gland parathyroid).</div></div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>Quick Navigation</div>
+    <div class="navbtns">
+      <div class="navbtn" data-go="approach"><div class="bico">🩺</div><h4>Clinical Approach</h4><p>Stepwise algorithm, checklists & pitfalls.</p></div>
+      <div class="navbtn" data-go="tests"><div class="bico">🔬</div><h4>Choosing the Test</h4><p>Karyotype to WGS, indications & limits.</p></div>
+      <div class="navbtn" data-go="report"><div class="bico">📄</div><h4>Reading a Report</h4><p>HGVS, zygosity & ACMG classes.</p></div>
+      <div class="navbtn" data-go="disease"><div class="bico">🧩</div><h4>Disease Algorithms</h4><p>MEN, PPGL, MODY, DSD, CAH…</p></div>
+      <div class="navbtn" data-go="summary"><div class="bico">📌</div><h4>Summary</h4><p>Gene tables & surveillance at a glance.</p></div>
+      <div class="navbtn" data-go="home"><div class="bico">🎯</div><h4>Objectives</h4><p>Back to the top of this page.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 2: CLINICAL APPROACH ========== -->
+  <section class="page" id="approach">
+    <div class="sec-title"><span class="bar"></span>Clinical Approach — Stepwise Algorithm</div>
+    <div class="card">
+      <p style="margin-bottom:14px;color:var(--muted)">Follow the pathway top-to-bottom. Each decision node should be answered before ordering any test — the test is the <i>last</i> step, not the first.</p>
+      <div class="flow">
+        <div class="fnode start">Patient</div><div class="farrow"></div>
+        <div class="fnode">Clinical diagnosis<small>Biochemical + imaging confirmation</small></div><div class="farrow"></div>
+        <div class="fnode">Family history<small>Affected relatives, ages, cause of death</small></div><div class="farrow"></div>
+        <div class="fnode">Draw pedigree<small>≥3 generations, both sides</small></div><div class="farrow"></div>
+        <div class="fnode decision">Syndromic features?<small>Exam + phenotype clues</small></div><div class="farrow"></div>
+        <div class="fnode decision">Need for genetic testing?<small>Diagnostic / prognostic / family value</small></div><div class="farrow"></div>
+        <div class="fnode end">Choose the right test</div>
+      </div>
+      <div class="note"><b>Key principle:</b> Order a genetic test only when the result will change diagnosis, treatment, surveillance, or family management — and always after informed consent and (where appropriate) genetic counselling.</div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>Interactive Checklists</div>
+
+    <h3 class="mini">📋 History checklist</h3>
+    <div class="card">
+      <ul class="chk">
+        <li><span class="box">✓</span><span><b>Age of onset</b> of the endocrine problem</span></li>
+        <li><span class="box">✓</span><span><b>Presenting symptoms</b> & their evolution</span></li>
+        <li><span class="box">✓</span><span><b>Family history</b> — same disease, endocrine tumours, sudden death, infertility</span></li>
+        <li><span class="box">✓</span><span><b>Consanguinity</b> & ethnic / founder background</span></li>
+        <li><span class="box">✓</span><span><b>Developmental & pubertal history</b></span></li>
+        <li><span class="box">✓</span><span><b>Previous surgeries / tumours</b> in patient</span></li>
+        <li><span class="box">✓</span><span><b>Drug & antenatal history</b> (mimics of genetic disease)</span></li>
+      </ul>
+    </div>
+
+    <h3 class="mini">🔎 Physical examination checklist</h3>
+    <div class="card">
+      <ul class="chk">
+        <li><span class="box">✓</span><span><b>Growth parameters</b> — height, weight, span, proportions</span></li>
+        <li><span class="box">✓</span><span><b>Dysmorphic features</b> & characteristic facies</span></li>
+        <li><span class="box">✓</span><span><b>Skin</b> — café-au-lait, neuromas, lentigines, lichen amyloidosis</span></li>
+        <li><span class="box">✓</span><span><b>Neck</b> — thyroid nodule/goitre, parathyroid signs</span></li>
+        <li><span class="box">✓</span><span><b>Genitalia / Tanner staging</b> (DSD, hypogonadism)</span></li>
+        <li><span class="box">✓</span><span><b>Marfanoid habitus</b> / mucosal neuromas (MEN2B)</span></li>
+        <li><span class="box">✓</span><span><b>Blood pressure</b> (PPGL, CAH variants)</span></li>
+      </ul>
+    </div>
+
+    <div class="grid g2" style="margin-top:6px">
+      <div>
+        <h3 class="mini">⚑ Red flags</h3>
+        <div class="card">
+          <ul style="padding-left:18px;font-size:14px">
+            <li>Very early onset of disease</li>
+            <li>Multifocal / bilateral tumours</li>
+            <li>Multiple endocrine glands involved</li>
+            <li>Strong family history</li>
+            <li>Syndromic / dysmorphic features</li>
+            <li>Rare tumour types at young age</li>
+            <li>Discordant sex chromosomes & phenotype</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini">⚠️ Common pitfalls</h3>
+        <div class="card">
+          <ul style="padding-left:18px;font-size:14px">
+            <li>Testing <b>before</b> confirming clinical diagnosis</li>
+            <li>Ordering broad panels without a question</li>
+            <li>Ignoring the <b>pedigree</b></li>
+            <li>Treating a <b>VUS</b> as pathogenic</li>
+            <li>No pre-/post-test <b>counselling</b> or consent</li>
+            <li>Forgetting <b>cascade screening</b> of relatives</li>
+            <li>Not correlating variant with phenotype</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 3: TESTS ========== -->
+  <section class="page" id="tests">
+    <div class="sec-title"><span class="bar"></span>Choosing the Right Genetic Test</div>
+    <div class="card"><p style="color:var(--muted)">Tests are arranged by resolution — from whole chromosomes down to single bases. <b>Click any card</b> to expand its principle, indications, pros/cons and endocrine examples. Match test <i>resolution</i> to the size of the change you expect.</p></div>
+    <div class="grid g2" id="testGrid"></div>
+  </section>
+
+  <!-- ========== PAGE 4: REPORT ========== -->
+  <section class="page" id="report">
+    <div class="sec-title"><span class="bar"></span>How to Read a Genetic Report</div>
+    <div class="card"><p style="color:var(--muted)">A structured report has predictable parts. <b>Click each row</b> of the annotated example below to see what it means and why it matters.</p></div>
+
+    <h3 class="mini">📑 Example annotated report</h3>
+    <div class="report">
+      <div class="r-top"><span>Molecular Genetics — Diagnostic Report</span><span>Click rows ↓</span></div>
+      <div class="r-line"><div class="k">1 · Patient details<div class="hint">Confirm name, DOB, sex, MRN and sample type. Errors here invalidate everything downstream.</div></div><div class="v">Jane D · F · DOB 12-Mar-1998<br><em>Sample: peripheral blood (germline)</em></div></div>
+      <div class="r-line"><div class="k">2 · Gene<div class="hint">The gene tested, with its reference transcript (NM_). The transcript matters — coordinates differ between transcripts.</div></div><div class="v">RET (NM_020975.6)</div></div>
+      <div class="r-line"><div class="k">3 · HGVS nomenclature<div class="hint">Standardised naming. c. = coding DNA change; p. = predicted protein change. Here: cytosine→thymine at position 1900 causing cysteine→arginine at codon 634.</div></div><div class="v">c.1900T&gt;C · p.(Cys634Arg)</div></div>
+      <div class="r-line"><div class="k">4 · Variant type<div class="hint">Missense (single amino-acid change). Others: nonsense, frameshift, splice-site, deletion/duplication, CNV.</div></div><div class="v">Missense · substitution</div></div>
+      <div class="r-line"><div class="k">5 · Zygosity<div class="hint">Heterozygous = one allele affected (typical for dominant conditions like MEN2). Homozygous / compound-heterozygous matters for recessive disease (e.g. CAH).</div></div><div class="v">Heterozygous</div></div>
+      <div class="r-line"><div class="k">6 · ACMG classification<div class="hint">Five-tier scheme based on combined evidence (population, computational, functional, segregation). See the interactive bar below.</div></div><div class="v">Class 5 — Pathogenic</div></div>
+      <div class="r-line"><div class="k">7 · Clinical significance<div class="hint">Ties the variant to a diagnosis and phenotype. RET codon 634 → MEN2A with high-risk medullary thyroid carcinoma.</div></div><div class="v"><em>Consistent with MEN2A; high-risk MTC category.</em></div></div>
+      <div class="r-line"><div class="k">8 · Recommended action<div class="hint">Concrete next steps: confirmation, referral, surveillance, and cascade testing of at-risk relatives.</div></div><div class="v"><em>Refer for prophylactic thyroidectomy discussion; screen for PHEO/PHPT; offer cascade family testing.</em></div></div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>ACMG Variant Classification</div>
+    <div class="card">
+      <p style="margin-bottom:8px;color:var(--muted)">Click each class:</p>
+      <div class="acmg">
+        <div class="a ben" data-acmg="Benign">Benign<small>Class 1</small></div>
+        <div class="a lben" data-acmg="Likely Benign">Likely Benign<small>Class 2</small></div>
+        <div class="a vus" data-acmg="VUS">VUS<small>Class 3</small></div>
+        <div class="a lpath" data-acmg="Likely Pathogenic">Likely Path.<small>Class 4</small></div>
+        <div class="a path" data-acmg="Pathogenic">Pathogenic<small>Class 5</small></div>
+      </div>
+      <div class="acmg-detail" id="acmgDetail">👆 Select a class above to see its meaning and how to act on it.</div>
+      <div class="note"><b>Golden rule:</b> A <b>VUS should not drive clinical decisions</b>. Do not act on it, do not use it for predictive family testing — reclassify over time and correlate with phenotype and segregation.</div>
+    </div>
+
+    <div class="sec-title"><span class="bar"></span>Quick glossary</div>
+    <div class="grid g3">
+      <div class="card"><b>Germline vs somatic</b><p style="font-size:13.5px;color:var(--muted)">Germline = inherited, in every cell, relevant to family. Somatic = tumour-only.</p></div>
+      <div class="card"><b>Penetrance</b><p style="font-size:13.5px;color:var(--muted)">Proportion of carriers who develop the phenotype — often incomplete.</p></div>
+      <div class="card"><b>Segregation</b><p style="font-size:13.5px;color:var(--muted)">Does the variant track with disease in the family? Supports pathogenicity.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 5: DISEASE ALGORITHMS ========== -->
+  <section class="page" id="disease">
+    <div class="sec-title"><span class="bar"></span>Disease-Specific Algorithms</div>
+    <div class="card"><p style="color:var(--muted)">Click each condition to expand: when to suspect, which gene(s) to test, the preferred test, management and family screening.</p></div>
+    <div class="grid" id="diseaseGrid"></div>
+  </section>
+
+  <!-- ========== PAGE 6: SUMMARY ========== -->
+  <section class="page" id="summary">
+    <div class="sec-title"><span class="bar"></span>Summary &amp; Quick Reference</div>
+
+    <h3 class="mini">🧭 One-page flowchart</h3>
+    <div class="card">
+      <div class="flow">
+        <div class="fnode start">Suspect genetic endocrine disorder</div><div class="farrow"></div>
+        <div class="fnode">Confirm clinical dx + pedigree + exam</div><div class="farrow"></div>
+        <div class="fnode decision">Single gene suspected?</div><div class="farrow"></div>
+        <div class="fnode">Yes → targeted / Sanger &nbsp;•&nbsp; No → panel / WES</div><div class="farrow"></div>
+        <div class="fnode">Interpret with ACMG + phenotype</div><div class="farrow"></div>
+        <div class="fnode end">Manage → surveil → cascade screen</div>
+      </div>
+    </div>
+
+    <h3 class="mini">🧬 Common endocrine genes (high-yield)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Condition</th><th>Gene(s)</th><th>Inheritance</th><th>Preferred test</th></tr></thead>
+        <tbody>
+          <tr><td>MEN1</td><td class="gene">MEN1</td><td>AD</td><td>Sanger / panel</td></tr>
+          <tr><td>MEN2 (A/B) & FMTC</td><td class="gene">RET</td><td>AD</td><td>Targeted RET</td></tr>
+          <tr><td>Phaeo/Paraganglioma</td><td class="gene">SDHx, VHL, RET, NF1, MAX, TMEM127</td><td>AD</td><td>PPGL panel</td></tr>
+          <tr><td>MODY</td><td class="gene">HNF1A, HNF4A, GCK, HNF1B</td><td>AD</td><td>MODY panel</td></tr>
+          <tr><td>Neonatal diabetes</td><td class="gene">KCNJ11, ABCC8, INS</td><td>Variable</td><td>Targeted / panel</td></tr>
+          <tr><td>Familial hyperparathyroidism</td><td class="gene">MEN1, CDC73, CASR, RET</td><td>AD</td><td>Panel</td></tr>
+          <tr><td>CAH (classic)</td><td class="gene">CYP21A2</td><td>AR</td><td>Targeted + MLPA</td></tr>
+          <tr><td>DSD</td><td class="gene">SRY, SOX9, AR, SRD5A2, NR5A1…</td><td>Variable</td><td>Karyotype + panel/WES</td></tr>
+          <tr><td>Hereditary MTC</td><td class="gene">RET</td><td>AD</td><td>Targeted RET</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mini">🛡️ Surveillance summary</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Syndrome</th><th>Key surveillance</th></tr></thead>
+        <tbody>
+          <tr><td>MEN1</td><td>Annual calcium/PTH, gastrin & gut hormones, prolactin/IGF-1; periodic pituitary & pancreatic imaging</td></tr>
+          <tr><td>MEN2</td><td>Prophylactic thyroidectomy timed by RET codon risk; annual calcitonin, metanephrines, calcium/PTH</td></tr>
+          <tr><td>PPGL (SDHx)</td><td>Periodic plasma/urine metanephrines + whole-body MRI; lifelong given metachronous risk</td></tr>
+          <tr><td>VHL</td><td>Adrenal, CNS, retinal, renal & pancreatic surveillance per protocol</td></tr>
+          <tr><td>CAH</td><td>Growth, bone age, 17-OHP/androgens; adrenal crisis education & steroid cover</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takehome" style="margin-top:24px">
+      <h3>🎯 Take-home messages</h3>
+      <ul>
+        <li>Genetic testing follows clinical reasoning — confirm the phenotype and draw the pedigree first.</li>
+        <li>Match test resolution to the expected change: point mutation → sequencing; large deletion → MLPA/CMA; aneuploidy → karyotype.</li>
+        <li>Only test when the result changes management, surveillance or family care — with counselling and consent.</li>
+        <li>Interpret variants with ACMG classes and phenotype correlation; never act on a VUS.</li>
+        <li>A positive germline result triggers surveillance for the patient and cascade screening for relatives.</li>
+      </ul>
+    </div>
+
+    <h3 class="mini" style="margin-top:26px">📚 Useful references</h3>
+    <div class="card">
+      <div class="ref">Richards S, et al. <b>ACMG/AMP standards and guidelines for the interpretation of sequence variants.</b> Genet Med. 2015.</div>
+      <div class="ref">den Dunnen JT, et al. <b>HGVS recommendations for the description of sequence variants (2016 update).</b> Hum Mutat.</div>
+      <div class="ref">Wells SA, et al. <b>Revised ATA guidelines for the management of medullary thyroid carcinoma.</b> Thyroid.</div>
+      <div class="ref">Thakker RV, et al. <b>Clinical practice guidelines for MEN type 1.</b> J Clin Endocrinol Metab.</div>
+      <div class="ref">Lenders JWM, et al. <b>Endocrine Society guideline: Phaeochromocytoma and paraganglioma.</b></div>
+      <div class="ref">Hattersley AT, et al. <b>ISPAD guidelines: The diagnosis and management of monogenic diabetes.</b></div>
+      <div class="ref">Speiser PW, et al. <b>Endocrine Society guideline: Congenital adrenal hyperplasia due to 21-hydroxylase deficiency.</b></div>
+      <div class="note" style="margin-top:14px"><b>Note:</b> Guidelines are updated periodically — always confirm gene lists, risk stratification and surveillance intervals against the latest published version before clinical use.</div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<script>
+/* ---------- Data: tests ---------- */
+const tests=[
+ {ic:"🧫",n:"Karyotype",sub:"Whole-chromosome resolution (~5–10 Mb)",
+  pr:"Microscopic analysis of stained metaphase chromosomes to assess number and gross structure.",
+  ind:["Suspected aneuploidy","DSD / ambiguous genitalia","Turner, Klinefelter","Recurrent pregnancy loss"],
+  adv:["Views the whole genome at once","Detects balanced translocations","Cheap, widely available"],
+  lim:["Low resolution","Needs dividing cells / culture","Misses small changes & point mutations"],
+  eg:"Turner syndrome (45,X), Klinefelter (47,XXY), 46,XY DSD."},
+ {ic:"🎯",n:"FISH",sub:"Fluorescence in-situ hybridisation",
+  pr:"Fluorescent probes bind specific DNA loci to detect a targeted deletion, duplication or rearrangement.",
+  ind:["Confirm a specific microdeletion","Rapid aneuploidy check","SRY localisation in DSD"],
+  adv:["Targeted & rapid","Works on non-dividing cells","Good for known regions"],
+  lim:["Only sees what you probe for","Not genome-wide","Needs a prior hypothesis"],
+  eg:"22q11 deletion, SRY translocation, confirming a suspected microdeletion."},
+ {ic:"🗺️",n:"Chromosomal Microarray (CMA)",sub:"Genome-wide copy-number (kb resolution)",
+  pr:"Array-based detection of copy-number variants (CNVs) and, with SNP arrays, loss of heterozygosity — genome-wide.",
+  ind:["Unexplained DD/ID with endocrine features","Syndromic short stature","DSD workup"],
+  adv:["Genome-wide, high resolution for CNVs","No culture needed","Detects LOH / UPD (SNP arrays)"],
+  lim:["Misses balanced rearrangements","Misses point mutations","VUS CNVs common"],
+  eg:"Syndromic short stature, DSD with copy-number changes."},
+ {ic:"🪜",n:"MLPA",sub:"Multiplex ligation-dependent probe amplification",
+  pr:"Quantifies copy number of up to ~50 targeted exons/regions — ideal for single- and multi-exon deletions/duplications.",
+  ind:["Exon-level del/dup not seen on sequencing","CYP21A2 in CAH","Confirming panel CNV calls"],
+  adv:["Sensitive for exon-level CNVs","Cheap, targeted","Complements sequencing"],
+  lim:["Only targeted regions","Won't find point mutations","Needs good-quality DNA"],
+  eg:"CYP21A2 deletions/conversions in CAH; MEN1 large deletions."},
+ {ic:"🔤",n:"Sanger Sequencing",sub:"Single-gene, single-region gold standard",
+  pr:"Chain-termination sequencing of a specific exon or gene — the confirmatory gold standard for point variants.",
+  ind:["Single well-defined gene/hotspot","Confirming an NGS finding","Cascade family testing of a known variant"],
+  adv:["Highly accurate","Best for targeted confirmation","Ideal for known familial variant"],
+  lim:["One region at a time","Low throughput","Poor for CNVs"],
+  eg:"RET codon testing in MEN2; confirming a known familial variant."},
+ {ic:"🧩",n:"Targeted Gene Panel",sub:"NGS of a curated gene set",
+  pr:"Next-generation sequencing of a defined group of genes relevant to one phenotype.",
+  ind:["Genetically heterogeneous phenotype","MODY, PPGL, DSD panels","Cost-effective first-line NGS"],
+  adv:["Covers many candidate genes at once","Good depth of coverage","Fewer incidental findings than WES"],
+  lim:["Limited to panel content","May miss novel genes","CNV detection variable"],
+  eg:"PPGL panel (SDHx/VHL/RET/MAX…), MODY panel, DSD panel."},
+ {ic:"🧠",n:"Whole Exome Sequencing (WES)",sub:"All ~20,000 protein-coding genes",
+  pr:"Sequences the coding regions (exome) — where most known disease-causing variants lie.",
+  ind:["Undiagnosed / atypical multisystem disease","Negative panel with strong suspicion","Novel gene discovery"],
+  adv:["Broad, hypothesis-free","Re-analysable as knowledge grows","Good diagnostic yield in complex cases"],
+  lim:["Incidental/secondary findings","More VUS","Misses deep-intronic & many CNVs"],
+  eg:"Complex/atypical DSD or syndromic endocrinopathy after negative panels."},
+ {ic:"🌐",n:"Whole Genome Sequencing (WGS)",sub:"Coding + non-coding + structural",
+  pr:"Sequences the entire genome including introns and regulatory regions; best single test for structural & non-coding variants.",
+  ind:["Exome-negative strong phenotype","Suspected deep-intronic / regulatory or structural variant","Research settings"],
+  adv:["Most comprehensive","Better CNV/structural detection","Uniform coverage"],
+  lim:["Expensive & data-heavy","Interpretation burden","Many VUS; limited routine access"],
+  eg:"Undiagnosed familial endocrine syndrome after negative WES."}
+];
+
+/* ---------- Data: diseases ---------- */
+const diseases=[
+ {ic:"1️⃣",n:"MEN1",sub:"Multiple Endocrine Neoplasia type 1",
+  suspect:"Two or more of: primary hyperparathyroidism (often <40y, multigland), pancreatic/gut neuroendocrine tumours, pituitary adenoma. Or one + family history.",
+  gene:"MEN1 (menin). AD inheritance.",
+  test:"MEN1 sequencing ± MLPA for large deletions; panel if uncertain.",
+  mgmt:"Treat each tumour (parathyroidectomy, control of functioning NETs, pituitary management). Multidisciplinary care.",
+  fam:"Cascade testing of first-degree relatives; carriers enter biochemical + imaging surveillance from childhood."},
+ {ic:"2️⃣",n:"MEN2",sub:"MEN2A / MEN2B / FMTC",
+  suspect:"Medullary thyroid carcinoma, phaeochromocytoma, primary hyperparathyroidism (2A); mucosal neuromas + marfanoid habitus (2B).",
+  gene:"RET proto-oncogene. AD. Specific codon determines MTC risk & thyroidectomy timing.",
+  test:"Targeted RET sequencing (codons incl. 634, 918).",
+  mgmt:"Risk-stratified prophylactic thyroidectomy; exclude/treat phaeo before any surgery; manage PHPT.",
+  fam:"Predictive RET testing of relatives; carriers → surveillance & timed prophylactic thyroidectomy."},
+ {ic:"3️⃣",n:"PPGL",sub:"Phaeochromocytoma & Paraganglioma",
+  suspect:"Any PPGL — up to ~40% are hereditary. Especially young age, bilateral, multifocal, extra-adrenal, malignant, or family history.",
+  gene:"SDHB/SDHD/SDHC/SDHA, SDHAF2, VHL, RET, NF1, MAX, TMEM127, FH.",
+  test:"Multigene PPGL panel; guided by biochemical/immunohistochem phenotype.",
+  mgmt:"Alpha- then beta-blockade before surgical resection; genotype guides malignancy risk (esp. SDHB).",
+  fam:"Cascade testing; lifelong biochemical + imaging surveillance for carriers (metachronous risk)."},
+ {ic:"4️⃣",n:"MODY",sub:"Maturity-Onset Diabetes of the Young",
+  suspect:"Non-obese, antibody-negative diabetes <25–35y, strong autosomal-dominant family history, no ketosis, C-peptide preserved.",
+  gene:"HNF1A, HNF4A (sulfonylurea-responsive), GCK (mild stable hyperglycaemia), HNF1B (renal cysts).",
+  test:"MODY gene panel (NGS).",
+  mgmt:"Genotype-directed: GCK often no treatment; HNF1A/4A respond to low-dose sulfonylureas — can stop insulin.",
+  fam:"Cascade testing; screen relatives; informs treatment & antenatal counselling (esp. GCK)."},
+ {ic:"5️⃣",n:"Familial Hyperparathyroidism",sub:"Inherited PHPT syndromes",
+  suspect:"PHPT that is young-onset, multiglandular, recurrent, or with family history; parathyroid carcinoma/atypical adenoma; ossifying jaw fibromas.",
+  gene:"MEN1, CDC73 (HPT-JT), CASR (FHH), RET, GCM2.",
+  test:"Panel; CASR to distinguish FHH (check calcium:creatinine clearance ratio first).",
+  mgmt:"Distinguish FHH (avoid unnecessary surgery) from surgical PHPT; CDC73 → carcinoma vigilance.",
+  fam:"Cascade testing; FHH relatives spared surgery; CDC73 carriers surveilled."},
+ {ic:"6️⃣",n:"DSD",sub:"Differences of Sex Development",
+  suspect:"Ambiguous genitalia, discordance of chromosomes/gonads/phenotype, delayed or absent puberty, inguinal gonads in a phenotypic female.",
+  gene:"SRY, SOX9, NR5A1, AR, SRD5A2, WT1, and others.",
+  test:"Karyotype (+FISH SRY) FIRST, then targeted panel/WES guided by biochemistry.",
+  mgmt:"Multidisciplinary team; hormone assessment; sex-assignment decisions with family; gonadal tumour risk assessment.",
+  fam:"Genetic counselling; recurrence risk & relevant relative testing depend on the specific diagnosis."},
+ {ic:"7️⃣",n:"CAH",sub:"Congenital Adrenal Hyperplasia",
+  suspect:"Ambiguous genitalia (46,XX), salt-wasting crisis in infancy, precocious puberty, or non-classic hyperandrogenism. Positive newborn screen (17-OHP).",
+  gene:"CYP21A2 (21-hydroxylase, ~95%). AR inheritance.",
+  test:"CYP21A2 targeted sequencing PLUS MLPA (deletions/gene conversions common).",
+  mgmt:"Glucocorticoid ± mineralocorticoid replacement; stress dosing & crisis prevention; growth/androgen monitoring.",
+  fam:"Carrier & partner testing; genetic counselling; prenatal counselling for future pregnancies."},
+ {ic:"8️⃣",n:"Hereditary Thyroid Cancer",sub:"Medullary & syndromic non-medullary",
+  suspect:"Medullary thyroid carcinoma (all cases test RET); or thyroid cancer within syndromes (PTEN, APC, DICER1) with other features.",
+  gene:"RET (MTC/MEN2); PTEN, APC, DICER1 for syndromic non-medullary.",
+  test:"Targeted RET for MTC; syndrome-specific gene or panel otherwise.",
+  mgmt:"Surgery; for RET carriers timing of thyroidectomy by codon risk; treat associated tumours.",
+  fam:"Cascade RET testing enables pre-symptomatic prophylactic surgery in relatives."}
+];
+
+/* ---------- ACMG detail ---------- */
+const acmg={
+ "Benign":"<b>Benign (Class 1).</b> Not disease-causing. No clinical action; not reported as causative.",
+ "Likely Benign":"<b>Likely Benign (Class 2).</b> >90% likely not disease-causing. Generally no action; monitor for reclassification.",
+ "VUS":"<b>Variant of Uncertain Significance (Class 3).</b> Insufficient evidence. <b>Do NOT use for clinical decisions or predictive family testing.</b> Correlate with phenotype/segregation and re-evaluate over time.",
+ "Likely Pathogenic":"<b>Likely Pathogenic (Class 4).</b> >90% likely disease-causing. Usually actionable — manage as pathogenic with clinical correlation.",
+ "Pathogenic":"<b>Pathogenic (Class 5).</b> Disease-causing. Confirms diagnosis; drives management, surveillance and cascade family testing."
+};
+
+/* ---------- Build test cards ---------- */
+const tg=document.getElementById('testGrid');
+tests.forEach(t=>{
+ const el=document.createElement('div');el.className='testcard';
+ el.innerHTML=`<div class="tc-head"><div class="ti">${t.ic}</div><div><h4>${t.n}</h4><small>${t.sub}</small></div></div>
+ <div class="tc-body"><div class="tc-inner">
+   <div class="tc-row"><div class="lbl">⚙️ Principle</div><p>${t.pr}</p></div>
+   <div class="tc-row"><div class="lbl">✅ Indications</div><ul>${t.ind.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="tc-row"><div class="lbl">➕ Advantages</div><ul>${t.adv.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="tc-row"><div class="lbl">➖ Limitations</div><ul>${t.lim.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="tc-row"><div class="lbl">🩺 Endocrine example</div><div class="eg">${t.eg}</div></div>
+ </div></div>`;
+ el.querySelector('.tc-head').onclick=()=>el.classList.toggle('open');
+ tg.appendChild(el);
+});
+
+/* ---------- Build disease cards ---------- */
+const dg=document.getElementById('diseaseGrid');
+diseases.forEach(d=>{
+ const el=document.createElement('div');el.className='dcard';
+ el.innerHTML=`<div class="dc-head"><div class="di">${d.ic}</div><div><h4>${d.n}</h4><small>${d.sub}</small></div><div class="chev">▶</div></div>
+ <div class="dc-body"><div class="dc-inner"><div class="dc-grid">
+   <div class="dbox"><div class="dl">🔎 When to suspect</div><p>${d.suspect}</p></div>
+   <div class="dbox"><div class="dl">🧬 Gene(s)</div><p>${d.gene}</p></div>
+   <div class="dbox"><div class="dl">🔬 Preferred test</div><p>${d.test}</p></div>
+   <div class="dbox"><div class="dl">💊 Management</div><p>${d.mgmt}</p></div>
+   <div class="dbox" style="grid-column:1/-1"><div class="dl">👪 Family screening</div><p>${d.fam}</p></div>
+ </div></div></div>`;
+ el.querySelector('.dc-head').onclick=()=>el.classList.toggle('open');
+ dg.appendChild(el);
+});
+
+/* ---------- Navigation ---------- */
+const pages=document.querySelectorAll('.page');
+const links=document.querySelectorAll('#navlist a');
+const crumb=document.getElementById('crumb');
+const names={home:"Home",approach:"Clinical Approach",tests:"Choosing the Test",report:"Reading a Report",disease:"Disease Algorithms",summary:"Summary & Reference"};
+function go(id){
+ pages.forEach(p=>p.classList.toggle('active',p.id===id));
+ links.forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+ crumb.textContent=names[id]||"Home";
+ window.scrollTo({top:0,behavior:'smooth'});
+ closeSidebar();
+}
+links.forEach(a=>a.onclick=()=>go(a.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- Report rows ---------- */
+document.querySelectorAll('.r-line').forEach(r=>r.onclick=()=>r.classList.toggle('show'));
+
+/* ---------- ACMG ---------- */
+const det=document.getElementById('acmgDetail');
+document.querySelectorAll('.acmg .a').forEach(a=>a.onclick=()=>det.innerHTML=acmg[a.dataset.acmg]);
+
+/* ---------- Checklists ---------- */
+document.querySelectorAll('.chk li').forEach(li=>li.onclick=()=>li.classList.toggle('done'));
+
+/* ---------- Sidebar (mobile) ---------- */
+const sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
+document.getElementById('menuBtn').onclick=()=>{sb.classList.toggle('open');ov.classList.toggle('show');};
+function closeSidebar(){sb.classList.remove('open');ov.classList.remove('show');}
+ov.onclick=closeSidebar;
+</script>
+</body>
+</html>
+

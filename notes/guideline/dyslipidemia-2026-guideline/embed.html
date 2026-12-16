@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 ACC/AHA Dyslipidemia Management Algorithm</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #dde3ec;
+    --text: #1e293b;
+    --text2: #475569;
+    --text3: #64748b;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --green: #15803d;
+    --green-light: #dcfce7;
+    --orange: #c2410c;
+    --orange-light: #ffedd5;
+    --red: #b91c1c;
+    --red-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --teal: #0f766e;
+    --teal-light: #ccfbf1;
+    --yellow: #92400e;
+    --yellow-light: #fef3c7;
+    --gray: #374151;
+    --gray-light: #f1f5f9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 60%, #2563eb 100%);
+    color: white;
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .header-sub {
+    font-size: 11.5px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+  .header-tabs {
+    display: flex;
+    gap: 4px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.25); }
+  .tab-btn.active {
+    background: white;
+    color: var(--primary);
+    border-color: white;
+    font-weight: 600;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    padding: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* FLOW CARDS */
+  .flow-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .flow-grid.cols2 { grid-template-columns: 1fr 1fr; }
+  .flow-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+  .flow-grid.cols4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 9px 12px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .card-body {
+    padding: 0 12px 10px;
+  }
+
+  /* COLOR VARIANTS */
+  .card.blue .card-header { background: var(--primary-light); border-bottom: 1.5px solid #bfdbfe; }
+  .card.green .card-header { background: var(--green-light); border-bottom: 1.5px solid #bbf7d0; }
+  .card.orange .card-header { background: var(--orange-light); border-bottom: 1.5px solid #fed7aa; }
+  .card.red .card-header { background: var(--red-light); border-bottom: 1.5px solid #fecaca; }
+  .card.purple .card-header { background: var(--purple-light); border-bottom: 1.5px solid #ddd6fe; }
+  .card.teal .card-header { background: var(--teal-light); border-bottom: 1.5px solid #99f6e4; }
+  .card.yellow .card-header { background: var(--yellow-light); border-bottom: 1.5px solid #fde68a; }
+  .card.gray .card-header { background: var(--gray-light); border-bottom: 1.5px solid var(--border); }
+
+  .card.blue .card-title { color: var(--primary); }
+  .card.green .card-title { color: var(--green); }
+  .card.orange .card-title { color: var(--orange); }
+  .card.red .card-title { color: var(--red); }
+  .card.purple .card-title { color: var(--purple); }
+  .card.teal .card-title { color: var(--teal); }
+  .card.yellow .card-title { color: var(--yellow); }
+  .card.gray .card-title { color: var(--gray); }
+
+  /* STEP ITEMS */
+  .step-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--bg);
+    font-size: 11.5px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-num.blue { background: var(--primary); color: white; }
+  .step-num.green { background: var(--green); color: white; }
+  .step-num.orange { background: var(--orange); color: white; }
+  .step-num.red { background: var(--red); color: white; }
+  .step-num.purple { background: var(--purple); color: white; }
+  .step-num.teal { background: var(--teal); color: white; }
+  .step-num.gray { background: var(--gray); color: white; }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  .badge.cor1 { background: #dcfce7; color: #15803d; }
+  .badge.cor2a { background: #dbeafe; color: #1d4ed8; }
+  .badge.cor2b { background: var(--yellow-light); color: var(--yellow); }
+  .badge.cor3 { background: #fee2e2; color: #b91c1c; }
+
+  /* GOAL BOX */
+  .goal-box {
+    background: var(--gray-light);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    border-left: 3px solid var(--primary);
+  }
+  .goal-box.green { border-left-color: var(--green); }
+  .goal-box.orange { border-left-color: var(--orange); }
+  .goal-box.red { border-left-color: var(--red); }
+  .goal-box.purple { border-left-color: var(--purple); }
+  .goal-box.teal { border-left-color: var(--teal); }
+  .goal-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text3);
+    margin-bottom: 3px;
+  }
+  .goal-value {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .goal-value span { color: var(--primary); }
+  .goal-sub {
+    font-size: 10.5px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  /* FLOW ARROW */
+  .arrow-down {
+    text-align: center;
+    color: var(--primary);
+    font-size: 18px;
+    padding: 2px 0;
+    line-height: 1;
+  }
+
+  /* RISK TABLE */
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 11.5px;
+  }
+  .risk-table th {
+    background: var(--gray-light);
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text2);
+    border-bottom: 2px solid var(--border);
+    font-size: 10.5px;
+  }
+  .risk-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--bg);
+    vertical-align: top;
+  }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:hover td { background: var(--bg); }
+
+  .risk-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip-low { background: #dcfce7; color: #15803d; }
+  .chip-borderline { background: #dbeafe; color: #1d4ed8; }
+  .chip-intermediate { background: var(--yellow-light); color: var(--yellow); }
+  .chip-high { background: var(--orange-light); color: var(--orange); }
+  .chip-very-high { background: var(--red-light); color: var(--red); }
+
+  /* DRUG TABLE */
+  .drug-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .drug-table th {
+    background: var(--primary-light);
+    padding: 5px 7px;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 2px solid #bfdbfe;
+    text-align: left;
+    font-size: 10.5px;
+  }
+  .drug-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid var(--bg);
+    vertical-align: top;
+  }
+  .drug-table tr:last-child td { border-bottom: none; }
+  .drug-table tr:hover td { background: var(--bg); }
+
+  /* DECISION BOX */
+  .decision-box {
+    background: var(--yellow-light);
+    border: 2px dashed #fcd34d;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--yellow);
+  }
+
+  /* INLINE ROW */
+  .inline-row {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+    align-items: stretch;
+  }
+  .inline-row .card { flex: 1; }
+
+  /* CONNECTOR */
+  .connector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+    font-size: 11px;
+    color: var(--text3);
+  }
+  .connector-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* HIGHLIGHT */
+  .highlight {
+    background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 11.5px;
+  }
+  .highlight strong { color: var(--primary); }
+
+  .warn-box {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--red);
+  }
+
+  /* UTILITY */
+  .mt8 { margin-top: 8px; }
+  .mt12 { margin-top: 12px; }
+  .bold { font-weight: 700; }
+  .muted { color: var(--text3); font-size: 10.5px; }
+  .nowrap { white-space: nowrap; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .flow-grid.cols3 { grid-template-columns: 1fr 1fr; }
+    .flow-grid.cols4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .flow-grid.cols2, .flow-grid.cols3, .flow-grid.cols4 { grid-template-columns: 1fr; }
+    .header h1 { font-size: 14px; }
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="header">
+  <h1>2026 ACC/AHA Dyslipidemia Management Algorithm</h1>
+  <div class="header-sub">Blumenthal et al. Circulation 2026;153:e1154–e1276 · Quick Reference for Clinical Practice</div>
+  <div class="header-tabs">
+    <button class="tab-btn active" onclick="showTab('screening')">📋 Screening & Diagnosis</button>
+    <button class="tab-btn" onclick="showTab('primary')">🔵 Primary Prevention</button>
+    <button class="tab-btn" onclick="showTab('secondary')">🔴 Secondary Prevention</button>
+    <button class="tab-btn" onclick="showTab('special')">⭐ Special Populations</button>
+    <button class="tab-btn" onclick="showTab('drugs')">💊 Pharmacotherapy</button>
+    <button class="tab-btn" onclick="showTab('tg')">📈 Hypertriglyceridemia</button>
+    <button class="tab-btn" onclick="showTab('lpa')">🔬 Lp(a)</button>
+    <button class="tab-btn" onclick="showTab('sams')">⚠️ SAMS</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: SCREENING & DIAGNOSIS -->
+<!-- ============================================================ -->
+<div class="section active" id="section-screening">
+  <div class="section-title">📋 Screening, Diagnosis & Monitoring</div>
+
+  <div class="flow-grid cols3">
+
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🧒</span>
+        <div>
+          <div class="card-title">Screening in Children</div>
+          <div class="muted">Fasting lipid panel</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num blue">1</span><span><strong>Age 9–11 y:</strong> Universal fasting lipid panel (or non-fasting TC + non-HDL-C)</span></li>
+          <li><span class="step-num blue">2</span><span><strong>Age 17–21 y:</strong> Repeat fasting lipid panel</span></li>
+          <li><span class="step-num blue">3</span><span><strong>Any age:</strong> Screen if FH suspected, family Hx premature CVD, obesity, DM, CKD, or other risk conditions</span></li>
+          <li><span class="step-num blue">4</span><span><strong>Cascade screening:</strong> Test 1st & 2nd degree relatives of FH probands</span></li>
+        </ul>
+        <div class="goal-box">
+          <div class="goal-label">Pediatric Cutoffs (Borderline / High)</div>
+          <div class="goal-value">LDL-C: 110–129 / ≥130 mg/dL</div>
+          <div class="goal-sub">Non-HDL-C: 120–144 / ≥145 mg/dL · TG: 75–99 / ≥100 mg/dL (&lt;10y); 90–129 / ≥130 mg/dL (10–19y)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🧑</span>
+        <div>
+          <div class="card-title">Screening in Adults</div>
+          <div class="muted">Standard lipid panel</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num blue">1</span><span>Fasting lipid panel preferred; non-fasting acceptable for initial screening</span></li>
+          <li><span class="step-num blue">2</span><span><strong>LDL-C estimation:</strong> Use Martin/Hopkins or Sampson/NIH equation <span class="badge cor1">COR 1</span> — preferred over Friedewald</span></li>
+          <li><span class="step-num blue">3</span><span>Repeat every 4–6 years in low-risk; more frequently if risk factors or on LLT</span></li>
+          <li><span class="step-num blue">4</span><span>If on LLT: recheck 4–12 weeks after initiation/dose change; then every 3–12 months</span></li>
+        </ul>
+        <div class="highlight">
+          <strong>Key update 2026:</strong> Friedewald equation is no longer preferred — Martin/Hopkins or Sampson/NIH equation should be used for LDL-C estimation
+        </div>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">🔬</span>
+        <div>
+          <div class="card-title">ApoB Measurement</div>
+          <div class="muted">Adjunct to lipid panel <span class="badge cor2a">COR 2a</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num teal">▶</span><span>Measure in adults on LLT, particularly with ASCVD, CKM syndrome, T2DM, elevated TG</span></li>
+          <li><span class="step-num teal">▶</span><span>Useful <strong>once LDL-C/non-HDL-C goals are met</strong> to guide further intensification</span></li>
+          <li><span class="step-num teal">▶</span><span>Particularly helpful when TG ≥150 mg/dL, DM, or achieved LDL-C &lt;70 mg/dL</span></li>
+        </ul>
+        <div class="goal-box teal">
+          <div class="goal-label">ApoB Target (on LLT)</div>
+          <div class="goal-value">Very high risk: &lt;65 mg/dL</div>
+          <div class="goal-sub">High risk primary prevention: &lt;80 mg/dL · Intermediate risk: &lt;90 mg/dL</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt12 flow-grid cols2">
+
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">🧬</span>
+        <div>
+          <div class="card-title">Lp(a) Measurement</div>
+          <div class="muted"><span class="badge cor1">COR 1</span> Measure at least once in all adults</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span><span><strong>Universal screening:</strong> Measure Lp(a) at least once in all adults for ASCVD risk assessment</span></li>
+          <li><span class="step-num purple">2</span><span><strong>≥125 nmol/L (≥50 mg/dL):</strong> Risk enhancer — ~1.4× increased ASCVD risk</span></li>
+          <li><span class="step-num purple">3</span><span><strong>≥250 nmol/L (≥100 mg/dL):</strong> ≥2× higher estimated ASCVD risk</span></li>
+          <li><span class="step-num purple">4</span><span>Elevated Lp(a) → indication for more intensified LDL-C lowering and RF management</span></li>
+          <li><span class="step-num purple">5</span><span>Statins do NOT lower Lp(a) (may modestly raise it); PCSK9 mAbs lower Lp(a) by ~15–30%</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">🏥</span>
+        <div>
+          <div class="card-title">Secondary Causes of Dyslipidemia</div>
+          <div class="muted">Exclude before initiating LLT</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="flow-grid cols2">
+          <div>
+            <div class="bold" style="font-size:11px; color:var(--orange); margin-bottom:4px">↑ LDL-C Causes</div>
+            <ul class="step-list">
+              <li><span style="color:var(--orange)">›</span><span>Hypothyroidism</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Obstructive liver disease</span></li>
+              <li><span style="color:var(--orange)">›</span><span>CKD / Nephrotic syndrome</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Cushing syndrome</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Drugs: thiazides, β-blockers, cyclosporin</span></li>
+              <li><span style="color:var(--orange)">›</span><span>High saturated fat diet / Ketogenic diet</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="bold" style="font-size:11px; color:var(--orange); margin-bottom:4px">↑ TG Causes</div>
+            <ul class="step-list">
+              <li><span style="color:var(--orange)">›</span><span>Obesity / Metabolic syndrome</span></li>
+              <li><span style="color:var(--orange)">›</span><span>T2DM / Insulin resistance</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Hypothyroidism</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Alcohol excess</span></li>
+              <li><span style="color:var(--orange)">›</span><span>CKD, Pregnancy</span></li>
+              <li><span style="color:var(--orange)">›</span><span>Drugs: corticosteroids, isotretinoin, estrogens, antiretrovirals</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt12">
+    <div class="card gray">
+      <div class="card-header">
+        <span class="card-icon">🎯</span>
+        <div class="card-title">Lipoprotein Treatment Goals — Quick Reference</div>
+      </div>
+      <div class="card-body">
+        <table class="risk-table">
+          <tr>
+            <th>Risk Category</th>
+            <th>LDL-C Goal</th>
+            <th>Non-HDL-C Goal</th>
+            <th>ApoB Goal</th>
+            <th>% LDL-C Reduction</th>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-very-high">Very High Risk</span><br><span class="muted">Established ASCVD (multiple events or high-risk features)</span></td>
+            <td><strong>&lt;55 mg/dL</strong><br><span class="muted">&lt;1.4 mmol/L</span></td>
+            <td><strong>&lt;85 mg/dL</strong><br><span class="muted">&lt;2.2 mmol/L</span></td>
+            <td><strong>&lt;65 mg/dL</strong></td>
+            <td><strong>≥50%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-high">High Risk</span><br><span class="muted">Established ASCVD (single event), FH with ASCVD, DM+, CKD, HIV, CAC ≥300 AU</span></td>
+            <td><strong>&lt;70 mg/dL</strong><br><span class="muted">&lt;1.8 mmol/L</span></td>
+            <td><strong>&lt;100 mg/dL</strong><br><span class="muted">&lt;2.6 mmol/L</span></td>
+            <td><strong>&lt;80 mg/dL</strong></td>
+            <td><strong>≥50%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-intermediate">Intermediate Risk 1°</span><br><span class="muted">10-yr PREVENT-ASCVD 5–&lt;10%</span></td>
+            <td><strong>&lt;100 mg/dL</strong><br><span class="muted">&lt;2.6 mmol/L</span></td>
+            <td><strong>&lt;130 mg/dL</strong></td>
+            <td><strong>&lt;90 mg/dL</strong></td>
+            <td><strong>≥30–49%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-borderline">Borderline/High 1°</span><br><span class="muted">10-yr risk 3–&lt;5% with enhancers OR ≥10%</span></td>
+            <td><strong>&lt;100 mg/dL</strong></td>
+            <td><strong>&lt;130 mg/dL</strong></td>
+            <td><strong>&lt;90 mg/dL</strong></td>
+            <td><strong>≥30–50%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-low">Severe Hypercholest. (no ASCVD)</span><br><span class="muted">LDL-C ≥190 mg/dL, no FH/ASCVD/RF</span></td>
+            <td><strong>&lt;100 mg/dL</strong></td>
+            <td><strong>&lt;130 mg/dL</strong></td>
+            <td>—</td>
+            <td><strong>≥50%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="risk-chip chip-very-high">Severe Hypercholest. (with ASCVD/FH)</span><br><span class="muted">LDL-C ≥190 mg/dL + ASCVD or HeFH</span></td>
+            <td><strong>&lt;55 mg/dL</strong></td>
+            <td><strong>&lt;85 mg/dL</strong></td>
+            <td><strong>&lt;65 mg/dL</strong></td>
+            <td><strong>≥50%</strong></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: PRIMARY PREVENTION -->
+<!-- ============================================================ -->
+<div class="section" id="section-primary">
+  <div class="section-title">🔵 Primary Prevention Decision Algorithm (Adults 30–79 y, LDL-C 70–189 mg/dL)</div>
+
+  <div class="card blue" style="margin-bottom:10px">
+    <div class="card-header">
+      <span class="card-icon">⚙️</span>
+      <div class="card-title">CPR Framework — Calculate · Personalize · Reclassify</div>
+    </div>
+    <div class="card-body">
+      <div class="flow-grid cols3">
+        <div style="text-align:center; padding:8px; background:var(--primary-light); border-radius:8px;">
+          <div style="font-size:22px; font-weight:800; color:var(--primary)">C</div>
+          <div style="font-weight:700; font-size:12px; color:var(--primary)">Calculate</div>
+          <div style="font-size:11px; color:var(--text2); margin-top:4px">10-year ASCVD risk using <strong>PREVENT-ASCVD equations</strong> (replaces PCE)</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:var(--purple-light); border-radius:8px;">
+          <div style="font-size:22px; font-weight:800; color:var(--purple)">P</div>
+          <div style="font-weight:700; font-size:12px; color:var(--purple)">Personalize</div>
+          <div style="font-size:11px; color:var(--text2); margin-top:4px">Consider risk enhancers, social determinants, comorbidities not in PREVENT equations</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:var(--teal-light); border-radius:8px;">
+          <div style="font-size:22px; font-weight:800; color:var(--teal)">R</div>
+          <div style="font-weight:700; font-size:12px; color:var(--teal)">Reclassify</div>
+          <div style="font-size:11px; color:var(--text2); margin-top:4px">Selective use of <strong>CAC scoring</strong> when benefit uncertain in intermediate/borderline risk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols4" style="margin-bottom:10px">
+    <div class="card gray">
+      <div class="card-header">
+        <span class="card-icon">🟢</span>
+        <div class="card-title">Low Risk</div>
+      </div>
+      <div class="card-body">
+        <div class="risk-chip chip-low" style="display:block; text-align:center; margin-bottom:8px">10-yr PREVENT &lt;3%</div>
+        <ul class="step-list">
+          <li><span style="color:var(--green)">✓</span><span>Lifestyle counselling only</span></li>
+          <li><span style="color:var(--green)">✓</span><span>No LLT if LDL-C &lt;70 mg/dL and non-HDL-C &lt;100 mg/dL (no clear net benefit)</span></li>
+          <li><span style="color:var(--green)">✓</span><span>Consider 30-yr risk if young to motivate lifestyle</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🔵</span>
+        <div class="card-title">Borderline Risk</div>
+      </div>
+      <div class="card-body">
+        <div class="risk-chip chip-borderline" style="display:block; text-align:center; margin-bottom:8px">10-yr PREVENT 3–&lt;5%</div>
+        <ul class="step-list">
+          <li><span style="color:var(--primary)">1</span><span>Clinician–patient risk discussion</span></li>
+          <li><span style="color:var(--primary)">2</span><span>Consider risk enhancers <span class="badge cor2a">2a</span></span></li>
+          <li><span style="color:var(--primary)">3</span><span>If hsCRP ≥2 mg/L on 2 occasions (no identifiable cause) → high-intensity statin reasonable <span class="badge cor2a">2a</span></span></li>
+          <li><span style="color:var(--primary)">4</span><span>CAC if decision uncertain → may defer or initiate LLT</span></li>
+        </ul>
+        <div class="goal-box">
+          <div class="goal-label">LLT Goal if Initiated</div>
+          <div class="goal-value">LDL-C &lt;100 mg/dL + ≥30% reduction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-header">
+        <span class="card-icon">🟡</span>
+        <div class="card-title">Intermediate Risk</div>
+      </div>
+      <div class="card-body">
+        <div class="risk-chip chip-intermediate" style="display:block; text-align:center; margin-bottom:8px">10-yr PREVENT 5–&lt;10%</div>
+        <ul class="step-list">
+          <li><span style="color:var(--yellow)">1</span><span>LLT <strong>should</strong> be considered after clinician–patient discussion <span class="badge cor2a">2a</span></span></li>
+          <li><span style="color:var(--yellow)">2</span><span>Moderate-intensity statin first → ≥30% LDL-C reduction; consider high-intensity for ≥50%</span></li>
+          <li><span style="color:var(--yellow)">3</span><span>CAC if decision uncertain <span class="badge cor1">COR 1</span></span></li>
+          <li><span style="color:var(--yellow)">4</span><span>Consider risk enhancers, reproductive risk markers, polygenic risk</span></li>
+        </ul>
+        <div class="goal-box">
+          <div class="goal-label">LLT Goal</div>
+          <div class="goal-value">LDL-C &lt;100 mg/dL + ≥30–50% reduction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="card-header">
+        <span class="card-icon">🔴</span>
+        <div class="card-title">High Risk</div>
+      </div>
+      <div class="card-body">
+        <div class="risk-chip chip-high" style="display:block; text-align:center; margin-bottom:8px">10-yr PREVENT ≥10%</div>
+        <ul class="step-list">
+          <li><span style="color:var(--red)">1</span><span>LLT <strong>is recommended</strong> — initiate after discussion <span class="badge cor1">COR 1</span></span></li>
+          <li><span style="color:var(--red)">2</span><span>High-intensity statin → ≥50% LDL-C reduction preferred</span></li>
+          <li><span style="color:var(--red)">3</span><span>If goals not met on max statin → add ezetimibe; then bempedoic acid or PCSK9i</span></li>
+        </ul>
+        <div class="goal-box red">
+          <div class="goal-label">LLT Goal</div>
+          <div class="goal-value">LDL-C &lt;70 mg/dL + ≥50% reduction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols2" style="margin-bottom:10px">
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">🖼️</span>
+        <div class="card-title">CAC Scoring for Risk Reclassification</div>
+      </div>
+      <div class="card-body">
+        <div class="highlight" style="margin-bottom:8px"><strong>Indication:</strong> Men ≥40 y or Women ≥45 y at intermediate or select borderline risk when LLT decision is uncertain</div>
+        <table class="risk-table">
+          <tr><th>CAC Score</th><th>Management</th></tr>
+          <tr><td><strong>0 AU</strong><br><span class="muted">No higher-risk conditions*</span></td><td>Defer therapy; focus on lifestyle; reassess CAC in 3–7 years <span class="badge cor2a">2a</span></td></tr>
+          <tr><td><strong>1–99 AU</strong><br><span class="muted">≥75th percentile</span></td><td>Moderate-intensity statin → LDL-C &lt;100 mg/dL + ≥30% reduction</td></tr>
+          <tr><td><strong>100–299 AU</strong></td><td>Statin ± ezetimibe → LDL-C &lt;70 mg/dL + ≥30% reduction</td></tr>
+          <tr><td><strong>300–999 AU</strong></td><td>LLT → LDL-C &lt;70 mg/dL + ≥50% reduction (treat like established ASCVD)</td></tr>
+          <tr><td><strong>≥1000 AU</strong></td><td>High-intensity statin ± nonstatins → LDL-C &lt;55 mg/dL + ≥50% reduction</td></tr>
+        </table>
+        <div class="muted mt8">*Higher-risk conditions: FH, severe hypercholest. ≥190 mg/dL, DM+age &gt;40y, current smoking, strong FH premature ASCVD → CAC 0 does NOT defer therapy</div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">Risk Enhancers (Borderline & Intermediate)</div>
+      </div>
+      <div class="card-body">
+        <div class="flow-grid cols2">
+          <ul class="step-list">
+            <li><span style="color:var(--purple)">›</span><span>Family Hx premature ASCVD (&lt;55M / &lt;65F)</span></li>
+            <li><span style="color:var(--purple)">›</span><span>Lp(a) ≥125 nmol/L (≥50 mg/dL)</span></li>
+            <li><span style="color:var(--purple)">›</span><span>hsCRP ≥2 mg/L (2 occasions)</span></li>
+            <li><span style="color:var(--purple)">›</span><span>South Asian ancestry</span></li>
+            <li><span style="color:var(--purple)">›</span><span>HIV infection</span></li>
+            <li><span style="color:var(--purple)">›</span><span>Persistent TG ≥150 mg/dL</span></li>
+          </ul>
+          <ul class="step-list">
+            <li><span style="color:var(--purple)">›</span><span>Low HDL-C (&lt;40M / &lt;50F mg/dL)</span></li>
+            <li><span style="color:var(--purple)">›</span><span>ABI &lt;0.9 (PAD)</span></li>
+            <li><span style="color:var(--purple)">›</span><span>Metabolic syndrome</span></li>
+            <li><span style="color:var(--purple)">›</span><span>Chronic kidney disease</span></li>
+            <li><span style="color:var(--purple)">›</span><span>Chronic inflammatory disease (RA, psoriasis, IBD)</span></li>
+          </ul>
+        </div>
+        <div style="margin-top:8px; padding:6px 10px; background:var(--purple-light); border-radius:6px; font-size:11px;">
+          <strong style="color:var(--purple)">Reproductive risk markers (NEW 2026):</strong> Early menopause (&lt;45y), gestational HTN, preeclampsia, gestational DM, preterm delivery <span class="badge cor2a">2a</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols2">
+    <div class="card green">
+      <div class="card-header">
+        <span class="card-icon">🌿</span>
+        <div class="card-title">Lifestyle — Foundation of All Treatment</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num green">1</span><span><strong>Diet:</strong> Mediterranean / DASH / Plant-based — high in vegetables, fruits, legumes, nuts, whole grains, fish; low in saturated fat, trans fat, added sugars, sodium, processed meat</span></li>
+          <li><span class="step-num green">2</span><span><strong>Weight:</strong> 5–10% weight loss reduces TG ~20% and LDL-C ~5–8 mg/dL per kg lost</span></li>
+          <li><span class="step-num green">3</span><span><strong>Physical activity:</strong> ≥150 min/wk moderate aerobic activity or ≥75 min/wk vigorous</span></li>
+          <li><span class="step-num green">4</span><span><strong>Smoking:</strong> Complete cessation — essential for ASCVD risk reduction</span></li>
+          <li><span class="step-num green">5</span><span><strong>Alcohol:</strong> Minimize — particularly for hypertriglyceridemia</span></li>
+        </ul>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Dietary supplements NOT recommended</strong> to lower LDL-C or TG — limited/inconsistent evidence and no proven ASCVD risk reduction <span class="badge cor3">COR 3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">💊</span>
+        <div class="card-title">Primary Prevention — Pharmacotherapy Stepwise</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num orange">1</span><span><strong>Start:</strong> High- or moderate-intensity statin (based on risk category)</span></li>
+          <li><span class="step-num orange">2</span><span><strong>Recheck lipids</strong> 4–12 weeks; if LDL-C goal not met → escalate</span></li>
+          <li><span class="step-num orange">3</span><span><strong>Add ezetimibe</strong> if goals not met on max tolerated statin (25% incremental LDL-C reduction)</span></li>
+          <li><span class="step-num orange">4</span><span><strong>Add bempedoic acid</strong> — especially if statin-intolerant; reduces MACE in high-risk 1° prevention (CLEAR Outcomes)</span></li>
+          <li><span class="step-num orange">5</span><span><strong>PCSK9 mAb</strong> — consider at high ASCVD risk if goals not met (outcomes data in 1° prevention pending)</span></li>
+        </ul>
+        <div class="highlight">
+          Nonstatins (ezetimibe + low/moderate-intensity statin) can achieve ≥50% LDL-C reduction — an option for statin-intolerant patients
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: SECONDARY PREVENTION -->
+<!-- ============================================================ -->
+<div class="section" id="section-secondary">
+  <div class="section-title">🔴 Secondary Prevention — Established ASCVD</div>
+
+  <div class="flow-grid cols2" style="margin-bottom:10px">
+    <div class="card red">
+      <div class="card-header">
+        <span class="card-icon">🔴</span>
+        <div class="card-title">Very High Risk — Most patients with ASCVD</div>
+      </div>
+      <div class="card-body">
+        <div style="background:var(--red-light); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:11px;">
+          <strong style="color:var(--red)">Very High Risk Features (≥2 major events OR 1 major + ≥2 high-risk conditions):</strong><br>
+          Major: ACS in past 12mo, Hx MI (other than recent ACS), Hx ischaemic stroke, symptomatic PAD with revascularization/amputation<br>
+          High-risk: Hx of ≥2 MIs, polyvascular disease, DM, HTN, CKD, current smoking, persistent LDL-C ≥70 mg/dL on max statin
+        </div>
+        <div class="goal-box red">
+          <div class="goal-label">Treatment Goal — Very High Risk</div>
+          <div class="goal-value">LDL-C &lt;55 mg/dL · non-HDL-C &lt;85 mg/dL · ApoB &lt;65 mg/dL</div>
+          <div class="goal-sub">AND ≥50% reduction in LDL-C from untreated baseline</div>
+        </div>
+        <ul class="step-list mt8">
+          <li><span class="step-num red">1</span><span>High-intensity statin (atorvastatin 40–80 mg or rosuvastatin 20–40 mg)</span></li>
+          <li><span class="step-num red">2</span><span>Add ezetimibe if goal not met <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num red">3</span><span>Add PCSK9 mAb (alirocumab/evolocumab) if still not at goal <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num red">4</span><span>If PCSK9 mAb unavailable: bempedoic acid or inclisiran (2nd-line PCSK9i)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">🟠</span>
+        <div class="card-title">High Risk — ASCVD without Very High-Risk Features</div>
+      </div>
+      <div class="card-body">
+        <div class="goal-box orange">
+          <div class="goal-label">Treatment Goal — High Risk Secondary Prevention</div>
+          <div class="goal-value">LDL-C &lt;70 mg/dL · non-HDL-C &lt;100 mg/dL</div>
+          <div class="goal-sub">AND ≥50% reduction in LDL-C</div>
+        </div>
+        <ul class="step-list mt8">
+          <li><span class="step-num orange">1</span><span>High-intensity statin as first-line <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num orange">2</span><span>Add ezetimibe if LDL-C goal not met</span></li>
+          <li><span class="step-num orange">3</span><span>Consider PCSK9 mAb for persistent elevation or intolerance</span></li>
+        </ul>
+        <div class="highlight mt8">
+          <strong>Note:</strong> Most patients with a history of ASCVD will qualify for an LDL-C goal of &lt;55 mg/dL. Apply very high-risk criteria carefully.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols3" style="margin-bottom:10px">
+    <div class="card green">
+      <div class="card-header">
+        <span class="card-icon">💊</span>
+        <div class="card-title">Statin Step-up Strategy</div>
+      </div>
+      <div class="card-body">
+        <div class="flow-grid cols2" style="gap:6px; margin-bottom:8px;">
+          <div style="background:var(--green-light); border-radius:6px; padding:6px 8px; text-align:center;">
+            <div style="font-size:10px; color:var(--green); font-weight:700; text-transform:uppercase">High Intensity</div>
+            <div style="font-size:11px; font-weight:700; margin-top:4px">≥50% LDL-C↓</div>
+            <div class="muted">Atorva 40–80mg<br>Rosuva 20–40mg</div>
+          </div>
+          <div style="background:var(--yellow-light); border-radius:6px; padding:6px 8px; text-align:center;">
+            <div style="font-size:10px; color:var(--yellow); font-weight:700; text-transform:uppercase">Mod Intensity</div>
+            <div style="font-size:11px; font-weight:700; margin-top:4px">30–49% LDL-C↓</div>
+            <div class="muted">Atorva 10–20mg<br>Rosuva 5–10mg<br>Simva 20–40mg<br>Pitava 1–4mg</div>
+          </div>
+        </div>
+        <ul class="step-list">
+          <li><span style="color:var(--green)">›</span><span>East Asian patients: start lower dose (higher drug exposure)</span></li>
+          <li><span style="color:var(--green)">›</span><span>Atorva & rosuva: preferred due to long half-life & potency</span></li>
+          <li><span style="color:var(--green)">›</span><span>Pitavastatin: minimal CYP interaction — useful in DDI-prone patients</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">➕</span>
+        <div class="card-title">Nonstatin Add-on Therapy</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num teal">1</span><span><strong>Ezetimibe 10 mg:</strong> Add after max-tolerated statin — 18% LDL-C↓ monotherapy, 25% incremental on statin; ASCVD outcomes benefit (IMPROVE-IT)</span></li>
+          <li><span class="step-num teal">2</span><span><strong>PCSK9 mAbs</strong> (alirocumab, evolocumab): 50–65% LDL-C↓ on statin; proven CV outcomes reduction (ODYSSEY, FOURIER) — add if very high risk and LDL-C still elevated</span></li>
+          <li><span class="step-num teal">3</span><span><strong>Inclisiran:</strong> 50% LDL-C↓; twice-yearly injection; second-line PCSK9i — outcomes data pending</span></li>
+          <li><span class="step-num teal">4</span><span><strong>Bempedoic acid:</strong> 21–24% LDL-C↓; for statin-attributed side effects; ASCVD outcomes benefit (CLEAR Outcomes)</span></li>
+          <li><span class="step-num teal">5</span><span><strong>Bile acid sequestrants:</strong> 10–27% LDL-C↓; avoid if TG ≥300 mg/dL</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🏗️</span>
+        <div class="card-title">Severe Hypercholest. (LDL-C ≥190) Algorithm</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num blue">1</span><span>Rule out secondary causes first (Table 15)</span></li>
+          <li><span class="step-num blue">2</span><span>Genetic testing: panel-based FH variants (LDLR, APOB, PCSK9) <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num blue">3</span><span>Cascade screening of family members</span></li>
+        </ul>
+        <div style="font-size:11px; margin-top:8px; padding:6px 8px; background:var(--primary-light); border-radius:6px;">
+          <strong>No FH / No ASCVD / No extra RF:</strong> Goal LDL-C &lt;100 mg/dL (max statin ± ezetimibe ± bempedoic acid ± PCSK9i)
+        </div>
+        <div style="font-size:11px; margin-top:6px; padding:6px 8px; background:var(--orange-light); border-radius:6px;">
+          <strong>HeFH or extra ASCVD RF:</strong> Goal LDL-C &lt;70 mg/dL
+        </div>
+        <div style="font-size:11px; margin-top:6px; padding:6px 8px; background:var(--red-light); border-radius:6px;">
+          <strong>HeFH + Clinical ASCVD:</strong> Goal LDL-C &lt;55 mg/dL (add PCSK9 mAb ± ezetimibe ± bempedoic acid)
+        </div>
+        <div style="font-size:11px; margin-top:6px; padding:6px 8px; background:var(--purple-light); border-radius:6px;">
+          <strong>HoFH:</strong> Refer to lipid specialist; lomitapide, evinacumab ± lipoprotein apheresis
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gray">
+    <div class="card-header">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">Secondary Prevention — Step-by-Step Decision Flowchart</div>
+    </div>
+    <div class="card-body">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
+        <div style="background:var(--red-light); border:2px solid var(--red); border-radius:10px; padding:8px 14px; font-size:11.5px; font-weight:700; color:var(--red); text-align:center; min-width:140px">Established ASCVD<br><span style="font-weight:400">Determine very high risk status</span></div>
+        <div style="font-size:18px; color:var(--red)">→</div>
+        <div style="background:var(--orange-light); border:2px solid var(--orange); border-radius:10px; padding:8px 14px; font-size:11.5px; text-align:center; min-width:160px; color:var(--orange); font-weight:700">High-intensity statin<br><span style="font-weight:400">Atorva 40–80mg or Rosuva 20–40mg</span></div>
+        <div style="font-size:18px; color:var(--orange)">→</div>
+        <div style="background:var(--yellow-light); border:2px dashed #fcd34d; border-radius:10px; padding:8px 14px; font-size:11.5px; text-align:center; min-width:140px; color:var(--yellow); font-weight:700">Recheck 4–12 wks<br><span style="font-weight:400">LDL-C at goal?</span></div>
+        <div style="font-size:18px; color:var(--yellow)">→</div>
+        <div style="display:flex; flex-direction:column; gap:6px; min-width:160px;">
+          <div style="background:var(--green-light); border-radius:8px; padding:6px 10px; font-size:11px; color:var(--green); font-weight:700; text-align:center">✅ Yes → Continue + Monitor 3–12mo</div>
+          <div style="background:var(--primary-light); border-radius:8px; padding:6px 10px; font-size:11px; color:var(--primary); font-weight:700; text-align:center">❌ No → Add Ezetimibe</div>
+        </div>
+        <div style="font-size:18px; color:var(--primary)">→</div>
+        <div style="display:flex; flex-direction:column; gap:6px; min-width:160px;">
+          <div style="background:var(--green-light); border-radius:8px; padding:6px 10px; font-size:11px; color:var(--green); font-weight:700; text-align:center">✅ At goal → Continue</div>
+          <div style="background:var(--purple-light); border-radius:8px; padding:6px 10px; font-size:11px; color:var(--purple); font-weight:700; text-align:center">❌ Still not at goal → Add PCSK9i / Bempedoic acid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: SPECIAL POPULATIONS -->
+<!-- ============================================================ -->
+<div class="section" id="section-special">
+  <div class="section-title">⭐ Special Populations</div>
+
+  <div class="flow-grid cols3" style="margin-bottom:10px">
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🍬</span>
+        <div class="card-title">Diabetes — Adults Without ASCVD</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num blue">1</span><span><strong>Age 40–75y + DM (any):</strong> Moderate-intensity statin → ≥30–49% LDL-C↓ + LDL-C &lt;100 mg/dL <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num blue">2</span><span><strong>DM + ≥1 additional ASCVD RF:</strong> Consider high-intensity statin → ≥50% LDL-C↓ + LDL-C &lt;70 mg/dL <span class="badge cor2a">COR 2a</span></span></li>
+          <li><span class="step-num blue">3</span><span><strong>DM + TG 150–499 mg/dL + LDL-C already at goal + additional RF:</strong> Add icosapent ethyl (REDUCE-IT criteria) to reduce ASCVD risk <span class="badge cor2a">COR 2a</span></span></li>
+          <li><span class="step-num blue">4</span><span><strong>DM + 10-yr risk ≥10%:</strong> May add ezetimibe or PCSK9i to achieve LDL-C &lt;70 mg/dL <span class="badge cor2b">COR 2b</span></span></li>
+          <li><span class="step-num blue">5</span><span><strong>Age 20–39y + DM:</strong> Consider statin if high-risk features (long duration DM, nephropathy, retinopathy, neuropathy)</span></li>
+          <li><span class="step-num blue">6</span><span><strong>Age &gt;75y + DM:</strong> Continue LLT; initiation considered with shared decision-making</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">🫘</span>
+        <div class="card-title">CKD Stage 3–4 (Without ASCVD)</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num teal">1</span><span>LLT recommended regardless of LDL-C level, age 40–75y <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num teal">2</span><span>High-intensity statin + ezetimibe preferred (SHARP trial evidence)</span></li>
+          <li><span class="step-num teal">3</span><span>Goal: LDL-C &lt;55 mg/dL + ≥50% reduction</span></li>
+          <li><span class="step-num teal">4</span><span>Avoid simvastatin 80 mg; use atorvastatin (preferred) or lower-dose rosuvastatin (renal clearance ↑ in severe CKD)</span></li>
+          <li><span class="step-num teal">5</span><span>After kidney transplant: atorvastatin or pravastatin (less DDI with immunosuppressants)</span></li>
+        </ul>
+        <div class="goal-box teal">
+          <div class="goal-label">CKD Goal</div>
+          <div class="goal-value">LDL-C &lt;55 mg/dL + non-HDL-C &lt;85 mg/dL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">🦠</span>
+        <div class="card-title">HIV — People Living With HIV</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span><span>HIV is a risk enhancer; statin for primary prevention regardless of LDL-C in age 40–75y <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num purple">2</span><span><strong>Pitavastatin 4 mg</strong> preferred — REPRIEVE trial: 35% ↓ in MACE; minimal CYP3A4 DDI with antiretrovirals</span></li>
+          <li><span class="step-num purple">3</span><span>Avoid simvastatin / lovastatin with ritonavir/cobicistat-boosted regimens (high DDI risk)</span></li>
+          <li><span class="step-num purple">4</span><span>Atorvastatin, rosuvastatin, pravastatin: moderate DDI; use with caution and dose caps</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols3" style="margin-bottom:10px">
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">👴</span>
+        <div class="card-title">Older Adults (&gt;75 years)</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num orange">1</span><span><strong>Secondary prevention:</strong> Continue statin therapy — ongoing benefit for ASCVD risk reduction</span></li>
+          <li><span class="step-num orange">2</span><span><strong>Primary prevention:</strong> Consider individual benefit-risk; shared decision-making; time-to-benefit ≈ 2.5y for statins <span class="badge cor2b">2b</span></span></li>
+          <li><span class="step-num orange">3</span><span>CAC score useful — CAC 0–10 may support deferral of primary prevention LLT</span></li>
+          <li><span class="step-num orange">4</span><span>Multimorbidity, polypharmacy, limited life expectancy: deprescribing statin may be appropriate (&lt;1y prognosis)</span></li>
+          <li><span class="step-num orange">5</span><span>Avoid high-dose simvastatin — increased myopathy risk in elderly</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-header">
+        <span class="card-icon">🧒</span>
+        <div class="card-title">Children & Adolescents with FH</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num green">1</span><span><strong>All FH children ≥8–10y:</strong> Statin therapy after dietary counselling — ≥30–50% LDL-C↓</span></li>
+          <li><span class="step-num green">2</span><span>Goal LDL-C &lt;130 mg/dL (age 8–10y); &lt;100 mg/dL at higher risk; &lt;70 mg/dL with risk factors</span></li>
+          <li><span class="step-num green">3</span><span>Add ezetimibe if statin alone insufficient</span></li>
+          <li><span class="step-num green">4</span><span>HeFH ≥13y or HoFH ≥8y: PCSK9 mAbs (evolocumab/alirocumab) approved; evinacumab for HoFH ≥12y</span></li>
+          <li><span class="step-num green">5</span><span>Colesevelam (≥10y) and ezetimibe (≥10y) as add-on or statin alternative</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="card-header">
+        <span class="card-icon">🤰</span>
+        <div class="card-title">Pregnancy & Lactation</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num red">1</span><span><strong>Statins:</strong> FDA removed pregnancy as a contraindication in 2021; however, data limited — prudent to <strong>discontinue preconception</strong> (months before); avoid during lactation</span></li>
+          <li><span class="step-num red">2</span><span><strong>Bile acid sequestrants</strong> (colesevelam, cholestyramine): safest — not absorbed systemically; can be used but avoid if TG ≥300 mg/dL</span></li>
+          <li><span class="step-num red">3</span><span><strong>HoFH in pregnancy:</strong> Lipoprotein apheresis may be needed; LDL-C–lowering is essential</span></li>
+          <li><span class="step-num red">4</span><span><strong>Severe hypertriglyceridemia in pregnancy:</strong> Very low fat diet + omega-3 FA + fibrates if needed (TG ≥500–1000 mg/dL)</span></li>
+        </ul>
+        <div class="warn-box">
+          <strong>⚠️ Avoid:</strong> Ezetimibe, PCSK9 mAbs, bempedoic acid, niacin in pregnancy — insufficient safety data
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols2">
+    <div class="card yellow">
+      <div class="card-header">
+        <span class="card-icon">❤️</span>
+        <div class="card-title">Heart Failure</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num gray">1</span><span><strong>HF of ischaemic aetiology:</strong> Continue statin for ASCVD risk (secondary prevention benefit applies)</span></li>
+          <li><span class="step-num gray">2</span><span><strong>HFrEF (non-ischaemic):</strong> Statin does not reduce mortality in non-ischaemic HF; initiation not routine; rosuvastatin showed non-significant ↓ MI but no HF or mortality benefit (CORONA, GISSI-HF)</span></li>
+          <li><span class="step-num gray">3</span><span>Do not initiate statin solely for HF management</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card gray">
+      <div class="card-header">
+        <span class="card-icon">🔥</span>
+        <div class="card-title">Chronic Inflammatory Disease (RA, SLE, Psoriasis, IBD)</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num gray">1</span><span>Chronic inflammatory disease is a <strong>risk enhancer</strong> — lower threshold for statin initiation</span></li>
+          <li><span class="step-num gray">2</span><span>Standard lipid goals for their primary/secondary prevention tier</span></li>
+          <li><span class="step-num gray">3</span><span>Note: biologics (anti-TNF, IL-6 inhibitors) may alter lipid profile — recheck after initiation</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: PHARMACOTHERAPY -->
+<!-- ============================================================ -->
+<div class="section" id="section-drugs">
+  <div class="section-title">💊 Pharmacotherapy Reference</div>
+
+  <div class="card blue" style="margin-bottom:10px">
+    <div class="card-header">
+      <span class="card-icon">📊</span>
+      <div class="card-title">LDL-C Lowering Medications — Efficacy, Indications, Key DDIs</div>
+    </div>
+    <div class="card-body">
+      <table class="drug-table">
+        <tr>
+          <th>Drug Class</th>
+          <th>Agents</th>
+          <th>LDL-C ↓</th>
+          <th>Evidence / Indication</th>
+          <th>Key Cautions</th>
+        </tr>
+        <tr>
+          <td><strong>High-intensity Statins</strong></td>
+          <td>Atorva 40–80mg<br>Rosuva 20–40mg</td>
+          <td><strong>≥50%</strong></td>
+          <td>First-line all risk groups; proven CV outcomes</td>
+          <td>CYP3A4 DDI (atorva); ↑ diabetes risk with high intensity; dose cap with gemfibrozil/niacin ≥1g (AVOID); CKD: rosuva conc ↑</td>
+        </tr>
+        <tr>
+          <td><strong>Moderate-intensity Statins</strong></td>
+          <td>Atorva 10–20mg, Rosuva 5–10mg, Simva 20–40mg, Pitava 1–4mg, Prava 40mg, Fluva XL 80mg, Lova 40mg</td>
+          <td><strong>30–49%</strong></td>
+          <td>Primary prevention (borderline–high), DM (age 40–75), CKD</td>
+          <td>Simva 80mg: NOT recommended (myopathy risk); Pitavastatin: preferred in HIV/CKD (no CYP3A4)</td>
+        </tr>
+        <tr>
+          <td><strong>Ezetimibe</strong></td>
+          <td>Ezetimibe 10mg</td>
+          <td><strong>18%</strong> mono<br><strong>25%</strong> add-on</td>
+          <td>Add to statin if goal not met; CV outcomes (IMPROVE-IT); statin intolerance; CKD</td>
+          <td>Generally well tolerated; rare transaminase ↑; avoid in moderate–severe hepatic impairment</td>
+        </tr>
+        <tr>
+          <td><strong>PCSK9 mAbs</strong></td>
+          <td>Evolocumab 140mg Q2W or 420mg Q4W<br>Alirocumab 75–150mg Q2W</td>
+          <td><strong>50–65%</strong> on statin</td>
+          <td>Very high risk 2° prevention with max statin ± EZE not at goal (FOURIER, ODYSSEY); FH; HoFH (partial effect)</td>
+          <td>Subcutaneous; injection site reactions; high cost; CVOT evidence strong in 2° prevention; 1° prevention CVOT pending</td>
+        </tr>
+        <tr>
+          <td><strong>Inclisiran</strong> (siRNA)</td>
+          <td>Inclisiran 284mg SC: day 0, month 3, then Q6M</td>
+          <td><strong>50%</strong></td>
+          <td>HeFH, secondary prevention on max LLT; administered by HCP; CVOT pending (2nd-line PCSK9i)</td>
+          <td>Contraindicated: pregnancy; renal dosing; no outcomes data yet — 2nd-line to PCSK9 mAbs</td>
+        </tr>
+        <tr>
+          <td><strong>Bempedoic acid</strong></td>
+          <td>Bempedoic acid 180mg OD<br>+ Ezetimibe combo available</td>
+          <td><strong>21–24%</strong> mono<br><strong>17–18%</strong> add-on</td>
+          <td>Statin-attributed side effects (CLEAR Outcomes); primary prevention; CV outcomes proven in statin-intolerant</td>
+          <td>↑ uric acid/gout; avoid in active gout; ↑ tendon rupture risk; not on full-dose high-intensity statin (less data)</td>
+        </tr>
+        <tr>
+          <td><strong>Bile acid sequestrants</strong></td>
+          <td>Colesevelam 3.75g/d<br>Cholestyramine 8–16g/d<br>Colestipol 2–16g/d</td>
+          <td><strong>10–27%</strong></td>
+          <td>Adjunct to statin; statin intolerance; safe in pregnancy (colesevelam); children ≥10y (colesevelam)</td>
+          <td>Avoid if TG ≥300 mg/dL (↑TG); GI side effects; reduce absorption of other drugs — take 1h before or 4h after</td>
+        </tr>
+        <tr>
+          <td><strong>Lomitapide</strong></td>
+          <td>Lomitapide 5–60mg OD</td>
+          <td><strong>Up to 50%</strong> add-on</td>
+          <td>HoFH only (REMS required); adjunct to max LLT</td>
+          <td>GI side effects; hepatotoxicity — LFTs q3mo; must maintain very low fat diet (≤20% calories); many DDIs (CYP3A4)</td>
+        </tr>
+        <tr>
+          <td><strong>Evinacumab</strong> (anti-ANGPTL3)</td>
+          <td>Evinacumab 15mg/kg IV Q4W</td>
+          <td><strong>~49%</strong> add-on</td>
+          <td>HoFH (≥12y) on max LLT; acts LDL-receptor independent</td>
+          <td>IV infusion; teratogenic — contraindicated in pregnancy; embryo-fetal toxicity</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card orange">
+    <div class="card-header">
+      <span class="card-icon">⚠️</span>
+      <div class="card-title">Key Drug-Drug Interactions with Statins</div>
+    </div>
+    <div class="card-body">
+      <div class="flow-grid cols2">
+        <div>
+          <div class="bold" style="color:var(--red); font-size:12px; margin-bottom:6px">🚫 Avoid with ANY Statin</div>
+          <ul class="step-list">
+            <li><span style="color:var(--red)">✗</span><span><strong>Gemfibrozil</strong> — increased myopathy risk with all statins</span></li>
+          </ul>
+          <div class="bold" style="color:var(--orange); font-size:12px; margin-bottom:6px; margin-top:8px">⚡ Use with Risk Mitigation Strategy</div>
+          <ul class="step-list">
+            <li><span style="color:var(--orange)">!</span><span>Amiodarone (limit simvastatin to 20mg)</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Amlodipine (limit simvastatin to 20mg)</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Ketoconazole (CYP3A4 inhibitor)</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Cobicistat (HIV ARV) — use pitavastatin</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Cyclosporin — use pravastatin or rosuvastatin (dose limit)</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Boceprevir, Telaprevir, Tipranavir/r</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Niacin ≥1g/d — use fenofibrate instead for TG</span></li>
+            <li><span style="color:var(--orange)">!</span><span>Diltiazem, Verapamil, Nefazodone</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="bold" style="color:var(--teal); font-size:12px; margin-bottom:6px">✅ Preferred by Interaction Profile</div>
+          <ul class="step-list">
+            <li><span style="color:var(--teal)">✓</span><span><strong>Pitavastatin:</strong> CYP2C9 (minor) — fewest DDI; preferred in HIV, CKD, transplant</span></li>
+            <li><span style="color:var(--teal)">✓</span><span><strong>Pravastatin:</strong> Not CYP metabolized — safest profile; low efficacy</span></li>
+            <li><span style="color:var(--teal)">✓</span><span><strong>Rosuvastatin:</strong> CYP2C9 — intermediate DDI</span></li>
+            <li><span style="color:var(--teal)">✓</span><span><strong>Fenofibrate / Fenofibric acid:</strong> Safe to combine with statins (unlike gemfibrozil) for TG management</span></li>
+          </ul>
+          <div style="background:var(--primary-light); border-radius:8px; padding:8px; margin-top:10px; font-size:11px;">
+            <strong style="color:var(--primary)">Simvastatin 80mg:</strong> No longer recommended for new patients — too high a myopathy risk. Max dose 40mg for most. Dose-cap interactions: Simvastatin 10mg with verapamil/diltiazem; 20mg with amiodarone/amlodipine.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: HYPERTRIGLYCERIDEMIA -->
+<!-- ============================================================ -->
+<div class="section" id="section-tg">
+  <div class="section-title">📈 Hypertriglyceridemia Management</div>
+
+  <div class="flow-grid cols4" style="margin-bottom:10px">
+    <div class="card green">
+      <div class="card-header"><span class="card-icon">🟢</span><div class="card-title">Normal</div></div>
+      <div class="card-body">
+        <div style="text-align:center; font-size:22px; font-weight:800; color:var(--green); padding:8px">&lt;150 mg/dL</div>
+        <div style="font-size:11px; text-align:center; color:var(--text2)">&lt;1.7 mmol/L</div>
+        <ul class="step-list mt8">
+          <li><span style="color:var(--green)">✓</span><span>Lifestyle counselling</span></li>
+          <li><span style="color:var(--green)">✓</span><span>No TG-specific pharmacotherapy needed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card yellow">
+      <div class="card-header"><span class="card-icon">🟡</span><div class="card-title">Borderline High</div></div>
+      <div class="card-body">
+        <div style="text-align:center; font-size:22px; font-weight:800; color:var(--yellow); padding:8px">150–199</div>
+        <div style="font-size:11px; text-align:center; color:var(--text2)">mg/dL (1.7–2.2 mmol/L)</div>
+        <ul class="step-list mt8">
+          <li><span style="color:var(--yellow)">1</span><span>Intensive lifestyle: diet, weight loss, ↓alcohol, ↑physical activity</span></li>
+          <li><span style="color:var(--yellow)">2</span><span>Identify and treat secondary causes</span></li>
+          <li><span style="color:var(--yellow)">3</span><span>Focus on primary CV risk reduction (statin for ASCVD risk)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card orange">
+      <div class="card-header"><span class="card-icon">🟠</span><div class="card-title">High</div></div>
+      <div class="card-body">
+        <div style="text-align:center; font-size:22px; font-weight:800; color:var(--orange); padding:8px">200–499</div>
+        <div style="font-size:11px; text-align:center; color:var(--text2)">mg/dL (2.3–5.6 mmol/L)</div>
+        <ul class="step-list mt8">
+          <li><span style="color:var(--orange)">1</span><span><strong>Statin:</strong> First-line for ASCVD risk reduction (even if TG primary concern)</span></li>
+          <li><span style="color:var(--orange)">2</span><span>Refer RDN if CKM features <span class="badge cor2a">COR 2a</span></span></li>
+          <li><span style="color:var(--orange)">3</span><span>If DM + on statin + LDL-C at goal + TG 150–499 + ASCVD RF: add icosapent ethyl (REDUCE-IT) <span class="badge cor2a">COR 2a</span></span></li>
+          <li><span style="color:var(--orange)">4</span><span>Fenofibrate to lower TG (avoid gemfibrozil with statins)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card red">
+      <div class="card-header"><span class="card-icon">🔴</span><div class="card-title">Very High / Severe</div></div>
+      <div class="card-body">
+        <div style="text-align:center; font-size:22px; font-weight:800; color:var(--red); padding:8px">≥500 mg/dL</div>
+        <div style="font-size:11px; text-align:center; color:var(--text2)">≥5.7 mmol/L</div>
+        <ul class="step-list mt8">
+          <li><span style="color:var(--red)">1</span><span>Statin still 1st line for ASCVD prevention (reduces TG 10–30%)</span></li>
+          <li><span style="color:var(--red)">2</span><span><strong>Fibrate</strong> (fenofibrate/fenofibric acid) for pancreatitis prevention</span></li>
+          <li><span style="color:var(--red)">3</span><span><strong>Prescription omega-3 FA</strong> (icosapent ethyl or omega-3 acid ethyl esters)</span></li>
+          <li><span style="color:var(--red)">4</span><span>Refer RDN urgently <span class="badge cor1">COR 1</span></span></li>
+          <li><span style="color:var(--red)">5</span><span>If TG ≥1000: very low fat diet (&lt;10–15% calories from fat), NPO if chylomicronemia suspected</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols2" style="margin-bottom:10px">
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">🧬</span>
+        <div class="card-title">Familial Chylomicronemia Syndrome (FCS)</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span><span>Suspect if TG persistently ≥1000 mg/dL, prior pancreatitis, no secondary cause</span></li>
+          <li><span class="step-num purple">2</span><span>Use FCS scoring tool to differentiate from multifactorial chylomicronemia (MCS)</span></li>
+          <li><span class="step-num purple">3</span><span>Genetic testing (LPL, APOC2, APOA5, GPIHBP1, LMF1)</span></li>
+          <li><span class="step-num purple">4</span><span><strong>Olezarsen (anti-APOC3 siRNA):</strong> FDA-approved for FCS — reduces TG by ~70% — first-in-class RNA-based TG-lowering</span></li>
+          <li><span class="step-num purple">5</span><span>Standard TG-lowering drugs have blunted/no effect in FCS (LPL non-functional)</span></li>
+          <li><span class="step-num purple">6</span><span>Volanesorsen (anti-APOC3 ASO): approved for FCS in some regions</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">💊</span>
+        <div class="card-title">TG-Lowering Drug Summary</div>
+      </div>
+      <div class="card-body">
+        <table class="drug-table">
+          <tr><th>Drug</th><th>TG ↓</th><th>Key Points</th></tr>
+          <tr><td>Fibrates (fenofibrate, fenofibric acid)</td><td>~40–50%</td><td>First-line for severe TG (≥500) + pancreatitis prevention; safe with statins (NOT gemfibrozil)</td></tr>
+          <tr><td>Icosapent ethyl (pure EPA)</td><td>~20–25%</td><td>CV outcomes benefit on statin+TG150–499 (REDUCE-IT); preferred omega-3 for ASCVD</td></tr>
+          <tr><td>Omega-3 acid ethyl esters (EPA+DHA)</td><td>~25–30%</td><td>TG↓ but DHA can ↑ LDL-C; no CV outcomes benefit added to statin (STRENGTH trial)</td></tr>
+          <tr><td>Gemfibrozil</td><td>~35–50%</td><td><strong>Do NOT combine with statin</strong> — myopathy risk; use fenofibrate instead</td></tr>
+          <tr><td>Niacin (extended-release)</td><td>~20–30%</td><td>Last-line: no CV benefit added to statin (AIM-HIGH, HPS2-THRIVE); ↑HDL but no outcomes</td></tr>
+          <tr><td>Olezarsen (siRNA)</td><td>~70–80% (FCS)</td><td>Approved for FCS; targets APOC3 mRNA; SC Q4W; no benefit confirmed in non-FCS yet</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Key 2026 Update on TG:</strong> Statins remain the cornerstone of pharmacotherapy for patients with hypertriglyceridemia and elevated ASCVD risk. Fibrates and niacin are NOT recommended as adjuncts to statin therapy specifically to reduce ASCVD events (no outcome benefit in trials). Icosapent ethyl (pure EPA) — not omega-3 acid ethyl esters — demonstrated CV benefit in REDUCE-IT (specific patient criteria apply).
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: Lp(a) -->
+<!-- ============================================================ -->
+<div class="section" id="section-lpa">
+  <div class="section-title">🔬 Lipoprotein(a) — Assessment & Management</div>
+
+  <div class="flow-grid cols3" style="margin-bottom:10px">
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">📏</span>
+        <div class="card-title">Lp(a) — Risk Thresholds</div>
+      </div>
+      <div class="card-body">
+        <table class="risk-table">
+          <tr><th>Level</th><th>Risk</th></tr>
+          <tr><td><strong>&lt;50 mg/dL (&lt;125 nmol/L)</strong></td><td>Not a significant risk enhancer</td></tr>
+          <tr><td><strong>50–99 mg/dL (125–249 nmol/L)</strong></td><td>~1.4× increased ASCVD risk — risk enhancer</td></tr>
+          <tr><td><strong>100–179 mg/dL (250–430 nmol/L)</strong></td><td>~2× increased ASCVD risk — significant risk factor</td></tr>
+          <tr><td><strong>≥180 mg/dL (≥430 nmol/L)</strong></td><td>~4× increased risk — very high-risk Lp(a)</td></tr>
+        </table>
+        <div class="muted mt8">Lp(a) is mostly genetically determined (autosomal co-dominant); lifestyle and standard LLT minimally effective</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">⚙️</span>
+        <div class="card-title">Lp(a) — Current Management</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num blue">1</span><span>Measure Lp(a) at least once in all adults <span class="badge cor1">COR 1</span></span></li>
+          <li><span class="step-num blue">2</span><span><strong>If elevated Lp(a):</strong> Optimize all other modifiable CV risk factors (BP, DM, smoking, LDL-C)</span></li>
+          <li><span class="step-num blue">3</span><span><strong>LDL-C lowering:</strong> Intensify statin ± ezetimibe ± PCSK9i (especially if LDL-C/non-HDL-C goals not met) — PCSK9 mAbs ↓ Lp(a) by 15–30%</span></li>
+          <li><span class="step-num blue">4</span><span><strong>Lipoprotein apheresis:</strong> Consider for very high Lp(a) (≥60 mg/dL/130 nmol/L) with FH + CAD or PAD</span></li>
+          <li><span class="step-num blue">5</span><span>Refer to lipid specialist if Lp(a) ≥200 nmol/L (≥75 mg/dL) with ASCVD</span></li>
+        </ul>
+        <div class="warn-box">
+          <strong>⚠️ Statins do NOT lower Lp(a)</strong> — may modestly increase it. Primary mechanism to reduce Lp(a)-related risk is aggressive LDL-C reduction and total CV risk management.
+        </div>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-header">
+        <span class="card-icon">🚀</span>
+        <div class="card-title">Emerging Lp(a)-Specific Therapies</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num teal">1</span><span><strong>Pelacarsen</strong> (antisense oligonucleotide — anti-LPA): Phase 3 HORIZON trial underway; expected to lower Lp(a) by ~80%</span></li>
+          <li><span class="step-num teal">2</span><span><strong>Olpasiran</strong> (siRNA — anti-LPA): ~90% Lp(a) reduction in Phase 2; Phase 3 OCEAN(a) trial underway</span></li>
+          <li><span class="step-num teal">3</span><span><strong>Zerlasiran</strong> (siRNA): Phase 2 data promising; Phase 3 pending</span></li>
+          <li><span class="step-num teal">4</span><span><strong>Lepodisiran</strong> (siRNA): Longest durability of effect; Phase 3 initiated</span></li>
+        </ul>
+        <div class="highlight">
+          <strong>Note:</strong> None of these agents are currently approved. CV outcomes data from Phase 3 trials are awaited. These therapies represent a major paradigm shift for Lp(a)-driven ASCVD risk.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: SAMS -->
+<!-- ============================================================ -->
+<div class="section" id="section-sams">
+  <div class="section-title">⚠️ Statin-Attributed Muscle Symptoms (SAMS)</div>
+
+  <div class="flow-grid cols3" style="margin-bottom:10px">
+    <div class="card yellow">
+      <div class="card-header">
+        <span class="card-icon">⚠️</span>
+        <div class="card-title">Risk Factors for SAMS</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span style="color:var(--yellow)">›</span><span>Advanced age (&gt;75y)</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Female sex</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Low BMI / low muscle mass</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Hypothyroidism (uncontrolled)</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>CKD</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Hepatic impairment</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Vitamin D deficiency</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Strenuous exercise</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Drugs: gemfibrozil, niacin, antifungals, macrolides, HIV PIs, amiodarone, calcium channel blockers (DDI)</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>Simvastatin or lovastatin (higher DDI risk)</span></li>
+          <li><span style="color:var(--yellow)">›</span><span>High-intensity statin dose</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">🔍</span>
+        <div class="card-title">SAMS Evaluation</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num orange">1</span><span>Exclude secondary causes first: hypothyroidism, vitamin D deficiency, CK elevation, rheumatological disease</span></li>
+          <li><span class="step-num orange">2</span><span>Check CK if symptoms severe; CK &gt;10× ULN = myositis → stop statin immediately</span></li>
+          <li><span class="step-num orange">3</span><span>CK &lt;10× ULN + mild symptoms: consider reducing statin dose</span></li>
+          <li><span class="step-num orange">4</span><span>CoQ10 supplementation: NOT recommended (no evidence for SAMS) <span class="badge cor3">COR 3</span></span></li>
+          <li><span class="step-num orange">5</span><span>Check for statin-associated autoimmune myopathy (SANAM) — anti-HMGCR antibody if CK persistently elevated after discontinuation</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-header">
+        <span class="card-icon">🔄</span>
+        <div class="card-title">SAMS Management Algorithm</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span class="step-num green">1</span><span>Stop current statin → confirm symptom resolution in 2–4 weeks</span></li>
+          <li><span class="step-num green">2</span><span><strong>Rechallenge:</strong> Try same statin at lower dose OR alternate statin (less lipophilic preferred: rosuvastatin, pravastatin, pitavastatin)</span></li>
+          <li><span class="step-num green">3</span><span>If 2 statins failed at lowest dose: try alternate-day dosing (rosuvastatin QOD) — may be tolerated</span></li>
+          <li><span class="step-num green">4</span><span><strong>Statin-free LLT:</strong> Ezetimibe 10mg (18% LDL-C↓) + bempedoic acid 180mg (21–24% LDL-C↓) → combination ~36–42% LDL-C reduction (CLEAR Outcomes)</span></li>
+          <li><span class="step-num green">5</span><span><strong>Very high/high risk:</strong> Add evolocumab or alirocumab (PCSK9 mAb) for additional 40–60% LDL-C reduction</span></li>
+          <li><span class="step-num green">6</span><span><strong>High risk primary prevention + SAMS + borderline/intermediate risk:</strong> Bempedoic acid alone or with ezetimibe <span class="badge cor2a">2a</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-grid cols2">
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <div class="card-title">Statin-Free Regimen — Expected LDL-C Reduction</div>
+      </div>
+      <div class="card-body">
+        <table class="risk-table">
+          <tr><th>Regimen</th><th>LDL-C Reduction</th></tr>
+          <tr><td>Ezetimibe 10mg alone</td><td>~18%</td></tr>
+          <tr><td>Bempedoic acid 180mg alone</td><td>~21–24%</td></tr>
+          <tr><td>Ezetimibe + Bempedoic acid (combo)</td><td>~36–42%</td></tr>
+          <tr><td>Above + PCSK9 mAb</td><td>~70–80%</td></tr>
+          <tr><td>Rosuvastatin QOD (alternate-day)</td><td>~35–40% (variable)</td></tr>
+        </table>
+        <div class="highlight mt8">
+          Even in statin-intolerant patients, goal-directed LLT is achievable through combination nonstatin therapy — particularly important for very high-risk individuals
+        </div>
+      </div>
+    </div>
+    <div class="card gray">
+      <div class="card-header">
+        <span class="card-icon">📋</span>
+        <div class="card-title">When to Refer to Lipid Specialist</div>
+      </div>
+      <div class="card-body">
+        <ul class="step-list">
+          <li><span style="color:var(--primary)">›</span><span>Suspected or confirmed FH (HeFH or HoFH)</span></li>
+          <li><span style="color:var(--primary)">›</span><span>HoFH — urgent referral at diagnosis</span></li>
+          <li><span style="color:var(--primary)">›</span><span>HeFH not achieving targets on max tolerated statin + nonstatin</span></li>
+          <li><span style="color:var(--primary)">›</span><span>SAMS on ≥2 statins at lowest dose</span></li>
+          <li><span style="color:var(--primary)">›</span><span>ASCVD / high-risk not meeting LDL-C targets on max LLT</span></li>
+          <li><span style="color:var(--primary)">›</span><span>Lp(a) ≥200 nmol/L or ≥75 mg/dL with ASCVD</span></li>
+          <li><span style="color:var(--primary)">›</span><span>Severe or primary hypertriglyceridemia (TG ≥500 mg/dL after secondary causes excluded)</span></li>
+          <li><span style="color:var(--primary)">›</span><span>Patients requiring lomitapide, evinacumab, or lipoprotein apheresis consideration</span></li>
+          <li><span style="color:var(--primary)">›</span><span>Premature ASCVD (onset &lt;40y)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

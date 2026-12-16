@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic EOW Workup with eGFR & Echo Assessment - KDIGO Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f5e9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon { font-size: 40px; }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .form-body { padding: 28px 32px; }
+
+        .section {
+            margin-bottom: 24px;
+            border: 1px solid #e3e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(90deg, #e8f0fe, #f8f9ff);
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a73e8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e3e8f0;
+        }
+
+        .section-content {
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-group.full-width { grid-column: 1 / -1; }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            padding: 10px 12px;
+            border: 1.5px solid #d0d7e3;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+            background: #fafbff;
+            transition: all 0.2s;
+            outline: none;
+            width: 100%;
+        }
+
+        select:focus, input:focus {
+            border-color: #1a73e8;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+        }
+
+        /* Echo field special highlighting */
+        #echo {
+            border-color: #c62828;
+            background: #fff8f8;
+        }
+
+        #echo:focus {
+            border-color: #c62828;
+            box-shadow: 0 0 0 3px rgba(198,40,40,0.1);
+        }
+
+        #echo option[value="NORMAL"] { color: #2e7d32; }
+        #echo option[value="HFPEF"]  { color: #e65100; }
+        #echo option[value="HFmREF"] { color: #b71c1c; }
+        #echo option[value="HFREF"]  { color: #6a1b9a; }
+
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-top: 6px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+            color: #2c3e50;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #1a73e8;
+        }
+
+        /* ═══════ eGFR CALCULATOR STYLES ═══════ */
+        .egfr-calculator {
+            background: linear-gradient(135deg, #e8f0fe, #f0f7ff);
+            border: 2px solid #1a73e8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .egfr-calculator h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .egfr-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .btn-calculate {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 16px;
+        }
+
+        .btn-calculate:hover {
+            background: linear-gradient(135deg, #1558b0, #083378);
+            box-shadow: 0 4px 14px rgba(26,115,232,0.35);
+            transform: translateY(-1px);
+        }
+
+        .egfr-results {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 5px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+
+        .egfr-results.show { display: block; }
+
+        .egfr-value {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .egfr-stage {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .egfr-description {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* KDIGO Stage Colors */
+        .stage-g1 { border-color: #43a047; }
+        .stage-g1 .egfr-value { color: #2e7d32; }
+        .stage-g1 .egfr-stage { background: #e8f5e9; color: #2e7d32; }
+
+        .stage-g2 { border-color: #66bb6a; }
+        .stage-g2 .egfr-value { color: #388e3c; }
+        .stage-g2 .egfr-stage { background: #f1f8e9; color: #388e3c; }
+
+        .stage-g3a { border-color: #fdd835; }
+        .stage-g3a .egfr-value { color: #f9a825; }
+        .stage-g3a .egfr-stage { background: #fffde7; color: #f57f17; }
+
+        .stage-g3b { border-color: #fb8c00; }
+        .stage-g3b .egfr-value { color: #e65100; }
+        .stage-g3b .egfr-stage { background: #fff3e0; color: #e65100; }
+
+        .stage-g4 { border-color: #e53935; }
+        .stage-g4 .egfr-value { color: #c62828; }
+        .stage-g4 .egfr-stage { background: #fce8e6; color: #c62828; }
+
+        .stage-g5 { border-color: #6a1b9a; }
+        .stage-g5 .egfr-value { color: #6a1b9a; }
+        .stage-g5 .egfr-stage { background: #f3e5f5; color: #6a1b9a; }
+
+        /* ═══════ BUTTON STYLES ═══════ */
+        .btn-generate {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+
+        .btn-generate:hover {
+            background: linear-gradient(135deg, #1558b0, #083378);
+            box-shadow: 0 6px 20px rgba(26,115,232,0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            background: #f1f3f4;
+            color: #555;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover { background: #e2e6ea; }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #00897b, #00695c);
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: linear-gradient(135deg, #00695c, #004d40) !important;
+        }
+
+        /* ═══════ OUTPUT STYLES ═══════ */
+        .output-section {
+            margin: 24px 32px 32px;
+            display: none;
+        }
+
+        .output-card {
+            border: 2px solid #1a73e8;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(26,115,232,0.15);
+        }
+
+        .output-header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            padding: 16px 24px;
+        }
+
+        .output-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .output-body {
+            background: #f8faff;
+            padding: 24px;
+        }
+
+        .one-liner {
+            background: white;
+            border-left: 4px solid #1a73e8;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a3a6b;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .diag-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a73e8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .diag-bullets {
+            list-style: none;
+            padding: 0;
+        }
+
+        .diag-bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #2c3e50;
+            border-bottom: 1px dashed #e0e7f0;
+            line-height: 1.5;
+        }
+
+        .diag-bullets li:last-child { border-bottom: none; }
+
+        .bullet-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bullet-primary { background: #e8f0fe; color: #1a73e8; }
+        .bullet-warning { background: #fff3e0; color: #e65100; }
+        .bullet-danger  { background: #fce8e6; color: #c62828; }
+        .bullet-success { background: #e8f5e9; color: #2e7d32; }
+        .bullet-teal    { background: #e0f2f1; color: #00695c; }
+        .bullet-purple  { background: #f3e5f5; color: #6a1b9a; }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #323232;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .copy-toast.show { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .form-body, .output-section { padding: 16px; }
+            .section-content { grid-template-columns: 1fr; }
+            .egfr-inputs { grid-template-columns: 1fr; }
+            .btn-row { flex-direction: column; }
+        }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ═══════ HEADER ═══════ -->
+    <div class="header">
+        <div class="header-icon">🩺</div>
+        <div>
+            <h1>Diabetic End-Organ Workup (EOW)</h1>
+            <p>Comprehensive Clinical Assessment · eGFR Calculator (CKD-EPI 2021) · KDIGO Staging · Echo Assessment</p>
+        </div>
+    </div>
+
+    <div class="form-body">
+
+        <!-- ═══════ PATIENT INFORMATION ═══════ -->
+        <div class="section">
+            <div class="section-header">👤 Patient Information</div>
+            <div class="section-content">
+                <div class="field-group">
+                    <label>Age (years)</label>
+                    <input type="number" id="patientAge" min="1" max="120" placeholder="e.g., 55">
+                </div>
+                <div class="field-group">
+                    <label>Gender</label>
+                    <select id="patientGender">
+                        <option value="">-- Select --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ DIABETES PROFILE ═══════ -->
+        <div class="section">
+            <div class="section-header">🩸 Diabetes Profile</div>
+            <div class="section-content">
+                <div class="field-group">
+                    <label>DM Type</label>
+                    <select id="dmType">
+                        <option value="">-- Select --</option>
+                        <option value="T1DM">Type 1 DM</option>
+                        <option value="T2DM">Type 2 DM</option>
+                        <option value="LADA">LADA</option>
+                        <option value="MODY">MODY</option>
+                        <option value="Secondary DM">Secondary DM</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Duration (years)</label>
+                    <input type="number" id="duration" min="0" step="0.5" placeholder="e.g., 8">
+                </div>
+                <div class="field-group">
+                    <label>HbA1c (%)</label>
+                    <input type="number" id="hba1c" min="4" max="20" step="0.1" placeholder="e.g., 8.5">
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ TREATMENT ═══════ -->
+        <div class="section">
+            <div class="section-header">💊 Current Treatment</div>
+            <div class="section-content">
+                <div class="field-group full-width">
+                    <label>Oral Medications</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="metformin"> Metformin</label>
+                        <label><input type="checkbox" id="sulfonyl"> Sulfonylurea</label>
+                        <label><input type="checkbox" id="dpp4"> DPP-4i</label>
+                        <label><input type="checkbox" id="sglt2"> SGLT-2i</label>
+                        <label><input type="checkbox" id="glp1"> GLP-1 RA</label>
+                        <label><input type="checkbox" id="tzd"> TZD</label>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>Insulin Regimen</label>
+                    <select id="insulin">
+                        <option value="">No insulin</option>
+                        <option value="Basal insulin">Basal insulin</option>
+                        <option value="Premixed insulin">Premixed insulin</option>
+                        <option value="Basal-Bolus">Basal-bolus</option>
+                        <option value="Insulin pump">Insulin pump</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ eGFR CALCULATOR ═══════ -->
+        <div class="egfr-calculator">
+            <h3>🧪 eGFR Calculator — CKD-EPI 2021 (KDIGO Guidelines)</h3>
+            <div class="egfr-inputs">
+                <div class="field-group">
+                    <label>Serum Creatinine (mg/dL)</label>
+                    <input type="number" id="creatinine" min="0.1" max="15" step="0.01" placeholder="e.g., 1.2">
+                </div>
+                <div class="field-group">
+                    <label>Age (auto-filled)</label>
+                    <input type="number" id="calcAge" readonly placeholder="From patient info">
+                </div>
+                <div class="field-group">
+                    <label>Gender (auto-filled)</label>
+                    <input type="text" id="calcGender" readonly placeholder="From patient info">
+                </div>
+            </div>
+            <button class="btn-calculate" onclick="calculateEGFR()">⚡ Calculate eGFR & KDIGO Stage</button>
+            <div class="egfr-results" id="egfrResults">
+                <div class="egfr-value" id="egfrValue">—</div>
+                <div class="egfr-stage" id="egfrStage">—</div>
+                <div class="egfr-description" id="egfrDescription">—</div>
+                <div style="font-size:11px;color:#888;margin-top:8px;font-style:italic;">
+                    CKD-EPI 2021 equation (race-free) per KDIGO guidelines
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ MICROVASCULAR COMPLICATIONS ═══════ -->
+        <div class="section">
+            <div class="section-header">🔬 Microvascular Complications</div>
+            <div class="section-content">
+                <div class="field-group">
+                    <label>Diabetic Retinopathy</label>
+                    <select id="dr">
+                        <option value="No DR">No DR</option>
+                        <option value="Mild NPDR">Mild NPDR</option>
+                        <option value="Moderate NPDR">Moderate NPDR</option>
+                        <option value="Severe NPDR">Severe NPDR</option>
+                        <option value="PDR">PDR</option>
+                        <option value="DME">DME</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Diabetic Neuropathy</label>
+                    <select id="dpn">
+                        <option value="No DPN">No DPN</option>
+                        <option value="Mild DSPN">Mild DSPN</option>
+                        <option value="Moderate DSPN">Moderate DSPN</option>
+                        <option value="Severe DSPN">Severe DSPN</option>
+                        <option value="Autonomic neuropathy">Autonomic neuropathy</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Diabetic Kidney Disease</label>
+                    <select id="dkd">
+                        <option value="No DKD">No DKD</option>
+                        <option value="DKD Stage 1">DKD Stage 1 (eGFR ≥90)</option>
+                        <option value="DKD Stage 2">DKD Stage 2 (eGFR 60-89)</option>
+                        <option value="DKD Stage 3a">DKD Stage 3a (eGFR 45-59)</option>
+                        <option value="DKD Stage 3b">DKD Stage 3b (eGFR 30-44)</option>
+                        <option value="DKD Stage 4">DKD Stage 4 (eGFR 15-29)</option>
+                        <option value="DKD Stage 5">DKD Stage 5 (eGFR &lt;15)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ MACROVASCULAR COMPLICATIONS ═══════ -->
+        <div class="section">
+            <div class="section-header">❤️ Macrovascular Complications & Cardiac Assessment</div>
+            <div class="section-content">
+                <div class="field-group">
+                    <label>Coronary Artery Disease</label>
+                    <select id="cad">
+                        <option value="No CAD">No CAD</option>
+                        <option value="CAD">CAD</option>
+                        <option value="Previous MI">Previous MI</option>
+                        <option value="Post CABG/PCI">Post CABG/PCI</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Cerebrovascular Disease</label>
+                    <select id="cvd">
+                        <option value="No CVD">No CVD</option>
+                        <option value="Previous stroke">Previous stroke</option>
+                        <option value="Previous TIA">Previous TIA</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Peripheral Artery Disease</label>
+                    <select id="pad">
+                        <option value="No PAD">No PAD</option>
+                        <option value="PAD">PAD</option>
+                        <option value="Critical limb ischemia">Critical limb ischemia</option>
+                    </select>
+                </div>
+
+                <!-- ══ ECHO FIELD WITH ENHANCED FUNCTIONALITY ══ -->
+                <div class="field-group">
+                    <label>Echocardiogram (Echo)</label>
+                    <select id="echo">
+                        <option value="NORMAL">NORMAL</option>
+                        <option value="HFPEF">HFpEF — Heart Failure with Preserved EF</option>
+                        <option value="HFmREF">HFmrEF — Heart Failure with Mildly Reduced EF</option>
+                        <option value="HFREF">HFrEF — Heart Failure with Reduced EF</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label>Diabetic Foot</label>
+                    <select id="foot">
+                        <option value="Normal foot">Normal foot</option>
+                        <option value="At-risk foot">At-risk foot</option>
+                        <option value="Active ulcer">Active ulcer</option>
+                        <option value="Charcot foot">Charcot foot</option>
+                        <option value="Previous amputation">Previous amputation</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ COMORBIDITIES ═══════ -->
+        <div class="section">
+            <div class="section-header">🏥 Comorbidities</div>
+            <div class="section-content">
+                <div class="field-group full-width">
+                    <label>Associated Conditions</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="htn"> Hypertension</label>
+                        <label><input type="checkbox" id="dyslip"> Dyslipidemia</label>
+                        <label><input type="checkbox" id="mets"> Metabolic Syndrome</label>
+                        <label><input type="checkbox" id="obesity"> Obesity</label>
+                        <label><input type="checkbox" id="nafld"> NAFLD/MASLD</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-generate" onclick="generateSummary()">
+            🔍 Generate Diagnosis Summary
+        </button>
+
+        <div class="btn-row" style="display:none;" id="actionButtons">
+            <button class="btn-secondary" onclick="clearForm()">🗑️ Clear Form</button>
+            <button class="btn-secondary btn-copy" onclick="copySummary()">📋 Copy Summary</button>
+            <button class="btn-secondary" onclick="window.print()">🖨️ Print</button>
+        </div>
+    </div>
+
+    <!-- ═══════ OUTPUT SECTION ═══════ -->
+    <div class="output-section" id="outputSection">
+        <div class="output-card">
+            <div class="output-header">
+                <h3>📋 Clinical Summary</h3>
+            </div>
+            <div class="output-body">
+                <div class="diag-title">🔗 Clinical One-Liner</div>
+                <div class="one-liner" id="oneLiner"></div>
+
+                <div class="diag-title">📌 Structured Diagnosis</div>
+                <ul class="diag-bullets" id="diagBullets"></ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="copy-toast" id="copyToast">✅ Summary copied to clipboard!</div>
+
+<script>
+
+    // ═══════════════════════════════════════════════════════════
+    // AUTO-SYNC PATIENT INFO → CALCULATOR FIELDS
+    // ═══════════════════════════════════════════════════════════
+    document.getElementById('patientAge').addEventListener('input', function () {
+        document.getElementById('calcAge').value = this.value;
+    });
+
+    document.getElementById('patientGender').addEventListener('change', function () {
+        document.getElementById('calcGender').value = this.value;
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    // CKD-EPI 2021 eGFR CALCULATOR (RACE-FREE, KDIGO)
+    // ═══════════════════════════════════════════════════════════
+    function calculateEGFR() {
+        const age    = parseFloat(document.getElementById('calcAge').value   || document.getElementById('patientAge').value);
+        const gender = document.getElementById('calcGender').value            || document.getElementById('patientGender').value;
+        const scr    = parseFloat(document.getElementById('creatinine').value);
+
+        if (!age || !gender || !scr) {
+            alert('Please enter Age, Gender, and Serum Creatinine to calculate eGFR.');
+            return;
+        }
+
+        // CKD-EPI 2021 Parameters
+        let kappa, alpha, sexFactor;
+        if (gender === 'Female') {
+            kappa = 0.7; alpha = -0.241; sexFactor = 1.012;
+        } else {
+            kappa = 0.9; alpha = -0.302; sexFactor = 1.0;
+        }
+
+        const scrKappa      = scr / kappa;
+        const minComponent  = Math.pow(Math.min(scrKappa, 1), alpha);
+        const maxComponent  = Math.pow(Math.max(scrKappa, 1), -1.200);
+        const ageComponent  = Math.pow(0.9938, age);
+
+        let egfr = 142 * minComponent * maxComponent * ageComponent * sexFactor;
+        egfr = Math.round(egfr);
+
+        // KDIGO GFR Categories
+        let stage, stageClass, description;
+        if      (egfr >= 90) { stage = 'KDIGO Stage G1';  stageClass = 'stage-g1';  description = 'Normal or high kidney function (≥90 mL/min/1.73m²)'; }
+        else if (egfr >= 60) { stage = 'KDIGO Stage G2';  stageClass = 'stage-g2';  description = 'Mildly decreased kidney function (60–89 mL/min/1.73m²)'; }
+        else if (egfr >= 45) { stage = 'KDIGO Stage G3a'; stageClass = 'stage-g3a'; description = 'Mild-to-moderate decrease (45–59 mL/min/1.73m²)'; }
+        else if (egfr >= 30) { stage = 'KDIGO Stage G3b'; stageClass = 'stage-g3b'; description = 'Moderate-to-severe decrease (30–44 mL/min/1.73m²)'; }
+        else if (egfr >= 15) { stage = 'KDIGO Stage G4';  stageClass = 'stage-g4';  description = 'Severely decreased kidney function (15–29 mL/min/1.73m²)'; }
+        else                 { stage = 'KDIGO Stage G5';  stageClass = 'stage-g5';  description = 'Kidney failure / ESKD (<15 mL/min/1.73m²)'; }
+
+        // Display results
+        const resultsDiv = document.getElementById('egfrResults');
+        resultsDiv.className = `egfr-results show ${stageClass}`;
+        document.getElementById('egfrValue').textContent       = `${egfr} mL/min/1.73m²`;
+        document.getElementById('egfrStage').textContent       = stage;
+        document.getElementById('egfrDescription').textContent = description;
+
+        // Auto-populate DKD stage dropdown
+        const dkdSelect = document.getElementById('dkd');
+        let dkdStage;
+        if      (egfr >= 90) dkdStage = 'DKD Stage 1';
+        else if (egfr >= 60) dkdStage = 'DKD Stage 2';
+        else if (egfr >= 45) dkdStage = 'DKD Stage 3a';
+        else if (egfr >= 30) dkdStage = 'DKD Stage 3b';
+        else if (egfr >= 15) dkdStage = 'DKD Stage 4';
+        else                 dkdStage = 'DKD Stage 5';
+
+        for (let i = 0; i < dkdSelect.options.length; i++) {
+            if (dkdSelect.options[i].value === dkdStage) {
+                dkdSelect.selectedIndex = i;
+                break;
+            }
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // HELPER FUNCTIONS
+    // ═══════════════════════════════════════════════════════════
+    function getControlStatus(hba1c) {
+        if (!hba1c) return "";
+        const v = parseFloat(hba1c);
+        if (v < 7)   return "Well controlled";
+        if (v <= 8.5) return "Suboptimally controlled";
+        return "Poorly controlled";
+    }
+
+    function getOralMeds() {
+        const meds = [];
+        if (document.getElementById('metformin').checked) meds.push('Metformin');
+        if (document.getElementById('sulfonyl').checked)  meds.push('SU');
+        if (document.getElementById('dpp4').checked)      meds.push('DPP-4i');
+        if (document.getElementById('sglt2').checked)     meds.push('SGLT-2i');
+        if (document.getElementById('glp1').checked)      meds.push('GLP-1 RA');
+        if (document.getElementById('tzd').checked)       meds.push('TZD');
+        return meds;
+    }
+
+    function getComorbidities() {
+        const c = [];
+        if (document.getElementById('htn').checked)     c.push('HTN');
+        if (document.getElementById('dyslip').checked)  c.push('Dyslipidemia');
+        if (document.getElementById('mets').checked)    c.push('MetS');
+        if (document.getElementById('obesity').checked) c.push('Obesity');
+        if (document.getElementById('nafld').checked)   c.push('NAFLD');
+        return c;
+    }
+
+    function addBullet(list, icon, colorClass, text) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="bullet-icon ${colorClass}">${icon}</span><span>${text}</span>`;
+        list.appendChild(li);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // ECHO HELPER — returns label, color class and description
+    // ═══════════════════════════════════════════════════════════
+    function getEchoInfo(echoValue) {
+        const map = {
+            'NORMAL': {
+                label:       'Normal Echo',
+                colorClass:  'bullet-success',
+                description: 'Normal cardiac structure and function'
+            },
+            'HFPEF': {
+                label:       'HFpEF (Heart Failure with Preserved EF, EF ≥50%)',
+                colorClass:  'bullet-warning',
+                description: 'Diastolic dysfunction — preserved ejection fraction'
+            },
+            'HFmREF': {
+                label:       'HFmrEF (Heart Failure with Mildly Reduced EF, EF 41–49%)',
+                colorClass:  'bullet-warning',
+                description: 'Mildly reduced ejection fraction — intermediate phenotype'
+            },
+            'HFREF': {
+                label:       'HFrEF (Heart Failure with Reduced EF, EF ≤40%)',
+                colorClass:  'bullet-danger',
+                description: 'Significantly reduced systolic function — high cardiovascular risk'
+            }
+        };
+        return map[echoValue] || { label: echoValue, colorClass: 'bullet-primary', description: '' };
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // MAIN SUMMARY GENERATION
+    // ═══════════════════════════════════════════════════════════
+    function generateSummary() {
+        const patientAge  = document.getElementById('patientAge').value;
+        const gender      = document.getElementById('patientGender').value;
+        const dmType      = document.getElementById('dmType').value;
+        const duration    = document.getElementById('duration').value;
+        const hba1c       = document.getElementById('hba1c').value;
+        const insulin     = document.getElementById('insulin').value;
+        const dr          = document.getElementById('dr').value;
+        const dpn         = document.getElementById('dpn').value;
+        const dkd         = document.getElementById('dkd').value;
+        const cad         = document.getElementById('cad').value;
+        const cvd         = document.getElementById('cvd').value;
+        const pad         = document.getElementById('pad').value;
+        const echo        = document.getElementById('echo').value;
+        const foot        = document.getElementById('foot').value;
+        const creatinine  = document.getElementById('creatinine').value;
+
+        if (!dmType) {
+            alert('Please select diabetes type to generate summary.');
+            return;
+        }
+
+        const oralMeds      = getOralMeds();
+        const comorbids     = getComorbidities();
+        const controlStatus = getControlStatus(hba1c);
+        const echoInfo      = getEchoInfo(echo);
+
+        // eGFR data
+        const egfrValue = document.getElementById('egfrValue').textContent;
+        const egfrStage = document.getElementById('egfrStage').textContent;
+        const hasEgfr   = egfrValue && egfrValue !== '—';
+
+        // Treatment string
+        let treatment = [];
+        if (oralMeds.length > 0) treatment.push('OAD');
+        if (insulin) treatment.push(insulin);
+        if (treatment.length === 0) treatment.push('Diet/lifestyle');
+
+        // ── One-liner construction ──
+        let parts = [];
+        parts.push(`${dmType}${duration ? ' x' + duration + 'y' : ''}`);
+        parts.push(treatment.join('+'));
+        if (hba1c) parts.push(`HbA1c:${hba1c}%`);
+        if (controlStatus) parts.push(controlStatus.replace(' controlled', ''));
+        if (dr  !== 'No DR')  parts.push(dr);
+        if (dpn !== 'No DPN') parts.push(dpn);
+        if (dkd !== 'No DKD') {
+            let dkdText = dkd.split(' (')[0];
+            if (hasEgfr) dkdText += `(eGFR:${egfrValue})`;
+            parts.push(dkdText);
+        }
+
+        const macroComps = [];
+        if (cad !== 'No CAD') macroComps.push('CAD');
+        if (cvd !== 'No CVD') macroComps.push('CVD');
+        if (pad !== 'No PAD') macroComps.push('PAD');
+        if (macroComps.length > 0) parts.push(macroComps.join('+'));
+
+        // Add echo to one-liner only if abnormal
+        if (echo !== 'NORMAL') parts.push(`Echo:${echo}`);
+
+        if (foot !== 'Normal foot') parts.push(foot);
+        if (comorbids.length > 0)   parts.push(comorbids.join('+'));
+
+        document.getElementById('oneLiner').textContent = parts.join(' / ');
+
+        // ── Structured bullet construction ──
+        const bulletList = document.getElementById('diagBullets');
+        bulletList.innerHTML = '';
+
+        // 1. Primary diagnosis
+        let primaryText = `<strong>${dmType}</strong>`;
+        if (duration) primaryText += ` (${duration} years duration)`;
+        if (patientAge || gender) primaryText += ` — ${[patientAge ? patientAge + 'y' : '', gender].filter(Boolean).join(' / ')}`;
+       
+
+        // 2. Glycemic control
+        let controlText  = `Glycemic control: <strong>${controlStatus || 'Not specified'}</strong>`;
+        if (hba1c) controlText += ` (HbA1c: ${hba1c}%)`;
+        const controlColor = controlStatus?.includes('Well') ? 'bullet-success' :
+                             controlStatus?.includes('Poorly') ? 'bullet-danger' : 'bullet-warning';
+        addBullet(bulletList, '📊', controlColor, controlText);
+
+        // 3. Treatment
+        let treatmentText = `Current treatment: <strong>${treatment.join(' + ')}</strong>`;
+        if (oralMeds.length > 0) treatmentText += ` (${oralMeds.join(', ')})`;
+        addBullet(bulletList, '💊', 'bullet-teal', treatmentText);
+
+        // 4. Renal function (if eGFR calculated)
+        if (hasEgfr) {
+            let renalText = `Renal function: eGFR <strong>${egfrValue}</strong> — <strong>${egfrStage}</strong>`;
+            if (creatinine) renalText += ` (Serum Cr: ${creatinine} mg/dL)`;
+            const renalColor = egfrStage.includes('G1') || egfrStage.includes('G2') ? 'bullet-success' :
+                               egfrStage.includes('G4') || egfrStage.includes('G5') ? 'bullet-danger' : 'bullet-warning';
+            addBullet(bulletList, '🧪', renalColor, renalText);
+        }
+
+        // 5. Microvascular complications
+        const microComps = [];
+        if (dr  !== 'No DR')  microComps.push(`DR: ${dr}`);
+        if (dpn !== 'No DPN') microComps.push(`DPN: ${dpn}`);
+        if (dkd !== 'No DKD') microComps.push(`DKD: ${dkd.split(' (')[0]}`);
+
+        if (microComps.length > 0) {
+            addBullet(bulletList, '🔬', 'bullet-warning',
+                `Microvascular complications: <strong>${microComps.join(', ')}</strong>`);
+        } else {
+            addBullet(bulletList, '🔬', 'bullet-success',
+                'Microvascular complications: <strong>None detected</strong>');
+        }
+
+        // 6. Macrovascular complications
+        if (macroComps.length > 0) {
+            addBullet(bulletList, '❤️', 'bullet-danger',
+                `Macrovascular disease: <strong>${macroComps.join(', ')}</strong>`);
+        } else {
+            addBullet(bulletList, '❤️', 'bullet-success',
+                'Macrovascular disease: <strong>None detected</strong>');
+        }
+
+        // 7. Echo / Cardiac function ← ENHANCED ECHO BULLET
+        addBullet(
+            bulletList,
+            '🫀',
+            echoInfo.colorClass,
+            `Echocardiogram: <strong>${echoInfo.label}</strong> — ${echoInfo.description}`
+        );
+
+        // 8. Diabetic foot
+        const footColor = foot === 'Normal foot' ? 'bullet-success' :
+                          foot.includes('ulcer') || foot.includes('amputation') ? 'bullet-danger' : 'bullet-warning';
+        addBullet(bulletList, '🦶', footColor, `Diabetic foot status: <strong>${foot}</strong>`);
+
+        // 9. Comorbidities
+        if (comorbids.length > 0) {
+            addBullet(bulletList, '🏥', 'bullet-primary',
+                `Associated conditions: <strong>${comorbids.join(', ')}</strong>`);
+        }
+
+        // Show output
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('actionButtons').style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // COPY TO CLIPBOARD
+    // ═══════════════════════════════════════════════════════════
+    function copySummary() {
+        const oneLiner = document.getElementById('oneLiner').textContent;
+        const bullets  = Array.from(document.querySelectorAll('#diagBullets li span:last-child'))
+                              .map(span => '• ' + span.innerText);
+        const fullText = `DIABETIC EOW SUMMARY\n\nCLINICAL ONE-LINER:\n${oneLiner}\n\nSTRUCTURED DIAGNOSIS:\n${bullets.join('\n')}`;
+
+        navigator.clipboard.writeText(fullText).then(() => {
+            const toast = document.getElementById('copyToast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // CLEAR FORM
+    // ═══════════════════════════════════════════════════════════
+    function clearForm() {
+        if (!confirm('Clear all form data?')) return;
+        document.querySelectorAll('input, select').forEach(el => {
+            if (el.type === 'checkbox') el.checked = false;
+            else el.value = '';
+        });
+        document.getElementById('egfrResults').className = 'egfr-results';
+        document.getElementById('egfrValue').textContent       = '—';
+        document.getElementById('egfrStage').textContent       = '—';
+        document.getElementById('egfrDescription').textContent = '—';
+        document.getElementById('outputSection').style.display = 'none';
+        document.getElementById('actionButtons').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+</script>
+</body>
+</html>
+

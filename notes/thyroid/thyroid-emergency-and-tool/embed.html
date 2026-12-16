@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thyroid Emergencies & Hyperthyroidism — Clinical Notes with Decision Tools</title>
+<style>
+  :root{
+    --bg:#f4f7fa; --card:#ffffff; --ink:#1f2d3d; --muted:#5a6b7b;
+    --brand:#0b7285; --brand2:#0a5c6b; --accent:#e67700; --line:#dbe4ec;
+    --green:#2b8a3e; --amber:#e8590c; --red:#c92a2a; --blue:#1971c2;
+    --chip:#e7f5f8; --shadow:0 2px 10px rgba(15,45,70,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    padding:26px 20px;box-shadow:var(--shadow)}
+  header.top h1{margin:0 0 4px;font-size:1.5rem}
+  header.top p{margin:0;opacity:.9;font-size:.9rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
+    padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:var(--shadow)}
+  nav.toc a{font-size:.8rem;color:var(--brand);text-decoration:none;padding:5px 10px;
+    border-radius:20px;background:var(--chip);white-space:nowrap}
+  nav.toc a:hover{background:var(--brand);color:#fff}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
+  h2{color:var(--brand2);margin-top:0;border-bottom:2px solid var(--chip);padding-bottom:8px;font-size:1.3rem}
+  h3{color:var(--accent);margin:20px 0 8px;font-size:1.08rem}
+  h4{margin:14px 0 6px;color:var(--ink);font-size:.98rem}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#eef3f6;padding:1px 6px;border-radius:5px;font-size:.9em}
+  .muted{color:var(--muted);font-size:.9rem}
+
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--chip);color:var(--brand2)}
+  tr:nth-child(even) td{background:#fbfdfe}
+
+  .callout{border-left:5px solid var(--brand);background:#f0f9fb;padding:12px 14px;
+    border-radius:0 10px 10px 0;margin:14px 0}
+  .callout.warn{border-color:var(--red);background:#fff5f5}
+  .callout.tip{border-color:var(--green);background:#f4fbf5}
+  .callout.dose{border-color:var(--accent);background:#fff8f0}
+
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;
+    background:var(--brand);color:#fff;vertical-align:middle;margin-left:6px}
+  .pill.red{background:var(--red)} .pill.amber{background:var(--amber)} .pill.green{background:var(--green)}
+
+  /* Decision tool cards */
+  .tool{border:2px solid var(--brand);border-radius:14px;padding:18px;margin:16px 0;
+    background:linear-gradient(180deg,#f7fdff,#ffffff)}
+  .tool h3{color:var(--brand2);margin-top:0}
+  .field{margin:10px 0}
+  .field label{display:block;font-weight:600;margin-bottom:4px;font-size:.92rem}
+  select,input[type=number]{width:100%;max-width:420px;padding:9px 10px;border:1px solid var(--line);
+    border-radius:8px;font-size:.95rem;background:#fff}
+  .btn{background:var(--brand);color:#fff;border:none;padding:11px 20px;border-radius:9px;
+    font-size:.95rem;font-weight:700;cursor:pointer;margin:12px 8px 4px 0}
+  .btn:hover{background:var(--brand2)}
+  .btn.sec{background:#e9eef2;color:var(--ink)}
+  .result{margin-top:14px;padding:14px;border-radius:10px;font-size:.95rem;display:none}
+  .result.show{display:block}
+  .scorebig{font-size:2rem;font-weight:800;display:block}
+  .r-green{background:#eafbef;border:1px solid var(--green);color:#1b5e2a}
+  .r-amber{background:#fff6ec;border:1px solid var(--amber);color:#8a3d00}
+  .r-red{background:#fdecec;border:1px solid var(--red);color:#8a1616}
+
+  /* Flow decision tree */
+  .flow{display:grid;gap:10px;margin:12px 0}
+  .node{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .node.q{border-left:5px solid var(--blue);background:#f2f8fe}
+  .node.a{border-left:5px solid var(--green);background:#f4fbf5}
+  .flowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .flowbtns button{border:1px solid var(--brand);background:#fff;color:var(--brand);
+    padding:7px 14px;border-radius:20px;cursor:pointer;font-size:.88rem}
+  .flowbtns button:hover{background:var(--brand);color:#fff}
+  .hidden{display:none}
+
+  details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--brand2)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .body{padding:12px 14px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px}
+  .ref{font-size:.8rem;color:var(--muted)}
+  .checklist li{list-style:none;position:relative;padding-left:26px}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--brand);font-size:1.1rem}
+  mark{background:#fff3bf;padding:0 3px}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <h1>🦋 Thyroid Emergencies & Hyperthyroidism</h1>
+  <p>Clinical study notes with interactive decision-making tools · Myxoedema coma · Thyroid storm · Graves' disease · Paediatric & neonatal · Pregnancy</p>
+</header>
+
+<nav class="toc">
+  <a href="#tools">⚡ Decision Tools</a>
+  <a href="#myx">Myxoedema Coma</a>
+  <a href="#storm">Thyroid Storm</a>
+  <a href="#hyper">Hyperthyroidism / Graves'</a>
+  <a href="#atd">Antithyroid Drugs</a>
+  <a href="#rai">RAI</a>
+  <a href="#surg">Surgery</a>
+  <a href="#children">Children</a>
+  <a href="#neonate">Neonatal</a>
+  <a href="#preg">Pregnancy</a>
+  <a href="#other">Other Drugs</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= DECISION TOOLS ================= -->
+<section id="tools">
+  <h2>⚡ Interactive Decision-Making Tools</h2>
+  <p class="muted">Educational aids only. Always prioritise clinical judgement, laboratory confirmation and specialist (endocrinology) input. Scoring systems supplement — never replace — the bedside assessment.</p>
+
+  <!-- ---- TOOL 1: Myxoedema coma score ---- -->
+  <div class="tool">
+    <h3>1 · Myxoedema Coma Diagnostic Score <span class="pill">Popoveniuc 2014</span></h3>
+    <p class="muted">Enter the findings for a patient with suspected myxoedema coma. Free T4/TSH must support the diagnosis alongside the score.</p>
+
+    <div class="field">
+      <label>Thermoregulation — Temperature</label>
+      <select id="mx_temp">
+        <option value="0">&gt;35 °C (&gt;95 °F) — 0</option>
+        <option value="10">32–35 °C (89.6–95 °F) — 10</option>
+        <option value="20">&lt;32 °C (&lt;89.6 °F) — 20</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Central nervous system effects</label>
+      <select id="mx_cns">
+        <option value="0">Absent — 0</option>
+        <option value="10">Somnolent / lethargic — 10</option>
+        <option value="15">Obtunded — 15</option>
+        <option value="20">Stupor — 20</option>
+        <option value="30">Coma / seizures — 30</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Gastrointestinal findings</label>
+      <select id="mx_gi">
+        <option value="0">None — 0</option>
+        <option value="5">Anorexia / abdominal pain / constipation — 5</option>
+        <option value="15">Decreased intestinal motility — 15</option>
+        <option value="20">Paralytic ileus — 20</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Precipitating event (infection, cold, drugs, MI, stroke, surgery, GI bleed…)</label>
+      <select id="mx_prec">
+        <option value="0">Absent — 0</option>
+        <option value="10">Present — 10</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Cardiovascular — Bradycardia / heart rate</label>
+      <select id="mx_hr">
+        <option value="0">Absent (≥60) — 0</option>
+        <option value="10">50–59 — 10</option>
+        <option value="20">40–49 — 20</option>
+        <option value="30">&lt;40 — 30</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Other cardiovascular findings (tick each present)</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:520px">
+        <label style="font-weight:400"><input type="checkbox" class="mx_cv" value="10"> Other EKG changes (10)</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_cv" value="10"> Pericardial/pleural effusion (10)</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_cv" value="15"> Pulmonary oedema (15)</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_cv" value="15"> Cardiomegaly (15)</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_cv" value="20"> Hypotension (20)</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Metabolic disturbances (tick each present — 10 each)</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:520px">
+        <label style="font-weight:400"><input type="checkbox" class="mx_met" value="10"> Hyponatraemia</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_met" value="10"> Hypoglycaemia</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_met" value="10"> Hypoxaemia</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_met" value="10"> Hypercarbia</label>
+        <label style="font-weight:400"><input type="checkbox" class="mx_met" value="10"> Decreased GFR</label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="calcMyx()">Calculate score</button>
+    <button class="btn sec" onclick="resetMyx()">Reset</button>
+    <div id="mx_result" class="result"></div>
+  </div>
+
+  <!-- ---- TOOL 2: Burch-Wartofsky ---- -->
+  <div class="tool">
+    <h3>2 · Burch–Wartofsky Point Scale (Thyroid Storm) <span class="pill red">BWPS 1993</span></h3>
+    <p class="muted">For adults ≥18 y with biochemical thyrotoxicosis. Predicts likelihood the thyrotoxicosis is thyroid storm.</p>
+
+    <div class="field">
+      <label>Thermoregulatory — Temperature</label>
+      <select id="bw_temp">
+        <option value="0">&lt;37.2 °C (&lt;99 °F) — 0</option>
+        <option value="5">37.2–37.7 °C (99–99.9) — 5</option>
+        <option value="10">37.8–38.2 °C (100–100.9) — 10</option>
+        <option value="15">38.3–38.8 °C (101–101.9) — 15</option>
+        <option value="20">38.9–39.2 °C (102–102.9) — 20</option>
+        <option value="25">39.3–39.9 °C (103–103.9) — 25</option>
+        <option value="30">≥40 °C (≥104) — 30</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Central nervous system effects</label>
+      <select id="bw_cns">
+        <option value="0">Absent — 0</option>
+        <option value="10">Mild (agitation) — 10</option>
+        <option value="20">Moderate (delirium, psychosis, lethargy) — 20</option>
+        <option value="30">Severe (seizures, coma) — 30</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Gastrointestinal–hepatic dysfunction</label>
+      <select id="bw_gi">
+        <option value="0">Absent — 0</option>
+        <option value="10">Moderate (diarrhoea, nausea/vomiting, abdominal pain) — 10</option>
+        <option value="20">Severe (unexplained jaundice) — 20</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Heart rate (bpm)</label>
+      <select id="bw_hr">
+        <option value="0">&lt;90 — 0</option>
+        <option value="5">90–109 — 5</option>
+        <option value="10">110–119 — 10</option>
+        <option value="15">120–129 — 15</option>
+        <option value="20">130–139 — 20</option>
+        <option value="25">≥140 — 25</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Congestive heart failure</label>
+      <select id="bw_chf">
+        <option value="0">Absent — 0</option>
+        <option value="5">Mild (pedal oedema) — 5</option>
+        <option value="10">Moderate (bibasilar rales) — 10</option>
+        <option value="15">Severe (pulmonary oedema) — 15</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Atrial fibrillation</label>
+      <select id="bw_af">
+        <option value="0">Absent — 0</option>
+        <option value="10">Present — 10</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Precipitating event</label>
+      <select id="bw_prec">
+        <option value="0">Absent — 0</option>
+        <option value="10">Present — 10</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="calcBW()">Calculate score</button>
+    <button class="btn sec" onclick="resetBW()">Reset</button>
+    <div id="bw_result" class="result"></div>
+  </div>
+
+  <!-- ---- TOOL 3: Graves' treatment pathway ---- -->
+  <div class="tool">
+    <h3>3 · Graves' Hyperthyroidism — Treatment Pathway Navigator <span class="pill green">ETA 2018</span></h3>
+    <p class="muted">Answer each question to walk the decision tree (adapts the ETA algorithm). Non-emergency Graves' disease.</p>
+    <div id="gv_flow" class="flow"></div>
+    <button class="btn sec" onclick="startGV()">↺ Restart pathway</button>
+  </div>
+</section>
+
+<!-- ================= MYXOEDEMA COMA ================= -->
+<section id="myx">
+  <h2>Myxoedema Coma — Treatment <span class="pill red">Endocrine Emergency</span></h2>
+  <p>Severe, decompensated hypothyroidism with altered mental status and hypothermia. Mortality remains high — treat on clinical suspicion after sending confirmatory bloods; <strong>do not wait for results</strong>.</p>
+
+  <h3>A · Initial workup (send labs BEFORE starting treatment)</h3>
+  <ul class="checklist">
+    <li>Establish IV access.</li>
+    <li>Bloods: <strong>FT4, TSH</strong>, Na⁺, K⁺, creatinine, RBS, CBC, <strong>CK</strong>; plus <strong>random cortisol</strong> (same draw, before steroids).</li>
+    <li>ECG, ABG, CXR.</li>
+    <li>Screen precipitants — especially infection: blood, urine & sputum cultures.</li>
+  </ul>
+
+  <h3>B · Immediate treatment bundle</h3>
+  <div class="callout dose">
+    <strong>Thyroid hormone:</strong> via Ryle's tube give <strong>5 × 100 µg levothyroxine tablets</strong> (i.e. 500 µg load) — OR use the IV protocol below.<br>
+    <strong>Steroid cover:</strong> IV hydrocortisone <strong>50 mg 6-hourly</strong> (covers possible coexistent adrenal insufficiency). Give steroid <em>before/with</em> thyroid hormone.
+  </div>
+  <ul>
+    <li>Empiric broad-spectrum antibiotics until cultures return.</li>
+    <li>Haematocrit &lt;30% → packed red cell transfusion.</li>
+    <li>Congestive cardiac failure → digitalise; <mark>reduce maintenance digoxin dose</mark>. <strong>Avoid dopamine</strong> (risk of ventricular arrhythmias).</li>
+    <li>Watch closely for respiratory failure (hypoxia + hypercarbia) → intubate & ventilate at the first sign.</li>
+    <li>Passive rewarming with blankets for hypothermia.</li>
+    <li>Monitor fluid status; give <strong>glucose-containing fluids</strong>; serially check glucose & sodium to avoid hypoglycaemia and hyponatraemia.</li>
+    <li>Maintenance thyroxine: <strong>100–200 µg daily</strong>.</li>
+  </ul>
+
+  <h3>C · IV thyroid hormone dosing</h3>
+  <div class="grid2">
+    <div class="callout">
+      <h4>Levothyroxine (T4) IV</h4>
+      <ul>
+        <li>Loading dose <strong>300–500 µg IV</strong>.</li>
+        <li>Maintenance <strong>50–100 µg IV once daily</strong> until oral therapy tolerated.</li>
+        <li>Reconstitute lyophilised preparation with <strong>5 mL of 0.9% saline</strong>.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h4>Liothyronine (T3) IV</h4>
+      <ul>
+        <li>Initial <strong>25–50 µg IV</strong> for emergency myxoedema coma/precoma in adults.</li>
+        <li>Administer doses <strong>≥4 h and ≤12 h apart</strong>.</li>
+        <li>Reduce T3/T4 in elderly, low body weight, or cardiac history.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout tip"><strong>Practical approach (MDCalc/expert):</strong> start T4 monotherapy and add liothyronine if clinical deterioration or persistent bradycardia. Monitor FT4 every 1–2 days for an upward trend to confirm efficacy.</div>
+  <p class="ref">Sources: Endocrine Practice Vol 20 No.8 (Aug 2014); Eur Thyroid J 2021;10:52–58; Popoveniuc G et al. Endocr Pract 2014.</p>
+</section>
+
+<!-- ================= THYROID STORM ================= -->
+<section id="storm">
+  <h2>Thyroid Storm — Diagnosis & Treatment <span class="pill red">Endocrine Emergency</span></h2>
+  <p>Life-threatening decompensated thyrotoxicosis (mortality ~10–11%). Use the <strong>Burch–Wartofsky score</strong> (tool above) and/or Japanese Thyroid Association criteria; 2016 guidelines recommend applying <em>both</em>.</p>
+
+  <h3>Treatment (targets synthesis, release, peripheral action & precipitant)</h3>
+  <table>
+    <tr><th>Component</th><th>Agent & dose</th><th>Purpose</th></tr>
+    <tr><td>Block synthesis (thionamide)</td><td><strong>PTU 200–400 mg q4h</strong><br>or Carbimazole 20 mg q4–6h</td><td>Inhibit new hormone synthesis; PTU also ↓ peripheral T4→T3</td></tr>
+    <tr><td>β-blockade</td><td><strong>Propranolol 80 mg q8h</strong></td><td>Control adrenergic symptoms, ↓ T4→T3</td></tr>
+    <tr><td>Inorganic iodide</td><td><strong>Lugol's iodine 5 drops q6h</strong></td><td>Blocks hormone release (Wolff–Chaikoff). <mark>Give ≥1 h AFTER thionamide.</mark></td></tr>
+    <tr><td>Corticosteroid</td><td><strong>Dexamethasone 2 mg q6h</strong> or Hydrocortisone 100 mg q6h</td><td>↓ T4→T3 conversion, adrenal support</td></tr>
+    <tr><td>Supportive</td><td>Acetaminophen, cooling, fluids, ICU</td><td>Temperature/fluid control. <strong>Avoid aspirin</strong> (displaces T4 → ↑ free T4)</td></tr>
+  </table>
+  <div class="callout warn"><strong>Critical sequencing:</strong> thionamide first, then iodine ≥1 h later, to avoid substrate for new hormone synthesis. Titrate β-blockers carefully — excess can cause cardiovascular collapse in a failing heart.</div>
+  <p class="ref">Source: Gland Surg 2017;6(5):546-551 (doi:10.21037/gs.2017.07.01); JTA/JES 2016; ATA 2016.</p>
+</section>
+
+<!-- ================= HYPERTHYROIDISM / GRAVES ================= -->
+<section id="hyper">
+  <h2>Graves' Hyperthyroidism — Diagnosis & Principles <span class="pill green">ETA 2018</span></h2>
+
+  <h3>Diagnosis (recommendations 1–4)</h3>
+  <ol>
+    <li><strong>TSH-R-Ab</strong> is a sensitive & specific tool for rapid, accurate diagnosis and differential diagnosis of Graves' hyperthyroidism.</li>
+    <li>Where available, differentiating <strong>TSH-R-Ab functionality</strong> is helpful/predictive in pregnancy/postpartum and for extrathyroidal manifestations.</li>
+    <li><strong>Ultrasound</strong> (grey-scale + colour/power Doppler) is recommended to support diagnosis.</li>
+    <li><strong>Scintigraphy</strong> is suggested when nodularity coexists with hyperthyroidism, and prior to RAI therapy.</li>
+  </ol>
+
+  <h3>Treatment choice & ATD course (recommendations 5–16)</h3>
+  <ul>
+    <li>[5] Newly diagnosed Graves' → treat with <strong>ATD</strong>; RAI or thyroidectomy if patient prefers.</li>
+    <li>[6] <strong>MMI (or CBZ)</strong> for every non-pregnant patient choosing ATD.</li>
+    <li>[7] MMI for <strong>12–18 months</strong>, then stop if TSH & TSH-R-Ab normal.</li>
+    <li>[8] Measure <strong>TSH-R-Ab before stopping</strong> — normal levels predict greater chance of remission.</li>
+    <li>[9] Persistently high TSH-R-Ab at 12–18 mo → continue MMI and re-measure after +12 mo, or opt for RAI/thyroidectomy.</li>
+    <li>[12] <strong>β-adrenergic blockade</strong> in all suitable patients.</li>
+    <li>[13] Hyperthyroid again after first ATD course → definitive treatment (RAI/thyroidectomy); long-term low-dose MMI is an option if patient prefers.</li>
+    <li>[14] Treat subclinical hyperthyroidism (SH) in Graves' patients &gt;65 y with TSH persistently &lt;0.1 mIU/L.</li>
+    <li>[15] <strong>ATD is first choice</strong> for Graves' SH.</li>
+  </ul>
+
+  <h3>Graves' orbitopathy (GO) interactions (recommendations 28–32)</h3>
+  <ul>
+    <li>[28] With GO: promptly control hyperthyroidism with ATD; keep stable euthyroidism.</li>
+    <li>[29] RAI-treated patients → <strong>steroid prophylaxis</strong> if mild/active GO or risk factors for RAI-associated GO.</li>
+    <li>[30] Moderate-to-severe active GO → treat GO as priority; restore euthyroidism with ATD.</li>
+    <li>[31] Sight-threatening GO → treat with ATD.</li>
+    <li>[32] Inactive GO → hyperthyroidism treatment chosen independently of GO.</li>
+  </ul>
+</section>
+
+<!-- ================= ANTITHYROID DRUGS ================= -->
+<section id="atd">
+  <h2>Antithyroid Drugs (ATD)</h2>
+
+  <h3>Mechanism of action</h3>
+  <p><strong>Intrathyroidal inhibition of:</strong> iodine oxidation/organification · iodotyrosine coupling · thyroglobulin biosynthesis · follicular cell growth. <strong>Extrathyroidal:</strong> inhibition of peripheral T4→T3 conversion (PTU only).</p>
+
+  <h3>Pharmacology: MMI vs PTU</h3>
+  <table>
+    <tr><th>Property</th><th>MMI (Methimazole)</th><th>PTU</th></tr>
+    <tr><td>Absorption / bioavailability</td><td>Rapid / ~100%</td><td>Rapid / ~100%</td></tr>
+    <tr><td>Peak serum level</td><td>60–120 min</td><td>60 min</td></tr>
+    <tr><td>Serum half-life</td><td>6–8 h</td><td>90 min</td></tr>
+    <tr><td>Thyroid concentration / turnover</td><td>5×10⁵ mol/L / slow</td><td>— / moderate</td></tr>
+    <tr><td>Duration of action</td><td>&gt;24 h</td><td>8–12 h</td></tr>
+    <tr><td>Serum protein binding</td><td>nil</td><td>&gt;75%</td></tr>
+    <tr><td>Crosses placenta</td><td>++</td><td>+</td></tr>
+    <tr><td>Levels in breast milk</td><td>++</td><td>+</td></tr>
+    <tr><td>Volume of distribution</td><td>40 L</td><td>20 L</td></tr>
+    <tr><td>Excretion / metabolism in illness</td><td>Renal / prolonged</td><td>Renal / nil</td></tr>
+    <tr><td>Relative potency</td><td>~10×</td><td>1×</td></tr>
+    <tr><td>Time to normalise T3/T4</td><td>~6 weeks</td><td>~12 weeks</td></tr>
+    <tr><td>Adverse events (overall)</td><td>~15%</td><td>~20%</td></tr>
+    <tr><td>Agranulocytosis</td><td>0.6%</td><td>1–1.5%</td></tr>
+    <tr><td>Cross-reaction of adverse events</td><td>13.8%</td><td>15.2%</td></tr>
+    <tr><td>Compliance / cost</td><td>High / low</td><td>Fair / moderate</td></tr>
+  </table>
+
+  <h3>Adverse events by frequency</h3>
+  <div class="grid2">
+    <div class="callout"><h4>Common (1.0–5.0%)</h4>Skin rash · urticaria · arthralgia/polyarthritis · fever · transient mild leukopenia.</div>
+    <div class="callout"><h4>Rare (0.2–1.0%)</h4>GI upset · abnormal taste/smell · <strong>agranulocytosis</strong>.</div>
+  </div>
+  <div class="callout warn"><h4>Very rare (&lt;0.1%)</h4>Aplastic anaemia (PTU, CBZ) · thrombocytopenia (PTU, CBZ) · vasculitis/lupus-like/ANCA+ (PTU) · hepatitis (PTU) · hypoglycaemia from anti-insulin Abs (PTU) · cholestatic jaundice (CBZ/MMI).</div>
+
+  <h3>Safety monitoring (recommendations 10–11)</h3>
+  <ul>
+    <li>Warn patients to report promptly: <strong>jaundice, light-coloured stools, dark urine, fever, pharyngitis, or cystitis</strong>.</li>
+    <li>Febrile illness / pharyngitis → check <strong>differential WBC count</strong> (agranulocytosis).</li>
+    <li>Jaundice / pale stools / dark urine → assess <strong>liver function</strong>.</li>
+  </ul>
+</section>
+
+<!-- ================= RAI ================= -->
+<section id="rai">
+  <h2>Radioactive Iodine (RAI) Therapy <span class="pill">Recs 17–23</span></h2>
+  <ul>
+    <li>[17] No absolute indications, but often recommended for ATD side-effects or recurrence after an ATD course.</li>
+    <li>[18] Provide verbal + written information on efficacy and side-effects.</li>
+    <li>[19] If ATD used before RAI → <strong>pause ~1 week before and after</strong> RAI (preserves efficacy).</li>
+    <li>[20] No dose calculation guarantees long-term euthyroidism — a <strong>fixed dose is acceptable</strong>.</li>
+    <li>[21] <strong>Pregnancy and breastfeeding are absolute contraindications.</strong></li>
+    <li>[22] Postpone conception ≥6 months after RAI (both sexes).</li>
+    <li>[23] In children → ablative doses aiming at rapid hypothyroidism.</li>
+  </ul>
+</section>
+
+<!-- ================= SURGERY ================= -->
+<section id="surg">
+  <h2>Surgery for Graves' <span class="pill">Recs 24–27</span></h2>
+  <div class="grid2">
+    <div class="callout tip"><h4>Advantages</h4>No recurrent hyperthyroidism · no radiation risk · rapid control · no reported detrimental effect on GO course.</div>
+    <div class="callout warn"><h4>Disadvantages</h4>Hypoparathyroidism · recurrent laryngeal nerve palsy · permanent hypothyroidism · anaesthetic/surgical risk · hospitalisation · cost · permanent scar.</div>
+  </div>
+  <ul>
+    <li>[24] <strong>Total thyroidectomy</strong> is the procedure of choice — by a high-volume skilled surgeon.</li>
+    <li>[25] Restore <strong>euthyroidism with ATD before surgery</strong> to avoid peri-/post-op thyrotoxicosis exacerbation.</li>
+    <li>[26] Correct <strong>vitamin D deficiency</strong> to reduce post-op hypocalcaemia.</li>
+    <li>[27] Potassium iodide solution may be given for <strong>10 days pre-op</strong>.</li>
+  </ul>
+</section>
+
+<!-- ================= CHILDREN ================= -->
+<section id="children">
+  <h2>Graves' Disease in Children & Young People</h2>
+  <ul>
+    <li>Use <strong>CBZ or MMI</strong>; <strong>PTU should NOT be used</strong> (hepatotoxicity risk). <span class="ref">(1,ØØØØ)</span></li>
+    <li>Initial dose: MMI <strong>0.15–0.5 mg/kg/day</strong> or CBZ <strong>0.25–0.75 mg/kg/day</strong>, given once daily.</li>
+  </ul>
+
+  <details>
+    <summary>Dose-titration (DT) approach — preferred</summary>
+    <div class="body">
+      <p>Start MMI 0.15–0.3 mg/kg (CBZ 0.25–0.5 mg/kg) → normalises thyroid hormones in most within 4–6 weeks. Then <strong>reduce dose by 25–50%</strong> per prevailing TFTs. Larger doses (MMI up to 0.5 mg/kg, CBZ 0.75 mg/kg) in more severe/symptomatic cases. <strong>DT is the preferred approach in most cases.</strong></p>
+    </div>
+  </details>
+  <details>
+    <summary>Block-and-replace (BR) approach</summary>
+    <div class="body">
+      <p>MMI 0.3–0.5 mg/kg (CBZ 0.5–0.75 mg/kg) prevents endogenous production; add <strong>age/weight-appropriate levothyroxine</strong> as FT3 falls into range. Higher ATD (e.g. MMI 1.0 mg/kg, CBZ 1.3 mg/kg) if FT3 doesn't fall as expected.</p>
+    </div>
+  </details>
+
+  <h3>Monitoring & duration</h3>
+  <ul>
+    <li>Review <strong>every 4 weeks</strong> for first 3 months, then 2-monthly, then 3-monthly per improvement.</li>
+    <li>ATD normally for <strong>≥3 years</strong>; stop only when TSHRAb low for several months.</li>
+    <li>Consider <strong>≥5 years</strong> if low remission likelihood at presentation.</li>
+    <li>Elevated <strong>TSHRAb → remission unlikely → do not stop ATD.</strong></li>
+  </ul>
+
+  <h3>When to consider definitive treatment</h3>
+  <ul>
+    <li>Thyrotoxic despite large doses (CBZ ≥1.3 mg/kg/day or MMI ≥1 mg/kg/day).</li>
+    <li>Severe neutropenia, significant liver dysfunction, or troublesome unresolving side-effects.</li>
+    <li>Cannot reliably report side-effects, refractory compliance issues, or no remission after prolonged ATD.</li>
+  </ul>
+
+  <h3>RAI in children</h3>
+  <ul>
+    <li>Objective = <strong>complete thyroid ablation</strong> (prevents relapse & future cancer).</li>
+    <li><strong>Avoid &lt;5 years.</strong> Age 5–10 y only when surgery not realistic. No contraindication &gt;10 y / post-pubertal.</li>
+    <li>Personalise: ~<strong>15 MBq (0.4 mCi)/g</strong> thyroid tissue, or aim ≥300 Gy to gland with dosimetry. Estimate thyroid weight by <strong>ultrasound</strong>.</li>
+    <li>Stop ATD <strong>3–7 days</strong> before RAI.</li>
+    <li>Avoid RAI with active GO; with inactive GO give a concurrent steroid course.</li>
+  </ul>
+  <p class="ref">Source: Horm Res Paediatr 2017;87:1–6 (doi:10.1159/000453065).</p>
+</section>
+
+<!-- ================= NEONATAL ================= -->
+<section id="neonate">
+  <h2>Neonatal Graves' Disease</h2>
+  <div class="callout dose">
+    <ul>
+      <li><strong>PTU 5–10 mg/day</strong> in 3 divided doses.</li>
+      <li><strong>Propranolol 1–2 mg/kg/day</strong> in 4 divided doses.</li>
+      <li><strong>Lugol's iodine</strong> 1 drop three times daily.</li>
+      <li><strong>Sodium ipodate</strong> 0.6 g/m²/day.</li>
+    </ul>
+  </div>
+  <h3>Neonatal autoimmune hyperthyroidism — management essentials</h3>
+  <ul>
+    <li>Cord-blood <strong>TRAb</strong>: high risk if &gt;5 IU/L. FT4/TSH may validate prenatal strategy but don't predict subsequent function.</li>
+    <li>Serum thyroid hormones on <strong>days 3, 5, 7, 10, 15</strong>; examine for malformations; admit for first week.</li>
+    <li>Start <strong>MMI/CMZ 0.5–1 mg/kg/day</strong> in 2–3 doses ASAP; reduce when FT4 in range.</li>
+    <li><strong>Propranolol 2 mg/kg/day</strong> in 2 doses for 2 weeks.</li>
+    <li>Dose titration preferred; block-and-replace (levothyroxine) considered in selected cases. Breastfeeding is safe.</li>
+    <li>Stop treatment when TRAb undetectable (usually <strong>1–3 months</strong>).</li>
+    <li>Outcome checks: craniosynostosis, transient central hypothyroidism, long-term neuropsychological development.</li>
+  </ul>
+  <div class="callout"><strong>Fetal thyrotoxicosis:</strong> PTU 150–300 mg/day given to the mother.</div>
+</section>
+
+<!-- ================= PREGNANCY ================= -->
+<section id="preg">
+  <h2>Pregnancy — At-Risk Mothers (Graves' / past hyperthyroidism)</h2>
+  <p>Management differs by maternal history. Titrate to keep the mother euthyroid; monitor thyroid function <strong>every 4–6 weeks</strong>; check compliance; measure <strong>TRAb early and in 2nd half</strong> of gestation.</p>
+
+  <table>
+    <tr><th>Scenario</th><th>Action</th></tr>
+    <tr><td>Treated years earlier (RAI/thyroidectomy), now on levothyroxine</td><td><strong>Increase levothyroxine</strong> at start of pregnancy</td></tr>
+    <tr><td>On antithyroid drugs before pregnancy</td><td>Titrate dose; <strong>restrict ATD in weeks 6–10</strong></td></tr>
+    <tr><td>Diagnosed for first time in pregnancy</td><td>Titrate ATD dose — <strong>PTU recommended</strong> (esp. 1st trimester)</td></tr>
+  </table>
+
+  <h3>Fetal surveillance & TRAb-guided decisions</h3>
+  <ul>
+    <li>Fetal thyroid <strong>ultrasound from 20 weeks, every 4–6 weeks</strong> — look for goitre.</li>
+    <li><strong>TRAb negative</strong> → generally no risk of fetal/neonatal hyperthyroidism. If suspected fetal hyperthyroidism with absent maternal autoimmune history → consider <strong>TSHR gene mutation</strong>.</li>
+    <li><strong>TRAb positive + suspected fetal hyperthyroidism</strong> → start/continue maternal ATD, may combine with levothyroxine.</li>
+    <li>Suspected <strong>fetal hypothyroidism</strong> → <strong>decrease</strong> maternal ATD dose.</li>
+  </ul>
+  <div class="callout dose">
+    <strong>Typical low doses in pregnancy:</strong> Methimazole/carbimazole usually ≤10–15 mg/day · Propylthiouracil usually ≤100–150 mg/day.
+  </div>
+  <p class="muted">After birth: check infants at risk of hyperthyroidism and review management postpartum.</p>
+</section>
+
+<!-- ================= OTHER DRUGS ================= -->
+<section id="other">
+  <h2>Other Adjunctive Drugs (Hyperthyroidism)</h2>
+  <ul>
+    <li><strong>Propranolol</strong> 40 mg BD–TID (contraindicated in asthma). If asthmatic → <strong>diltiazem 30 mg TID</strong> for tremor/rate. Can withdraw after 1–2 months or once TFTs normalise.</li>
+    <li><strong>Steroids</strong> (unresponsive cases): prednisolone 0.5 mg/kg/day to control toxicity before RAI/surgery (or equivalent dexamethasone).</li>
+    <li><strong>Cholestyramine</strong>: 5 g in 250 mL orange juice (total over 24 h), taken as 60 mL every 6 h. May cause GI intolerance.</li>
+    <li><strong>Lithium</strong> 300–450 mg BD.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Educational study notes compiled from ETA 2018 (Kahaly et al., Eur Thyroid J), Popoveniuc 2014 (Endocr Pract), Burch–Wartofsky 1993, Gland Surg 2017, Horm Res Paediatr 2017 and provided source material.</p>
+  <p><strong>For learning & bedside reference only — not a substitute for full guidelines, local protocols or specialist advice.</strong></p>
+</footer>
+
+</div>
+
+<script>
+/* ---------- Myxoedema coma score ---------- */
+function calcMyx(){
+  let s = 0;
+  ['mx_temp','mx_cns','mx_gi','mx_prec','mx_hr'].forEach(id=>{
+    s += parseInt(document.getElementById(id).value)||0;
+  });
+  document.querySelectorAll('.mx_cv:checked').forEach(c=> s += parseInt(c.value));
+  document.querySelectorAll('.mx_met:checked').forEach(c=> s += parseInt(c.value));
+
+  const el = document.getElementById('mx_result');
+  let cls, verdict, advice;
+  if(s >= 60){
+    cls='r-red';
+    verdict='Highly suggestive / diagnostic of myxoedema coma';
+    advice='Obtain random cortisol → start IV hydrocortisone → give IV levothyroxine load (300–500 µg), then 50–100 µg/day; ± liothyronine. ICU care, secure airway, rewarm, correct electrolytes/glucose, treat precipitant.';
+  } else if(s >= 25){
+    cls='r-amber';
+    verdict='Supportive of the diagnosis of myxoedema coma (at risk)';
+    advice='With a high index of suspicion and supportive FT4/TSH, treat as myxoedema coma (steroid then thyroid hormone). Do not delay if clinically compelling — prioritise clinical judgement.';
+  } else {
+    cls='r-green';
+    verdict='Myxoedema coma unlikely';
+    advice='Reconsider alternative diagnoses; interpret with FT4/TSH and the full clinical picture.';
+  }
+  el.className = 'result show ' + cls;
+  el.innerHTML = '<span class="scorebig">Score: '+s+'</span><strong>'+verdict+'</strong><br>'+advice;
+}
+function resetMyx(){
+  ['mx_temp','mx_cns','mx_gi','mx_prec','mx_hr'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.querySelectorAll('.mx_cv,.mx_met').forEach(c=>c.checked=false);
+  document.getElementById('mx_result').className='result';
+}
+
+/* ---------- Burch–Wartofsky ---------- */
+function calcBW(){
+  let s = 0;
+  ['bw_temp','bw_cns','bw_gi','bw_hr','bw_chf','bw_af','bw_prec'].forEach(id=>{
+    s += parseInt(document.getElementById(id).value)||0;
+  });
+  const el = document.getElementById('bw_result');
+  let cls, verdict, advice;
+  if(s >= 45){
+    cls='r-red';
+    verdict='Thyroid storm highly likely';
+    advice='Rapid, aggressive multimodal ICU management: thionamide (PTU 200–400 mg q4h / CBZ 20 mg q4–6h) → iodine ≥1 h later (Lugol\'s 5 gtt q6h) → propranolol 80 mg q8h → steroid (dexamethasone 2 mg q6h or hydrocortisone 100 mg q6h) + supportive care. Avoid aspirin.';
+  } else if(s >= 25){
+    cls='r-amber';
+    verdict='Impending thyroid storm';
+    advice='Consider ICU monitoring, thionamides and symptom management; reassess frequently.';
+  } else {
+    cls='r-green';
+    verdict='Thyroid storm unlikely';
+    advice='Investigate the cause of thyrotoxicosis (Graves\', toxic adenoma, TMNG, thyroiditis, exogenous LT4, struma ovarii) with imaging (US, RAIU/scan).';
+  }
+  el.className = 'result show ' + cls;
+  el.innerHTML = '<span class="scorebig">BWPS: '+s+'</span><strong>'+verdict+'</strong><br>'+advice;
+}
+function resetBW(){
+  ['bw_temp','bw_cns','bw_gi','bw_hr','bw_chf','bw_af','bw_prec'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.getElementById('bw_result').className='result';
+}
+
+/* ---------- Graves' pathway navigator ---------- */
+const GV = {
+  start:{
+    q:"What is the clinical situation?",
+    opts:[
+      {t:"Newly diagnosed / untreated Graves'", go:"newdx"},
+      {t:"On MMI — reached 12–18 months", go:"month18"},
+      {t:"Relapse after stopping ATD", go:"relapse"},
+      {t:"Special population", go:"special"}
+    ]
+  },
+  newdx:{
+    q:"First-line for newly diagnosed Graves' (non-pregnant): start ATD. Any contraindication to ATD or strong patient preference for definitive Rx?",
+    opts:[
+      {t:"No — patient accepts ATD", go:"atdstart"},
+      {t:"Yes — MMI intolerance / non-compliance / personal choice", go:"definitive"}
+    ]
+  },
+  atdstart:{
+    a:"➡️ Start MMI (or CBZ) — the drug of choice for every non-pregnant patient choosing ATD. Add a β-blocker in all suitable patients. Plan a 12–18 month course. Reassess TSH & TSH-R-Ab at 12–18 months."
+  },
+  month18:{
+    q:"At 12–18 months — are TSH and TSH-R-Ab normal?",
+    opts:[
+      {t:"Both normal", go:"stopatd"},
+      {t:"TSH-R-Ab persistently high", go:"persist"}
+    ]
+  },
+  stopatd:{
+    a:"✅ Stop MMI. Normal TSH-R-Ab before stopping predicts a greater chance of remission. Continue TFT surveillance for relapse."
+  },
+  persist:{
+    q:"Persistently high TSH-R-Ab. Patient choice?",
+    opts:[
+      {t:"Continue MMI", go:"contmmi"},
+      {t:"Move to definitive treatment", go:"definitive"}
+    ]
+  },
+  contmmi:{
+    a:"➡️ Continue MMI and repeat TSH-R-Ab after a further 12 months (then reassess for remission vs definitive treatment)."
+  },
+  relapse:{
+    q:"Hyperthyroid again after a completed first ATD course. Preference?",
+    opts:[
+      {t:"Definitive treatment", go:"definitive"},
+      {t:"Prefers continued medical therapy", go:"lowdose"}
+    ]
+  },
+  lowdose:{
+    a:"➡️ Continued long-term low-dose MMI is a reasonable option for patients not in remission who prefer this approach."
+  },
+  definitive:{
+    q:"Choosing definitive treatment — pick between RAI and surgery. Key deciding features?",
+    opts:[
+      {t:"Small thyroid, no/inactive GO, no nodules", go:"rai"},
+      {t:"Large goitre (>50 mL), nodules, or active/moderate-severe GO", go:"surgery"},
+      {t:"Active Graves' orbitopathy present", go:"go"}
+    ]
+  },
+  rai:{
+    a:"☢️ RAI is appropriate. Pause ATD ~1 week before and after. A fixed dose is acceptable. Contraindicated in pregnancy/breastfeeding; postpone conception ≥6 months. Give steroid prophylaxis if mild active GO or GO risk factors."
+  },
+  surgery:{
+    a:"🔪 Total thyroidectomy by a high-volume surgeon. Restore euthyroidism with ATD first; correct vitamin D; potassium iodide for 10 days pre-op. Note risks: hypoparathyroidism, recurrent nerve palsy, permanent hypothyroidism."
+  },
+  go:{
+    q:"Graves' orbitopathy activity/severity?",
+    opts:[
+      {t:"Mild / inactive", go:"goinactive"},
+      {t:"Moderate-to-severe & active", go:"goactive"},
+      {t:"Sight-threatening", go:"gosight"}
+    ]
+  },
+  goinactive:{
+    a:"For inactive GO, treat hyperthyroidism independently of GO. If choosing RAI, give steroid prophylaxis if any active component/risk factors."
+  },
+  goactive:{
+    a:"⚠️ Treat GO as the priority. Restore euthyroidism promptly with ATD and maintain it stably. Avoid RAI while GO is active."
+  },
+  gosight:{
+    a:"🚨 Sight-threatening GO → control hyperthyroidism with ATD and treat the orbitopathy urgently (specialist ophthalmology/endocrine care)."
+  },
+  special:{
+    q:"Which special population?",
+    opts:[
+      {t:"Subclinical hyperthyroidism, >65 y, TSH <0.1", go:"sh"},
+      {t:"Child / young person", go:"child"},
+      {t:"Pregnancy", go:"preg"}
+    ]
+  },
+  sh:{
+    a:"Treat SH in Graves' patients >65 y with TSH persistently <0.1 mIU/L. ATD is the first choice."
+  },
+  child:{
+    a:"Use CBZ or MMI (never PTU). Dose-titration preferred. ATD for ≥3 years; elevated TSHRAb → don't stop. See the Children section for full dosing. RAI avoided <5 y; surgery = total thyroidectomy."
+  },
+  preg:{
+    a:"Keep mother euthyroid on lowest effective ATD (PTU preferred in 1st trimester; restrict ATD weeks 6–10). Monitor TFTs 4–6 weekly, TRAb early & 2nd half; fetal US from 20 weeks. RAI contraindicated. See Pregnancy section."
+  }
+};
+function startGV(){ renderGV('start'); }
+function renderGV(key){
+  const node = GV[key];
+  const box = document.getElementById('gv_flow');
+  if(node.a){
+    box.innerHTML = '<div class="node a"><strong>Recommendation</strong><br>'+node.a+'</div>';
+    return;
+  }
+  let html = '<div class="node q"><strong>'+node.q+'</strong><div class="flowbtns">';
+  node.opts.forEach(o=>{ html += '<button onclick="renderGV(\''+o.go+'\')">'+o.t+'</button>'; });
+  html += '</div></div>';
+  box.innerHTML = html;
+}
+startGV();
+</script>
+</body>
+</html>
+

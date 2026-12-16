@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bone Age Estimation — DM Resident Notes</title>
+<style>
+  :root{
+    --bg:#0A0D12;--panel:#11161D;--panel-2:#161C25;--line:#232B36;--line-soft:#1B222C;
+    --ivory:#EDEAE1;--muted:#8996A5;--dim:#5B6674;
+    --cyan:#5FB8C9;--cyan-dim:#1E3438;
+    --amber:#E0A458;--amber-dim:#2E2415;
+    --green:#8FD3A8;--green-dim:#1B2E22;
+    --red:#D98277;--red-dim:#301E1B;
+    --serif:Georgia,'Iowan Old Style',Palatino,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:
+      radial-gradient(ellipse 900px 500px at 15% -10%,rgba(95,184,201,.07),transparent 55%),
+      radial-gradient(ellipse 700px 500px at 90% 0%,rgba(224,164,88,.05),transparent 45%),
+      var(--bg);color:var(--ivory);font-family:var(--sans);line-height:1.6;
+      -webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--cyan-dim);color:var(--ivory);}
+  a{color:var(--cyan);}
+  img{max-width:100%;display:block;}
+
+  /* ===== Layout shell ===== */
+  .shell{display:grid;grid-template-columns:250px 1fr;max-width:1280px;margin:0 auto;}
+  @media (max-width:900px){ .shell{grid-template-columns:1fr;} .toc{display:none;} }
+
+  /* ===== TOC ===== */
+  .toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 18px 40px;
+       border-right:1px solid var(--line);}
+  .toc-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;}
+  .toc-title{font-family:var(--serif);font-size:19px;margin:0 0 22px;font-weight:400;}
+  .toc-title em{color:var(--amber);font-style:normal;}
+  .toc nav a{display:block;font-size:12.5px;color:var(--muted);text-decoration:none;padding:6px 0 6px 12px;
+             border-left:2px solid var(--line-soft);margin-bottom:1px;transition:.15s;}
+  .toc nav a:hover{color:var(--ivory);border-left-color:var(--cyan);}
+  .toc nav a.sub{padding-left:24px;font-size:11.5px;color:var(--dim);}
+  .toc nav .grp{margin-top:16px;}
+
+  /* ===== Main column ===== */
+  main{padding:36px 28px 100px;max-width:760px;}
+  @media (min-width:901px){ main{padding:48px 56px 120px;} }
+
+  header.hero{padding-bottom:28px;margin-bottom:8px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);}
+  h1.title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);margin:10px 0 8px;font-weight:400;line-height:1.15;}
+  h1.title em{color:var(--amber);font-style:normal;}
+  .dek{color:var(--muted);font-size:14.5px;max-width:56ch;}
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--dim);}
+  .meta-row b{color:var(--muted);}
+
+  section{margin-top:52px;scroll-margin-top:20px;}
+  .sec-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  h2{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 14px;line-height:1.25;}
+  h3{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--ivory);margin:26px 0 10px;}
+  h4{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);margin:20px 0 8px;}
+  p{color:#C7D0DA;font-size:14.5px;margin:0 0 14px;}
+  p.lead{color:var(--ivory);font-size:15.5px;}
+  strong{color:var(--ivory);font-weight:600;}
+  ul,ol{margin:0 0 16px;padding-left:20px;color:#C7D0DA;font-size:14.5px;}
+  li{margin-bottom:6px;}
+  li::marker{color:var(--cyan);}
+
+  /* ===== Callout boxes (atlas-annotation style) ===== */
+  .callout{border-radius:10px;padding:14px 16px;margin:18px 0;border-left:3px solid var(--cyan);
+           background:var(--cyan-dim);}
+  .callout.amber{border-left-color:var(--amber);background:var(--amber-dim);}
+  .callout.green{border-left-color:var(--green);background:var(--green-dim);}
+  .callout.red{border-left-color:var(--red);background:var(--red-dim);}
+  .callout .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+                display:block;margin-bottom:6px;}
+  .callout.cyan .tag,.callout .tag{color:var(--cyan);}
+  .callout.amber .tag{color:var(--amber);}
+  .callout.green .tag{color:var(--green);}
+  .callout.red .tag{color:var(--red);}
+  .callout p,.callout ul{margin-bottom:0;color:#DCE3EA;font-size:13.5px;}
+  .callout ul{margin-top:6px;}
+
+  /* ===== Pearl / Pitfall inline badges ===== */
+  .pearl-pitfall{display:grid;gap:12px;margin:18px 0;}
+  @media (min-width:640px){ .pearl-pitfall{grid-template-columns:1fr 1fr;} }
+
+  /* ===== Tables ===== */
+  .twrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px;}
+  thead th{background:var(--panel-2);color:var(--cyan);font-family:var(--mono);font-size:10.5px;
+           letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:10px 12px;
+           border-bottom:1px solid var(--line);}
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--line-soft);color:#C7D0DA;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--panel-2);}
+  td b, td strong{color:var(--ivory);}
+
+  /* ===== Ossification timeline (SIGNATURE ELEMENT) ===== */
+  .ossify-timeline{margin:22px 0 30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+                   padding:20px 18px 16px;}
+  .ossify-timeline h4{margin-top:0;}
+  .ot-track{position:relative;padding:34px 4px 8px;overflow-x:auto;}
+  .ot-line{position:absolute;top:50px;left:20px;right:20px;height:2px;background:var(--line);}
+  .ot-row{display:flex;gap:0;min-width:640px;position:relative;}
+  .ot-node{flex:1;text-align:center;position:relative;padding-top:0;}
+  .ot-dot{width:13px;height:13px;border-radius:50%;background:var(--panel);border:2px solid var(--cyan);
+          margin:44px auto 10px;position:relative;z-index:2;}
+  .ot-node:nth-child(odd) .ot-dot{border-color:var(--amber);}
+  .ot-bone{font-family:var(--mono);font-size:10.5px;color:var(--ivory);white-space:nowrap;}
+  .ot-age{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:2px;}
+  .ot-caption{font-size:12px;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);}
+
+  /* ===== Step list (approach algorithm) ===== */
+  .steps{counter-reset:step;margin:20px 0;}
+  .step{position:relative;padding:4px 0 4px 44px;margin-bottom:22px;border-left:1px solid var(--line);
+        margin-left:16px;padding-bottom:20px;}
+  .step:last-child{border-left-color:transparent;margin-bottom:0;}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:-16px;top:0;
+                width:32px;height:32px;border-radius:50%;background:var(--panel-2);border:1px solid var(--cyan);
+                color:var(--cyan);font-family:var(--mono);font-size:13px;display:flex;align-items:center;
+                justify-content:center;}
+  .step h4{margin:2px 0 6px;color:var(--ivory);font-size:14px;text-transform:none;letter-spacing:0;}
+  .step p,.step ul{font-size:13.5px;}
+
+  /* ===== Checklist ===== */
+  .checklist{list-style:none;padding:0;margin:16px 0;}
+  .checklist li{position:relative;padding:8px 0 8px 30px;font-size:14px;color:#C7D0DA;
+               border-bottom:1px solid var(--line-soft);}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{content:'';position:absolute;left:0;top:11px;width:14px;height:14px;
+                        border:1.5px solid var(--cyan);border-radius:3px;}
+
+  /* ===== Case vignette ===== */
+  .case{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 4px;margin:20px 0;}
+  .case .case-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);}
+  .case h4{color:var(--green);margin-top:6px;}
+
+  /* ===== Formula block ===== */
+  .formula{font-family:var(--mono);background:#05080C;border:1px solid var(--line);border-radius:8px;
+           padding:14px 16px;color:var(--amber);font-size:13px;margin:14px 0;overflow-x:auto;white-space:pre;}
+
+  /* ===== Divider quote ===== */
+  blockquote{margin:24px 0;padding:16px 20px;border-left:3px solid var(--amber);background:var(--panel);
+             border-radius:0 10px 10px 0;font-family:var(--serif);font-size:15.5px;color:var(--ivory);
+             font-style:italic;}
+  blockquote footer{margin-top:8px;font-family:var(--mono);font-style:normal;font-size:11px;color:var(--dim);}
+
+  /* ===== Back to top ===== */
+  .totop{position:fixed;bottom:20px;right:20px;width:40px;height:40px;border-radius:50%;
+        background:var(--panel);border:1px solid var(--line);color:var(--cyan);display:flex;
+        align-items:center;justify-content:center;text-decoration:none;font-size:16px;opacity:0;
+        pointer-events:none;transition:.2s;z-index:60;}
+  .totop.show{opacity:1;pointer-events:auto;}
+
+  footer.page{font-family:var(--mono);font-size:10.5px;color:var(--dim);text-align:center;
+             padding:40px 20px;border-top:1px solid var(--line);margin-top:60px;line-height:1.8;}
+
+  @media print{
+    .toc,.totop{display:none;}
+    .shell{display:block;}
+    body{background:#fff;color:#000;}
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-eyebrow">DM Endocrinology · Resident Notes</div>
+  <div class="toc-title">Bone Age <em>Estimation</em></div>
+  <nav>
+    <a href="#intro">Why bone age matters</a>
+    <div class="grp"></div>
+    <a href="#technique">1 · Getting the film right</a>
+    <a href="#technique" class="sub">Positioning & exposure</a>
+    <a href="#technique" class="sub">Which hand, why left</a>
+
+    <a href="#gp-method">2 · Greulich–Pyle atlas method</a>
+    <a href="#gp-method" class="sub">How matching works</a>
+    <a href="#gp-method" class="sub">Landmark checklist by age</a>
+    <a href="#gp-method" class="sub">Worked example</a>
+
+    <a href="#tw3-method">3 · Tanner–Whitehouse (TW3)</a>
+    <a href="#tw3-method" class="sub">RUS vs Carpal scoring</a>
+    <a href="#tw3-method" class="sub">GP vs TW3 — when to use which</a>
+
+    <a href="#ossification-order">4 · Ossification sequence</a>
+
+    <a href="#pitfalls">5 · Pitfalls & pearls</a>
+    <a href="#pitfalls" class="sub">Population/ethnicity variation</a>
+    <a href="#pitfalls" class="sub">Interobserver error</a>
+
+    <a href="#endocrine-correlation">6 · Endocrine correlation</a>
+    <a href="#endocrine-correlation" class="sub">Advanced bone age</a>
+    <a href="#endocrine-correlation" class="sub">Delayed bone age</a>
+    <a href="#endocrine-correlation" class="sub">Predicted adult height</a>
+
+    <a href="#approach-algorithm">7 · Bedside approach algorithm</a>
+
+    <a href="#viva">8 · Viva-style questions</a>
+  </nav>
+</aside>
+
+<main>
+
+<header class="hero" id="intro">
+  <div class="eyebrow">Skeletal Maturity · Gaskin 2011 / Greulich–Pyle 1959 / Tanner–Whitehouse III</div>
+  <h1 class="title">Approaching Bone Age <em>Estimation</em></h1>
+  <p class="dek">A working reference for DM residents — how to read the film, which method to reach for,
+    where the atlas method quietly fails, and how a bone age number actually changes your endocrine workup.</p>
+  <div class="meta-row">
+    <span><b>Level:</b> DM Endocrinology, PG teaching</span>
+    <span><b>Read time:</b> ~18 min</span>
+    <span><b>Prereqs:</b> basic hand/wrist radiographic anatomy</span>
+  </div>
+</header>
+
+<p class="lead">Bone age (skeletal age) is the single most useful "growth clock" you have in paediatric
+  endocrinology — cheaper than a karyotype, faster than a GH stim test, and it directly changes how urgently
+  you investigate a short or tall child. But it is only as good as the method behind it, and most residents are
+  handed an atlas and told to "just match the film" without ever being told <em>what</em> they should be matching,
+  or why two people reading the same film can land two years apart.</p>
+
+<blockquote>
+  Bone age is not a measurement. It is a structured comparison — and every structured comparison is only as
+  reliable as the landmarks you were taught to look for.
+</blockquote>
+
+<!-- ============ SECTION 1 : TECHNIQUE ============ -->
+<section id="technique">
+  <div class="sec-eyebrow">Section 1</div>
+  <h2>Getting the film right, before you read it</h2>
+
+  <p>A bone age reading is only as good as the film you're reading. Most avoidable error happens here, before
+    a single epiphysis is examined.</p>
+
+  <h3>Positioning &amp; exposure</h3>
+  <ul>
+    <li><strong>Left hand and wrist</strong>, postero-anterior view — this is the historical convention
+      (Greulich &amp; Pyle standardised on the left hand; no biological reason it must be left, but consistency
+      with the atlas matters more than which hand).</li>
+    <li>Fingers <strong>spread and flat</strong> against the cassette/plate — overlap of phalanges is one of the
+      most common causes of a spuriously "cannot assess" epiphysis.</li>
+    <li>Wrist in <strong>neutral position</strong>, not flexed or deviated — ulnar deviation foreshortens the
+      distal radial epiphysis and can mimic asymmetric fusion.</li>
+    <li>Exposure should show <strong>soft tissue outline faintly</strong> — an over-penetrated film blows out
+      the fine trabecular detail you need for TW3 staging in particular.</li>
+  </ul>
+
+  <div class="callout amber">
+    <span class="tag">Common resident error</span>
+    <p>Reading a film with rotated fingers or a flexed wrist as if it were a standard projection. If the thumb
+      metacarpal looks foreshortened or the carpal bones look "crowded and overlapping" — check positioning
+      before you second-guess your own maturity staging.</p>
+  </div>
+
+  <h3>Which hand, why left — and does it matter clinically?</h3>
+  <p>No. Left–right skeletal maturity differences are negligible in a normally developing child (unlike, say,
+    hand dominance effects on bone density in adults). The left hand is used purely because that's what the
+    reference atlases were built on. If only a right-hand film is available, you can still use it — just note
+    this in your report, since technically you are extrapolating from a left-hand-normed atlas.</p>
+</section>
+
+<!-- ============ SECTION 2 : GP METHOD ============ -->
+<section id="gp-method">
+  <div class="sec-eyebrow">Section 2</div>
+  <h2>The Greulich–Pyle atlas method</h2>
+  <p>This is what most Indian centres — including what the Ossify tool you've been using is built on — use
+    day-to-day: a photographic atlas of "standard" hand X-rays at defined ages, one set for each sex, and you
+    find the single plate that most resembles your patient's film.</p>
+
+  <h3>How matching actually works (not just "eyeball it")</h3>
+  <p>The trap for residents is trying to match the <em>whole hand at once</em> — this is slow and inconsistent.
+    Greulich &amp; Pyle's own method is more disciplined:</p>
+
+  <div class="steps">
+    <div class="step">
+      <h4>Bracket the age first</h4>
+      <p>Use chronological age and rough overall appearance to pick a <em>starting</em> plate — not the final
+        answer, just a sensible entry point into the atlas.</p>
+    </div>
+    <div class="step">
+      <h4>Score bone-by-bone, not gestalt</h4>
+      <p>Compare each ossification centre in a fixed order — <strong>distal radius → distal ulna → carpals
+        (capitate, hamate, triquetrum, lunate, scaphoid, trapezium, trapezoid, pisiform) → metacarpals →
+        proximal phalanges → middle phalanges → distal phalanges → sesamoid</strong> — against the bracketed
+        plate and the plates immediately above/below it in age.</p>
+    </div>
+    <div class="step">
+      <h4>Assign each bone to its best-fit plate</h4>
+      <p>Individual bones will not all agree — this is normal, not an error. A given film might have a
+        "13-year" distal radius next to an "12.5-year" capitate.</p>
+    </div>
+    <div class="step">
+      <h4>Take the modal (most frequent) age, not the mean</h4>
+      <p>Greulich &amp; Pyle's original instruction is to use the age that <strong>most bones agree on</strong>,
+        not an arithmetic average — averaging can manufacture an age no individual bone actually supports.</p>
+    </div>
+    <div class="step">
+      <h4>Sanity-check against the whole-hand gestalt</h4>
+      <p>Step back and confirm the modal age still "looks right" against the full hand. If it doesn't, you've
+        likely mis-staged an individual bone — go back and recheck the outliers.</p>
+    </div>
+  </div>
+
+  <h3>Landmark checklist by developmental era</h3>
+  <p>You don't need to memorise every plate — you need to know <em>what changes</em> at each era so you can
+    recognise where on the continuum a film sits, then confirm against the nearest plate.</p>
+
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Era</th><th>What to look for</th><th>Key pitfall</th></tr></thead>
+      <tbody>
+        <tr><td><b>Birth – 1 yr</b></td>
+          <td>Only capitate + hamate ossified at birth. Distal radius/ulna epiphyses not yet visible. Phalangeal
+            epiphyses appear through the first year.</td>
+          <td>Don't expect to "stage" most bones — absence is the finding.</td></tr>
+        <tr><td><b>1 – 3 yr</b></td>
+          <td>Triquetrum appears (~2–3y, earlier in girls). Distal radial epiphysis becomes visible.</td>
+          <td>Triquetrum timing is one of the more sex-dimorphic early landmarks.</td></tr>
+        <tr><td><b>3 – 5 yr</b></td>
+          <td>Lunate, scaphoid, trapezium, trapezoid ossify in sequence. Phalangeal epiphyses take on rounded
+            adult shape.</td>
+          <td>These four carpals ossify close together in time — don't over-interpret small timing gaps.</td></tr>
+        <tr><td><b>5 – 7 yr</b></td>
+          <td>All 8 carpals now visible (pisiform ossifies later — see below). Epiphyses show distinct "capping"
+            over metaphyses. Carpal outlines become adult-shaped with clear joint spaces.</td>
+          <td>Carpal <em>shape</em> maturity matters as much as which carpals are simply present.</td></tr>
+        <tr><td><b>7 – 10 yr</b></td>
+          <td>Adductor sesamoid at MCP1 appears (~10–11y girls, ~13y boys) — a key growth-spurt-onset marker.
+            Phalangeal physes remain wide and parallel.</td>
+          <td>Sesamoid absence before its expected age is normal, not "delayed" — check the full pattern.</td></tr>
+        <tr><td><b>10 – 12 yr</b></td>
+          <td>Pisiform fully ossified. Distal phalangeal physes start to narrow — the <em>earliest</em> sign of
+            approaching fusion.</td>
+          <td>This is the earliest point residents start (wrongly) calling "fusion" — narrowing ≠ fused.</td></tr>
+        <tr><td><b>12 – 14 yr</b></td>
+          <td>Phalangeal epiphyses begin capping metaphyses, distal phalanges first. Round bones (capitate,
+            lunate) show internal trabecular definition.</td>
+          <td>Sequence matters: distal phalanges fuse before proximal/middle — don't stage out of order.</td></tr>
+        <tr><td><b>14 – 16 yr</b></td>
+          <td>Distal phalanges fused. Proximal, then middle phalanges fuse in sequence. Metacarpal heads show
+            central bridging.</td>
+          <td>Partial fusion (a thin residual lucent line) still counts as "not yet fused" for staging purposes.</td></tr>
+        <tr><td><b>16 – 18 yr</b></td>
+          <td>Distal radius: thin central lucent line is the key remaining maturity marker. Distal ulnar physis
+            (last to close) still distinct. Sesamoid fully fused.</td>
+          <td>The distal radius, not the phalanges, is your most useful late-adolescent landmark.</td></tr>
+        <tr><td><b>18+ yr</b></td>
+          <td>Distal radius near-fused (boys) / fused (girls). Distal ulna is the final physis to close
+            (~16y girls, ~18y boys). All else closed.</td>
+          <td>Once the ulna fuses, the atlas method has essentially reached its ceiling of resolution.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Worked example</h3>
+  <div class="case">
+    <span class="case-tag">Case</span>
+    <h4>10-year-old boy, chronological age 10y 2m, referred for short stature</h4>
+    <p>On systematic bone-by-bone comparison: distal radius epiphysis matches the 9-year plate (mild capping);
+      carpals (capitate, lunate, triquetrum) match 10-year plates; phalangeal physes are wide, unfused, matching
+      9–10 year plates; no adductor sesamoid yet (expected, as sesamoid typically appears later in boys).
+      <strong>Modal age across bones: 9.5 years.</strong> Whole-hand gestalt is consistent with this. Reported
+      bone age: <strong>9y 6m</strong>, roughly 8 months behind chronological age — within a range that,
+      taken alone, is not yet alarming, but worth trending against growth velocity and mid-parental height.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 : TW3 ============ -->
+<section id="tw3-method">
+  <div class="sec-eyebrow">Section 3</div>
+  <h2>Tanner–Whitehouse III (TW3) — the scoring alternative</h2>
+  <p>Where GP is "find the plate that looks most similar," TW3 is a <strong>numerical scoring system</strong>:
+    each bone is assigned a maturity <em>stage</em> (A through H/I, depending on bone) based on defined
+    radiographic criteria, each stage carries a points value, and the points sum to a maturity score that
+    converts to a bone age via published tables.</p>
+
+  <div class="pearl-pitfall">
+    <div class="callout green">
+      <span class="tag">Advantage over GP</span>
+      <p>Stage criteria are explicit and reproducible ("stage F: epiphysis width equals metaphysis width") rather
+        than "does this look like the atlas plate" — meaningfully reduces interobserver variability, which
+        matters for research and serial monitoring of the same child.</p>
+    </div>
+    <div class="callout red">
+      <span class="tag">Disadvantage vs GP</span>
+      <p>Slower — typically 20 bones individually staged and scored per film versus a single holistic atlas
+        match. Rarely used for routine outpatient bone age in most Indian centres; reserve for research
+        protocols or where precision genuinely changes management (e.g. serial GH-therapy monitoring).</p>
+    </div>
+  </div>
+
+  <h3>RUS score vs Carpal score</h3>
+  <ul>
+    <li><strong>RUS (Radius, Ulna, Short bones)</strong> — 13 bones: distal radius, distal ulna, and the
+      metacarpal/phalanges of digits I, III, and V. This is the score most centres quote when they say
+      "TW3 score" without qualification. More stable in adolescence, since it captures the long-bone epiphyses
+      that mature latest.</li>
+    <li><strong>Carpal score</strong> — the 7 carpal bones (excluding pisiform, which is too variable). More
+      useful in <em>younger</em> children, since carpal maturation plateaus and becomes less discriminating
+      after ~13 years — carpal score is rarely used alone in adolescents nearing skeletal maturity.</li>
+  </ul>
+
+  <h3>GP vs TW3 — when to reach for which</h3>
+  <div class="twrap">
+    <table>
+      <thead><tr><th></th><th>Greulich–Pyle</th><th>TW3</th></tr></thead>
+      <tbody>
+        <tr><td><b>Speed</b></td><td>Fast — single plate match</td><td>Slower — 13–20 individual bone stages</td></tr>
+        <tr><td><b>Reproducibility</b></td><td>Moderate — depends on reader experience</td><td>Higher — explicit stage criteria</td></tr>
+        <tr><td><b>Routine OPD use</b></td><td>Standard of practice in most Indian centres</td><td>Uncommon outside research/tertiary centres</td></tr>
+        <tr><td><b>Best suited to</b></td><td>Quick screening, routine short-stature/precocious-puberty workup</td><td>Serial monitoring on GH or GnRH-analogue therapy, research protocols</td></tr>
+        <tr><td><b>Population norming</b></td><td>Originally US white children (1950s Cleveland cohort)</td><td>Multiple population-specific reference tables exist (TW3 has UK, Japanese, Italian norms among others)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Exam pearl</span>
+    <p>If asked "which method is more accurate" — the honest answer is that TW3 is more <em>reproducible</em>,
+      not necessarily more <em>accurate</em> against true skeletal age; both are ultimately validated against
+      population reference cohorts and inherit whatever biases those cohorts carry (see Section 5).</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 : OSSIFICATION SEQUENCE — SIGNATURE TIMELINE ============ -->
+<section id="ossification-order">
+  <div class="sec-eyebrow">Section 4</div>
+  <h2>The ossification sequence, at a glance</h2>
+  <p>Carpal ossification follows a famously consistent order — useful as a mnemonic anchor when you're
+    staging a young child's film and need a fast sanity check on what "should" be present.</p>
+
+  <div class="ossify-timeline">
+    <h4>Carpal ossification centre appearance — typical sequence</h4>
+    <div class="ot-track">
+      <div class="ot-line"></div>
+      <div class="ot-row">
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Capitate</div><div class="ot-age">birth</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Hamate</div><div class="ot-age">birth</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Triquetrum</div><div class="ot-age">~2–3y</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Lunate</div><div class="ot-age">~3.5–4.5y</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Scaphoid</div><div class="ot-age">~4–5y</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Trapezium</div><div class="ot-age">~4–5y</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Trapezoid</div><div class="ot-age">~4–5y</div></div>
+        <div class="ot-node"><div class="ot-dot"></div><div class="ot-bone">Pisiform</div><div class="ot-age">~9–12y</div></div>
+      </div>
+    </div>
+    <p class="ot-caption">Mnemonic: <strong>"Some Lovers Try Positions That They Can't Handle"</strong> —
+      Scaphoid, Lunate, Triquetrum, Pisiform, Trapezium, Trapezoid, Capitate, Hamate — read this as the
+      <em>anatomical</em> naming order around the wrist, not the ossification order above; don't conflate the
+      two when answering a viva question.</p>
+  </div>
+
+  <p>Girls ossify consistently ahead of boys throughout childhood — roughly <strong>10–15%</strong> skeletally
+    advanced for the same chronological age, widening around puberty. This is exactly why the GP atlas (and
+    every other reference standard) is sex-specific: never compare a film to the wrong-sex plate set, even as
+    a "rough estimate."</p>
+</section>
+
+<!-- ============ SECTION 5 : PITFALLS ============ -->
+<section id="pitfalls">
+  <div class="sec-eyebrow">Section 5</div>
+  <h2>Pitfalls &amp; pearls</h2>
+
+  <h3>Population and ethnicity variation</h3>
+  <p>The original Greulich-Pyle atlas was derived from a <strong>1930s–40s Cleveland, Ohio cohort</strong> —
+    white, relatively affluent, US children. This matters clinically:</p>
+  <ul>
+    <li>Studies in Indian, Chinese, and various African cohorts have repeatedly shown systematic differences
+      from GP-predicted bone age — direction and magnitude vary by population and by era of the comparison
+      study, so don't assume a fixed "add/subtract X months" correction.</li>
+    <li>Secular trend: even within a single population, nutritional and health improvements over decades shift
+      skeletal maturation timing — a modern child is not perfectly comparable to a 1950s reference child.</li>
+    <li><strong>Practical takeaway:</strong> use bone age as one data point in a clinical picture, not an
+      isolated absolute number — especially in borderline cases, correlate with growth velocity, growth
+      trajectory over serial visits, and mid-parental height rather than a single film in isolation.</li>
+  </ul>
+
+  <h3>Interobserver &amp; intraobserver error</h3>
+  <div class="pearl-pitfall">
+    <div class="callout">
+      <span class="tag">Known error range</span>
+      <p>Published interobserver variability for GP atlas matching is commonly cited around
+        <strong>±0.5 to 1 year</strong>, worse in peripubertal children where multiple plates can look
+        deceptively similar. TW3 scoring tightens this but doesn't eliminate it.</p>
+    </div>
+    <div class="callout amber">
+      <span class="tag">How to reduce it yourself</span>
+      <ul>
+        <li>Always do the bone-by-bone comparison — don't eyeball the whole hand against a single plate.</li>
+        <li>Re-read films you're unsure about a second time, blinded to your first reading, if precision
+          genuinely matters (e.g. before starting GnRH-analogue therapy).</li>
+        <li>Discrepant readings across residents on the same film are a teaching opportunity, not just
+          "someone was wrong" — walk through which bones drove the disagreement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Other common traps</h3>
+  <ul>
+    <li><strong>Confusing chronological with skeletal age reporting</strong> — always state which one you mean;
+      "the patient is 10" is ambiguous in a bone age report.</li>
+    <li><strong>Ignoring pathology that mimics delayed/advanced bone age</strong> — e.g. rickets can make
+      epiphyses look irregular and falsely delayed; obesity is independently associated with mildly advanced
+      bone age even without frank precocious puberty.</li>
+    <li><strong>Forgetting laterality/anomaly checks</strong> — a congenitally absent or fused carpal bone
+      (relatively common incidental finding) should not be force-matched to a plate; note it and stage around it.</li>
+    <li><strong>Over-precision</strong> — reporting "bone age 11 years 3 months" implies a level of precision
+      the method doesn't actually have. Most clinical decisions only need bone age to the nearest 6 months.</li>
+  </ul>
+</section>
+
+<!-- ============ SECTION 6 : ENDOCRINE CORRELATION ============ -->
+<section id="endocrine-correlation">
+  <div class="sec-eyebrow">Section 6</div>
+  <h2>Turning a bone age number into a clinical decision</h2>
+  <p>This is the part residents most often skip — a bone age result is only useful once you know what a
+    discrepancy from chronological age actually implies.</p>
+
+  <h3>Advanced bone age (bone age &gt; chronological age)</h3>
+  <div class="callout amber">
+    <span class="tag">Think about</span>
+    <ul>
+      <li><strong>Precocious puberty</strong> (central or peripheral) — advanced bone age is one of the
+        supportive criteria alongside Tanner staging, LH/FSH, and pelvic USG in girls.</li>
+      <li><strong>Congenital adrenal hyperplasia</strong> — chronic androgen excess accelerates skeletal
+        maturation, often disproportionately to height gain, leading to compromised final height.</li>
+      <li><strong>Obesity / exogenous sex-steroid exposure</strong> — milder, more diffuse advancement.</li>
+      <li><strong>McCune-Albright, hCG-secreting tumours</strong> — less common but classically tested.</li>
+    </ul>
+  </div>
+
+  <h3>Delayed bone age (bone age &lt; chronological age)</h3>
+  <div class="callout">
+    <span class="tag">Think about</span>
+    <ul>
+      <li><strong>Constitutional delay of growth and puberty (CDGP)</strong> — the most common cause; bone age
+        delay roughly parallels height-age delay, and there's often a family history of "late bloomers."</li>
+      <li><strong>Growth hormone deficiency</strong> — bone age delay usually less than height-age delay
+        (height is disproportionately more affected).</li>
+      <li><strong>Hypothyroidism</strong> — classically causes marked bone age delay, sometimes with
+        epiphyseal dysgenesis (fragmented, stippled epiphyses) in longstanding untreated congenital cases.</li>
+      <li><strong>Chronic systemic illness / malnutrition</strong> — generalized delay affecting bone age,
+        height age, and weight age roughly in parallel.</li>
+      <li><strong>Turner syndrome</strong> — mild delay is common, but short stature is out of proportion to
+        the degree of bone age delay — a useful discriminator.</li>
+    </ul>
+  </div>
+
+  <h3>Predicted adult height — why bone age matters practically</h3>
+  <p>Bone age feeds directly into predicted adult height formulae (Bayley-Pinneau being the classic one used
+    alongside the GP atlas) — the more skeletally mature a child is relative to chronological age, the less
+    growth potential remains, since epiphyseal fusion timing is what ultimately caps linear growth.</p>
+  <div class="formula">% of adult height attained  ≈  f(bone age, sex)   [Bayley–Pinneau tables]
+
+Predicted adult height  =  Current height ÷ (% adult height attained at this bone age)</div>
+  <p>This is why a child with advanced bone age from untreated CAH or precocious puberty, despite being
+    tall <em>now</em>, often ends up shorter as an adult than their growth curve would otherwise suggest —
+    the "growth clock" is running fast, and epiphyses close early.</p>
+
+  <div class="callout green">
+    <span class="tag">Bringing it together</span>
+    <p>A useful bedside habit: for every bone age you report, ask yourself out loud — "is this advanced,
+      delayed, or appropriate for age, and by how much relative to the height-age discrepancy?" That single
+      question is usually what separates a bone age report that just states a number from one that actually
+      moves the differential forward.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 7 : APPROACH ALGORITHM ============ -->
+<section id="approach-algorithm">
+  <div class="sec-eyebrow">Section 7</div>
+  <h2>A practical bedside approach algorithm</h2>
+  <p>Put together, here's a reasonable sequence to actually run through when a bone age film lands on your
+    desk:</p>
+
+  <ul class="checklist">
+    <li>Confirm patient sex and chronological age (to the month, not just years) before opening the atlas.</li>
+    <li>Check film quality — positioning, exposure, any overlap or rotation artefact.</li>
+    <li>Bracket a starting plate using overall gestalt + chronological age.</li>
+    <li>Stage each bone systematically: distal radius → distal ulna → carpals in ossification order →
+      metacarpals → phalanges (proximal → middle → distal) → sesamoid.</li>
+    <li>Determine the modal age across bones — not the mean.</li>
+    <li>Re-check the modal age against whole-hand gestalt; investigate any bone staged &gt;1–1.5 plates away
+      from the modal age (could reflect a local pathology, anomaly, or your own staging error).</li>
+    <li>Compare bone age to chronological age — quantify the discrepancy in months.</li>
+    <li>Cross-check the discrepancy against height-age and growth velocity, not bone age in isolation.</li>
+    <li>Build your differential using the advanced/delayed framework in Section 6.</li>
+    <li>Report clearly: state the method used (GP vs TW3), the resulting bone age, and the discrepancy from
+      chronological age — avoid false precision beyond the nearest ~6 months.</li>
+  </ul>
+</section>
+
+<!-- ============ SECTION 8 : VIVA QUESTIONS ============ -->
+<section id="viva">
+  <div class="sec-eyebrow">Section 8</div>
+  <h2>Viva-style questions to test yourself</h2>
+
+  <h4>Q1</h4>
+  <p>Why is the left hand conventionally used for bone age, and does using the right hand instead change the result clinically?</p>
+
+  <h4>Q2</h4>
+  <p>A resident reports a bone age by simply matching the whole hand to one plate that "looks about right."
+    What's wrong with this approach, and what should they have done instead?</p>
+
+  <h4>Q3</h4>
+  <p>Explain why Greulich-Pyle uses the modal age across bones rather than the mean.</p>
+
+  <h4>Q4</h4>
+  <p>A 9-year-old girl has a bone age of 11 years. Give three differentials, and state what single additional
+    clinical finding would most help you discriminate between them.</p>
+
+  <h4>Q5</h4>
+  <p>Why might TW3 be preferred over GP for a child on long-term GH therapy being followed with serial bone
+    age films, even though it's slower to perform?</p>
+
+  <h4>Q6</h4>
+  <p>A child from a population not represented in the original Greulich-Pyle cohort has a bone age reported as
+    "delayed by 18 months." What caveat should accompany this finding?</p>
+
+  <h4>Q7</h4>
+  <p>Explain, in one sentence, the biological link between advanced bone age and compromised final adult height.</p>
+</section>
+
+<footer class="page">
+  Compiled for DM Endocrinology teaching · Companion reference to the Ossify atlas viewer<br>
+  Sources: Greulich &amp; Pyle (1959), Tanner–Whitehouse III, Gaskin et al. (2011, OUP) · Dr. Rohil Jain (@thesugardoc) · AIMS Kochi
+</footer>
+
+</main>
+</div>
+
+<a href="#intro" class="totop" id="totop">↑</a>
+
+<script>
+  window.addEventListener('scroll', function(){
+    document.getElementById('totop').classList.toggle('show', window.scrollY > 500);
+  });
+</script>
+
+</body>
+</html>

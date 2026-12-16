@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypokalemia — Endocrine Clinical Protocol</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap');
+
+  :root {
+    --bg:        #0a0e1a;
+    --surface:   #111827;
+    --surface2:  #1a2236;
+    --surface3:  #1e2d45;
+    --border:    #243047;
+    --text:      #e2e8f0;
+    --muted:     #8da0b5;
+    --accent:    #38bdf8;
+    --accent2:   #818cf8;
+    --danger:    #f87171;
+    --warn:      #fb923c;
+    --ok:        #34d399;
+    --yellow:    #fbbf24;
+    --purple:    #c084fc;
+    --teal:      #2dd4bf;
+    --pink:      #f472b6;
+    --radius:    10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1b35 0%, #0a1628 50%, #0d2240 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-left .subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    border: 1px solid;
+  }
+  .badge-blue  { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.35); color: var(--accent); }
+  .badge-violet{ background: rgba(129,140,248,0.1); border-color: rgba(129,140,248,0.35); color: var(--accent2); }
+  .badge-teal  { background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.35); color: var(--teal); }
+
+  /* TAB NAV */
+  .tab-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 20px 11px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-icon { font-size: 16px; }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 30px 40px; max-width: 1300px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SEVERITY GRID */
+  .severity-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; margin-bottom: 24px; }
+  .sev-card {
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sev-card:hover { transform: translateY(-2px); }
+  .sev-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .sev-value { font-size: 22px; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .sev-desc { font-size: 11px; margin-top: 4px; }
+  .sev-mild    { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); }
+  .sev-mild    .sev-label, .sev-mild .sev-value { color: var(--ok); }
+  .sev-mod     { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); }
+  .sev-mod     .sev-label, .sev-mod .sev-value { color: var(--yellow); }
+  .sev-sev     { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.3); }
+  .sev-sev     .sev-label, .sev-sev .sev-value { color: var(--warn); }
+  .sev-crit    { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.3); }
+  .sev-crit    .sev-label, .sev-crit .sev-value { color: var(--danger); }
+
+  /* ALGORITHM FLOW */
+  .algo-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .algo-step::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .algo-step:last-child::before { display: none; }
+  .step-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    border: 2px solid;
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+  .step-body { flex: 1; padding-bottom: 20px; }
+  .step-heading {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .step-content { color: var(--muted); font-size: 13px; }
+
+  .s1 .step-num { border-color: var(--accent); color: var(--accent); }
+  .s2 .step-num { border-color: var(--accent2); color: var(--accent2); }
+  .s3 .step-num { border-color: var(--teal); color: var(--teal); }
+  .s4 .step-num { border-color: var(--yellow); color: var(--yellow); }
+  .s5 .step-num { border-color: var(--warn); color: var(--warn); }
+  .s6 .step-num { border-color: var(--ok); color: var(--ok); }
+
+  /* DECISION TREE INTERACTIVE */
+  .dt-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .dt-question {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .dt-q-icon { font-size: 18px; flex-shrink: 0; }
+  .dt-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dt-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface3);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .dt-btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+  .dt-btn.selected { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  .dt-diagnosis {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.08));
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 10px;
+    animation: slideIn 0.3s ease;
+  }
+  .dt-diag-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .dt-diag-body { color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .dt-diag-tests {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .test-tag {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.25);
+    color: var(--accent);
+  }
+  .test-tag.tx { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.25); color: var(--ok); }
+  .test-tag.warn { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.25); color: var(--danger); }
+
+  .reset-btn {
+    padding: 8px 16px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    margin-top: 12px;
+    transition: all 0.18s;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* DOSE CALCULATOR */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+  .input-group { margin-bottom: 14px; }
+  .input-label {
+    display: block;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.06em;
+  }
+  .inp {
+    width: 100%;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .inp:focus { border-color: var(--accent); }
+  .inp option { background: var(--surface3); }
+
+  .calc-btn {
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    margin-top: 4px;
+    transition: opacity 0.18s;
+  }
+  .calc-btn:hover { opacity: 0.88; }
+
+  .calc-result {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: none;
+  }
+  .calc-result.show { display: block; animation: slideIn 0.3s ease; }
+  .result-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .rx-block {
+    background: var(--surface3);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+  }
+  .rx-block.oral  { border-color: var(--ok); }
+  .rx-block.iv    { border-color: var(--warn); }
+  .rx-block.mag   { border-color: var(--purple); }
+  .rx-block.emerg { border-color: var(--danger); }
+  .rx-route {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 5px;
+  }
+  .rx-block.oral .rx-route  { color: var(--ok); }
+  .rx-block.iv .rx-route    { color: var(--warn); }
+  .rx-block.mag .rx-route   { color: var(--purple); }
+  .rx-block.emerg .rx-route { color: var(--danger); }
+  .rx-dose { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .rx-note { font-size: 12px; color: var(--muted); }
+
+  .warning-box {
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .info-box {
+    background: rgba(56,189,248,0.07);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* CAUSE TABLE */
+  .cause-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .cause-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .cause-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(36,48,71,0.5);
+    vertical-align: top;
+  }
+  .cause-table tr:hover td { background: var(--surface2); }
+
+  /* ECG */
+  .ecg-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; }
+  .ecg-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .ecg-icon { font-size: 28px; margin-bottom: 8px; }
+  .ecg-label { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .ecg-desc { font-size: 11px; color: var(--muted); }
+
+  /* MONITORING */
+  .monitor-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+  .monitor-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .monitor-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+  .monitor-items { list-style: none; }
+  .monitor-items li {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(36,48,71,0.5);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .monitor-items li:last-child { border-bottom: none; }
+  .monitor-items li::before { content: '›'; color: var(--accent); flex-shrink: 0; }
+
+  /* TAG + PILL */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+  }
+  .pill-blue   { background: rgba(56,189,248,0.15);  color: var(--accent); }
+  .pill-green  { background: rgba(52,211,153,0.15);  color: var(--ok); }
+  .pill-orange { background: rgba(251,146,60,0.15);  color: var(--warn); }
+  .pill-red    { background: rgba(248,113,113,0.15); color: var(--danger); }
+  .pill-purple { background: rgba(192,132,252,0.15); color: var(--purple); }
+  .pill-teal   { background: rgba(45,212,191,0.15);  color: var(--teal); }
+  .pill-yellow { background: rgba(251,191,36,0.15);  color: var(--yellow); }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    margin: 8px 0;
+  }
+
+  /* GRID 2 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* PROGRESS BAR */
+  .prog-bar {
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+  .prog-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+
+  /* PATH TRACKER */
+  .path-tracker {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .path-tracker span { color: var(--accent); }
+  .path-sep { color: var(--border); margin: 0 2px; }
+
+  /* TOOLTIP */
+  .tooltip-wrap { position: relative; display: inline-block; cursor: help; border-bottom: 1px dashed var(--muted); }
+  .tooltip-text {
+    visibility: hidden;
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e2d45;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+  }
+  .tooltip-wrap:hover .tooltip-text { visibility: visible; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 16px 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Hypokalemia</h1>
+    <div class="subtitle">ENDOCRINE CLINICAL PROTOCOL · AIMS · DM TRAINING UNIT</div>
+  </div>
+  <div class="header-badges">
+    <span class="badge badge-blue">UpToDate 2025</span>
+    <span class="badge badge-violet">Endocrine Connections 2024</span>
+    <span class="badge badge-teal">CCJM 2025</span>
+    <span class="badge badge-blue">StatPearls 2024</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview',this)">
+    <span class="tab-icon">⚡</span> Overview &amp; Severity
+  </button>
+  <button class="tab-btn" onclick="showTab('algorithm',this)">
+    <span class="tab-icon">🔬</span> Diagnostic Algorithm
+  </button>
+  <button class="tab-btn" onclick="showTab('interactive',this)">
+    <span class="tab-icon">🧩</span> Interactive Pathway
+  </button>
+  <button class="tab-btn" onclick="showTab('causes',this)">
+    <span class="tab-icon">📋</span> Cause Reference
+  </button>
+  <button class="tab-btn" onclick="showTab('calculator',this)">
+    <span class="tab-icon">💊</span> Dose Calculator
+  </button>
+  <button class="tab-btn" onclick="showTab('ecg',this)">
+    <span class="tab-icon">📈</span> ECG &amp; Monitoring
+  </button>
+</div>
+
+<!-- ===================== TAB 1: OVERVIEW ===================== -->
+<div class="tab-content active" id="tab-overview">
+  <div class="section-label">Classification</div>
+  <div class="section-title">Severity &amp; Potassium Thresholds</div>
+
+  <div class="severity-grid">
+    <div class="sev-card sev-mild">
+      <div class="sev-label">MILD</div>
+      <div class="sev-value">3.0–3.5</div>
+      <div class="sev-desc">mmol/L · Usually asymptomatic. Oral replacement safe. Outpatient management.</div>
+    </div>
+    <div class="sev-card sev-mod">
+      <div class="sev-label">MODERATE</div>
+      <div class="sev-value">2.5–3.0</div>
+      <div class="sev-desc">mmol/L · Muscle weakness, cramps, fatigue. May require IV if unable to take oral.</div>
+    </div>
+    <div class="sev-card sev-sev">
+      <div class="sev-label">SEVERE</div>
+      <div class="sev-value">&lt;2.5</div>
+      <div class="sev-desc">mmol/L · Paralysis risk, ECG changes. IV replacement, cardiac monitoring required.</div>
+    </div>
+    <div class="sev-card sev-crit">
+      <div class="sev-label">CRITICAL / EMERGENCY</div>
+      <div class="sev-value">&lt;2.0</div>
+      <div class="sev-desc">mmol/L · Life-threatening arrhythmias, respiratory failure. ICU + continuous ECG.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Physiology of K⁺ Homeostasis</div>
+        <div style="color:var(--muted);font-size:12.5px;line-height:1.8;">
+          <b style="color:var(--text)">Total body K⁺:</b> ~3500 mEq total; only ~2% is extracellular<br>
+          <b style="color:var(--text)">Serum range:</b> 3.5–5.0 mmol/L (normal)<br>
+          <b style="color:var(--text)">Deficit rule:</b> Each 1 mmol/L ↓ below 4.0 represents ~200–400 mEq deficit<br>
+          <b style="color:var(--text)">Primary regulators:</b> Aldosterone (renal), insulin (intracellular shift), catecholamines (β₂-mediated shift), acid-base status<br>
+          <b style="color:var(--text)">Collecting duct:</b> Principal cells secrete K⁺ via ROMK/BK channels; intercalated cells reabsorb K⁺ via H⁺-K⁺-ATPase<br>
+          <b style="color:var(--text)">Aldosterone:</b> ↑ ENaC activity → ↑ lumen electronegativity → ↑ K⁺ secretion
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--danger)"></span> Clinical Features by Severity</div>
+        <div style="font-size:12.5px; color:var(--muted);">
+          <div style="margin-bottom:8px;"><span class="pill pill-green">Mild</span> &nbsp; Often asymptomatic · Mild fatigue · Constipation</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-yellow">Moderate</span> &nbsp; Muscle weakness · Cramps · Polyuria · Palpitations</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-orange">Severe</span> &nbsp; Ascending flaccid paralysis · Ileus · Rhabdomyolysis</div>
+          <div><span class="pill pill-red">Critical</span> &nbsp; VF/VT · Respiratory failure · Hypokalemic nephropathy</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--ok)"></span> Mechanism Categories</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.9;">
+          <div>🔽 <b style="color:var(--text)">Reduced Intake:</b> Anorexia, malnutrition, prolonged fasting (rare sole cause)</div>
+          <div>🔄 <b style="color:var(--text)">Transcellular Shift:</b> Alkalosis, insulin/glucose, catecholamines, β₂-agonists, thyrotoxicosis, hypokalemic periodic paralysis, hypothermia</div>
+          <div>💧 <b style="color:var(--text)">GI Loss (extra-renal):</b> Vomiting, diarrhoea, ileostomy, fistula, laxative abuse, clay ingestion (pica)</div>
+          <div>🫘 <b style="color:var(--text)">Renal Loss:</b> Diuretics, hyperaldosteronism (primary/secondary), Cushing, Bartter, Gitelman, RTA type 1/2, Liddle syndrome, AME, amphotericin B, magnesium depletion</div>
+          <div>🩺 <b style="color:var(--text)">Skin Loss:</b> Severe burns, excessive sweating (minor contributor)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--purple)"></span> Key Endocrine Causes Checklist</div>
+        <div style="font-size:12.5px; color:var(--muted);">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            <span class="pill pill-blue">Primary Aldosteronism</span>
+            <span class="pill pill-teal">Secondary Hyperaldosteronism</span>
+            <span class="pill pill-orange">Cushing Syndrome</span>
+            <span class="pill pill-purple">Ectopic ACTH</span>
+            <span class="pill pill-yellow">Thyrotoxicosis / TPP</span>
+            <span class="pill pill-blue">Bartter Syndrome</span>
+            <span class="pill pill-teal">Gitelman Syndrome</span>
+            <span class="pill pill-red">Liddle Syndrome</span>
+            <span class="pill pill-purple">11β-HSD2 Deficiency (AME)</span>
+            <span class="pill pill-orange">GRA / FH-I</span>
+            <span class="pill pill-blue">CAH (11β-hydroxylase deficiency)</span>
+            <span class="pill pill-teal">Reninoma</span>
+            <span class="pill pill-yellow">DKA / Insulin excess</span>
+            <span class="pill pill-red">Hypokalemic Periodic Paralysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--yellow)"></span> Concurrent Hypomagnesaemia — Critical Point</div>
+    <div style="font-size:13px;color:var(--muted);">
+      Hypomagnesaemia causes <b style="color:var(--text)">refractory hypokalemia</b> by impairing the renal outer medullary K⁺ channel (ROMK) — increasing urinary K⁺ loss. Also impairs Na⁺/K⁺-ATPase, preventing intracellular potassium uptake. <b style="color:var(--warn)">Always check and correct Mg²⁺ before or alongside K⁺ replacement.</b> Target Mg²⁺ ≥ 0.8 mmol/L. Failure to address hypomagnesaemia is the most common cause of treatment-resistant hypokalemia.
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== TAB 2: ALGORITHM ===================== -->
+<div class="tab-content" id="tab-algorithm">
+  <div class="section-label">Step-by-step Workup</div>
+  <div class="section-title">Diagnostic Algorithm for Hypokalemia</div>
+
+  <div class="algo-step s1">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--accent)">⚡ Confirm & Assess Severity — Check ECG Immediately</div>
+      <div class="step-content">
+        Verify serum K⁺ (repeat if &lt;2.5 mmol/L or unexpectedly low). Draw simultaneous serum Na⁺, K⁺, Cl⁻, HCO₃⁻, creatinine, glucose, Mg²⁺, Ca²⁺, phosphate, urea, and ABG/VBG. Perform 12-lead ECG in all cases (U waves, flat/inverted T waves, prolonged QT, arrhythmia?). If arrhythmia or K⁺ &lt;2.5 → initiate empirical replacement immediately and continuous monitoring.
+        <div class="formula-box" style="margin-top:10px;">Severity: Mild 3.0–3.5 | Moderate 2.5–3.0 | Severe &lt;2.5 | Critical &lt;2.0 mmol/L</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s2">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--accent2)">🔄 Rule Out Transcellular Shift (Redistribution)</div>
+      <div class="step-content">
+        History: catecholamine surge, insulin administration, β₂-agonist use (salbutamol, terbutaline), glucose load, theophylline toxicity, barium/chloroquine poisoning. Look for episodic weakness — consider hypokalemic periodic paralysis (familial or thyrotoxic). Check TSH, T₃, T₄ if periodic weakness or Asian male. Internal shift: no total body K⁺ deficit; serum K⁺ can drop dramatically. Treatment: treat underlying cause + cautious K⁺ replacement (rebound hyperkalemia risk when shift reverses).
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="test-tag">TSH / Free T4</span>
+          <span class="test-tag">Blood glucose</span>
+          <span class="test-tag">ABG (pH)</span>
+          <span class="test-tag">Drug history</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s3">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--teal)">🫘 Localise Loss: Renal vs Extra-Renal (Spot Urine K:Cr Ratio)</div>
+      <div class="step-content">
+        Gold standard: 24-hr urine K⁺ (>20 mmol/day = renal loss). Bedside: <b>Spot urine K⁺:Creatinine ratio</b> (preferred over TTKG):
+        <div class="formula-box">UK (mmol/L) ÷ UCr (mmol/L) → multiply by 100 if UCr in mg/dL
+RENAL loss: UK/UCr ≥ 13 mmol/g (≥ 2 mmol/mmol)
+EXTRA-RENAL: UK/UCr < 13 mmol/g (< 2 mmol/mmol)</div>
+        Spot urine K⁺ alone: >20 mmol/L suggests renal loss. TTKG: use only if uOsm > pOsm AND uNa > 25 mmol/L. TTKG >3 in hypokalemia = inappropriate renal loss.
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="test-tag">Spot urine K⁺</span>
+          <span class="test-tag">Spot urine Creatinine</span>
+          <span class="test-tag">Spot urine Na⁺, Cl⁻</span>
+          <span class="test-tag">Urine osmolality</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s4">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--yellow)">📊 Assess Acid-Base Status</div>
+      <div class="step-content">
+        The acid-base context combined with urine K/Cr narrows the differential critically:
+        <div style="margin-top:10px; font-size:12.5px;">
+          <div style="margin-bottom:8px;"><span class="pill pill-yellow">Metabolic Alkalosis + High uK/Cr + HTN</span> → Primary Hyperaldosteronism, Cushing, RAS, Liddle, AME, GRA</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-teal">Metabolic Alkalosis + High uK/Cr + Normotension</span> → Bartter, Gitelman, Diuretics (current use), Vomiting (if uCl low)</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-orange">Metabolic Alkalosis + Low uK/Cr + Normotension</span> → Surreptitious vomiting (uCl usually &lt;15), Laxative abuse (after purging phase)</div>
+          <div style="margin-bottom:8px;"><span class="pill pill-red">Metabolic Acidosis + Low uK/Cr</span> → Diarrhoea, Laxative abuse, GI fistula, Villous adenoma</div>
+          <div><span class="pill pill-purple">Metabolic Acidosis + High uK/Cr</span> → dRTA (type 1), pRTA (type 2), DKA, Amphotericin B</div>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="test-tag">Serum bicarbonate</span>
+          <span class="test-tag">Blood pH / ABG</span>
+          <span class="test-tag">Urine Cl⁻ (key if vomiting suspected)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s5">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--warn)">🩸 Assess Blood Pressure — Mineralocorticoid Axis</div>
+      <div class="step-content">
+        <b>If renal loss + metabolic alkalosis + HYPERTENSION:</b> Investigate mineralocorticoid excess.
+        <div class="formula-box">Step 1: Plasma Renin Activity (PRA / Direct Renin Concentration)
+Step 2: Plasma Aldosterone (PAC)
+Step 3: Aldosterone-Renin Ratio (ARR)
+         ARR ≥ 30 (PAC ng/dL / PRA ng/mL/hr) + PAC ≥ 10 ng/dL → screen positive for PA</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.8;">
+          <div><span class="pill pill-blue">↑ Aldosterone + ↓ Renin (ARR ≥30)</span> → Primary Aldosteronism (APA vs BAH), Liddle syndrome, AME, GRA</div>
+          <div><span class="pill pill-teal">↑ Aldosterone + ↑ Renin</span> → Secondary Hyperaldosteronism (RAS, reninoma, malignant HTN), Bartter/Gitelman</div>
+          <div><span class="pill pill-orange">↓ Aldosterone + ↓ Renin</span> → Cushing syndrome (ectopic ACTH most severe), CAH (11β/17α-hydroxylase), AME, exogenous mineralocorticoids</div>
+          <div><span class="pill pill-purple">Normal Aldosterone + ↓ Renin</span> → Liddle syndrome (gain-of-function ENaC), Licorice ingestion (AME)</div>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="test-tag">Plasma Renin</span>
+          <span class="test-tag">Plasma Aldosterone</span>
+          <span class="test-tag">ARR</span>
+          <span class="test-tag">24hr urine cortisol</span>
+          <span class="test-tag">1mg DST</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="algo-step s6">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <div class="step-heading" style="color:var(--ok)">✅ Confirmatory Testing &amp; Aetiological Diagnosis</div>
+      <div class="step-content">
+        Based on steps 1–5, initiate condition-specific confirmatory tests:
+        <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px; color:var(--muted);">
+          <div><b style="color:var(--accent)">Primary Aldosteronism</b><br>Saline infusion test / fludrocortisone suppression test → CT adrenals → AVS</div>
+          <div><b style="color:var(--accent)">Cushing Syndrome</b><br>24hr UFC × 3, late night salivary cortisol, 1mg DST, LDDST → ACTH → MRI pituitary / CT chest</div>
+          <div><b style="color:var(--accent2)">Bartter Syndrome</b><br>Normal BP, metabolic alkalosis, ↑ renin/aldosterone, hypercalciuria, genetic panel (CLCNKB, SLC12A1, KCNJ1, BSND)</div>
+          <div><b style="color:var(--accent2)">Gitelman Syndrome</b><br>Normal BP, metabolic alkalosis, ↑ renin/aldosterone, hypomagnesaemia, HYPOcalciuria, SLC12A3 gene</div>
+          <div><b style="color:var(--teal)">Thyrotoxic PP</b><br>TSH (suppressed), FT4/FT3 ↑, TRAb, episodic paralysis (Asian male), check during attack</div>
+          <div><b style="color:var(--teal)">RTA Type 1</b><br>Non-AG acidosis, urine pH >5.5 despite acidosis, urine anion gap positive, nephrocalcinosis</div>
+          <div><b style="color:var(--yellow)">AME / Licorice</b><br>↓ Renin, ↓ Aldo, ↑ urine THF/THE ratio (cortisol:cortisone metabolites), licorice history</div>
+          <div><b style="color:var(--yellow)">Liddle Syndrome</b><br>↓ Renin, ↓ Aldo, responds to amiloride NOT spironolactone, SCNN1B/SCNN1G mutation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== TAB 3: INTERACTIVE PATHWAY ===================== -->
+<div class="tab-content" id="tab-interactive">
+  <div class="section-label">Decision Support · AJKD 2019 + Shoemaker + AIMS Protocol</div>
+  <div class="section-title">Interactive Step-by-Step Diagnostic Pathway</div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;">
+    <div style="color:var(--muted);font-size:13px;flex:1;min-width:200px;">Answer each question sequentially. The pathway branches based on urine K/Cr ratio → acid-base → blood pressure → renin/aldosterone → confirmatory workup. Based on AJKD 2019, Shoemaker algorithm, and AIMS Amrita unit protocol.</div>
+    <button class="reset-btn" onclick="resetTree()" style="flex-shrink:0;padding:10px 20px;font-size:13px;border-radius:8px;">↺ Restart</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px;">
+      <span>PATHWAY PROGRESS</span>
+      <span id="prog-label">Step 0</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+  </div>
+
+  <!-- Path breadcrumb -->
+  <div id="path-tracker" class="path-tracker" style="display:none;">
+    <span style="color:var(--muted);flex-shrink:0;">Path:</span>
+    <span id="path-text"></span>
+  </div>
+
+  <!-- Tree container -->
+  <div id="decision-tree"></div>
+
+  <!-- Legend -->
+  <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:20px;display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);">
+    <span>🔵 Question node</span>
+    <span>🟢 Diagnosis reached</span>
+    <span>🔴 Emergency action</span>
+    <span>🟡 Further workup needed</span>
+    <span style="color:var(--danger)">⚠ All decisions require consultant physician judgment</span>
+  </div>
+</div>
+
+
+<!-- ===================== TAB 4: CAUSE REFERENCE ===================== -->
+<div class="tab-content" id="tab-causes">
+  <div class="section-label">Reference Table</div>
+  <div class="section-title">Endocrine Causes — Diagnostic Features</div>
+
+  <div style="overflow-x:auto;">
+  <table class="cause-table">
+    <thead>
+      <tr>
+        <th>Condition</th>
+        <th>BP</th>
+        <th>Acid-Base</th>
+        <th>Renin</th>
+        <th>Aldosterone</th>
+        <th>Key Distinguishing Features</th>
+        <th>Confirmatory Test</th>
+        <th>Treatment Approach</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Primary Aldosteronism</b><br><span class="pill pill-blue">APA / BAH</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓</span></td>
+        <td><span class="pill pill-orange">↑↑</span></td>
+        <td>ARR ≥30, spontaneous hypokalemia, adrenal adenoma (APA) or bilateral hyperplasia (BAH)</td>
+        <td>Saline infusion / fludrocortisone test → CT/AVS</td>
+        <td>APA: adrenalectomy. BAH: MRA (spironolactone/eplerenone) + amiloride</td>
+      </tr>
+      <tr>
+        <td><b>Secondary Hyperaldosteronism</b><br><span class="pill pill-teal">RAS / Reninoma</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-orange">↑↑</span></td>
+        <td><span class="pill pill-orange">↑↑</span></td>
+        <td>High renin drives high aldosterone; renal artery stenosis (FMD in young women), reninoma (rare)</td>
+        <td>CT/MRA renal arteries; renal vein renin sampling</td>
+        <td>Treat underlying cause; ACEi/ARB; revascularisation for RAS</td>
+      </tr>
+      <tr>
+        <td><b>Cushing Syndrome</b><br><span class="pill pill-orange">ACTH-dep / indep</span></td>
+        <td><span class="pill pill-red">↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓</span></td>
+        <td><span class="pill pill-red">↓/N</span></td>
+        <td>Cortisol (excess) → mineralocorticoid receptor activation. Ectopic ACTH: most severe hypokalemia (SCLC, carcinoid). Pigmentation, high ACTH, rapid onset</td>
+        <td>24hr UFC, LDDST, ACTH, CRH test, MRI pituitary, CT chest/abdomen</td>
+        <td>Steroidogenesis inhibitor (metyrapone/ketoconazole); surgery; treat primary tumour</td>
+      </tr>
+      <tr>
+        <td><b>AME / Licorice</b><br><span class="pill pill-purple">11β-HSD2 deficiency</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓↓</span></td>
+        <td><span class="pill pill-red">↓↓</span></td>
+        <td>Cortisol acts as mineralocorticoid (HSD11B2 mutation or licorice inhibition of enzyme). Childhood onset, severe HTN</td>
+        <td>Urine THF/THE ratio ↑; urine cortisol:cortisone ratio; genetic HSD11B2</td>
+        <td>Avoid licorice; dexamethasone (suppresses cortisol); amiloride; K⁺ supplementation</td>
+      </tr>
+      <tr>
+        <td><b>Liddle Syndrome</b><br><span class="pill pill-red">ENaC gain-of-function</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓↓</span></td>
+        <td><span class="pill pill-red">↓↓</span></td>
+        <td>Pseudohyperaldosteronism; SCNN1B/SCNN1G mutation; responds to amiloride/triamterene NOT spironolactone</td>
+        <td>Genetic testing (SCNN1B/SCNN1G); amiloride trial</td>
+        <td>Amiloride (5–20mg/day) or triamterene; low-Na diet; K⁺ supplementation</td>
+      </tr>
+      <tr>
+        <td><b>GRA / FH-I</b><br><span class="pill pill-yellow">GCR–CYP11B1/B2 chimera</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓</span></td>
+        <td><span class="pill pill-orange">↑</span></td>
+        <td>Familial early-onset HTN; aldo suppressed by dexamethasone; 18-oxocortisol and 18-hydroxycortisol elevated; autosomal dominant</td>
+        <td>Southern blot/PCR for chimeric gene; dexamethasone suppression test of aldosterone</td>
+        <td>Low-dose dexamethasone (0.5–1mg/day) or MRA</td>
+      </tr>
+      <tr>
+        <td><b>Bartter Syndrome</b><br><span class="pill pill-blue">TAL transporter defect</span></td>
+        <td><span class="pill pill-green">Normal</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-orange">↑↑</span></td>
+        <td><span class="pill pill-orange">↑↑</span></td>
+        <td>Normotension despite high aldo; polyuria; HYPERcalciuria; nephrocalcinosis; growth retardation. Types I–V by gene (CLCNKB, SLC12A1, KCNJ1, BSND, CASR)</td>
+        <td>Genetic panel; urine Ca:Cr ratio ↑; elevated PGE₂</td>
+        <td>K⁺ + Mg²⁺ supplementation; NSAIDs (indomethacin); MRA; amiloride</td>
+      </tr>
+      <tr>
+        <td><b>Gitelman Syndrome</b><br><span class="pill pill-teal">DCT transporter defect</span></td>
+        <td><span class="pill pill-green">Normal/Low</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-orange">↑</span></td>
+        <td><span class="pill pill-orange">↑</span></td>
+        <td>Milder than Bartter; HYPOcalciuria; HYPOmagnesaemia; tetany; chondrocalcinosis. SLC12A3 mutation. Usually presents in adolescence/adulthood</td>
+        <td>Urine Ca:Cr ratio ↓; urine Mg/K ratio; SLC12A3 gene</td>
+        <td>Oral K⁺ + Mg²⁺ supplementation; KCl + MgCl₂; amiloride; MRA</td>
+      </tr>
+      <tr>
+        <td><b>Thyrotoxicosis / TPP</b><br><span class="pill pill-yellow">Na⁺/K⁺-ATPase ↑↑</span></td>
+        <td><span class="pill pill-green">N / ↑ pulse</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td>Episodic paralysis (Asian males); hyperthyroid features; during attacks: K⁺ very low. Graves' most common cause. Non-selective β-blocker (propranolol) aborts attacks</td>
+        <td>TSH, FT4/FT3, TRAb; TPO antibody; check during paralytic episode</td>
+        <td>Propranolol 3mg/kg PO for acute attack; cautious K⁺ (rebound risk); treat hyperthyroidism definitively</td>
+      </tr>
+      <tr>
+        <td><b>RTA Type 1 (dRTA)</b><br><span class="pill pill-purple">Distal H⁺-ATPase defect</span></td>
+        <td><span class="pill pill-green">Normal</span></td>
+        <td><span class="pill pill-red">Acidosis</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td>Urine pH &gt;5.5 despite acidosis; urine AG positive; nephrocalcinosis; nephrolithiasis (calcium phosphate); osteomalacia</td>
+        <td>Urine pH, urine AG, NH₄Cl load test; renal imaging</td>
+        <td>K⁺ + bicarbonate (potassium citrate 1–2 mEq/kg/day); treat underlying cause (Sjögren, SLE)</td>
+      </tr>
+      <tr>
+        <td><b>RTA Type 2 (pRTA)</b><br><span class="pill pill-purple">Proximal HCO₃⁻ defect</span></td>
+        <td><span class="pill pill-green">Normal</span></td>
+        <td><span class="pill pill-red">Acidosis</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td><span class="pill pill-green">N</span></td>
+        <td>Fanconi syndrome features; urine pH variable; glucosuria; phosphaturia; aminoaciduria. Less severe acidosis than type 1</td>
+        <td>Urine glucose, phosphate, amino acids; HCO₃⁻ loading test (FEbic &gt;15%)</td>
+        <td>K⁺ + large doses bicarbonate; treat underlying (Wilson's, myeloma, acetazolamide withdrawal)</td>
+      </tr>
+      <tr>
+        <td><b>CAH — 11β-Hydroxylase</b><br><span class="pill pill-orange">CYP11B1 deficiency</span></td>
+        <td><span class="pill pill-red">↑↑</span></td>
+        <td><span class="pill pill-teal">Alk</span></td>
+        <td><span class="pill pill-red">↓</span></td>
+        <td><span class="pill pill-red">↓</span></td>
+        <td>11-deoxycorticosterone (DOC) excess → mineralocorticoid effect; virilisation; ↑ 17-OHP; ↑ 11-deoxycortisol</td>
+        <td>17-OHP (↑), 11-deoxycortisol (↑), genetic CYP11B1; ACTH stimulation</td>
+        <td>Glucocorticoid replacement (suppresses ACTH and DOC); sex steroid management</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+<!-- ===================== TAB 5: DOSE CALCULATOR ===================== -->
+<div class="tab-content" id="tab-calculator">
+  <div class="section-label">Treatment</div>
+  <div class="section-title">Potassium Replacement — Dose Calculator</div>
+
+  <div class="calc-grid">
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Patient Parameters</div>
+
+        <div class="input-group">
+          <label class="input-label">SERUM POTASSIUM (mmol/L)</label>
+          <input class="inp" type="number" id="serum-k" min="0.5" max="3.4" step="0.1" placeholder="e.g. 2.8" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">BODY WEIGHT (kg)</label>
+          <input class="inp" type="number" id="weight" min="20" max="200" placeholder="e.g. 65" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">ROUTE PREFERENCE</label>
+          <select class="inp" id="route">
+            <option value="oral">Oral (Preferred — if tolerating)</option>
+            <option value="iv">IV (NBM / unable to take oral)</option>
+            <option value="both">Both (Oral + IV simultaneously)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">RENAL FUNCTION</label>
+          <select class="inp" id="renal">
+            <option value="normal">Normal (eGFR ≥ 60)</option>
+            <option value="mild">Mild impairment (eGFR 30–59)</option>
+            <option value="mod">Moderate impairment (eGFR 15–29)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">SERUM MAGNESIUM (mmol/L) — optional</label>
+          <input class="inp" type="number" id="serum-mg" min="0.3" max="1.2" step="0.1" placeholder="e.g. 0.65" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">ECG CHANGES PRESENT?</label>
+          <select class="inp" id="ecg-changes">
+            <option value="no">No significant changes</option>
+            <option value="mild">U waves / T wave flattening</option>
+            <option value="severe">Arrhythmia / ST changes</option>
+          </select>
+        </div>
+
+        <button class="calc-btn" onclick="calculateDose()">Calculate Replacement Protocol</button>
+      </div>
+
+      <div class="card" style="margin-top:0;">
+        <div class="card-title"><span class="dot" style="background:var(--teal)"></span> Dose Estimation Formula</div>
+        <div class="formula-box">K⁺ Deficit (mEq) = (Target K⁺ – Current K⁺) × 0.4 × Body weight (kg)
+Target K⁺ = 4.0 mmol/L (conservative, avoid rebound)
+Correction factor 0.4 = fraction of total body water
+[Each 1 mmol/L ↓ K⁺ ≈ 200–400 mEq deficit (avg ~300 mEq)]</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">⚠ This is an estimate. Actual deficit may be larger due to intracellular depletion. Repeat electrolytes every 4–6 hours during active replacement.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="calc-result" id="calc-result">
+        <div class="result-header">CALCULATED REPLACEMENT PROTOCOL</div>
+        <div id="result-body"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title"><span class="dot" style="background:var(--yellow)"></span> Oral Preparations Reference</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.9;">
+          <div><b style="color:var(--text)">Sando-K® tablet:</b> 12 mmol K⁺ + 8 mmol Cl⁻ per tablet (standard UK/India)</div>
+          <div><b style="color:var(--text)">KCl syrup (Kay-Cee-L):</b> 1 mmol/mL → 25mL = 25 mmol</div>
+          <div><b style="color:var(--text)">Slow-K® / K-Tab:</b> 8 mmol K⁺ per tablet (extended release)</div>
+          <div><b style="color:var(--text)">Potassium citrate:</b> 10 mEq per 5 mL packet (preferred in RTA — also provides alkali)</div>
+          <div><b style="color:var(--text)">Dietary sources:</b> Banana (10 mmol), Orange (7 mmol), Potato (15 mmol), Coconut water (14 mmol/cup)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--purple)"></span> Magnesium Replacement Protocol</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.9;">
+          <div><b style="color:var(--text)">IV (if severe/acute):</b> 2–4 g MgSO₄ over 30–60 min IV (at least 0.5g/hr)</div>
+          <div><b style="color:var(--text)">Oral:</b> Magnesium oxide 400mg BD–TID (slow release formulations preferred)</div>
+          <div><b style="color:var(--text)">Target:</b> Mg²⁺ ≥ 0.8 mmol/L before expecting K⁺ to normalise</div>
+          <div><b style="color:var(--text)">Note:</b> Always correct Mg²⁺ in <i>refractory</i> hypokalemia (K⁺ fails to rise despite adequate replacement)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--danger)"></span> IV Potassium Safety Rules</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.9;">
+          <div>🔴 <b style="color:var(--danger)">NEVER</b> give K⁺ as direct IV bolus (causes cardiac arrest)</div>
+          <div>⚠️ Max infusion rate peripheral line: <b style="color:var(--warn)">10 mmol/hr</b></div>
+          <div>⚠️ Max infusion rate central line: <b style="color:var(--warn)">20 mmol/hr</b></div>
+          <div>⚠️ Life-threatening: up to <b style="color:var(--danger)">40 mmol/hr</b> central + continuous ECG monitoring (ICU only)</div>
+          <div>✅ Standard concentration: 20–40 mmol KCl in 1L NaCl 0.9% over 2–4 hours</div>
+          <div>✅ ECG monitoring mandatory for rates &gt;10 mmol/hr</div>
+          <div>✅ Never mix with dextrose solutions (insulin release → intracellular shift)</div>
+          <div>✅ Continuous ECG + repeat K⁺ every 2–4 hours during IV correction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== TAB 6: ECG & MONITORING ===================== -->
+<div class="tab-content" id="tab-ecg">
+  <div class="section-label">Clinical Monitoring</div>
+  <div class="section-title">ECG Changes, Monitoring &amp; Follow-Up</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--yellow)"></span> ECG Changes in Hypokalemia (Sequence by Severity)</div>
+    <div class="ecg-grid">
+      <div class="ecg-card">
+        <div class="ecg-icon">📉</div>
+        <div class="ecg-label" style="color:var(--ok)">Early (K⁺ 3.0–3.5)</div>
+        <div class="ecg-desc">Flattening of T waves. Prominent U waves (best seen V₂–V₃). T and U wave fusion.</div>
+      </div>
+      <div class="ecg-card">
+        <div class="ecg-icon">〰️</div>
+        <div class="ecg-label" style="color:var(--yellow)">Moderate (K⁺ 2.5–3.0)</div>
+        <div class="ecg-desc">T wave inversion. U wave amplitude &gt; T wave amplitude. Apparent QT prolongation (actually QU prolongation).</div>
+      </div>
+      <div class="ecg-card">
+        <div class="ecg-icon">⚡</div>
+        <div class="ecg-label" style="color:var(--warn)">Severe (K⁺ &lt;2.5)</div>
+        <div class="ecg-desc">ST segment depression. Wide QRS complex. PR interval prolongation. PVCs, supraventricular tachycardia.</div>
+      </div>
+      <div class="ecg-card">
+        <div class="ecg-icon">🚨</div>
+        <div class="ecg-label" style="color:var(--danger)">Critical (K⁺ &lt;2.0)</div>
+        <div class="ecg-desc">Ventricular tachycardia/fibrillation. Torsades de pointes. Cardiac arrest risk. Continuous ECG mandatory.</div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:12px;">
+      <span>ℹ️</span>
+      <span><b>Key point:</b> "Apparent QT prolongation" in hypokalemia is actually QU interval prolongation — the U wave is fused with the T wave. The true corrected QT may be normal. Digitalised patients are especially prone to arrhythmias at any level of hypokalemia.</span>
+    </div>
+  </div>
+
+  <div class="monitor-grid">
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--accent)">⚡ Acute Phase Monitoring</div>
+      <ul class="monitor-items">
+        <li>Serum K⁺ every 4–6 hours during active IV replacement</li>
+        <li>12-lead ECG at baseline; repeat if symptoms change</li>
+        <li>Continuous cardiac telemetry if K⁺ &lt;2.5 or ECG changes</li>
+        <li>Serum Mg²⁺, Ca²⁺, phosphate at baseline and after replacement</li>
+        <li>Urine output monitoring (aim &gt;0.5 mL/kg/hr before IV K⁺)</li>
+        <li>Blood pressure, heart rate, O₂ saturation hourly if severe</li>
+        <li>Renal function (creatinine, urea) before and 24h into treatment</li>
+        <li>Fluid balance chart during IV administration</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--ok)">✅ Target Endpoints</div>
+      <ul class="monitor-items">
+        <li>Serum K⁺ &gt; 3.5 mmol/L (minimum target)</li>
+        <li>Serum K⁺ &gt; 4.0 mmol/L for cardiac patients or concurrent digoxin</li>
+        <li>Serum Mg²⁺ &gt; 0.8 mmol/L</li>
+        <li>Resolution of ECG changes (U waves may persist)</li>
+        <li>Symptomatic relief (weakness, cramps, palpitations)</li>
+        <li>Switch to oral maintenance once K⁺ &gt; 3.0 and tolerating oral</li>
+        <li>Identify and treat underlying cause to prevent recurrence</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--warn)">⚠️ Special Situations</div>
+      <ul class="monitor-items">
+        <li><b>DKA:</b> Add K⁺ to fluids when K⁺ &lt;5.5; hold insulin until K⁺ &gt;3.3</li>
+        <li><b>Digoxin toxicity:</b> Maintain K⁺ 4.0–5.0; hypokalemia sensitises to digoxin</li>
+        <li><b>TPP attacks:</b> Cautious K⁺ (rebound hyperkalemia); propranolol first</li>
+        <li><b>Renal impairment:</b> Max 20–40 mmol/day; frequent monitoring</li>
+        <li><b>Periodic paralysis:</b> Avoid glucose/insulin; non-selective β-blockers</li>
+        <li><b>Post-correction:</b> Oral maintenance before discharge; dietary advice</li>
+      </ul>
+    </div>
+
+    <div class="monitor-card">
+      <div class="monitor-title" style="color:var(--purple)">🔬 Aetiological Workup — Don't Miss</div>
+      <ul class="monitor-items">
+        <li>ARR (stop interfering drugs 4 weeks): spiro, amiloride, β-blockers, diuretics</li>
+        <li>24hr urine K⁺, Na⁺, Cr, Ca²⁺, Mg²⁺ in chronic/recurrent hypokalemia</li>
+        <li>Urine Cl⁻ if vomiting suspected (low uCl = recent vomiting)</li>
+        <li>Serum cortisol, ACTH if Cushing features (central obesity, striae, plethora)</li>
+        <li>Genetic panel in young normotensive patients with metabolic alkalosis</li>
+        <li>TFTs in episodic paralysis, especially in Asian male patients</li>
+        <li>Urine drug screen (diuretics) if factitious diuretic abuse suspected</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title"><span class="dot" style="background:var(--teal)"></span> Drugs Causing Hypokalemia — Mechanism Reference</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:12px;color:var(--muted);">
+      <div><b style="color:var(--accent)">Loop diuretics</b> (furosemide, bumetanide)<br>Inhibit NKCC2 → ↑ distal K⁺ delivery → renal loss</div>
+      <div><b style="color:var(--accent)">Thiazides</b> (hydrochlorothiazide, chlorthalidone)<br>Inhibit NCC → ↑ distal Na⁺ delivery → ↑ K⁺ secretion + secondary hyperaldo</div>
+      <div><b style="color:var(--accent2)">β₂-agonists</b> (salbutamol, terbutaline)<br>↑ Na⁺/K⁺-ATPase → transcellular shift into cells</div>
+      <div><b style="color:var(--accent2)">Insulin</b><br>↑ Na⁺/K⁺-ATPase → intracellular shift (same mechanism as DKA correction)</div>
+      <div><b style="color:var(--teal)">Amphotericin B</b><br>Forms pores in tubular cells → renal K⁺ leak (and Mg²⁺ loss)</div>
+      <div><b style="color:var(--teal)">Aminoglycosides</b><br>Renal tubular toxicity → Fanconi-like syndrome → renal K⁺ loss</div>
+      <div><b style="color:var(--yellow)">Glucocorticoids</b> (high dose)<br>Mineralocorticoid activity at high concentrations → renal K⁺ loss</div>
+      <div><b style="color:var(--yellow)">Licorice / carbenoxolone</b><br>11β-HSD2 inhibition → cortisol activates MR → K⁺ wasting</div>
+      <div><b style="color:var(--warn)">Theophylline</b><br>↑ β-adrenergic activity + catecholamine release → intracellular shift</div>
+      <div><b style="color:var(--danger)">Cisplatin</b><br>Nephrotoxic → tubular Mg²⁺ + K⁺ wasting → refractory hypokalemia</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  DM Endocrinology Training Material<br>
+  Sources: UpToDate 2025 · Endocrine Connections 2024 · CCJM 2025 · StatPearls Oct 2024 · NHS DTMMC 2024<br>
+  <span style="color:var(--danger)">For educational use only. All clinical decisions require consultant physician judgment.</span>
+</div>
+
+<script>
+// ===================== TAB SWITCHING =====================
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== INTERACTIVE DECISION TREE =====================
+const tree = {
+  q1: {
+    question: "What is the confirmed serum potassium level?",
+    icon: "🧪",
+    options: [
+      { label: "3.0–3.5 mmol/L (Mild)", next: "q2" },
+      { label: "2.5–3.0 mmol/L (Moderate)", next: "q2" },
+      { label: "<2.5 mmol/L (Severe)", next: "q2_severe" },
+    ]
+  },
+  q2_severe: {
+    question: "SEVERE HYPOKALEMIA: Are there arrhythmias or paralysis?",
+    icon: "🚨",
+    options: [
+      { label: "Yes — arrhythmia/paralysis present", next: "d_emergency" },
+      { label: "No — severe but stable", next: "q2" },
+    ]
+  },
+  q2: {
+    question: "Is there evidence of transcellular shift (redistribution)?",
+    icon: "🔄",
+    options: [
+      { label: "Yes — recent insulin, β₂-agonist, alkalosis, episodic weakness", next: "q2a" },
+      { label: "No — true K⁺ depletion suspected", next: "q3" },
+    ]
+  },
+  q2a: {
+    question: "Is there episodic paralysis, especially in an Asian male?",
+    icon: "⚡",
+    options: [
+      { label: "Yes — episodic paralysis", next: "q2b" },
+      { label: "No — drug/metabolic shift", next: "d_shift" },
+    ]
+  },
+  q2b: {
+    question: "Is the TSH suppressed or are there thyrotoxic features?",
+    icon: "🦋",
+    options: [
+      { label: "Yes — thyrotoxic features", next: "d_tpp" },
+      { label: "No — family history of paralysis?", next: "d_fhpp" },
+    ]
+  },
+  q3: {
+    question: "Spot urine K⁺:Creatinine ratio (UK/UCr)?",
+    icon: "🫘",
+    options: [
+      { label: "< 13 mmol/g — Low (extra-renal)", next: "q4_extrarenal" },
+      { label: "≥ 13 mmol/g — High (renal loss)", next: "q4" },
+      { label: "Not yet available", next: "q3_alt" },
+    ]
+  },
+  q3_alt: {
+    question: "Spot urine K⁺ concentration alone?",
+    icon: "💧",
+    options: [
+      { label: "< 20 mmol/L — suggests extra-renal", next: "q4_extrarenal" },
+      { label: "≥ 20 mmol/L — suggests renal loss", next: "q4" },
+    ]
+  },
+  q4_extrarenal: {
+    question: "What is the acid-base status?",
+    icon: "📊",
+    options: [
+      { label: "Metabolic acidosis (low HCO₃⁻)", next: "d_gi_acid" },
+      { label: "Metabolic alkalosis (high HCO₃⁻)", next: "d_vomiting" },
+      { label: "Normal acid-base", next: "d_intake" },
+    ]
+  },
+  q4: {
+    question: "What is the acid-base status?",
+    icon: "📊",
+    options: [
+      { label: "Metabolic alkalosis", next: "q5" },
+      { label: "Metabolic acidosis", next: "q4b_acidosis" },
+      { label: "Normal", next: "q4c_normal" },
+    ]
+  },
+  q4b_acidosis: {
+    question: "What is the urine pH and anion gap?",
+    icon: "🔬",
+    options: [
+      { label: "Urine pH > 5.5 + urine AG positive (distal RTA)", next: "d_drta" },
+      { label: "DKA / recent insulin start", next: "d_dka" },
+      { label: "On amphotericin B or aminoglycosides", next: "d_ampho" },
+    ]
+  },
+  q4c_normal: {
+    question: "Is there recent diuretic use?",
+    icon: "💊",
+    options: [
+      { label: "Yes — on diuretics", next: "d_diuretic" },
+      { label: "No — check Mg²⁺ and urine Cl⁻", next: "d_hypoMg" },
+    ]
+  },
+  q5: {
+    question: "What is the blood pressure?",
+    icon: "🩺",
+    options: [
+      { label: "Hypertensive (systolic > 140 or on antihypertensives)", next: "q6" },
+      { label: "Normotensive or hypotensive", next: "q7" },
+    ]
+  },
+  q6: {
+    question: "Plasma Renin and Aldosterone levels?",
+    icon: "🧬",
+    options: [
+      { label: "↑ Aldosterone + ↓ Renin (ARR ≥ 30)", next: "q6a" },
+      { label: "↑ Aldosterone + ↑ Renin", next: "q6b" },
+      { label: "↓ Aldosterone + ↓ Renin", next: "q6c" },
+      { label: "Normal Aldosterone + ↓ Renin", next: "q6d" },
+    ]
+  },
+  q6a: {
+    question: "Primary aldosteronism confirmed — specify subtype workup?",
+    icon: "🔬",
+    options: [
+      { label: "CT adrenal shows adenoma (>1cm, unilateral)", next: "d_apa" },
+      { label: "CT normal or bilateral adrenal thickening", next: "d_bah" },
+      { label: "Family history + early onset (<40y)", next: "d_gra" },
+    ]
+  },
+  q6b: {
+    question: "↑ Renin + ↑ Aldosterone (secondary) — identify cause:",
+    icon: "🔬",
+    options: [
+      { label: "Renal artery stenosis suspected (young woman, vascular bruit)", next: "d_ras" },
+      { label: "Very high renin, small unilateral renal mass", next: "d_reninoma" },
+      { label: "Malignant hypertension / severe HTN", next: "d_malignt_htn" },
+    ]
+  },
+  q6c: {
+    question: "↓ Aldosterone + ↓ Renin — Cushing or AME?",
+    icon: "🔬",
+    options: [
+      { label: "Cushingoid features (striae, central obesity, plethora)", next: "d_cushing" },
+      { label: "Severe HTN + ↑ urine cortisol:cortisone ratio", next: "d_ame" },
+      { label: "CAH features (ambiguous genitalia, virilisation)", next: "d_cah" },
+    ]
+  },
+  q6d: {
+    question: "Normal aldo + ↓ renin — pseudohyperaldosteronism?",
+    icon: "🔬",
+    options: [
+      { label: "Responds to amiloride not spironolactone / family history", next: "d_liddle" },
+      { label: "History of licorice ingestion / carbenoxolone use", next: "d_licorice" },
+    ]
+  },
+  q7: {
+    question: "Normotensive + renal K⁺ loss + metabolic alkalosis — urine Cl⁻?",
+    icon: "🧪",
+    options: [
+      { label: "Urine Cl⁻ < 15 mmol/L (Cl-responsive)", next: "d_vomiting2" },
+      { label: "Urine Cl⁻ > 25 mmol/L (Cl-resistant) + ↑ renin/aldo", next: "q7a" },
+      { label: "On diuretics (confirmed)", next: "d_diuretic" },
+    ]
+  },
+  q7a: {
+    question: "Urine calcium excretion?",
+    icon: "🔬",
+    options: [
+      { label: "Hypercalciuria + nephrocalcinosis / young patient", next: "d_bartter" },
+      { label: "Hypocalciuria + hypomagnesaemia", next: "d_gitelman" },
+    ]
+  },
+
+  // === DIAGNOSES ===
+  d_emergency: {
+    isDiagnosis: true,
+    title: "⚠️ EMERGENCY — Immediate IV K⁺ Replacement",
+    body: "Life-threatening hypokalemia with cardiac or neuromuscular compromise. Initiate immediate management.",
+    tests: ["IV KCl central line","Continuous ECG","ICU monitoring","Cardiac telemetry","Serum K⁺ q2h","Correct Mg²⁺ simultaneously"],
+    tx: true
+  },
+  d_shift: {
+    isDiagnosis: true,
+    title: "Transcellular Shift (Redistribution) Hypokalemia",
+    body: "No true total body K⁺ depletion. Caused by β₂-agonists (salbutamol), high-dose insulin, alkalosis, catecholamine surge, theophylline toxicity. Treat underlying cause. Caution: overcorrection causes rebound hyperkalemia when shift reverses.",
+    tests: ["Drug history review","ABG / pH","Blood glucose","Serum lactate"],
+    tx: false
+  },
+  d_tpp: {
+    isDiagnosis: true,
+    title: "Thyrotoxic Periodic Paralysis (TPP)",
+    body: "Graves' disease or other thyrotoxicosis → ↑ Na⁺/K⁺-ATPase activity → intracellular shift. Most common in young Asian males. Paralysis attacks precipitated by high-carbohydrate meals, exercise, stress, alcohol.",
+    tests: ["TSH (suppressed)","FT4 / FT3 (↑)","TRAb","Thyroid scintigraphy","Check K⁺ during attack"],
+    tx: true
+  },
+  d_fhpp: {
+    isDiagnosis: true,
+    title: "Familial Hypokalemic Periodic Paralysis",
+    body: "Autosomal dominant channelopathy (CACNA1S type 1 or SCN4A type 2). Triggered by rest after exercise, high-CHO meals, cold. Acetazolamide prophylaxis. Avoid non-selective β-blockers (unhelpful in FHypoKPP). Distinguish from TPP — TSH normal.",
+    tests: ["TSH (normal)","Family history","Genetic panel (CACNA1S, SCN4A)","EMG during attack","Check K⁺ during attack"],
+    tx: true
+  },
+  d_gi_acid: {
+    isDiagnosis: true,
+    title: "GI Loss — Metabolic Acidosis (Diarrhoea / Laxatives)",
+    body: "Large bowel losses rich in K⁺ and HCO₃⁻. Causes: severe diarrhoea, laxative abuse, ileostomy, villous adenoma. Metabolic acidosis from HCO₃⁻ loss. Urine K⁺ appropriately low.",
+    tests: ["Stool electrolytes","Urine drug screen (laxatives)","Colonoscopy if villous adenoma suspected","Dietary history"],
+    tx: false
+  },
+  d_vomiting: {
+    isDiagnosis: true,
+    title: "Upper GI Loss / Vomiting (Extra-Renal Shift + Secondary Renal Loss)",
+    body: "Vomiting → HCl loss → metabolic alkalosis → secondary renal K⁺ wasting. Urine Cl⁻ < 15 mmol/L (key distinguishing feature). Anorexia, bulimia, or obstructive cause. Correct alkalosis + K⁺.",
+    tests: ["Urine Cl⁻ (< 15 = recent vomiting)","Serum chloride (low)","Upper GI endoscopy if obstruction","Nutritional assessment"],
+    tx: false
+  },
+  d_intake: {
+    isDiagnosis: true,
+    title: "Reduced K⁺ Intake / Pica / Malnutrition",
+    body: "Rare sole cause. Prolonged fasting, anorexia, clay ingestion (pica — binds K⁺ in gut). Dietary K⁺ intake < 1g/day. Treat with oral K⁺ supplementation and nutritional rehabilitation.",
+    tests: ["Dietary history","24hr dietary recall","Pica screen","Nutritional markers"],
+    tx: false
+  },
+  d_drta: {
+    isDiagnosis: true,
+    title: "Distal Renal Tubular Acidosis (Type 1 dRTA)",
+    body: "H⁺-ATPase defect in alpha-intercalated cells → cannot acidify urine → urine pH > 5.5 despite acidosis. Results in K⁺ wasting, nephrocalcinosis, nephrolithiasis (calcium phosphate), osteomalacia. Causes: Sjögren syndrome, SLE, amphotericin B, genetic (ATP6V1B1 / ATP6V0A4).",
+    tests: ["Urine pH (> 5.5)","Urine anion gap (positive)","Serum bicarbonate","Renal US (nephrocalcinosis)","ANA, anti-Ro/La","Urine Ca:Cr ratio"],
+    tx: false
+  },
+  d_dka: {
+    isDiagnosis: true,
+    title: "Diabetic Ketoacidosis (DKA) — Renal Loss",
+    body: "Osmotic diuresis → renal K⁺ loss. Serum K⁺ may be normal or HIGH initially (acidosis shifts K⁺ out of cells) — masking true total body deficit. Hypokalemia emerges as insulin treatment corrects acidosis. Hold insulin if K⁺ < 3.3 mmol/L.",
+    tests: ["Blood glucose","Blood ketones / ABG","Serum K⁺ q1–2h during insulin infusion","Insulin infusion rate monitoring"],
+    tx: false
+  },
+  d_ampho: {
+    isDiagnosis: true,
+    title: "Drug-Induced Renal K⁺ Wasting (Amphotericin / Aminoglycosides / Cisplatin)",
+    body: "Amphotericin B creates membrane pores → K⁺ + Mg²⁺ leak. Cisplatin → nephrotoxic tubular damage. Consider liposomal amphotericin B formulation to reduce toxicity. Always replace Mg²⁺ concurrently.",
+    tests: ["Drug history review","Serum Mg²⁺","Urinary K⁺ + Mg²⁺","Renal function (creatinine, eGFR)"],
+    tx: false
+  },
+  d_diuretic: {
+    isDiagnosis: true,
+    title: "Diuretic-Induced Hypokalemia",
+    body: "Most common cause of renal K⁺ loss. Thiazides and loop diuretics increase distal Na⁺ delivery → ↑ K⁺ secretion. Thiazides also cause secondary hyperaldosteronism. Check for: dose, class, concurrent ACEi/ARB (protective). Consider dose reduction, K⁺-sparing diuretic addition, or K⁺ supplementation.",
+    tests: ["Drug dose review","ARR (if spontaneous hypokalemia on diuretics)","Urine drug screen if factitious","Baseline Mg²⁺"],
+    tx: false
+  },
+  d_hypoMg: {
+    isDiagnosis: true,
+    title: "Hypomagnesaemia-Driven Renal K⁺ Wasting",
+    body: "Hypomagnesaemia impairs ROMK channel function → ↑ urinary K⁺ excretion. K⁺ replacement will be refractory until Mg²⁺ is corrected. Target Mg²⁺ ≥ 0.8 mmol/L. Common causes: diuretics, PPIs, alcoholism, cisplatin, malabsorption.",
+    tests: ["Serum Mg²⁺","24hr urine Mg²⁺","Drug history (PPIs, diuretics)","Alcohol history"],
+    tx: false
+  },
+  d_vomiting2: {
+    isDiagnosis: true,
+    title: "Surreptitious Vomiting / Purging (Bulimia Nervosa)",
+    body: "Urine Cl⁻ < 15 mmol/L is the key clue — kidney conserves Cl⁻ in response to volume depletion from vomiting. Urine K/Cr ratio elevated due to secondary hyperaldosteronism from volume depletion. Alkalosis from HCl loss. Dental erosions, parotid swelling, calluses on dorsum of hand (Russell's sign).",
+    tests: ["Urine Cl⁻ (< 15 mmol/L)","Serum Cl⁻ (low)","Salivary amylase (↑)","Psychiatric / eating disorder assessment","Dental review"],
+    tx: false
+  },
+  d_apa: {
+    isDiagnosis: true,
+    title: "Aldosterone-Producing Adenoma (APA) — Primary Aldosteronism",
+    body: "Unilateral cortical adenoma secreting excess aldosterone. Confirmed by positive confirmatory test (saline infusion, fludrocortisone suppression) + CT + AVS (adrenal vein sampling showing unilateral lateralisation). Most commonly solitary cortical adenoma. Laparoscopic adrenalectomy is curative in 30–60% of HTN cases.",
+    tests: ["Saline infusion test","CT adrenal (thin-slice)","Adrenal Vein Sampling (AVS)","Confirmatory aldosterone post-dexamethasone"],
+    tx: false
+  },
+  d_bah: {
+    isDiagnosis: true,
+    title: "Bilateral Adrenal Hyperplasia (BAH) — Primary Aldosteronism",
+    body: "Bilateral overproduction of aldosterone from hyperplastic adrenal glands. AVS shows bilateral non-lateralising pattern. Medical management preferred — adrenalectomy not curative. First-line: mineralocorticoid receptor antagonists.",
+    tests: ["AVS (bilateral non-lateralising)","CT adrenal","CYP11B2 immunostaining if histology available","Genetic panel (FH-II: CLCN2)"],
+    tx: false
+  },
+  d_gra: {
+    isDiagnosis: true,
+    title: "Glucocorticoid-Remediable Aldosteronism (GRA / FH-I)",
+    body: "Autosomal dominant chimeric gene (CYP11B1/CYP11B2) → aldosterone regulated by ACTH. Hallmark: aldosterone suppressed by dexamethasone. Early-onset hypertension with stroke history in family. Elevated 18-oxocortisol and 18-hydroxycortisol.",
+    tests: ["Dexamethasone suppression of aldosterone","Urine 18-oxocortisol","Southern blot / PCR chimeric gene","Family genetic screening"],
+    tx: false
+  },
+  d_ras: {
+    isDiagnosis: true,
+    title: "Renovascular Hypertension (Renal Artery Stenosis)",
+    body: "Reduced renal perfusion → ↑ renin → ↑ angiotensin II → ↑ aldosterone → hypokalemia. Fibromuscular dysplasia (young women) or atherosclerotic (older men/diabetics). Flash pulmonary oedema may occur. Renal bruit on auscultation.",
+    tests: ["CT angiography / MRA renal arteries","Captopril renogram","Renal vein renin sampling","Duplex Doppler renal arteries"],
+    tx: false
+  },
+  d_reninoma: {
+    isDiagnosis: true,
+    title: "Reninoma (Primary Renin-Secreting Tumour)",
+    body: "Very rare. Juxtaglomerular cell tumour secreting renin autonomously. Triad: severe hypertension + very high renin + secondary hyperaldosteronism + hypokalemia. Usually small (<3cm) and unilateral. CT/MRI renal mass + very high renin.",
+    tests: ["Plasma renin (markedly elevated)","CT/MRI kidneys (small unilateral mass)","Renal vein renin ratio (>1.5 affected/normal side)","Captopril test"],
+    tx: false
+  },
+  d_malignt_htn: {
+    isDiagnosis: true,
+    title: "Malignant Hypertension — Secondary Hyperaldosteronism",
+    body: "Severe uncontrolled hypertension → renal hypoperfusion → high renin → high aldosterone. BP usually >180/120 with end-organ damage. Papilloedema, retinal haemorrhages, AKI, microangiopathy. Emergency management required.",
+    tests: ["Fundoscopy (grade III-IV changes)","Urinalysis (proteinuria, casts)","Renal function","Plasma renin/aldosterone"],
+    tx: false
+  },
+  d_cushing: {
+    isDiagnosis: true,
+    title: "Cushing Syndrome — Mineralocorticoid Excess from Cortisol",
+    body: "High cortisol saturates 11β-HSD2 → cortisol activates mineralocorticoid receptor. Most severe hypokalemia in ECTOPIC ACTH syndrome (SCLC, bronchial carcinoid, thymic tumour) — very high ACTH and cortisol. Cushingoid features, rapid weight gain, pigmentation (ectopic).",
+    tests: ["24hr UFC × 3","Late-night salivary cortisol","1mg DST → LDDST","Plasma ACTH","MRI pituitary","CT chest/abdomen (ectopic source)","CRH test"],
+    tx: false
+  },
+  d_ame: {
+    isDiagnosis: true,
+    title: "Apparent Mineralocorticoid Excess (AME)",
+    body: "Inherited (HSD11B2 gene) or acquired (licorice/carbenoxolone ingestion) deficiency of 11β-HSD2 → cortisol acts as mineralocorticoid. Severe childhood HTN, hypokalemia, low renin + low aldosterone. Urine THF/THE ratio elevated (>5).",
+    tests: ["Urine cortisol:cortisone ratio (↑)","Urine THF/THE ratio (>5)","Genetic HSD11B2","Licorice history","Urine steroid profile by GC-MS"],
+    tx: false
+  },
+  d_cah: {
+    isDiagnosis: true,
+    title: "CAH — 11β-Hydroxylase Deficiency",
+    body: "11-Deoxycortisol and 11-deoxycorticosterone (DOC) accumulate → DOC has mineralocorticoid activity → HTN + hypokalemia. Virilisation in females. Elevated 17-OHP and 11-deoxycortisol. Treat with glucocorticoid replacement to suppress ACTH.",
+    tests: ["Serum 17-OHP","Serum 11-deoxycortisol (↑↑)","ACTH stimulation test","Urine steroid profile","Genetic CYP11B1"],
+    tx: false
+  },
+  d_liddle: {
+    isDiagnosis: true,
+    title: "Liddle Syndrome (Pseudohyperaldosteronism — Gain-of-Function ENaC)",
+    body: "Autosomal dominant gain-of-function mutation in ENaC β or γ subunit (SCNN1B/SCNN1G) → constitutive Na⁺ absorption → HTN, hypokalemia, metabolic alkalosis with suppressed renin AND aldosterone. Key: does NOT respond to spironolactone; responds to amiloride or triamterene.",
+    tests: ["Plasma renin (↓↓)","Plasma aldosterone (↓↓)","Amiloride trial (dramatic BP + K⁺ response)","Genetic panel SCNN1B/SCNN1G"],
+    tx: false
+  },
+  d_licorice: {
+    isDiagnosis: true,
+    title: "Licorice / Carbenoxolone Ingestion (Acquired AME)",
+    body: "Glycyrrhizic acid inhibits 11β-HSD2 → cortisol accumulates locally in kidney → mineralocorticoid receptor activation. Clinically identical to AME. Detailed dietary and medication history essential. Withdrawal of licorice corrects the syndrome over weeks.",
+    tests: ["Licorice / herbal supplement history","Urine cortisol:cortisone ratio","Carbenoxolone medication review","Urine steroid profile"],
+    tx: false
+  },
+  d_bartter: {
+    isDiagnosis: true,
+    title: "Bartter Syndrome",
+    body: "Autosomal recessive defect in TAL ion transporters (NKCC2, ROMK, Cl channel, Barttin, CaSR). Severe K⁺ and Na⁺ wasting, metabolic alkalosis, secondary hyperreninism + hyperaldosteronism, normotension. Polyuria (nephrogenic DI-like), growth retardation. HYPERcalciuria → nephrocalcinosis. Prostaglandin excess in some types (responds to indomethacin).",
+    tests: ["Urine Ca:Cr ratio (↑)","24hr urine prostaglandin E₂","Genetic panel (CLCNKB, SLC12A1, KCNJ1, BSND, CASR)","Renal US (nephrocalcinosis)"],
+    tx: false
+  },
+  d_gitelman: {
+    isDiagnosis: true,
+    title: "Gitelman Syndrome",
+    body: "Autosomal recessive SLC12A3 mutation → defective NCC in DCT → NaCl wasting. Clinically milder than Bartter. Hallmarks: HYPOcalciuria + HYPOmagnesaemia (distinguishes from Bartter) + tetany + chondrocalcinosis. Usually presents in adolescence or adulthood. High renin + high aldosterone. Urine Cl⁻ elevated.",
+    tests: ["Urine Ca:Cr ratio (↓↓ — key finding)","Serum Mg²⁺ (↓)","Urine Mg (↑)","Genetic SLC12A3","Calcium infusion test (Sutton test)"],
+    tx: false
+  }
+};
+
+let currentNode = 'q1';
+let pathHistory = [];
+let selections = [];
+
+function renderTree() {
+  const container = document.getElementById('decision-tree');
+  container.innerHTML = '';
+
+  pathHistory.forEach((nodeId, i) => {
+    const node = tree[nodeId];
+    if (!node) return;
+    
+    if (node.isDiagnosis) {
+      const diagDiv = document.createElement('div');
+      diagDiv.className = 'dt-diagnosis';
+      
+      let testsHTML = node.tests.map(t => `<span class="test-tag">${t}</span>`).join('');
+      
+      diagDiv.innerHTML = `
+        <div class="dt-diag-title">${node.title}</div>
+        <div class="dt-diag-body">${node.body}</div>
+        <div class="dt-diag-tests">${testsHTML}</div>
+        ${node.tx ? '<div style="margin-top:10px;"><span class="test-tag tx">→ Initiate Emergency K⁺ Replacement</span><span class="test-tag tx" style="margin-left:6px;">→ Go to Dose Calculator tab</span></div>' : '<div style="margin-top:10px;"><span class="test-tag tx">→ Treat underlying cause</span><span class="test-tag tx" style="margin-left:6px;">→ K⁺ supplementation per Dose Calculator</span></div>'}
+      `;
+      container.appendChild(diagDiv);
+    } else {
+      const nodeDiv = document.createElement('div');
+      nodeDiv.className = 'dt-node';
+      
+      const sel = selections[i];
+      const optsHTML = node.options.map((opt, j) => {
+        const isSelected = sel !== undefined && sel === j;
+        return `<button class="dt-btn ${isSelected ? 'selected' : ''}" ${i < pathHistory.length - 1 ? 'disabled style="opacity:0.5;cursor:default"' : ''} onclick="selectOption('${nodeId}',${j},'${opt.next}')">${opt.label}</button>`;
+      }).join('');
+      
+      nodeDiv.innerHTML = `
+        <div class="dt-question"><span class="dt-q-icon">${node.icon}</span>${node.question}</div>
+        <div class="dt-options">${optsHTML}</div>
+      `;
+      container.appendChild(nodeDiv);
+    }
+  });
+
+  // Update path tracker
+  const tracker = document.getElementById('path-tracker');
+  const pathText = document.getElementById('path-text');
+  if (selections.length > 0) {
+    tracker.style.display = 'flex';
+    const parts = selections.map((sel, i) => {
+      const nodeId = pathHistory[i];
+      const node = tree[nodeId];
+      if (!node || node.isDiagnosis) return null;
+      return `<span>${node.options[sel]?.label?.substring(0,30)}${node.options[sel]?.label?.length > 30 ? '...' : ''}</span>`;
+    }).filter(Boolean);
+    pathText.innerHTML = parts.join('<span class="path-sep"> → </span>');
+  } else {
+    tracker.style.display = 'none';
+  }
+}
+
+function selectOption(fromNodeId, optionIdx, nextNodeId) {
+  const fromIdx = pathHistory.indexOf(fromNodeId);
+  
+  // Trim history to this point
+  pathHistory = pathHistory.slice(0, fromIdx + 1);
+  selections = selections.slice(0, fromIdx);
+  
+  selections.push(optionIdx);
+  
+  if (tree[nextNodeId]) {
+    pathHistory.push(nextNodeId);
+  }
+  
+  renderTree();
+  
+  // Scroll to latest node
+  setTimeout(() => {
+    const nodes = document.querySelectorAll('.dt-node, .dt-diagnosis');
+    if (nodes.length > 0) {
+      nodes[nodes.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, 100);
+}
+
+function resetTree() {
+  pathHistory = ['q1'];
+  selections = [];
+  renderTree();
+}
+
+// Initialize
+resetTree();
+
+
+// ===================== DOSE CALCULATOR =====================
+function calculateDose() {
+  const k = parseFloat(document.getElementById('serum-k').value);
+  const wt = parseFloat(document.getElementById('weight').value);
+  const route = document.getElementById('route').value;
+  const renal = document.getElementById('renal').value;
+  const mg = parseFloat(document.getElementById('serum-mg').value);
+  const ecg = document.getElementById('ecg-changes').value;
+
+  if (!k || !wt || k >= 3.5 || k < 0.5 || wt < 20) {
+    alert('Please enter valid serum K⁺ (0.5–3.4 mmol/L) and weight (≥ 20 kg).');
+    return;
+  }
+
+  const targetK = 4.0;
+  const deficit = Math.round((targetK - k) * 0.4 * wt);
+
+  let severity = '';
+  let sevColor = '';
+  if (k >= 3.0) { severity = 'MILD'; sevColor = 'var(--ok)'; }
+  else if (k >= 2.5) { severity = 'MODERATE'; sevColor = 'var(--yellow)'; }
+  else if (k >= 2.0) { severity = 'SEVERE'; sevColor = 'var(--warn)'; }
+  else { severity = 'CRITICAL'; sevColor = 'var(--danger)'; }
+
+  // Renal adjustment
+  let renalNote = '';
+  let renalFactor = 1.0;
+  if (renal === 'mild') { renalNote = 'Mild renal impairment: monitor K⁺ every 4 hours, reduce replacement rate by 25%.'; renalFactor = 0.75; }
+  else if (renal === 'mod') { renalNote = 'Moderate renal impairment: max 20–30 mmol/day, very frequent monitoring, avoid rapid IV replacement.'; renalFactor = 0.5; }
+
+  // Rate limits
+  const maxPeripheralRate = renal === 'mod' ? 5 : 10;
+  const maxCentralRate = renal === 'mod' ? 10 : (k < 2.0 ? 40 : 20);
+
+  // Build HTML
+  let html = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:${sevColor}">${k} mmol/L</div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)">SEVERITY</div>
+        <div style="font-weight:600;color:${sevColor}">${severity}</div>
+      </div>
+      <div style="margin-left:auto;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)">ESTIMATED DEFICIT</div>
+        <div style="font-weight:700;font-size:18px;color:var(--accent)">${deficit} mEq</div>
+      </div>
+    </div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:14px;">
+      Formula: (4.0 − ${k}) × 0.4 × ${wt}kg = <b style="color:var(--text)">${deficit} mEq</b> estimated deficit
+    </div>
+  `;
+
+  if (ecg === 'severe') {
+    html += `<div class="warning-box"><span>🚨</span><span><b>ECG arrhythmia present:</b> This is an emergency. Central line IV K⁺ replacement mandatory. ICU/HDU level monitoring. Continuous cardiac telemetry. Simultaneous magnesium correction.</span></div>`;
+  }
+
+  // ORAL block
+  if (route === 'oral' || route === 'both') {
+    let oralDose, oralFreq, oralPrep;
+    if (k >= 3.0) {
+      oralDose = 24; oralFreq = 'TDS × 3–5 days';
+      oralPrep = 'Sando-K® 2 tablets TDS (= 24mmol/dose)';
+    } else if (k >= 2.5) {
+      oralDose = 36; oralFreq = 'TDS–QID × 5–7 days';
+      oralPrep = 'Sando-K® 3 tablets TDS (= 36mmol/dose)';
+    } else {
+      oralDose = 40; oralFreq = 'QID under monitoring';
+      oralPrep = 'Sando-K® 3–4 tablets QID + IV supplementation';
+    }
+    const dailyOral = oralDose * (route === 'both' ? 3 : (k < 3.0 ? 4 : 3));
+    html += `
+      <div class="rx-block oral">
+        <div class="rx-route">ORAL REPLACEMENT</div>
+        <div class="rx-dose">${oralPrep}</div>
+        <div class="rx-note">Daily oral dose ≈ ${dailyOral} mmol/day. Take with food. Dissolve effervescent tablets in water (150mL).</div>
+      </div>`;
+  }
+
+  // IV block
+  if (route === 'iv' || route === 'both' || k < 2.5) {
+    const ivConc = k < 2.0 ? '40 mmol in 1L NaCl 0.9%' : '20–40 mmol in 1L NaCl 0.9%';
+    const ivRate = k < 2.5 ? `Via central line at up to ${maxCentralRate} mmol/hr` : `Via peripheral at max ${maxPeripheralRate} mmol/hr`;
+    const ivDuration = k < 2.0 ? '1–2 hours (central, ICU)' : '2–4 hours';
+    html += `
+      <div class="rx-block iv">
+        <div class="rx-route">IV REPLACEMENT — ${k < 2.5 ? 'URGENT' : 'STANDARD'}</div>
+        <div class="rx-dose">${ivConc} over ${ivDuration}</div>
+        <div class="rx-note">${ivRate}. NEVER give as IV push. Repeat K⁺ every 2–4 hours. Switch to oral when K⁺ > 3.0 and oral tolerated. Mix ONLY in NaCl 0.9% — not dextrose.</div>
+      </div>`;
+    
+    if (k < 2.0) {
+      html += `<div class="warning-box"><span>🔴</span><span>K⁺ < 2.0 mmol/L: Up to 40 mmol/hr via central line with CONTINUOUS ECG monitoring (ICU mandatory). Reassess K⁺ every 2 hours.</span></div>`;
+    }
+  }
+
+  // Magnesium block
+  const mgLow = !isNaN(mg) && mg < 0.75;
+  const mgUnknown = isNaN(mg);
+  if (mgLow || mgUnknown) {
+    html += `
+      <div class="rx-block mag">
+        <div class="rx-route">CONCURRENT MAGNESIUM REPLACEMENT${mgLow ? ` (Mg²⁺ = ${mg} mmol/L — DEFICIENT)` : ' (Check Mg²⁺ if not done)'}</div>
+        <div class="rx-dose">IV: 2–4 g MgSO₄ (16–32 mmol) in 100mL NaCl 0.9% over 30–60 min</div>
+        <div class="rx-note">Then oral magnesium oxide 400mg BD–TID. Target Mg²⁺ ≥ 0.8 mmol/L. K⁺ correction will fail if hypomagnesaemia is uncorrected.</div>
+      </div>`;
+  }
+
+  // Monitoring
+  html += `
+    <div style="margin-top:14px;background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--border);">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-bottom:8px;">MONITORING SCHEDULE</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--muted);">
+        <div>• Serum K⁺: every ${k < 2.5 ? '2' : '4–6'} hours during replacement</div>
+        <div>• Serum Mg²⁺, Ca²⁺, phosphate: baseline + 24h</div>
+        <div>• ECG: baseline + after each ${k < 2.5 ? '40–80' : '40'} mmol replaced</div>
+        <div>• Urine output: ≥ 0.5 mL/kg/hr before each IV cycle</div>
+        <div>• Repeat renal function at 24h</div>
+        <div>• Switch to oral when K⁺ > 3.0 + tolerating orally</div>
+      </div>
+    </div>`;
+
+  if (renalNote) {
+    html += `<div class="info-box"><span>ℹ️</span><span>${renalNote}</span></div>`;
+  }
+
+  html += `<div class="info-box" style="margin-top:8px;"><span>⚠️</span><span>Total deficit ≈ ${deficit} mEq. Replacement typically requires ${k < 2.5 ? '2–3 days' : '1–2 days'} as extracellular K⁺ normalises before intracellular stores are replenished. Address underlying cause to prevent recurrence.</span></div>`;
+
+  const resultDiv = document.getElementById('calc-result');
+  const resultBody = document.getElementById('result-body');
+  resultBody.innerHTML = html;
+  resultDiv.classList.add('show');
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>

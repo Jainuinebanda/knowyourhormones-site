@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phosphorus Disorders — OPD Clinical Reference</title>
+<style>
+  :root{
+    --ink:#1a2b2f;
+    --paper:#f6f4ee;
+    --panel:#ffffff;
+    --line:#d9d3c4;
+    --teal:#0f5257;
+    --teal-deep:#0a3336;
+    --amber:#b5762a;
+    --amber-bg:#f6ead4;
+    --red:#a3312a;
+    --red-bg:#f5e0dd;
+    --blue:#2b5b73;
+    --blue-bg:#e2edf1;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --serif: "Source Serif 4", "Georgia", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);}
+
+  /* ---------- Header / reference strip ---------- */
+  header.top{
+    background:var(--teal-deep);
+    color:#f2efe6;
+    padding:22px 28px 0 28px;
+    position:sticky; top:0; z-index:50;
+    border-bottom:3px solid var(--amber);
+  }
+  .top-inner{max-width:1180px;margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#b9d3d2;
+    margin:0 0 4px 0;
+  }
+  h1.pagetitle{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(24px,3.4vw,34px);
+    margin:0 0 14px 0;
+    letter-spacing:-0.01em;
+  }
+  .ref-strip{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,.15);
+  }
+  .ref-cell{
+    flex:1 1 220px;
+    padding:10px 18px 14px 0;
+    border-right:1px solid rgba(255,255,255,.15);
+    margin-right:18px;
+  }
+  .ref-cell:last-child{border-right:none;}
+  .ref-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#9fc2c1;}
+  .ref-val{font-family:var(--serif);font-size:18px;color:#fff;margin-top:2px;}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    max-width:1180px;margin:0 auto;
+    display:flex;
+    gap:6px;
+    padding:16px 0 0 0;
+  }
+  .tab-btn{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:14.5px;
+    padding:10px 20px;
+    background:transparent;
+    color:#cfe3e2;
+    border:none;
+    border-radius:8px 8px 0 0;
+    cursor:pointer;
+    letter-spacing:.01em;
+  }
+  .tab-btn.active{background:var(--paper);color:var(--teal-deep);}
+  .tab-btn:not(.active):hover{background:rgba(255,255,255,.08);}
+
+  main{max-width:1180px;margin:0 auto;padding:28px 28px 80px 28px;}
+
+  .panel-view{display:none;}
+  .panel-view.active{display:block;}
+
+  /* ---------- Age toggle ---------- */
+  .age-toggle{
+    display:inline-flex;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    margin-bottom:26px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  .age-btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:8px 20px;
+    border-radius:999px;
+    border:none;
+    background:transparent;
+    color:#6b6455;
+    cursor:pointer;
+  }
+  .age-btn.active{background:var(--teal);color:#fff;}
+  .age-view{display:none;}
+  .age-view.active{display:block;}
+
+  /* ---------- Section shell ---------- */
+  section.block{margin-bottom:38px;}
+  .block-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;
+    margin-bottom:18px;
+  }
+  .block-num{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.06em;}
+  h2.block-title{
+    font-family:var(--serif);
+    font-size:22px;
+    font-weight:600;
+    margin:0;
+  }
+  .lede{color:#5a5348;font-size:14.5px;max-width:70ch;margin:-8px 0 18px 0;}
+
+  /* ---------- Flowchart ---------- */
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .fnode{
+    border:1.5px solid var(--teal-deep);
+    background:var(--panel);
+    border-radius:10px;
+    padding:12px 18px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+    color:var(--teal-deep);
+    max-width:420px;
+  }
+  .fnode.root{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);font-family:var(--serif);font-size:16px;}
+  .fconn{width:2px;height:24px;background:var(--line);}
+  .arrow-down{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--line);margin-top:-2px;}
+  .fbranches{
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    flex-wrap:wrap;
+    width:100%;
+    margin-top:8px;
+  }
+  .fbranch{
+    flex:1 1 260px;
+    max-width:340px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .fbranch-label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber);
+    background:var(--amber-bg);
+    border-radius:6px;
+    padding:3px 10px;
+    margin-bottom:8px;
+  }
+  .fcard{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--blue);
+    border-radius:6px;
+    padding:12px 14px;
+    font-size:13px;
+    width:100%;
+  }
+  .fcard.causes{border-left-color:var(--red);}
+  .fcard h4{margin:0 0 6px 0;font-size:13.5px;font-family:var(--sans);color:var(--teal-deep);}
+  .fcard ul{margin:0;padding-left:16px;}
+  .fcard li{margin-bottom:3px;}
+
+  /* ---------- Cause detail (collapsible) ---------- */
+  details.cause-detail{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  details.cause-detail summary{
+    cursor:pointer;
+    list-style:none;
+    padding:13px 18px;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--teal-deep);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  details.cause-detail summary::-webkit-details-marker{display:none;}
+  details.cause-detail summary::after{
+    content:"+";
+    font-family:var(--mono);
+    color:var(--amber);
+    font-size:18px;
+  }
+  details.cause-detail[open] summary::after{content:"–";}
+  .cause-body{padding:0 18px 16px 18px;font-size:14px;color:#3f3a30;}
+  .cause-body ul{margin:6px 0;padding-left:20px;}
+  .cause-body li{margin-bottom:4px;}
+
+  /* ---------- Tables ---------- */
+  table.rx{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  table.rx caption{
+    text-align:left;
+    font-family:var(--serif);
+    font-size:16px;
+    font-weight:600;
+    color:var(--teal-deep);
+    padding:4px 0 10px 0;
+    caption-side:top;
+  }
+  table.rx th{
+    background:var(--teal-deep);
+    color:#f2efe6;
+    text-align:left;
+    padding:10px 14px;
+    font-size:12.5px;
+    font-family:var(--mono);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  table.rx td{
+    padding:11px 14px;
+    border-top:1px solid var(--line);
+    vertical-align:top;
+  }
+  table.rx tr:nth-child(even) td{background:#fbfaf6;}
+  .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:5px;
+    font-weight:600;
+  }
+  .tag.mild{background:var(--blue-bg);color:var(--blue);}
+  .tag.mod{background:var(--amber-bg);color:var(--amber);}
+  .tag.severe{background:var(--red-bg);color:var(--red);}
+
+  /* ---------- callouts ---------- */
+  .callout{
+    border-left:4px solid var(--red);
+    background:var(--red-bg);
+    padding:12px 16px;
+    border-radius:0 8px 8px 0;
+    font-size:13.5px;
+    margin-bottom:16px;
+  }
+  .callout.caution{border-left-color:var(--amber);background:var(--amber-bg);}
+  .callout.note{border-left-color:var(--blue);background:var(--blue-bg);}
+  .callout strong{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+
+  /* ---------- monitoring timeline ---------- */
+  .mon-list{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px;padding-left:22px;}
+  .mon-item{position:relative;padding-bottom:22px;}
+  .mon-item::before{
+    content:"";
+    position:absolute;
+    left:-27px; top:4px;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--teal);
+    border:2px solid var(--paper);
+  }
+  .mon-when{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.03em;}
+  .mon-what{font-size:14.5px;margin-top:2px;}
+
+  footer{
+    max-width:1180px;margin:0 auto;padding:20px 28px 60px 28px;
+    color:#7a7364;font-size:12.5px;border-top:1px solid var(--line);margin-top:20px;
+  }
+
+  @media(max-width:640px){
+    .fbranches{flex-direction:column;align-items:stretch;}
+    header.top{padding:16px 16px 0 16px;}
+    main{padding:20px 16px 60px 16px;}
+  }
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">OPD Quick Reference · Electrolyte Disorders</p>
+    <h1 class="pagetitle">Phosphorus Disorders — Diagnosis &amp; Treatment</h1>
+    <div class="ref-strip">
+      <div class="ref-cell">
+        <div class="ref-label">Normal · Adult</div>
+        <div class="ref-val">2.5 – 4.5 mg/dL (0.81–1.45 mmol/L)</div>
+      </div>
+      <div class="ref-cell">
+        <div class="ref-label">Normal · Infant</div>
+        <div class="ref-val">4.5 – 8.0 mg/dL</div>
+      </div>
+      <div class="ref-cell">
+        <div class="ref-label">Normal · Child (1–15y)</div>
+        <div class="ref-val">3.5 – 6.5 mg/dL</div>
+      </div>
+      <div class="ref-cell">
+        <div class="ref-label">FE PO4 formula</div>
+        <div class="ref-val" style="font-size:14px;">(Uᴾᴼ⁴×Sᴄʳ)/(Sᴾᴼ⁴×Uᴄʳ)×100</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="hypo">Hypophosphatemia</button>
+      <button class="tab-btn" data-tab="hyper">Hyperphosphatemia</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ HYPOPHOSPHATEMIA ============================================================ -->
+  <div class="panel-view active" id="panel-hypo">
+
+    <div class="age-toggle">
+      <button class="age-btn active" data-age="adult" data-scope="hypo">Adult</button>
+      <button class="age-btn" data-age="peds" data-scope="hypo">Pediatric / NICU</button>
+    </div>
+
+    <!-- 1. Definition & severity -->
+    <section class="block">
+      <div class="block-head"><span class="block-num">01</span><h2 class="block-title">Definition &amp; Severity</h2></div>
+      <p class="lede">Serum phosphate &lt; 2.5 mg/dL (0.81 mmol/L) in adults. Severity guides route and speed of correction.</p>
+      <table class="rx">
+        <thead><tr><th>Severity</th><th>Serum PO4</th><th>Typical setting</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag mild">Mild</span></td><td>2.0 – 2.5 mg/dL</td><td>Usually asymptomatic; oral repletion, outpatient monitoring</td></tr>
+          <tr><td><span class="tag mod">Moderate</span></td><td>1.0 – 2.0 mg/dL</td><td>Oral or IV depending on symptoms/intake, at-risk states (refeeding, DKA recovery, alcohol use)</td></tr>
+          <tr><td><span class="tag severe">Severe</span></td><td>&lt; 1.0 mg/dL (&lt;1.5 mg/dL if symptomatic)</td><td>IV repletion, admit, cardiac/respiratory/neuro monitoring</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Watch for</strong>
+        Severe hypophosphatemia can cause muscle weakness, respiratory failure, cardiac dysfunction, rhabdomyolysis, hemolysis, and encephalopathy — treat urgently rather than waiting on the full work-up below.
+      </div>
+    </section>
+
+    <!-- 2. Diagnostic algorithm -->
+    <section class="block">
+      <div class="block-head"><span class="block-num">02</span><h2 class="block-title">Diagnostic Algorithm</h2></div>
+      <p class="lede">First localize the source using urinary fractional excretion of phosphate (FEPO4), then confirm with directed history.</p>
+
+      <div class="flow">
+        <div class="fnode root">Serum phosphate &lt; 2.5 mg/dL (0.81 mmol/L)</div>
+        <div class="fconn"></div><div class="arrow-down"></div>
+        <div class="fnode">History — patient at risk of depletion? (poor intake, GI loss, refeeding, alcohol use, diabetes, recent surgery)</div>
+        <div class="fconn"></div><div class="arrow-down"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="fbranch-label">FE PO4 &lt; 5% (renal conservation intact)</div>
+            <div class="fcard causes">
+              <h4>Decreased intestinal absorption</h4>
+              <ul>
+                <li>Severe dietary phosphate restriction</li>
+                <li>Chronic antacid (phosphate-binder) use</li>
+                <li>Vitamin D deficiency / resistance</li>
+                <li>Chronic diarrhoea, steatorrhoea, malabsorption</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fbranch">
+            <div class="fbranch-label">FE PO4 &gt; 5% (renal wasting)</div>
+            <div class="fcard causes">
+              <h4>Renal losses</h4>
+              <ul>
+                <li>Chronic alcohol use, osmotic diuresis (hyperglycaemia)</li>
+                <li>Acute volume expansion, acetazolamide</li>
+                <li>Primary/secondary hyperparathyroidism</li>
+                <li>Vitamin D deficiency, X-linked hypophosphatemic rickets</li>
+                <li>Oncogenic osteomalacia (FGF23-secreting tumours)</li>
+                <li>Fanconi syndrome (myeloma, Wilson's, cystinosis)</li>
+                <li>Post renal transplant, glucocorticoid therapy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="fconn" style="margin-top:14px;"></div><div class="arrow-down"></div>
+        <div class="fnode" style="background:var(--blue-bg);border-color:var(--blue);color:var(--blue);">Transcellular shift (normal renal handling, no true deficit)</div>
+        <div class="fconn"></div><div class="arrow-down"></div>
+        <div class="fcard" style="max-width:520px;border-left-color:var(--blue);">
+          <ul>
+            <li>Respiratory alkalosis; insulin, glucagon, calcitonin, β-adrenergics</li>
+            <li>Carbohydrate infusions (glucose, fructose, glycerol, lactate)</li>
+            <li>Rapid cellular uptake — hungry bone syndrome, erythropoietin therapy, leukaemic blast crisis, refeeding syndrome</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cause detail lookup -->
+    <section class="block">
+      <div class="block-head"><span class="block-num">03</span><h2 class="block-title">Cause Reference (expand)</h2></div>
+      <details class="cause-detail">
+        <summary>Endocrine / metabolic bone causes</summary>
+        <div class="cause-body">
+          <ul>
+            <li>Primary or secondary hyperparathyroidism</li>
+            <li>Vitamin D deficiency or resistance; vitamin D-resistant (X-linked) rickets</li>
+            <li>Oncogenic osteomalacia: prostatic carcinoma, sclerosing haemangiomas, angiosarcomas, haemangiopericytomas, non-ossifying fibromas</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cause-detail">
+        <summary>Renal tubular causes</summary>
+        <div class="cause-body">
+          <ul>
+            <li>Fanconi syndrome: multiple myeloma, Wilson's disease, cystinosis, hereditary fructose intolerance, amyloidosis</li>
+            <li>Carbonic anhydrase inhibition (acetazolamide), alkaluria</li>
+            <li>Post renal transplantation; glucocorticoid/mineralocorticoid therapy</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cause-detail">
+        <summary>GI / nutritional causes</summary>
+        <div class="cause-body">
+          <ul>
+            <li>Severe dietary phosphate restriction, chronic antacid (phosphate binder) use</li>
+            <li>Chronic diarrhoea, steatorrhoea, malabsorption</li>
+            <li>Extensive burns, pancreatitis (other losses)</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cause-detail">
+        <summary>Acute redistribution triggers</summary>
+        <div class="cause-body">
+          <ul>
+            <li>Respiratory alkalosis; osmotic diuresis from hyperglycaemia; acute volume expansion</li>
+            <li>Refeeding syndrome, hungry bone syndrome after parathyroidectomy</li>
+            <li>Treatment of diabetic ketoacidosis (insulin-driven cellular uptake)</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. Treatment — Adult -->
+    <div class="age-view active" data-age="adult" data-scope="hypo">
+      <section class="block">
+        <div class="block-head"><span class="block-num">04</span><h2 class="block-title">Treatment — Adult</h2></div>
+
+        <div class="callout caution">
+          <strong>Before giving IV phosphate</strong>
+          Avoid in hypercalcemia; use with caution in hypocalcemia (may worsen it); avoid in hyperkalemia or impaired kidney function if using potassium phosphate; doses &gt;30 mmol should run via a central line.
+        </div>
+
+        <table class="rx">
+          <caption>IV repletion — severe hypophosphatemia (serum PO4 &lt; 1.5 mg/dL)</caption>
+          <thead><tr><th>Regimen</th><th>Dose</th><th>Worked example (60 kg)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Standard (textbook) regimen</td>
+              <td>0.32 mmol/kg (9.9 mg/kg) IV over 12 h; repeat every 12 h until serum PO4 &gt; 2 mg/dL</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>If PO4 1.0–1.7 mg/dL</td>
+              <td>0.4 mmol/kg (12.4 mg/kg) over 6 h — max 40 mmol (1238 mg)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>If PO4 &lt; 1.0 mg/dL</td>
+              <td>0.5 mmol/kg (15.5 mg/kg) over 6 h — max 50 mmol (1548 mg)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Local protocol — severe (P &lt;1.5 mg%)</td>
+              <td>5–7 mg/kg phosphorus over 6 h, then continue until PO4 &gt; 1.5 mg/dL</td>
+              <td>4 mL Na-phos/K-phos (1 mL = 3 mmol = 93 mg P) in 1 pint 5% dextrose over 6 h, then 10 mL in 1 L 5% dextrose over next 12–24 h</td>
+            </tr>
+            <tr>
+              <td>Local protocol — mild</td>
+              <td>2–4 mg/kg over 8 h</td>
+              <td>2 mL Na-phos/K-phos over 8 h</td>
+            </tr>
+            <tr>
+              <td>Amrita anaesthesia protocol</td>
+              <td>Wt (kg) × 0.16 = mL potassium phosphate, diluted in 50 mL NS, run at 10 mL/h, repeat 6th hourly (QID)</td>
+              <td>3.2 mL K-phos in 50 mL NS → infuse 10 mL/h, repeat every 6 h</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="rx">
+          <caption>Oral repletion</caption>
+          <thead><tr><th>Preparation</th><th>Dose</th></tr></thead>
+          <tbody>
+            <tr><td>General oral phosphate salts</td><td>30–40 mg/kg/day in 4–5 divided doses</td></tr>
+            <tr><td>Addphos sachet (sodium acid phosphate anhydrous 1.936 g = 500 mg elemental P)</td><td>1 sachet 6th hourly</td></tr>
+            <tr><td>Chronic renal phosphate wasting</td><td>Phosphate salts 20–40 mg/kg/day in 4 divided doses <em>plus</em> calcitriol 20–30 ng/kg/day in 2 divided doses</td></tr>
+            <tr><td>Vitamin D (if deficient)</td><td>800–1000 units daily, may need higher if deficiency confirmed</td></tr>
+            <tr><td>Refeeding syndrome prevention</td><td>0.5–0.8 mmol/kg/day (15–25 mg/kg/day) in IV fluids</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout note">
+          <strong>Renal wasting disorders (XLH, oncogenic osteomalacia)</strong>
+          Usually treated with combined phosphate <em>and</em> calcitriol. Do not give phosphate alone when PTH is elevated — it can worsen secondary hyperparathyroidism. Screen for hypercalciuria at diagnosis; if confirmed and persistent, avoid calcitriol.
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Treatment — Pediatric -->
+    <div class="age-view" data-age="peds" data-scope="hypo">
+      <section class="block">
+        <div class="block-head"><span class="block-num">04</span><h2 class="block-title">Treatment — Pediatric / NICU</h2></div>
+        <p class="lede">Based on Nelson Textbook of Pediatrics dosing.</p>
+        <table class="rx">
+          <caption>IV phosphorus</caption>
+          <thead><tr><th>Salt choice</th><th>Starting dose</th></tr></thead>
+          <tbody>
+            <tr><td>Sodium phosphate <em>or</em> potassium phosphate — choice usually guided by plasma potassium</td><td>0.08–0.16 mmol/kg IV over 6 h</td></tr>
+          </tbody>
+        </table>
+        <table class="rx">
+          <caption>Oral maintenance</caption>
+          <thead><tr><th>Dose</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>2–3 mmol/kg/day in divided doses</td><td>Maintenance requirement varies considerably between patients — titrate to serum level</td></tr>
+          </tbody>
+        </table>
+        <div class="callout caution">
+          <strong>Caution</strong>
+          Choose sodium vs potassium phosphate based on plasma potassium; recheck serum calcium and potassium with each dose adjustment, particularly in neonates and in renal impairment.
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Monitoring -->
+    <section class="block">
+      <div class="block-head"><span class="block-num">05</span><h2 class="block-title">Monitoring</h2></div>
+      <div class="mon-list">
+        <div class="mon-item"><div class="mon-when">During IV repletion</div><div class="mon-what">Recheck serum phosphate, calcium, and potassium every 6–12 h until stable and PO4 &gt; 1.5–2 mg/dL.</div></div>
+        <div class="mon-item"><div class="mon-when">Refeeding / at-risk states</div><div class="mon-what">Check phosphate, potassium, magnesium daily for the first 3–5 days of feeding or insulin therapy.</div></div>
+        <div class="mon-item"><div class="mon-when">Chronic renal wasting on calcitriol + phosphate</div><div class="mon-what">24-hour urinary calcium at baseline and periodically; serum calcium, PTH, and renal function every 3–4 months once stable.</div></div>
+        <div class="mon-item"><div class="mon-when">Transition to oral</div><div class="mon-what">Once serum PO4 stable above target and oral intake tolerated, switch IV to oral and recheck level in 2–3 days.</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================================================ HYPERPHOSPHATEMIA ============================================================ -->
+  <div class="panel-view" id="panel-hyper">
+
+    <div class="age-toggle">
+      <button class="age-btn active" data-age="adult" data-scope="hyper">Adult</button>
+      <button class="age-btn" data-age="peds" data-scope="hyper">Pediatric</button>
+    </div>
+
+    <section class="block">
+      <div class="block-head"><span class="block-num">01</span><h2 class="block-title">Diagnostic Algorithm</h2></div>
+      <p class="lede">Start with kidney function; if normal or mild/moderate impairment, work through PTH and calcium to localize the cause.</p>
+
+      <div class="flow">
+        <div class="fnode root">Measurement of kidney function</div>
+        <div class="fconn"></div><div class="arrow-down"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="fbranch-label">Advanced CKD / ESRD</div>
+            <div class="fcard causes"><h4>Kidney failure</h4><p style="margin:0;">Phosphate retention from reduced GFR — manage per CKD-MBD pathway (below).</p></div>
+          </div>
+          <div class="fbranch">
+            <div class="fbranch-label">Normal / mild-moderate impairment</div>
+            <div class="fcard"><h4>→ Measure PTH</h4></div>
+          </div>
+        </div>
+        <div class="fconn" style="margin-top:14px;"></div><div class="arrow-down"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="fbranch-label">PTH elevated</div>
+            <div class="fcard causes"><ul><li>Acute phosphate load</li><li>Pseudohypoparathyroidism</li></ul></div>
+          </div>
+          <div class="fbranch">
+            <div class="fbranch-label">PTH low / normal</div>
+            <div class="fcard"><h4>→ Measure calcium</h4></div>
+          </div>
+        </div>
+        <div class="fconn" style="margin-top:14px;"></div><div class="arrow-down"></div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="fbranch-label">Calcium low</div>
+            <div class="fcard causes"><ul><li>Hypoparathyroidism</li></ul></div>
+          </div>
+          <div class="fbranch">
+            <div class="fbranch-label">Calcium normal</div>
+            <div class="fcard causes"><ul><li>Familial tumoral calcinosis</li><li>Pseudohyperphosphatemia</li></ul></div>
+          </div>
+          <div class="fbranch">
+            <div class="fbranch-label">Calcium elevated</div>
+            <div class="fcard causes"><ul><li>Vitamin D intoxication</li></ul></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="cause-detail" style="margin-top:18px;">
+        <summary>Other contributing causes to consider</summary>
+        <div class="cause-body">
+          <ul>
+            <li>Respiratory or metabolic acidosis</li>
+            <li>Tumor lysis syndrome / acute kidney injury</li>
+            <li>Diabetic ketoacidosis (before insulin correction)</li>
+            <li>Excess vitamin D supplementation</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="block-num">02</span><h2 class="block-title">General Treatment Principles</h2></div>
+      <div class="callout">
+        <strong>Acute hyperphosphatemia with hypocalcemia</strong>
+        Requires rapid attention — follow serum calcium closely as it can fall further with treatment.
+      </div>
+      <ul style="font-size:14.5px;line-height:1.7;">
+        <li><strong>Treat the underlying cause</strong> first — most reliable route to resolution.</li>
+        <li><strong>Acute exogenous phosphate overload with intact kidney function:</strong> stop supplemental phosphate, start hydration. Volume expansion increases urinary phosphate excretion — watch for dilutional hypocalcemia.</li>
+        <li><strong>Acetazolamide</strong> can be used to further increase urinary phosphate excretion.</li>
+        <li><strong>Severe hyperphosphatemia with reduced kidney function, AKI, or tumor lysis syndrome</strong> may require kidney replacement therapy (dialysis).</li>
+        <li><strong>Respiratory or metabolic acidosis:</strong> correcting the acidosis corrects the phosphate derangement.</li>
+        <li><strong>Diabetic ketoacidosis:</strong> insulin and correction of acidosis rapidly reverse hyperphosphatemia.</li>
+        <li><strong>Familial tumoral calcinosis:</strong> dietary phosphate restriction plus phosphate binders; add chronic acetazolamide if ineffective, to increase urinary phosphate excretion.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="block-num">03</span><h2 class="block-title">Phosphate Binders (CKD / chronic management)</h2></div>
+      <table class="rx">
+        <thead><tr><th>Class</th><th>Agent(s)</th><th>Typical dose</th></tr></thead>
+        <tbody>
+          <tr><td>Calcium-containing</td><td>Calcium carbonate, calcium acetate</td><td>Titrate with meals — keep total elemental calcium (diet + binder) ≤ 2000 mg/day</td></tr>
+          <tr><td>Non-calcium containing</td><td>Sevelamer</td><td>800–1600 mg three times daily with meals</td></tr>
+          <tr><td>Non-calcium containing</td><td>Lanthanum</td><td>1500–3000 mg/day in divided doses; maximum 4500 mg/day</td></tr>
+          <tr><td>Other agents</td><td>Ferric citrate, sucroferric oxyhydroxide</td><td>Per product labeling / renal dietitian guidance</td></tr>
+        </tbody>
+      </table>
+      <div class="callout caution">
+        <strong>Pediatric note</strong>
+        Phosphate binder choice and dosing in children with CKD-MBD should follow pediatric nephrology protocols — calcium-containing binders are used cautiously given risk of vascular calcification; dosing is weight- and GFR-stage based rather than fixed adult doses.
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="block-num">04</span><h2 class="block-title">Monitoring</h2></div>
+      <div class="mon-list">
+        <div class="mon-item"><div class="mon-when">Acute management</div><div class="mon-what">Serum phosphate and calcium every 6–12 h until trending to normal; watch for dilutional hypocalcemia during hydration.</div></div>
+        <div class="mon-item"><div class="mon-when">CKD-MBD / chronic binder therapy</div><div class="mon-what">Serum phosphate, calcium, PTH per CKD stage (roughly every 1–3 months); adjust binder dose to phosphate trend, not a single value.</div></div>
+        <div class="mon-item"><div class="mon-when">Tumor lysis syndrome / AKI</div><div class="mon-what">Phosphate, potassium, calcium, uric acid, and renal function checked frequently (often every 4–6 h) until risk resolves.</div></div>
+        <div class="mon-item"><div class="mon-when">Familial tumoral calcinosis</div><div class="mon-what">Serial phosphate levels on diet + binder therapy; add acetazolamide and reassess if not trending down.</div></div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  OPD reference for adult and pediatric phosphorus disorders — assembled from institutional protocol notes and standard nephrology/pediatric references (Brenner &amp; Rector, Nelson Textbook of Pediatrics). For clinical decision support only; verify doses locally and use clinical judgement, especially in renal impairment, neonates, and critically ill patients.
+</footer>
+
+<script>
+  // Tab switching (hypo/hyper)
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.panel-view').forEach(p=>p.classList.remove('active'));
+      document.getElementById('panel-'+tab).classList.add('active');
+    });
+  });
+
+  // Age toggle (adult/peds) — scoped per tab
+  document.querySelectorAll('.age-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const scope = btn.dataset.scope;
+      const age = btn.dataset.age;
+      document.querySelectorAll('.age-btn[data-scope="'+scope+'"]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.age-view[data-scope="'+scope+'"]').forEach(v=>{
+        v.classList.toggle('active', v.dataset.age===age);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

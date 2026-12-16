@@ -1,0 +1,358 @@
+short stature guidance algo 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short Stature — Interactive Diagnostic Algorithm</title>
+<style>
+  :root{--primary:#145a32;--accent:#1e8449;--warn:#c0392b;--ok:#27ae60;--amber:#b9770e;--bg:#eef3f1;--line:#cdd8d2;--soft:#e8f6ee;--card:#fff;}
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;margin:0;background:var(--bg);color:#1b2b22;line-height:1.5;}
+  header{background:var(--primary);color:#fff;padding:16px 22px;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  header h1{margin:0;font-size:19px;}
+  header p{margin:3px 0 0;font-size:12.5px;opacity:.9;}
+  .wrap{max-width:880px;margin:0 auto;padding:18px;}
+  /* breadcrumb trail */
+  #trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:12px;}
+  .crumb{background:#d6e9de;color:#145a32;padding:3px 10px;border-radius:20px;border:1px solid #b6d4c2;cursor:pointer;}
+  .crumb:hover{background:#c2e0ce;}
+  .crumb .arrow{margin-left:6px;opacity:.5;}
+  /* node card */
+  .node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 3px 10px rgba(0,0,0,.06);animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .step-tag{display:inline-block;background:var(--soft);color:var(--accent);font-size:11.5px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:6px;text-transform:uppercase;}
+  .q{font-size:19px;font-weight:700;margin:12px 0 6px;color:#143d28;}
+  .help{font-size:13px;color:#4a5a50;background:#f6faf7;border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;margin:10px 0 16px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{display:block;width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfc;font-size:14.5px;font-weight:600;color:#1b2b22;cursor:pointer;transition:.12s;}
+  .opt:hover{border-color:var(--accent);background:#eef8f1;transform:translateX(3px);}
+  .opt small{display:block;font-weight:400;color:#5a6b60;font-size:12.5px;margin-top:3px;}
+  .opt.warn:hover{border-color:var(--warn);background:#fdeeec;}
+  /* outcome */
+  .outcome{border-top:6px solid var(--accent);}
+  .outcome.red{border-top-color:var(--warn);}
+  .outcome.amber{border-top-color:var(--amber);}
+  .dx{font-size:22px;font-weight:800;color:#143d28;margin:6px 0;}
+  .dx.red{color:var(--warn);}
+  .dx.amber{color:var(--amber);}
+  .section{margin:14px 0;}
+  .section h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);}
+  .section ul{margin:0;padding-left:20px;}
+  .section li{margin:4px 0;font-size:14px;}
+  .badge{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11.5px;font-weight:700;margin-left:8px;}
+  .badge.red{background:#fdeeec;color:var(--warn);border:1px solid #f1c9c4;}
+  .badge.amber{background:#fdf3e3;color:var(--amber);border:1px solid #f0d9a8;}
+  .badge.green{background:var(--soft);color:var(--accent);border:1px solid #b6d4c2;}
+  .nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .btn{padding:10px 18px;border:none;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn-back{background:#7f8c8d;color:#fff;}
+  .btn-restart{background:var(--primary);color:#fff;}
+  .btn-print{background:var(--accent);color:#fff;}
+  .mini{font-size:11.5px;color:#788;margin-top:18px;border-top:1px dashed var(--line);padding-top:10px;}
+  @media print{header,.nav,#trail,.btn{display:none;}}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header>
+  <h1>SHORT STATURE — Interactive Diagnostic Algorithm</h1>
+  <p>Click through each step → guided to a diagnostic outcome · Paediatric Endocrinology — Ashok Pillai Unit · Based on BSPED 2024 / ESPE framework</p>
+</header>
+
+<div class="wrap">
+  <div id="trail"></div>
+  <div id="stage"></div>
+  <div class="mini">Decision support only — does not replace clinical judgement. SDS thresholds per BSPED 2024 / Endocrine Society. Always measure parents, plot serial growth, and exclude systemic disease before GH-axis testing.</div>
+</div>
+
+<script>
+/* =========================================================================
+   NODE MODEL
+   type 'q'  : question with options -> each option { label, sub, next, cls }
+   type 'dx' : terminal outcome { tone, title, summary, confirm[], manage[], next? }
+========================================================================= */
+const NODES = {
+
+ start:{type:'q',tag:'Step 1 · Define',
+   q:'Is height truly below the short-stature threshold?',
+   help:'Measure accurately (stadiometer), plot on age/sex chart, calculate height SDS. Short stature = height SDS ≤ −2.0 (<3rd centile). Severe = ≤ −3.0.',
+   opts:[
+     {label:'Height SDS ≤ −2.0 (short) or ≤ −3.0 (severe)',sub:'Confirmed short on chart — proceed',next:'proportion'},
+     {label:'Height SDS between −2.0 and 0, but parents worried / dropping centiles',sub:'Borderline — assess growth velocity & MPH first',next:'velocity_borderline'},
+     {label:'Height normal (SDS > −2) and tracking normally',sub:'Not short stature',next:'dx_normal'}
+   ]},
+
+ velocity_borderline:{type:'q',tag:'Step 1b · Pattern',
+   q:'What is the growth pattern over time?',
+   help:'A single measurement matters less than the trajectory. Crossing centiles downward is the key acquired-disease signal.',
+   opts:[
+     {label:'Crossing centiles DOWNWARD (≥1–2 spaces) / GV reduced',sub:'Pathological pattern — investigate',cls:'warn',next:'velocity'},
+     {label:'Tracking steadily along a low-but-stable centile',sub:'Likely constitutional/familial — assess MPH',next:'mph'},
+     {label:'Accelerating (height gain speeding up)',sub:'Consider early/precocious puberty pathway',next:'dx_accel'}
+   ]},
+
+ proportion:{type:'q',tag:'Step 2 · Proportion',
+   q:'Is the child PROPORTIONATE or DISPROPORTIONATE?',
+   help:'Measure sitting height, subischial leg length, arm span. Normal sitting-height:standing ratio ~0.50–0.52 (childhood). >0.60 = short limbs; <0.48 = short trunk.',
+   opts:[
+     {label:'Proportionate (normal body segments)',sub:'Continue endocrine/systemic/genetic workup',next:'pattern'},
+     {label:'Disproportionate — short LIMBS (ratio >0.60)',sub:'e.g. trident hand, rhizomelia',cls:'warn',next:'dx_dysplasia_limb'},
+     {label:'Disproportionate — short TRUNK (ratio <0.48)',sub:'e.g. scoliosis, short spine',cls:'warn',next:'dx_dysplasia_trunk'}
+   ]},
+
+ pattern:{type:'q',tag:'Step 3 · Weight vs Height',
+   q:'How does WEIGHT relate to HEIGHT?',
+   help:'A core branch point. Weight maintained while height falls is the classic endocrine pattern; both falling points to systemic/nutritional disease.',
+   opts:[
+     {label:'Weight PRESERVED / increased, height falling',sub:'Classic endocrine pattern',cls:'warn',next:'endocrine_screen'},
+     {label:'BOTH weight and height low / falling',sub:'Systemic, nutritional or GI cause',next:'systemic_screen'},
+     {label:'Weight appropriate, height proportionately low, child well',sub:'Likely normal variant or genetic',next:'dysmorphism'}
+   ]},
+
+ dysmorphism:{type:'q',tag:'Step 3b · Syndrome screen',
+   q:'Are there dysmorphic features, or is this a short girl?',
+   help:'ALL girls with unexplained short stature need a karyotype to exclude Turner syndrome — even without classic stigmata.',
+   opts:[
+     {label:'Female — short ± delayed puberty / webbed neck / lymphoedema',sub:'Karyotype mandatory',cls:'warn',next:'dx_turner'},
+     {label:'Dysmorphic / triangular face / asymmetry / feeding difficulty',sub:'Consider Silver-Russell / syndromic',cls:'warn',next:'dx_srs'},
+     {label:'Webbed neck + cardiac murmur + ptosis (either sex)',sub:'Consider Noonan',cls:'warn',next:'dx_noonan'},
+     {label:'Madelung deformity / mesomelic / short forearm',sub:'Consider SHOX deficiency',cls:'warn',next:'dx_shox'},
+     {label:'Hyperphagia, hypotonia, obesity, neonatal floppiness',sub:'Consider Prader–Willi',cls:'warn',next:'dx_pws'},
+     {label:'No dysmorphism — proceed to bone age & MPH',sub:'Normal variant vs ISS pathway',next:'mph'}
+   ]},
+
+ mph:{type:'q',tag:'Step 4 · Familial context',
+   q:'How does height compare to mid-parental height (MPH)?',
+   help:'MPH ♂=(F+M+13)/2, ♀=(F+M−13)/2. Measure both parents. Child >2 SDS below MPH SDS = discordant → favours pathology, not familial.',
+   opts:[
+     {label:'Height appropriate FOR MPH (within target range)',sub:'Parents also short; child concordant',next:'boneage_familial'},
+     {label:'Height >2 SDS BELOW MPH (discordant)',sub:'Too short even for the family',cls:'warn',next:'boneage_path'},
+     {label:'Parents normal height, child short, well, no features',sub:'Assess bone age for CDGP vs ISS',next:'boneage_path'}
+   ]},
+
+ boneage_familial:{type:'q',tag:'Step 5 · Bone age',
+   q:'What does the bone age (X-ray left hand/wrist) show?',
+   help:'Greulich–Pyle. BA = CA with height tracking MPH → Familial Short Stature. BA delayed + family history of late puberty → CDGP.',
+   opts:[
+     {label:'Bone age ≈ chronological age; normal velocity; puberty on time',sub:'Final height will match MPH',next:'dx_fss'},
+     {label:'Bone age DELAYED (1–4 yr) + delayed puberty + family history',sub:'Catch-up expected',next:'dx_cdgp'}
+   ]},
+
+ boneage_path:{type:'q',tag:'Step 5 · Bone age & first-line labs',
+   q:'After first-line labs (FBC, CMP, TFT, tTG, IGF-1, karyotype-girls, bone age) — what stands out?',
+   help:'Always exclude systemic disease BEFORE GH-axis testing. Match the abnormal result to its branch below.',
+   opts:[
+     {label:'Low free T4 / high TSH',sub:'Hypothyroidism',cls:'warn',next:'dx_hypothyroid'},
+     {label:'Positive coeliac serology / anaemia / raised inflammatory markers',sub:'Systemic/GI cause',next:'systemic_screen'},
+     {label:'IGF-1 low + reduced growth velocity + no systemic cause',sub:'Proceed to GH-axis testing',cls:'warn',next:'gh_axis'},
+     {label:'Obesity + striae + hypertension + height falling',sub:'Cushing pathway',cls:'warn',next:'dx_cushing'},
+     {label:'All first-line normal, BA delayed, well child',sub:'CDGP likely',next:'dx_cdgp'},
+     {label:'All normal incl. GH later, height ≤ −2.25 SDS, no cause',sub:'Idiopathic short stature',next:'dx_iss'}
+   ]},
+
+ endocrine_screen:{type:'q',tag:'Step 4 · Endocrine pattern',
+   q:'Which endocrine picture fits best?',
+   help:'Weight-up/height-down narrows to three endocrine culprits plus the GH axis.',
+   opts:[
+     {label:'Cold intolerance, constipation, lethargy, low T4 / high TSH',sub:'Hypothyroidism',cls:'warn',next:'dx_hypothyroid'},
+     {label:'Central obesity, striae, moon face, hypertension, advanced/normal BA',sub:'Cushing syndrome',cls:'warn',next:'dx_cushing'},
+     {label:'Proportionate, low IGF-1, neonatal hypoglycaemia/micropenis/midline defect',sub:'GH deficiency pathway',cls:'warn',next:'gh_axis'},
+     {label:'Thyroid & cortisol normal, IGF-1 low, poor velocity',sub:'GH-axis testing',cls:'warn',next:'gh_axis'}
+   ]},
+
+ systemic_screen:{type:'q',tag:'Step 4 · Systemic / nutritional',
+   q:'Which systemic clue is present?',
+   help:'Both weight and height low/falling → look outside the endocrine system first.',
+   opts:[
+     {label:'Chronic diarrhoea / positive tTG / iron deficiency',sub:'Coeliac disease',next:'dx_systemic',data:'Coeliac disease'},
+     {label:'Abdominal pain, blood in stool, raised CRP/ESR, weight loss',sub:'Inflammatory bowel disease',next:'dx_systemic',data:'Inflammatory bowel disease'},
+     {label:'Polyuria, poor growth, acidosis, abnormal renal function',sub:'Chronic kidney disease / RTA',next:'dx_systemic',data:'Chronic renal disease / RTA'},
+     {label:'Cyanosis, murmur, exercise intolerance',sub:'Chronic cardiac/respiratory disease',next:'dx_systemic',data:'Chronic cardiorespiratory disease'},
+     {label:'Restricted intake, neglect, deprivation, poverty',sub:'Nutritional / psychosocial',next:'dx_systemic',data:'Nutritional deprivation / psychosocial short stature'},
+     {label:'SGA at birth with NO catch-up by 2–4 years',sub:'Persistent SGA',cls:'warn',next:'dx_sga'}
+   ]},
+
+ gh_axis:{type:'q',tag:'Step 5 · GH-axis testing',
+   q:'Results of GH stimulation testing (2 separate provocative tests required)?',
+   help:'Prime prepubertal boys (sex steroid) to avoid false positives in CDGP. Peak GH >10 ng/mL excludes GHD; <5 on both = severe GHD; 5–10 = partial. Low IGF-1 + HIGH stimulated GH = GH insensitivity.',
+   opts:[
+     {label:'Peak GH < 5 ng/mL on BOTH tests',sub:'Severe / complete GHD',cls:'warn',next:'ghd_type'},
+     {label:'Peak GH 5–10 ng/mL (partial)',sub:'Partial GHD — confirm & image',cls:'warn',next:'ghd_type'},
+     {label:'Peak GH > 10 ng/mL but IGF-1 very LOW (tall parents)',sub:'GH insensitivity',cls:'warn',next:'dx_laron'},
+     {label:'Peak GH > 10 ng/mL on both, IGF-1 normalises',sub:'GHD excluded',next:'boneage_path'}
+   ]},
+
+ ghd_type:{type:'q',tag:'Step 6 · GHD characterisation',
+   q:'Is GH deficiency isolated or part of multiple pituitary hormone deficiency?',
+   help:'Check other axes (TSH/T4, ACTH/cortisol, gonadotropins, prolactin) and MRI pituitary. Ectopic posterior pituitary / PSIS / small anterior pituitary support the diagnosis.',
+   opts:[
+     {label:'Only GH axis affected; MRI normal or small pituitary',sub:'Isolated GHD',cls:'warn',next:'dx_ighd'},
+     {label:'Multiple axes deficient ± midline/MRI abnormality (PSIS, ectopic post. pituitary, craniopharyngioma)',sub:'MPHD / structural',cls:'warn',next:'dx_mphd'}
+   ]},
+
+ /* ================= OUTCOMES ================= */
+
+ dx_normal:{type:'dx',tone:'green',title:'Not Short Stature',
+   summary:'Height within normal limits and tracking a stable centile. No pathology suggested.',
+   confirm:['Confirm accurate measurement and correct chart','Recalculate height SDS and compare to MPH'],
+   manage:['Reassure family','Plot serial heights; review if velocity falls or centiles cross downward','No investigations indicated']},
+
+ dx_accel:{type:'dx',tone:'amber',title:'Growth Acceleration — assess for early/precocious puberty',
+   summary:'Height velocity increasing. This is not short stature; redirect to the precocious-puberty pathway.',
+   confirm:['Tanner staging','Bone age (often advanced)','Basal LH/FSH ± GnRH stimulation; oestradiol/testosterone'],
+   manage:['Switch to precocious-puberty assessment','Consider causes of accelerated growth (early puberty, hyperthyroidism, exogenous steroids)']},
+
+ dx_fss:{type:'dx',tone:'green',title:'Familial Short Stature (FSS)',
+   summary:'Height appropriate for mid-parental height, normal growth velocity, bone age equal to chronological age, normally timed puberty. No catch-up expected — final height tracks the (low) genetic target.',
+   confirm:['Height consistent with MPH centile','Bone age = chronological age','Normal velocity (≥4–5 cm/yr prepubertal)','First-line labs normal'],
+   manage:['Reassure — normal variant, not a disease','Serial growth monitoring','rhGH NOT indicated','Re-evaluate only if velocity falls or pattern changes']},
+
+ dx_cdgp:{type:'dx',tone:'green',title:'Constitutional Delay of Growth & Puberty (CDGP)',
+   summary:'Delayed bone age (1–4 yr behind CA), height age ≈ bone age, positive family history of late puberty, delayed puberty. Final height usually reaches MPH.',
+   confirm:['Bone age delayed','Family history of delayed puberty (same-sex parent)','First-line labs normal','Distinguish from hypogonadotropic hypogonadism (no puberty by 18 yr)'],
+   manage:['Reassurance + watchful waiting','Optional short induction (low-dose testosterone in boys / oestrogen in girls) for psychosocial distress','Monitor pubertal progression and velocity','Final height prediction from bone age']},
+
+ dx_iss:{type:'dx',tone:'amber',title:'Idiopathic Short Stature (ISS)',
+   summary:'Height SDS ≤ −2.25, normal birthweight and proportions, GH normal on stimulation, no systemic/endocrine/genetic cause identified. Diagnosis of exclusion.',
+   confirm:['All first- and second-line investigations normal','Peak GH > 10 ng/mL','Normal karyotype / SHOX where indicated'],
+   manage:['Shared decision-making re: rhGH (selected cases: predicted adult height <59 in F / <63 in M)','Not routine — discuss benefits/limits with family','Ongoing genetics review as testing evolves (monogenic ISS)']},
+
+ dx_hypothyroid:{type:'dx',tone:'red',title:'Hypothyroidism',tag:'⚠',
+   summary:'Acquired or congenital. Classic: weight maintained/up, height falling, delayed bone age, low free T4 with raised TSH (primary) or low/normal TSH (central).',
+   confirm:['Free T4 ↓, TSH ↑ (primary) — repeat to confirm','Thyroid autoantibodies (autoimmune)','If central hypothyroidism → assess full pituitary axis + MRI'],
+   manage:['Levothyroxine replacement','Expect catch-up growth once euthyroid','Monitor velocity; if no catch-up, reassess for additional pathology']},
+
+ dx_cushing:{type:'dx',tone:'red',title:'Cushing Syndrome',tag:'⚠',
+   summary:'Glucocorticoid excess. Short stature with weight gain, central obesity, striae, hypertension, often exogenous-steroid related but exclude endogenous causes.',
+   confirm:['Review exogenous steroid exposure (commonest)','24-hr urinary free cortisol / overnight 1 mg dexamethasone suppression','Late-night salivary cortisol; ACTH if endogenous suspected','Imaging adrenal/pituitary per source'],
+   manage:['If iatrogenic: rationalise/taper steroids with prescriber','If endogenous: refer for source-directed treatment (surgery)','Growth often resumes once cortisol excess corrected']},
+
+ dx_ighd:{type:'dx',tone:'red',title:'Isolated GH Deficiency',tag:'⚠',
+   summary:'Peak GH < 10 ng/mL on two provocative tests with low IGF-1, reduced velocity, and isolated GH-axis involvement.',
+   confirm:['Two provocative tests concordant','IGF-1 / IGF-BP3 low','MRI pituitary (small anterior pituitary / normal)','Exclude other pituitary axis deficits'],
+   manage:['rhGH 0.03–0.05 mg/kg/day SC','Monitor: height velocity 3-monthly, IGF-1 6-monthly (target 0 to +2 SDS)','Watch for treatment-emergent issues (slipped epiphysis, scoliosis, IIH)','Retest GH status at transition to adult care']},
+
+ dx_mphd:{type:'dx',tone:'red',title:'Multiple Pituitary Hormone Deficiency / Structural',tag:'⚠',
+   summary:'GHD plus deficiency of other pituitary hormones, frequently with structural MRI findings (PSIS, ectopic posterior pituitary, small anterior pituitary) or a mass (craniopharyngioma).',
+   confirm:['Full anterior pituitary assessment (TSH/T4, ACTH/cortisol, gonadotropins, prolactin)','MRI pituitary/hypothalamus','Assess posterior pituitary (DI) if symptomatic','Visual fields/ophthalmology if mass'],
+   manage:['Replace deficient hormones — CORTISOL FIRST before thyroxine','rhGH once other replacement stable','Neurosurgery/oncology referral if tumour','Lifelong multidisciplinary endocrine follow-up']},
+
+ dx_laron:{type:'dx',tone:'red',title:'GH Insensitivity (Laron Syndrome)',tag:'⚠',
+   summary:'Very low IGF-1 despite NORMAL or HIGH stimulated GH — GH receptor / post-receptor defect. Often consanguinity; not tall parents.',
+   confirm:['IGF-1 markedly low with high GH on stimulation','GH-binding protein, ALS, IGF-1 generation test','Genetic testing (GHR and downstream genes)','Refer to specialist centre'],
+   manage:['rhGH is INEFFECTIVE','Recombinant IGF-1 (mecasermin) is the specific therapy','Genetic counselling','Specialist endocrine management']},
+
+ dx_turner:{type:'dx',tone:'red',title:'Turner Syndrome (45,X / mosaic)',tag:'⚠',
+   summary:'Any girl with unexplained short stature — even without classic stigmata. Features may include webbed neck, lymphoedema, short 4th metacarpal, cubitus valgus, delayed/absent puberty.',
+   confirm:['KARYOTYPE (mandatory) — 30+ cells if mosaicism suspected','Echocardiogram (coarctation/bicuspid valve) + cardiac MRI','Renal ultrasound, thyroid function, audiology, coeliac screen','FSH/LH (elevated = gonadal failure)'],
+   manage:['rhGH irrespective of GH-axis status (approved for all)','Oestrogen induction of puberty at appropriate age','Multisystem surveillance (cardiac, renal, ENT, thyroid)','Fertility counselling; clinical genetics referral']},
+
+ dx_shox:{type:'dx',tone:'red',title:'SHOX Haploinsufficiency',tag:'⚠',
+   summary:'Isolated short stature, often with Madelung deformity, mesomelic limb shortening, short forearm, high-arched palate. Spectrum overlaps Léri-Weill dyschondrosteosis.',
+   confirm:['SHOX gene analysis (deletion/mutation)','Skeletal review for Madelung / mesomelia','Sitting-height ratio (mild disproportion)'],
+   manage:['rhGH improves final height (approved indication)','Orthopaedic review for Madelung deformity if symptomatic','Genetic counselling — autosomal pseudodominant inheritance']},
+
+ dx_srs:{type:'dx',tone:'red',title:'Silver–Russell Syndrome / Syndromic',tag:'⚠',
+   summary:'Pre- and postnatal growth restriction, relative macrocephaly, triangular face, prominent forehead, body asymmetry, feeding difficulties.',
+   confirm:['Methylation analysis (11p15 / H19-IGF2 hypomethylation) and UPD7 (maternal)','Chromosomal microarray','Netchine-Harbison clinical scoring','Clinical genetics referral'],
+   manage:['rhGH (as for SGA without catch-up) improves growth','Nutrition/feeding support; consider gastroenterology','Multidisciplinary follow-up; monitor for hypoglycaemia in early childhood']},
+
+ dx_noonan:{type:'dx',tone:'red',title:'Noonan Syndrome',tag:'⚠',
+   summary:'Short stature with characteristic facies, webbed neck, low-set ears, pectus deformity, and congenital heart disease (pulmonary stenosis, HCM). RASopathy.',
+   confirm:['Echocardiogram','Genetic panel (PTPN11, SOS1, RAF1, etc.)','Coagulation screen (bleeding diathesis)','Developmental assessment'],
+   manage:['rhGH used in some centres (growing evidence; not universally approved)','Cardiology surveillance','Clinical genetics referral and family screening']},
+
+ dx_pws:{type:'dx',tone:'red',title:'Prader–Willi Syndrome',tag:'⚠',
+   summary:'Neonatal hypotonia and poor feeding evolving to hyperphagia, obesity, short stature, hypogonadism, learning difficulty.',
+   confirm:['Methylation analysis at 15q11-q13 (SNRPN)','Confirm subtype (deletion / maternal UPD / imprinting defect)'],
+   manage:['rhGH improves growth & body composition (approved)','MANDATORY sleep study + ENT before/early in rhGH (sudden death risk with severe obesity/sleep apnoea — contraindication)','Strict dietary/environmental control of hyperphagia','Multidisciplinary care']},
+
+ dx_dysplasia_limb:{type:'dx',tone:'red',title:'Short-Limb Skeletal Dysplasia',tag:'⚠',
+   summary:'Disproportionate short stature with sitting-height ratio >0.60. Examples: achondroplasia, hypochondroplasia (trident hand, rhizomelic shortening, frontal bossing, midface hypoplasia).',
+   confirm:['Skeletal survey','Targeted gene testing (e.g. FGFR3 for achondroplasia/hypochondroplasia)','Document all four segment measurements','Clinical genetics referral'],
+   manage:['Dysplasia-specific surveillance (e.g. foramen magnum/cervico-medullary in achondroplasia, sleep apnoea)','Disease-modifying therapy where available (e.g. vosoritide in achondroplasia)','Orthopaedic input; rhGH generally NOT first-line']},
+
+ dx_dysplasia_trunk:{type:'dx',tone:'red',title:'Short-Trunk Skeletal Dysplasia',tag:'⚠',
+   summary:'Disproportionate short stature with sitting-height ratio <0.48 (short spine). Examples: spondyloepiphyseal dysplasia (SED), Morquio (MPS IVA).',
+   confirm:['Skeletal survey (spine, epiphyses)','Urine glycosaminoglycans / enzyme assay if MPS suspected','Targeted genetic testing','Ophthalmology, cardiac, cervical spine assessment'],
+   manage:['Cervical spine surveillance (instability risk) — caution with anaesthesia','Enzyme replacement therapy for selected MPS','Orthopaedic and multidisciplinary care','Clinical genetics referral']},
+
+ dx_sga:{type:'dx',tone:'amber',title:'Persistent SGA — No Catch-Up Growth',tag:'⚠',
+   summary:'Born small for gestational age with failure to achieve catch-up by 2–4 years. Height < −2.5 SDS at 2 yr or < −2.0 SDS at 3–4 yr.',
+   confirm:['Confirm birth measurements and gestation','Exclude SRS/imprinting disorder (methylation, microarray) if features present','Assess GH-IGF-1 axis'],
+   manage:['rhGH approved (≈0.035 mg/kg/day) — height <−2.5 SDS at 2 yr or <−2.0 SDS at 3–4 yr','Monitor metabolic risk (insulin resistance) on therapy','Velocity and IGF-1 surveillance']},
+
+ dx_systemic:{type:'dx',tone:'amber',title:'Systemic / Secondary Short Stature',tag:'⚠',
+   summary:'Growth impaired by an underlying chronic systemic, gastrointestinal, renal, cardiorespiratory, nutritional or psychosocial disorder. Typically BOTH weight and height affected.',
+   confirm:['Confirm the specific underlying diagnosis (e.g. coeliac biopsy, IBD endoscopy, renal/cardiac workup)','Assess nutritional status','Exclude concurrent endocrine contribution'],
+   manage:['Treat the underlying disease — growth usually improves with disease control','Nutritional optimisation','rhGH only for specific approved indications (e.g. chronic kidney disease pre-transplant)','Multidisciplinary follow-up']}
+
+};
+
+/* ================= ENGINE ================= */
+let path=['start'];
+
+function render(){
+  const id=path[path.length-1];
+  const node=NODES[id];
+  const stage=document.getElementById('stage');
+  // breadcrumb
+  const trail=document.getElementById('trail');
+  trail.innerHTML=path.map((p,i)=>{
+    const n=NODES[p];
+    const lbl=n.type==='dx'?'🏁 Outcome':(n.tag||'Step');
+    return `<span class="crumb" onclick="goto(${i})">${lbl}${i<path.length-1?'<span class="arrow">›</span>':''}</span>`;
+  }).join('');
+
+  if(node.type==='q'){
+    stage.innerHTML=`
+      <div class="node">
+        <span class="step-tag">${node.tag||''}</span>
+        <div class="q">${node.q}</div>
+        ${node.help?`<div class="help">${node.help}</div>`:''}
+        <div class="opts">
+          ${node.opts.map((o,idx)=>`
+            <button class="opt ${o.cls||''}" onclick="choose(${idx})">
+              ${o.label}${o.sub?`<small>${o.sub}</small>`:''}
+            </button>`).join('')}
+        </div>
+        <div class="nav">
+          ${path.length>1?'<button class="btn btn-back" onclick="back()">← Back</button>':''}
+          <button class="btn btn-restart" onclick="restart()">⟳ Restart</button>
+        </div>
+      </div>`;
+    window._opts=node.opts;
+  } else {
+    const tone=node.tone||'green';
+    stage.innerHTML=`
+      <div class="node outcome ${tone==='red'?'red':tone==='amber'?'amber':''}">
+        <span class="step-tag">Diagnostic Outcome</span>
+        <div class="dx ${tone==='red'?'red':tone==='amber'?'amber':''}">${node.title}
+          ${node.tag?`<span class="badge ${tone==='red'?'red':'amber'}">${node.tag}</span>`:`<span class="badge green">normal variant</span>`}
+        </div>
+        <p style="font-size:14.5px;">${node.summary}</p>
+        ${node.confirm?`<div class="section"><h4>Confirm / next tests</h4><ul>${node.confirm.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+        ${node.manage?`<div class="section"><h4>Management</h4><ul>${node.manage.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+        <div class="nav">
+          <button class="btn btn-back" onclick="back()">← Back</button>
+          <button class="btn btn-restart" onclick="restart()">⟳ New assessment</button>
+          <button class="btn btn-print" onclick="window.print()">🖨 Print outcome</button>
+        </div>
+      </div>`;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i){const o=window._opts[i];path.push(o.next);render();}
+function back(){if(path.length>1){path.pop();render();}}
+function goto(i){path=path.slice(0,i+1);render();}
+function restart(){path=['start'];render();}
+render();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,342 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script></head><body><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1.5rem 0; font-family: var(--font-sans); }
+.section { margin-bottom: 2.5rem; }
+.section-title {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--color-text-secondary); margin-bottom: 0.75rem; padding-bottom: 0.5rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.tbl-wrap { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+col.c-param { width: 20%; }
+col.c-2017 { width: 36%; }
+col.c-2026 { width: 36%; }
+col.c-verdict { width: 8%; }
+th {
+  text-align: left; font-weight: 500; font-size: 11.5px;
+  color: var(--color-text-secondary);
+  padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-secondary);
+}
+th.h-2017 { background: #EAF3DE; color: #3B6D11; }
+th.h-2026 { background: #E6F1FB; color: #185FA5; }
+th.h-verdict { background: var(--color-background-secondary); text-align: center; }
+@media (prefers-color-scheme: dark) {
+  th.h-2017 { background: #27500A; color: #C0DD97; }
+  th.h-2026 { background: #0C447C; color: #B5D4F4; }
+}
+td {
+  padding: 8px 10px; vertical-align: top; line-height: 1.55;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-primary); word-break: break-word;
+}
+tr:last-child td { border-bottom: none; }
+td.changed { background: #FAEEDA; }
+td.same { background: #EAF3DE; }
+td.removed { background: #FCEBEB; }
+@media (prefers-color-scheme: dark) {
+  td.changed { background: #412402; }
+  td.same { background: #173404; }
+  td.removed { background: #501313; }
+}
+.verdict-cell { text-align: center; font-size: 16px; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+}
+.b-new { background: #E6F1FB; color: #185FA5; }
+.b-same { background: #EAF3DE; color: #3B6D11; }
+.b-reversed { background: #FCEBEB; color: #A32D2D; }
+.b-softened { background: #FAEEDA; color: #854F0B; }
+@media (prefers-color-scheme: dark) {
+  .b-new { background: #0C447C; color: #B5D4F4; }
+  .b-same { background: #27500A; color: #C0DD97; }
+  .b-reversed { background: #791F1F; color: #F7C1C1; }
+  .b-softened { background: #633806; color: #FAC775; }
+}
+.legend { display: flex; gap: 12px; margin-bottom: 1rem; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--color-text-secondary); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.dot-changed { background: #FAEEDA; border: 0.5px solid #EF9F27; }
+.dot-same { background: #EAF3DE; border: 0.5px solid #639922; }
+.dot-removed { background: #FCEBEB; border: 0.5px solid #E24B4A; }
+@media (prefers-color-scheme: dark) {
+  .dot-changed { background: #412402; border-color: #EF9F27; }
+  .dot-same { background: #173404; border-color: #639922; }
+  .dot-removed { background: #501313; border-color: #E24B4A; }
+}
+</style>
+
+<div class="wrap">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-same"></div>Unchanged</div>
+  <div class="legend-item"><div class="legend-dot dot-changed"></div>Modified / new evidence</div>
+  <div class="legend-item"><div class="legend-dot dot-removed"></div>Reversed / no longer recommended</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Hypothyroidism — overt &amp; subclinical</div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup><col class="c-param"><col class="c-2017"><col class="c-2026"></colgroup>
+      <thead><tr>
+        <th>Parameter</th>
+        <th class="h-2017">ATA 2017</th>
+        <th class="h-2026">ATA 2026</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>TSH upper limit (no population data)</td>
+          <td class="changed">4.0 mU/L (raised from 2.5 mU/L in 2011)</td>
+          <td class="changed">TSH ≥6 mU/L → treat immediately; TSH &lt;6 mU/L → repeat in 3 weeks first. More nuanced than a single cutoff</td>
+        </tr>
+        <tr>
+          <td>TPOAb status guides SCH treatment?</td>
+          <td class="removed">Yes — stratified by TPOAb. LT4 strongly recommended for TPOAb+ with TSH &gt;4; considered for TPOAb+ with TSH &gt;2.5 or TPOAb− with TSH 4–10</td>
+          <td class="removed"><span class="badge b-reversed">No longer</span> — TPOAb no longer guides LT4 initiation. Timing of diagnosis and TSH level are the sole determinants</td>
+        </tr>
+        <tr>
+          <td>LT4 in SCH: does trimester matter?</td>
+          <td class="changed">Not explicitly stated; treatment generally recommended if criteria met regardless of trimester</td>
+          <td class="changed"><span class="badge b-new">New</span> — LT4 started after first trimester does not improve obstetric or neurocognitive outcomes (CATS, US NIH, Iranian RCTs). First trimester is critical window</td>
+        </tr>
+        <tr>
+          <td>Repeat TFTs before treating mild SCH?</td>
+          <td class="changed">Not recommended — act on first abnormal result</td>
+          <td class="changed"><span class="badge b-new">New</span> — Repeat within 3 weeks for TSH &lt;6 mU/L; up to 75% normalise spontaneously. Avoids overdiagnosis</td>
+        </tr>
+        <tr>
+          <td>LT4 dose for overt hypothyroidism</td>
+          <td class="same">1.6–2.0 mcg/kg/day; increase by ~25–30% in pregnancy</td>
+          <td class="same">1.5–1.7 mcg/kg/day + 20–30% for gestation. Largely unchanged</td>
+        </tr>
+        <tr>
+          <td>LT4 dose for SCH</td>
+          <td class="same">25–50 mcg/day starting dose</td>
+          <td class="same">25–75 mcg/day (slightly wider, weight + TSH guided)</td>
+        </tr>
+        <tr>
+          <td>TSH target on LT4</td>
+          <td class="same">&lt;2.5 mU/L (all trimesters)</td>
+          <td class="same">&lt;2.5 mU/L — unchanged</td>
+        </tr>
+        <tr>
+          <td>LT3/desiccated thyroid</td>
+          <td class="same">Not recommended in pregnancy</td>
+          <td class="same">Still not recommended</td>
+        </tr>
+        <tr>
+          <td>Overtreatment risk (SCH)</td>
+          <td class="changed">Not highlighted</td>
+          <td class="changed"><span class="badge b-new">New warning</span> — LT4 150 mcg/day associated with more ADHD symptoms in offspring. Dose caution emphasized</td>
+        </tr>
+        <tr>
+          <td>Postpartum LT4 (SCH)</td>
+          <td class="changed">Continue; re-evaluate postpartum</td>
+          <td class="changed"><span class="badge b-new">Stronger rec</span> — Cessation trial explicitly recommended; avoid unnecessary chronic LT4</td>
+        </tr>
+        <tr>
+          <td>Euthyroid TPOAb+ women (infertility/recurrent loss)</td>
+          <td class="changed">Insufficient evidence to recommend LT4; no recommendation made</td>
+          <td class="changed"><span class="badge b-reversed">Explicit: do not offer LT4</span> — check TFTs every 3–6 months preconception due to 7–9% risk of developing SCH</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Isolated hypothyroxinemia (IH)</div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup><col class="c-param"><col class="c-2017"><col class="c-2026"></colgroup>
+      <thead><tr>
+        <th>Parameter</th>
+        <th class="h-2017">ATA 2017</th>
+        <th class="h-2026">ATA 2026</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>LT4 in IH?</td>
+          <td class="same">No recommendation — evidence insufficient. 2 RCTs already showing no benefit at time of 2017 guidelines</td>
+          <td class="same">Still no LT4 — confirmed by further data. Treat iron/iodine deficiency instead</td>
+        </tr>
+        <tr>
+          <td>Spontaneous resolution</td>
+          <td class="changed">Not quantified</td>
+          <td class="changed"><span class="badge b-new">New data</span> — 82% resolve on repeat TFT. Reinforces conservative management</td>
+        </tr>
+        <tr>
+          <td>Risk factors highlighted</td>
+          <td class="changed">Iodine deficiency mainly</td>
+          <td class="changed">Expanded: iodine deficiency, iron deficiency, high BMI, twin pregnancy. TPOAb explicitly not a risk factor</td>
+        </tr>
+        <tr>
+          <td>Artifactual fT4 suppression</td>
+          <td class="changed">Not specifically mentioned</td>
+          <td class="changed"><span class="badge b-new">New</span> — Assay interference in pregnancy highlighted as a cause of apparent IH</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Hyperthyroidism — GTT &amp; Graves' disease</div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup><col class="c-param"><col class="c-2017"><col class="c-2026"></colgroup>
+      <thead><tr>
+        <th>Parameter</th>
+        <th class="h-2017">ATA 2017</th>
+        <th class="h-2026">ATA 2026</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>ATD switching: MMI → PTU in T1</td>
+          <td class="changed">Recommended — switch to PTU in 1st trimester</td>
+          <td class="changed"><span class="badge b-softened">Nuanced</span> — Still preferred but acknowledged PTU also teratogenic; cumulative MMI dose &gt;495 mg already increases risk before switch; no clear preference after 16 wks</td>
+        </tr>
+        <tr>
+          <td>Switch back to MMI after T1?</td>
+          <td class="changed">No recommendation made — left to clinician</td>
+          <td class="changed">Avoid switching back unless compelling reason; instability from repeated switches is harmful</td>
+        </tr>
+        <tr>
+          <td>fT3-guided ATD dosing</td>
+          <td class="same">Not recommended — risk fetal hypothyroidism</td>
+          <td class="same">Still explicitly prohibited</td>
+        </tr>
+        <tr>
+          <td>Block-and-replace</td>
+          <td class="same">Contraindicated in pregnancy</td>
+          <td class="same">Still contraindicated — one specific exception now codified: euthyroid/hypothyroid mother with TRAb-driven fetal hyperthyroidism</td>
+        </tr>
+        <tr>
+          <td>Subclinical hyperthyroidism — treatment</td>
+          <td class="same">Generally not recommended</td>
+          <td class="same">Unchanged — observational studies now confirm no adverse outcomes</td>
+        </tr>
+        <tr>
+          <td>GTT — ATD use</td>
+          <td class="changed">Supportive only; ATDs not recommended</td>
+          <td class="changed">Supportive as primary. Low-dose PTU via shared decision-making only in severe, symptomatic GTT — explicit acknowledgement of edge cases</td>
+        </tr>
+        <tr>
+          <td>TRAb/TSI in guiding ATD discontinuation</td>
+          <td class="changed">Mentioned but limited emphasis</td>
+          <td class="changed"><span class="badge b-new">Greater emphasis</span> — TRAb &lt;3× ULN + low dose ATD + euthyroid ≥6 months = lowest relapse risk. More explicit discontinuation criteria</td>
+        </tr>
+        <tr>
+          <td>Surgery timing in Graves'</td>
+          <td class="same">2nd trimester; exceptional circumstances only</td>
+          <td class="same">Same — 2nd trimester if possible; perform at time required if urgent</td>
+        </tr>
+        <tr>
+          <td>Preconception: defer pregnancy after RAI</td>
+          <td class="same">≥6 months after RAI</td>
+          <td class="same">Unchanged — ≥6 months</td>
+        </tr>
+        <tr>
+          <td>Preconception TRAb target</td>
+          <td class="changed">Mentioned; less quantified</td>
+          <td class="changed"><span class="badge b-new">Explicit</span> — TRAb/TSI &lt;3× ULN before conception to reduce fetal/neonatal hyperthyroidism risk</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Thyroid nodules &amp; DTC</div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup><col class="c-param"><col class="c-2017"><col class="c-2026"></colgroup>
+      <thead><tr>
+        <th>Parameter</th>
+        <th class="h-2017">ATA 2017</th>
+        <th class="h-2026">ATA 2026</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>DTC management in pregnancy vs outside pregnancy</td>
+          <td class="same">Most low-risk DTC: defer surgery to postpartum; no impact on outcomes</td>
+          <td class="same">Same principle explicitly reaffirmed: apply the same considerations as outside pregnancy for most DTC</td>
+        </tr>
+        <tr>
+          <td>RAI in pregnancy</td>
+          <td class="same">Absolutely contraindicated</td>
+          <td class="same">Unchanged</td>
+        </tr>
+        <tr>
+          <td>LT4 overtreatment in DTC during pregnancy</td>
+          <td class="changed">TSH suppression per risk; less explicit on overtreatment harm</td>
+          <td class="changed"><span class="badge b-new">Explicit warning</span> — overtreatment increases PIH, pre-eclampsia, preterm birth, adverse neurodevelopment. Risk-based balance emphasized</td>
+        </tr>
+        <tr>
+          <td>MicroPTC behavior in pregnancy</td>
+          <td class="changed">General advice to monitor; limited quantitative data</td>
+          <td class="changed"><span class="badge b-new">Data added</span> — only 8% grow ≥3 mm during gestation; majority stable or shrink. Supports conservative approach</td>
+        </tr>
+        <tr>
+          <td>Breastfeeding after thyroid surgery</td>
+          <td class="changed">24-hr breastmilk discard advised</td>
+          <td class="changed"><span class="badge b-reversed">Reversed</span> — Breastfeed as soon as awake enough to hold baby. No routine discard after surgery alone</td>
+        </tr>
+        <tr>
+          <td>Breastfeeding after RAI/radiopharmaceuticals</td>
+          <td class="changed">Duration of cessation not well specified</td>
+          <td class="changed"><span class="badge b-new">More detailed</span> — Specific cessation durations by radiopharmaceutical type now provided</td>
+        </tr>
+        <tr>
+          <td>ATNs — preconception management</td>
+          <td class="changed">Limit ATDs; definitive treatment preferred</td>
+          <td class="changed">More explicit — ATDs not appropriate long-term for ATNs planning pregnancy; surgery/ablation before conception. RFA/ethanol mentioned as emerging</td>
+        </tr>
+        <tr>
+          <td>Molecular markers for nodules in pregnancy</td>
+          <td class="changed">Not validated; caution advised</td>
+          <td class="changed">Explicitly not validated in pregnancy — do not use</td>
+        </tr>
+        <tr>
+          <td>Targeted therapies for advanced DTC</td>
+          <td class="changed">Generally contraindicated; limited guidance</td>
+          <td class="changed">Most contraindicated; multidisciplinary management mandated; specific agents discussed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Postpartum thyroid dysfunction</div>
+  <div class="tbl-wrap">
+    <table>
+      <colgroup><col class="c-param"><col class="c-2017"><col class="c-2026"></colgroup>
+      <thead><tr>
+        <th>Parameter</th>
+        <th class="h-2017">ATA 2017</th>
+        <th class="h-2026">ATA 2026</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Postpartum thyroiditis counselling</td>
+          <td class="changed">Diagnose and manage; limited SDM emphasis</td>
+          <td class="changed"><span class="badge b-new">Enhanced</span> — Shared decision-making explicitly emphasised; patient education on symptoms, signs, natural time course as core component of care</td>
+        </tr>
+        <tr>
+          <td>LT4 cessation trial postpartum (SCH treated in pregnancy)</td>
+          <td class="changed">Re-evaluate postpartum; implied</td>
+          <td class="changed"><span class="badge b-new">Explicit rec</span> — Formal cessation trial recommended; avoid chronic LT4 without confirmed persistent need</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+</body></html>

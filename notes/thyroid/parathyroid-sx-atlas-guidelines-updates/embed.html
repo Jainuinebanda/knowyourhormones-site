@@ -1,0 +1,494 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head><body>
+<title>Parathyroidectomy Aftercare Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: clinical reference atlas — sticky section rail, single reading column, tables in scroll wells */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#14232b; --muted:#566a74; --line:#d6dfe3;
+  --accent:#0f6a73; --accent-soft:#e1eff0; --ca:#b5651d; --ca-soft:#f8ecdf;
+  --ok:#2f7d4a; --warn:#a86a00; --crit:#b3261e;
+  --f-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#16222a; --ink:#e3ecef; --muted:#93a7b0; --line:#2a3a43;
+  --accent:#5ec3cb; --accent-soft:#183238; --ca:#e3a15e; --ca-soft:#33261a;
+  --ok:#6cc58d; --warn:#e2b04e; --crit:#f08a82; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#16222a; --ink:#e3ecef; --muted:#93a7b0; --line:#2a3a43;
+  --accent:#5ec3cb; --accent-soft:#183238; --ca:#e3a15e; --ca-soft:#33261a;
+  --ok:#6cc58d; --warn:#e2b04e; --crit:#f08a82; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:40px 28px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:14px 0 12px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--muted);font-size:17px;margin:0}
+.meta{margin-top:18px;font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.rail .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.rail a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px}
+nav.rail a:hover,nav.rail a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{padding-block:12px 64px}
+section{padding-block:36px 8px;scroll-margin-top:60px}
+.part{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ca)}
+h2{font-family:var(--f-display);font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:6px 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:30px 0 10px;text-wrap:balance}
+h4{font-size:15px;margin:20px 0 6px;color:var(--accent)}
+p,li{max-width:72ch}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+strong{font-weight:700}
+.num{font-family:var(--f-mono);font-size:.92em;font-variant-numeric:tabular-nums}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.tl > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.tl h4{margin-top:0}
+.tl p{margin:0;font-size:15px}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.guide{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0}
+.guide .src{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.callout{background:var(--ca-soft);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:15px}
+.callout b{color:var(--ca)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.p-ok{color:var(--ok)} .p-warn{color:var(--warn)} .p-crit{color:var(--crit)}
+/* HBS scorer */
+.scorer{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media (max-width:720px){.scorer{grid-template-columns:1fr}}
+.scorer label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}
+.scorer label:last-of-type{border-bottom:0}
+.scorer input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.result{border-radius:10px;padding:16px;background:var(--accent-soft);min-width:0}
+.result .score{font-family:var(--f-mono);font-size:42px;font-weight:600;line-height:1}
+.result .tier{font-weight:700;margin:6px 0 8px}
+.result ul{font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps > li{counter-increment:s;position:relative;padding-left:42px;margin:14px 0}
+.steps > li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-mono);font-size:13px;font-weight:600;display:grid;place-items:center}
+.phase{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ca);margin:26px 0 4px}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--muted)}
+footer .src li{max-width:none;word-break:break-word}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>@thesugardoc</span><span>Dr Rohil Jain · Endocrinology</span></div>
+    <h1>Parathyroidectomy Aftercare Atlas</h1>
+    <p class="lede">Post-operative protocols across international guidelines, the pitfalls of PTH measurement, and options for permanent hypoparathyroidism after surgery for primary hyperparathyroidism. Written for endocrine teaching in Indian practice.</p>
+    <div class="meta">Evidence reviewed to October 2026 · For education, not a substitute for local protocols</div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="wrap">
+    <a href="#guidelines">Guidelines</a>
+    <a href="#iopth">IOPTH criteria</a>
+    <a href="#hbs">Hungry bone</a>
+    <a href="#followup">Follow-up</a>
+    <a href="#pth">PTH pitfalls</a>
+    <a href="#hypopara">Permanent hypopara</a>
+    <a href="#protocol">Take-home protocol</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="guidelines">
+  <div class="part">Part 1 · Post-operative care</div>
+  <h2>What the guidelines say after the gland comes out</h2>
+  <p>No single guideline lays out a complete post-parathyroidectomy protocol. Surgical societies cover operative detail, the International Workshops cover who needs surgery, and post-op calcium handling is largely local practice built on observational data.</p>
+
+  <div class="tl">
+    <div><h4>Shared ground</h4><p>Cure is eucalcaemia at 6 months or later. Vitamin D should be measured and repleted. Calcium should be checked before discharge.</p></div>
+    <div><h4>Main disagreement</h4><p>AAES recommends IOPTH for focused surgery. NICE advises against IOPTH in first-time surgery and relies on pre-discharge calcium and PTH instead.</p></div>
+    <div><h4>Indian context</h4><p>More advanced disease, high ALP and vitamin D deficiency make hungry bone syndrome more common, so risk-based pre-emptive treatment fits better than routine low-dose calcium.</p></div>
+  </div>
+
+  <div class="guide">
+    <h3>AAES 2016 (USA)</h3>
+    <div class="src">Wilhelm et al., JAMA Surg 2016;151:959–968 · ACP grading</div>
+    <ul>
+      <li>Pre-op: 25(OH)D, 24-h urine calcium, three-site DXA; replete vitamin D (strong recommendation, moderate evidence).</li>
+      <li>Minimally invasive parathyroidectomy should use IOPTH via a reliable protocol.</li>
+      <li>Post-op: watch for haematoma and hypocalcaemia; calcium supplementation may be indicated.</li>
+      <li>Recommendation 14-6: give vitamin D after successful surgery if deficient (strong, moderate).</li>
+      <li>Same-day discharge acceptable for selected uncomplicated focused operations.</li>
+      <li><b>Cure</b>: normal calcium at 6 months. <b>Persistent</b>: never normocalcaemic within 6 months. <b>Recurrent</b>: hypercalcaemia after 6 months of normocalcaemia.</li>
+    </ul>
+  </div>
+
+  <div class="guide">
+    <h3>NICE NG132 2019 (UK, BAETS works within it)</h3>
+    <div class="src">NICE guideline NG132 · NHS GIRFT PHPT pathway 2025</div>
+    <ul>
+      <li>Measure albumin-adjusted calcium and PTH before discharge as a baseline.</li>
+      <li>Measure albumin-adjusted calcium 3–6 months after surgery; normal means success.</li>
+      <li>Do not use intraoperative PTH in first-time parathyroid surgery.</li>
+      <li>Failed surgery goes to specialist MDT review; re-operation only at a reoperative centre.</li>
+      <li>GIRFT recommends surgeons performing more than 20 parathyroidectomies a year.</li>
+    </ul>
+  </div>
+
+  <div class="guide">
+    <h3>Fifth International Workshop 2022</h3>
+    <div class="src">Bilezikian et al., JBMR 2022;37:2293–2314 · GRADE</div>
+    <ul>
+      <li>Surgery indicated in asymptomatic PHPT if: calcium <span class="num">&gt;1 mg/dL</span> above ULN; T-score <span class="num">≤ −2.5</span> or vertebral fracture; CrCl <span class="num">&lt;60 mL/min</span>, stones, nephrocalcinosis or hypercalciuria (<span class="num">&gt;250</span> mg/day women, <span class="num">&gt;300</span> mg/day men); or age <span class="num">&lt;50</span>.</li>
+      <li>No surgical guideline for normocalcaemic PHPT.</li>
+      <li>Pregnancy: second-trimester surgery if calcium &gt;1 mg/dL above ULN; ultrasound-only imaging.</li>
+      <li>Does not set a post-op calcium or PTH timetable.</li>
+    </ul>
+  </div>
+
+  <div class="guide">
+    <h3>Europe, China, Asia-Pacific, India</h3>
+    <div class="src">ESE PARAT 2021 · French SFE-AFCE-SFMN 2024 · Chinese consensus 2020</div>
+    <ul>
+      <li><b>ESE 2021</b>: high HBS risk means calcium checks several times a day in the first post-op days.</li>
+      <li><b>France 2024</b>: suspect HBS with major skeletal damage or severe vitamin D deficiency; post-op PTH within 24 h.</li>
+      <li><b>China</b>: 2020 perioperative consensus advises vitamin D for deficient patients to prevent post-op secondary HPT; calcium at 6 and 24 h in total parathyroidectomy guidance.</li>
+      <li><b>Japan, Korea</b>: endorse the 2022 international hypoparathyroidism guidance; no separate post-op protocol found.</li>
+      <li><b>Australia/NZ, India</b>: no published society post-op protocol found. Indian cohorts describe frequent osteitis fibrosa cystica, palpable adenomas and common HBS.</li>
+    </ul>
+  </div>
+
+  <h3>Side-by-side comparison</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Domain</th><th>AAES 2016</th><th>NICE 2019</th><th>Workshop 2022</th><th>Europe</th><th>India (practice)</th></tr></thead>
+      <tbody>
+        <tr><td>IOPTH</td><td>Recommended for focused surgery</td><td>Not in first-time surgery</td><td>Not specified</td><td>Widely used</td><td>Tertiary centres; cost-limited</td></tr>
+        <tr><td>Pre-op vitamin D</td><td>Measure and replete</td><td>Measure and correct</td><td>Replete to ≥20–30 ng/mL</td><td>Replete</td><td>Replete; deficiency often severe</td></tr>
+        <tr><td>Post-op Ca/PTH</td><td>No fixed timetable</td><td>Ca + PTH before discharge</td><td>Not specified</td><td>Several times daily if HBS risk</td><td>6 h, POD1, daily if high risk</td></tr>
+        <tr><td>Discharge</td><td>Same-day in selected cases</td><td>Not specified</td><td>—</td><td>Usually overnight</td><td>24–72 h; longer if HBS</td></tr>
+        <tr><td>Supplements</td><td>May be indicated</td><td>Local protocol</td><td>—</td><td>Risk-based</td><td>Risk-based calcium ± calcitriol</td></tr>
+        <tr><td>Cure</td><td>Eucalcaemia &gt;6 months</td><td>Normal Ca at 3–6 months</td><td>Eucalcaemia ≥6 months</td><td>≥6 months</td><td>≥6 months</td></tr>
+        <tr><td>Long-term</td><td>Annual Ca; DXA at 1–2 y</td><td>Annual Ca (audit reading)</td><td>Repeat DXA</td><td>Individualised</td><td>Ca/PTH at 1, 3, 6, 12 mo; DXA at 1–2 y</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="iopth">
+  <div class="part">Part 1 · Intraoperative PTH</div>
+  <h2>IOPTH criteria and their accuracy</h2>
+  <p>Performance figures are from Barczyński 2009, 260 focused operations.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Criterion</th><th>Definition</th><th>Performance</th></tr></thead>
+      <tbody>
+        <tr><td>Miami</td><td>&gt;50% fall at 10 min from the highest of pre-incision or pre-excision value</td><td>Accuracy <span class="num">97.3%</span>, sensitivity 97.6%, specificity 93.3%</td></tr>
+        <tr><td>Vienna</td><td>≥50% fall at 10 min from the pre-incision baseline</td><td>Accuracy <span class="num">92.3%</span>; best PPV (0.98) in 2025 network meta-analysis</td></tr>
+        <tr><td>Rome</td><td>&gt;50% fall into normal range at 20 min and/or ≤7.5 ng/L below the 10-min value</td><td>Accuracy <span class="num">83.8%</span>; best for multigland disease</td></tr>
+        <tr><td>Halle</td><td>Fall to ≤35 ng/L at 15 min</td><td>Accuracy <span class="num">65%</span>; most conservative</td></tr>
+        <tr><td>Mayo</td><td>&gt;50% fall and normal or near-normal PTH at 10 min</td><td>Sensitivity 96%, PPV 99%, accuracy 95%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Vienna accuracy rises with baseline PTH: 82.9% if &lt;100 pg/mL, 94.6% if &gt;400 pg/mL.</li>
+    <li>A fall greater than 80% at 10 minutes predicted early hypocalcaemia in one series. It reflects suppressed remaining glands plus skeletal uptake, not permanent hypoparathyroidism.</li>
+    <li>A PTH that falls but stays above the ULN predicts later normocalcaemic PTH elevation.</li>
+    <li>Without IOPTH, the pre-discharge PTH is the only early biochemical check of cure.</li>
+  </ul>
+</section>
+
+<section id="hbs">
+  <div class="part">Part 1 · Hypocalcaemia</div>
+  <h2>Hungry bone syndrome</h2>
+  <div class="tl">
+    <div><h4>Incidence</h4><p>Pooled <span class="num">15.9%</span> in PHPT (95% CI 8.6–39.1) vs 43.6% in secondary HPT. Western series 4–13%. Small Indian cohort (n=25): nearly one-third.</p></div>
+    <div><h4>Working definition</h4><p>Corrected Ca <span class="num">&lt;8.4 mg/dL</span> (2.1 mmol/L) beyond day 4, with low phosphate and Mg, rising ALP, and normal or high PTH.</p></div>
+    <div><h4>Key distinction</h4><p>Low PTH with low Ca points to hypoparathyroidism. Normal or high PTH with low Ca and low phosphate is HBS.</p></div>
+  </div>
+
+  <h3>Risk factors</h3>
+  <ul>
+    <li>Pre-op ALP ≥200 IU/L (71% sensitivity, 72% specificity in an Indian cohort)</li>
+    <li>High PTH (above roughly 330–424 pg/mL in several series) and a &gt;90% PTH fall</li>
+    <li>Large or giant adenoma</li>
+    <li>Radiological bone disease: osteitis fibrosa cystica, brown tumours (OR 3.2 in a 2026 cohort)</li>
+    <li>Low BMD, low 25(OH)D, low Mg, low albumin, younger age</li>
+    <li>High bone formation markers (P1NP, bone ALP, osteocalcin)</li>
+    <li>Pre-op bisphosphonate associated with more HBS in one retrospective series, probably confounded by disease severity</li>
+  </ul>
+
+  <h3>Bedside HBS risk flag</h3>
+  <p>A teaching aid that combines the risk factors above. It is not a validated score.</p>
+  <form class="scorer" id="scorer" onsubmit="event.preventDefault()">
+    <div>
+      <label for="r1"><input type="checkbox" id="r1"> ALP ≥200 IU/L or more than 2× the lab ULN</label>
+      <label for="r2"><input type="checkbox" id="r2"> PTH ≥10× ULN or above 500–1000 pg/mL</label>
+      <label for="r3"><input type="checkbox" id="r3"> Radiological bone disease or T-score ≤ −2.5</label>
+      <label for="r4"><input type="checkbox" id="r4"> 25(OH)D below 20 ng/mL</label>
+      <label for="r5"><input type="checkbox" id="r5"> Adenoma &gt;3 cm or &gt;2–3 g, or calcium &gt;12 mg/dL</label>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="score" id="score">0</div>
+      <div class="tier" id="tier">Low risk</div>
+      <ul id="plan"></ul>
+    </div>
+  </form>
+
+  <h3>Management</h3>
+  <p>Extrapolated from case series and expert consensus. No randomised trial supports a specific regimen.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Step</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-op</td><td>Cholecalciferol 60,000 IU weekly ×8 or equivalent (caution if Ca &gt;12 mg/dL), aiming for 25(OH)D ≥20–30 ng/mL. Correct Mg. Consider calcitriol 0.5–1 µg/day for 24–72 h before surgery if very high risk.</td></tr>
+        <tr><td>Monitoring</td><td>Ca (ideally ionised) at 6 h, then every 6–12 h for 72 h if high risk. Daily phosphate, Mg, ALP. PTH on POD1.</td></tr>
+        <tr><td>IV calcium</td><td>If symptomatic or Ca &lt;7.5 mg/dL: 10% calcium gluconate (about 93 mg elemental Ca per 10 mL), 10–20 mL over 10–20 min. Then infusion of <span class="num">0.5–1.5 mg/kg/h</span> elemental Ca (10 ampoules in 1 L D5W/NS ≈ 0.9 mg/mL), titrated to Ca every 4–6 h. Central line for high concentrations.</td></tr>
+        <tr><td>Oral</td><td>Elemental calcium 3–6 g/day divided, up to 6–12 g/day in severe HBS. Calcitriol 0.5–1 µg twice daily, up to 2–4 µg/day.</td></tr>
+        <tr><td>Magnesium</td><td>If &lt;0.7 mmol/L: MgSO₄ 1–2 g IV over 1 h, repeat as needed, then oral. Low Mg causes PTH resistance.</td></tr>
+        <tr><td>Phosphate</td><td>Do not replace routinely; it worsens hypocalcaemia.</td></tr>
+        <tr><td>Duration</td><td>Weeks to months. Taper calcitriol first as ALP falls. Weekly Ca, phosphate, ALP after discharge until stable.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><b>Caution.</b> Very high cumulative IV calcium (around 16 ampoules a day) has been linked to pulmonary calcification in case reports.</div>
+
+  <h3>Same-day vs overnight discharge</h3>
+  <ul>
+    <li>Same-day discharge is safe for low-risk single-adenoma focused surgery with a satisfactory IOPTH fall. In 3,000 consecutive patients discharged within 2.5 h, 0.2% needed IV calcium and none was readmitted.</li>
+    <li>Do not discharge patients at risk of HBS on the same day.</li>
+    <li>Suggested Indian discharge criteria: asymptomatic; Ca stable or rising on two readings ≥12 h apart; no IV calcium for ≥24 h; on an affordable oral regimen; Ca check booked within 48–72 h.</li>
+  </ul>
+</section>
+
+<section id="followup">
+  <div class="part">Part 1 · After discharge</div>
+  <h2>Elevated PTH, cure and long-term follow-up</h2>
+  <h3>Normocalcaemic elevated PTH after surgery</h3>
+  <ul>
+    <li>Incidence 3–46%, depending on timing: 45.3% at 1 month, 39.1% at 6 months, 9.9% at a median 12 months.</li>
+    <li>Causes: vitamin D deficiency, skeletal remineralisation, reduced eGFR, PTH set-point change, assay effects, and rarely persistent autonomous tissue.</li>
+    <li>Usually benign. In one series only 4.8% recurred (estimated 5-year recurrence 4.7%). Persistently high PTH and calcium ≥9.7 mg/dL carry more risk.</li>
+    <li>Predictors: pre-op PTH ≥191 pg/mL (OR 8.8); POD1 PTH ≥16.4 pg/mL (OR 12.5).</li>
+    <li>Approach: check 25(OH)D, eGFR, Mg, ionised Ca; replete vitamin D; calcium intake about 1,000 mg/day; repeat at 3–6 months, then annually. Re-image only if calcium rises.</li>
+  </ul>
+  <h3>Follow-up schedule</h3>
+  <ul>
+    <li>Calcium (± PTH) at 1–2 weeks, 3 months and 6 months (cure test), then annually.</li>
+    <li>Lifelong annual calcium in multigland or familial disease; late recurrence has been reported after 12 years.</li>
+    <li>Repeat DXA at 1–2 years. Gains are greatest at cortical sites and guide whether bone therapy is still needed.</li>
+    <li>Persistent or recurrent disease: confirm biochemistry, exclude FHH and secondary causes, re-localise, refer to a high-volume reoperative surgeon. Cinacalcet bridges inoperable patients.</li>
+  </ul>
+</section>
+
+<section id="pth">
+  <div class="part">Part 2 · Laboratory</div>
+  <h2>Pitfalls of PTH testing</h2>
+  <p>A PTH value only means something alongside its assay, sample type, timing and the calcium drawn with it.</p>
+
+  <h3>Analytical</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Issue</th><th>What happens</th><th>Practical impact</th></tr></thead>
+      <tbody>
+        <tr><td>Assay generation</td><td>2nd-generation "intact" assays also detect C-terminal fragments, mainly PTH(7-84). 3rd-generation assays target PTH(1-84) but also detect amino-PTH.</td><td>3rd-generation values are about 15% lower without CKD and 50–70% of 2nd-generation values in CKD. A 3rd:2nd ratio &gt;1 is a parathyroid carcinoma clue.</td></tr>
+        <tr><td>Fragment build-up in CKD</td><td>C-terminal fragments are cleared by the kidney and accumulate.</td><td>2nd-generation assays overestimate active PTH; confounds post-op elevated PTH in low eGFR.</td></tr>
+        <tr><td>No standardisation</td><td>IFCC proposes calibration to WHO standard 95/646 and an LC-MS/MS reference method. Method slopes range 0.50–2.2.</td><td>Up to 40% between-assay variation even when calibrated to 95/646.</td></tr>
+        <tr><td>Reference ranges</td><td>ULN varies roughly 50–90 pg/mL by assay. Ranges built in vitamin D-deficient populations run 20–30% higher.</td><td>Many Indian lab ranges are inflated by local vitamin D deficiency.</td></tr>
+        <tr><td>Fold-over-ULN</td><td>PTH ×ULN and published cut-offs depend on the lab and assay.</td><td>Not transferable between labs. Use one lab for serial values and record the assay.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Pre-analytical</h3>
+  <ul>
+    <li><b>Sample type</b>: EDTA plasma is stable up to 48 h at room temperature and is the IFCC recommendation. Serum falls significantly after 2 h in plain tubes and 4 h in gel tubes. Serum and plasma values differ, so don't mix them in serial monitoring.</li>
+    <li><b>Centrifugation</b>: separate within about 2 h. This matters where samples are batched or transported.</li>
+    <li><b>Timing</b>: circadian rhythm with nocturnal and early-morning peaks; meals and calcium intake also shift values. Sample fasting in the morning at a consistent time.</li>
+    <li><b>Biological variation</b>: within-subject CV about 20–30%. In dialysis patients the least significant change was 83.7%.</li>
+    <li><b>Half-life</b>: PTH(1-84) clears in about 2–4 minutes, which makes the 10-minute IOPTH read possible. Fragments clear far more slowly, so 2nd-generation assays may show a slower fall.</li>
+    <li><b>IOPTH sampling</b>: peripheral vein or dedicated arterial line. Infusion-contaminated lines, ipsilateral jugular draws, gland manipulation, haemolysis, and switching tubes or analysers all distort the comparison.</li>
+  </ul>
+
+  <h3>Interference</h3>
+  <div class="tl">
+    <div><h4>Biotin</h4><p>High-dose biotin (5–10 mg hair and nail supplements) gives <b>falsely low</b> PTH on streptavidin-based assays. Effect lasted up to 15 days in ESRD. Stop for ≥72 h.</p></div>
+    <div><h4>Heterophile antibodies</h4><p>Usually <b>falsely high</b>. Clues: value doesn't fit calcium, non-linear on dilution, falls with blocking tubes, platforms disagree.</p></div>
+    <div><h4>Macro-PTH</h4><p>Reported PTH of 1250 pg/mL with normal calcium, confirmed by PEG precipitation. A cause of spurious normocalcaemic PHPT.</p></div>
+    <div><h4>Hook effect</h4><p>Possible at extreme PTH in carcinoma. Ask for dilution if the clinical picture exceeds the reported value.</p></div>
+  </div>
+
+  <h3>Interpretation</h3>
+  <ul>
+    <li><b>Drugs</b>: thiazides raise calcium; lithium raises PTH and calcium (hyperparathyroidism about 4% in users vs 0.5%, multigland in about half); bisphosphonates and denosumab raise PTH.</li>
+    <li><b>Normocalcaemic PHPT</b> is a diagnosis of exclusion: repeated normal total and ionised calcium with high PTH after excluding 25(OH)D &lt;20–30 ng/mL, eGFR &lt;60, malabsorption, low calcium intake, renal calcium leak, drugs and assay interference.</li>
+    <li><b>Vitamin D</b>: interpret PTH only after repletion and measure both together.</li>
+    <li><b>Single POD1 PTH</b>: the &lt;10–15 pg/mL cut-offs come from thyroidectomy studies. After adenoma excision, a low PTH usually means temporary suppression of normal glands. In the source study, no adenoma patient with PTH &lt;15 pg/mL became hypocalcaemic.</li>
+    <li>The Workshop rule that PTH &gt;10 pg/mL at 12–24 h virtually excludes long-term hypoparathyroidism applies to total thyroidectomy.</li>
+    <li>Elevated PTH with normal calcium after surgery is usually physiological. Don't call it failure without hypercalcaemia.</li>
+  </ul>
+
+  <div class="callout"><b>Lab hygiene for every PTH:</b> EDTA plasma, morning fasting, separated within 2 h, same lab and assay generation, biotin stopped ≥72 h, paired with calcium, creatinine, 25(OH)D and Mg. If PTH and calcium don't fit, ask for dilution, heterophile blocking, PEG precipitation or another platform.</div>
+</section>
+
+<section id="hypopara">
+  <div class="part">Part 3 · Chronic hypoparathyroidism</div>
+  <h2>When the parathyroids don't recover</h2>
+  <div class="tl">
+    <div><h4>Definition</h4><p>Permanent after <span class="num">6 months</span> (ESE 2015/2025) or <span class="num">12 months</span> (2022 International Workshop) of low PTH needing treatment.</p></div>
+    <div><h4>Incidence</h4><p>Under 1% after single-adenoma parathyroidectomy. About 1–7% after total thyroidectomy.</p></div>
+    <div><h4>Higher risk</h4><p>Bilateral exploration, subtotal or total parathyroidectomy (MEN1, hyperplasia), re-operation, combined thyroidectomy. Autotransplant devascularised glands.</p></div>
+  </div>
+
+  <h3>Conventional therapy (first line)</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Component</th><th>Practical dosing and notes</th></tr></thead>
+      <tbody>
+        <tr><td>Calcium carbonate</td><td>40% elemental; take with meals. 500–1,000 mg elemental two to three times daily. Also binds dietary phosphate.</td></tr>
+        <tr><td>Calcium citrate</td><td>21% elemental. Prefer with PPIs, achlorhydria, bariatric surgery, constipation or stones.</td></tr>
+        <tr><td>Calcitriol</td><td><span class="num">0.25–2 µg/day</span> divided (half-life about 5–8 h).</td></tr>
+        <tr><td>Alfacalcidol</td><td>About 1.5–2× the calcitriol dose (<span class="num">0.5–4 µg/day</span>). Cheap and widely available in India.</td></tr>
+        <tr><td>Cholecalciferol</td><td>Keep 25(OH)D ≥30 ng/mL: 1,000–2,000 IU/day or 60,000 IU monthly.</td></tr>
+        <tr><td>Thiazide + low salt</td><td>HCTZ 12.5–50 mg/day or chlorthalidone for hypercalciuria. Monitor K and Na. Not for ADH1 or adrenal insufficiency.</td></tr>
+        <tr><td>Magnesium</td><td>Correct deficiency.</td></tr>
+        <tr><td>Phosphate</td><td>Low-phosphate diet; sevelamer if persistently high.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Targets</h3>
+  <ul>
+    <li>Albumin-adjusted or ionised calcium at the low end of normal or slightly below, without symptoms (about <span class="num">8.0–8.5 mg/dL</span>).</li>
+    <li>24-h urine calcium &lt;250 mg/day in women, &lt;300 mg/day in men.</li>
+    <li>Normal phosphate and Mg; Ca×P product <span class="num">&lt;55 mg²/dL²</span>.</li>
+    <li>ESE 2025: treat if symptomatic or Ca &lt;8.0 mg/dL; offer a trial of treatment between 8.0 mg/dL and the lower limit of normal to see if well-being improves.</li>
+  </ul>
+
+  <h3>Monitoring</h3>
+  <ul>
+    <li>Ca, phosphate, Mg, creatinine/eGFR every 3–6 months and within days of any dose change.</li>
+    <li>24-h urine calcium at least yearly. Baseline renal ultrasound.</li>
+    <li>Watch for CKD, nephrocalcinosis, stones, basal ganglia calcification, cataract, infections, depression and "brain fog". Quality of life often stays poor despite normal calcium.</li>
+  </ul>
+
+  <h3>PTH replacement</h3>
+  <p>Consider when conventional therapy fails: poor calcium control or symptoms, hypercalciuria or stones or falling eGFR, high phosphate or Ca×P &gt;55, calcium &gt;2.5 g/day or calcitriol &gt;1.5 µg/day, malabsorption, or poor quality of life.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Agent</th><th>Status, Oct 2026</th><th>Key data</th></tr></thead>
+      <tbody>
+        <tr><td>rhPTH(1-84), Natpara</td><td><span class="pill p-crit">Withdrawn</span> Manufacture ended end-2024; supply only until stock runs out</td><td>REPLACE trial. Remaining patients need switching.</td></tr>
+        <tr><td>Teriparatide PTH(1-34)</td><td><span class="pill p-ok">Available in India</span> Biosimilars, off-label</td><td>Twice daily needs about half the dose of once daily with less calcium swing. Pump delivery cut dose about 65% and urine Ca by more than half.</td></tr>
+        <tr><td>Palopegteriparatide, Yorvipath</td><td><span class="pill p-warn">Not in India</span> EU 2023, US 2024, Japan 2025; named-patient import only</td><td>PaTHway: 78.7% vs 4.8% met the composite endpoint at 26 weeks. At 3 years, 84% normocalcaemic without conventional therapy. Not studied in acute post-surgical hypoparathyroidism.</td></tr>
+        <tr><td>Eneboparatide</td><td>Investigational</td><td>CALYPSO phase 3: 31.1% normal Ca and supplement-free at week 24.</td></tr>
+        <tr><td>Encaleret</td><td>For ADH1; FDA filing May 2026</td><td>CALIBRATE: 76% vs 4% met serum and urine calcium targets.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout"><b>Indian practice.</b> Biosimilar teriparatide 600 µg pens cost roughly ₹2,800–6,800 (originator about ₹20,910). At 20 µg twice daily, about 2 pens a month. Start 10–20 µg two to three times daily, skip active vitamin D on the first day, reduce calcium stepwise and check calcium after 3–7 days.</div>
+
+  <h3>Other options</h3>
+  <ul>
+    <li><b>Autotransplantation</b>: mince devascularised glands into forearm or sternocleidomastoid muscle. Cryopreserved grafts can be used later, though long-term function varies.</li>
+    <li><b>Allotransplantation</b>: experimental; limited by immunosuppression.</li>
+    <li><b>Pregnancy</b>: continue calcium and active vitamin D; check calcium every 3–4 weeks and weekly around delivery. Needs often fall late in pregnancy and lactation. PTH analogues not recommended.</li>
+  </ul>
+</section>
+
+<section id="protocol">
+  <div class="part">Synthesis</div>
+  <h2>Take-home protocol</h2>
+  <p>A practical sequence for teaching and for building clinical tools. Adapt to local resources.</p>
+
+  <div class="phase">Before surgery</div>
+  <ol class="steps">
+    <li>Albumin-adjusted ± ionised Ca, phosphate, Mg, creatinine, ALP, 25(OH)D, PTH on EDTA plasma (record the assay), 24-h urine Ca, three-site DXA, renal ultrasound.</li>
+    <li>Score HBS risk with the five-item flag above: 0 low, 1–2 intermediate, ≥3 high.</li>
+    <li>Replete vitamin D and Mg. If high risk, consider calcitriol 0.5–1 µg/day for 1–3 days before surgery.</li>
+  </ol>
+  <div class="phase">In theatre</div>
+  <ol class="steps" start="4">
+    <li>IOPTH from a peripheral line using Miami. Record % fall. A fall &gt;80% plus a high-risk flag means expect hypocalcaemia.</li>
+  </ol>
+  <div class="phase">After surgery</div>
+  <ol class="steps" start="5">
+    <li><b>Low risk</b>: Ca at 4–6 h; same- or next-day discharge on calcium carbonate 500 mg elemental two to three times daily for 1–2 weeks; Ca at 48–72 h.</li>
+    <li><b>Intermediate</b>: overnight stay; Ca at 6 h and POD1, PTH on POD1; start calcium 1–2 g/day ± calcitriol 0.5 µg twice daily if Ca falls.</li>
+    <li><b>High</b>: admit ≥72 h; Ca every 6–12 h with daily phosphate, Mg, ALP; calcium 3–6 g/day plus calcitriol 1–2 µg/day from day 0; IV calcium if symptomatic or Ca &lt;7.5 mg/dL; replace Mg.</li>
+    <li>Read POD1 PTH: low PTH + low Ca = transient hypoparathyroidism. Normal/high PTH + low Ca + low phosphate + rising ALP = HBS. High PTH + normal/high Ca = possible failure; repeat at 1–2 weeks.</li>
+    <li>Discharge when asymptomatic, stable on oral therapy ≥24 h without IV calcium, with a Ca check at 48–72 h and weekly until stable.</li>
+  </ol>
+  <div class="phase">Follow-up</div>
+  <ol class="steps" start="10">
+    <li>1–2 weeks: Ca, phosphate, Mg, ALP. Taper calcitriol first.</li>
+    <li>3 and 6 months: Ca, PTH, 25(OH)D. Normal Ca at 6 months is cure. High Ca before 6 months is persistent disease; after 6 months of normal Ca, recurrent.</li>
+    <li>Annual calcium (lifelong in multigland or familial disease). DXA at 1–2 years.</li>
+    <li>Still on calcitriol with low PTH at 6 (ESE) or 12 (Workshop) months: manage as permanent hypoparathyroidism. Step up to thiazide for hypercalciuria, then teriparatide (India) or palopegteriparatide where available.</li>
+  </ol>
+
+  <div class="callout"><b>Evidence note.</b> Post-op dosing, HBS regimens and discharge criteria rest on observational series and expert opinion. Some pipeline drug figures come from company releases or congress data. The Indian HBS figure comes from a 25-patient cohort. NICE full text and the 2024 Chinese guideline were not reviewed in full.</div>
+</section>
+
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+    <p><b>@thesugardoc</b> · Dr Rohil Jain, Endocrinology</p>
+    <p>Key sources</p>
+    <ul class="src">
+      <li><a href="https://jamanetwork.com/journals/jamasurgery/fullarticle/2542667" target="_blank" rel="noopener">AAES guidelines for PHPT, JAMA Surg 2016</a></li>
+      <li><a href="https://www.nice.org.uk/guidance/ng132/chapter/recommendations" target="_blank" rel="noopener">NICE NG132 Hyperparathyroidism (primary), 2019</a></li>
+      <li><a href="https://academic.oup.com/jbmr/article/37/11/2293/7512381" target="_blank" rel="noopener">Fifth International Workshop on PHPT, JBMR 2022</a></li>
+      <li><a href="https://academic.oup.com/ejendo/article/186/2/R33/6852989" target="_blank" rel="noopener">ESE PARAT educational consensus, EJE 2021</a></li>
+      <li><a href="https://gettingitrightfirsttime.co.uk/wp-content/uploads/2025/07/Primary-Hyperparathyroidism-Pathway.pdf" target="_blank" rel="noopener">NHS GIRFT PHPT pathway 2025</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2666856/" target="_blank" rel="noopener">Barczyński et al., IOPTH criteria comparison</a></li>
+      <li><a href="https://jamanetwork.com/journals/jamaotolaryngology/fullarticle/2827787" target="_blank" rel="noopener">IOPTH network meta-analysis, JAMA Otolaryngol 2025</a></li>
+      <li><a href="https://link.springer.com/article/10.1007/s12262-023-03853-6" target="_blank" rel="noopener">Hungry bone syndrome systematic review, Indian J Surg</a></li>
+      <li><a href="https://link.springer.com/article/10.1186/s12902-026-02228-8" target="_blank" rel="noopener">Post-op elevated PTH cohort, BMC Endocr Disord 2026</a></li>
+      <li><a href="https://academic.oup.com/edrv/article/40/6/1468/5487988" target="_blank" rel="noopener">PTH assays and measurement, Endocrine Reviews</a></li>
+      <li><a href="https://www.kidney-international.org/article/S0085-2538(23)00761-5/pdf" target="_blank" rel="noopener">PTH assay recalibration, Kidney Int 2024</a></li>
+      <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jbmr.4691" target="_blank" rel="noopener">Second International Workshop on Hypoparathyroidism, JBMR 2022</a></li>
+      <li><a href="https://academic.oup.com/ejendo/article/193/5/G83/8321487" target="_blank" rel="noopener">ESE guideline on chronic hypoparathyroidism, 2025</a></li>
+      <li><a href="https://www.takeda.com/en-us/newsroom/statements/2022/takeda-to-discontinue-manufacturing-of-natpar-natpara/" target="_blank" rel="noopener">Takeda statement on Natpara discontinuation</a></li>
+      <li><a href="https://www.healio.com/news/endocrinology/20260504/palopegteriparatide-benefits-seen-for-up-to-3-years-for-adults-with-hypoparathyroidism" target="_blank" rel="noopener">Palopegteriparatide 3-year data, 2026</a></li>
+      <li><a href="https://www.astrazeneca.com/media-centre/press-releases/2026/eneboparatide-normalised-serum-calcium-and-achieved-independence-from-supplements-in-31-1-percent-of-adults-with-HypoPT-in-CALYPSO-Phase-iii-trial.html" target="_blank" rel="noopener">Eneboparatide CALYPSO results, 2026</a></li>
+    </ul>
+    <p>For education only. Doses and thresholds should be checked against current local protocols.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ids=["r1","r2","r3","r4","r5"];
+  var plans={
+    low:["Ca at 4–6 h","Same- or next-day discharge if IOPTH fall adequate","Oral calcium 500 mg two to three times daily for 1–2 weeks","Ca check at 48–72 h"],
+    mid:["Overnight stay","Ca at 6 h and POD1, PTH on POD1","Start calcium 1–2 g/day ± calcitriol 0.5 µg twice daily if Ca falls","Weekly Ca until stable"],
+    high:["Admit at least 72 h","Ca every 6–12 h; daily phosphate, Mg, ALP","Calcium 3–6 g/day + calcitriol 1–2 µg/day from day 0","IV calcium gluconate if symptomatic or Ca <7.5 mg/dL"]
+  };
+  function update(){
+    var n=ids.reduce(function(a,id){return a+(document.getElementById(id).checked?1:0)},0);
+    var t=n===0?["Low risk","low","var(--ok)"]:n<3?["Intermediate risk","mid","var(--warn)"]:["High risk","high","var(--crit)"];
+    document.getElementById("score").textContent=n;
+    var tier=document.getElementById("tier");tier.textContent=t[0];tier.style.color=t[2];
+    document.getElementById("plan").innerHTML=plans[t[1]].map(function(s){return "<li>"+s.replace(/</g,"&lt;")+"</li>"}).join("");
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener("change",update)});
+  update();
+})();
+</script>
+
+</body></html>
