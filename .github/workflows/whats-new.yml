@@ -1,0 +1,43 @@
+# Rebuilds assets/whats-new.json after every push to main, so the What's new
+# list on the home page and /whats-new/ updates itself. Free on public repos.
+name: What's new list
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['assets/whats-new.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: whats-new
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the list from git history
+        run: python3 scripts/whats_new.py
+      - name: Save it if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- assets/whats-new.json; then
+            echo "No change to the What's new list"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/whats-new.json
+          git commit -m "Update What's new list"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by this workflow does not start a Pages build by itself, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push will publish the list"

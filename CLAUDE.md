@@ -24,3 +24,6 @@ Third-party images (journal tables, Nelson textbook algorithm, Verywell and Inpa
 
 ## Quick access page
 clinical-tools/quick-access/index.html shows tools by mode: OPD, research, student and full access. Each tool is one `<a class="card qa" data-m="...">` card inside its system's section. `data-m` lists the modes it shows in, separated by spaces (opd, research, student), and always ends with full. `data-n` is the lower-case name the search box matches. To add a new tool, add its card to the right section and list it on clinical-tools/index.html too.
+
+## What's new list
+The home page "What's new" strip and the /whats-new/ page read `assets/whats-new.json`. A GitHub Action (`.github/workflows/whats-new.yml`) rebuilds that file from the git history with `scripts/whats_new.py` after every push to main, so you never edit it by hand. New pages (a new folder with `index.html`) show as New, new infographic images show on their gallery, and edits to a page show as Updated. A commit that changes more than 8 pages at once (a design change) is not listed. Cards that link to something new in the last 21 days get a small badge. To see the list before pushing, run `python3 scripts/whats_new.py`.

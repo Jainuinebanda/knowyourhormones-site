@@ -1,0 +1,233 @@
+{
+ "updated": "2026-12-16T19:41:15+00:00",
+ "items": [
+  {
+   "u": "notes/reproductive-endocrinology/testosterone-hypogonadism-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Testosterone treatment in hypogonadism: review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/reproductive-endocrinology/sex-hormones-vte-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Sex hormones and VTE risk: review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/reproductive-endocrinology/minipuberty-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Minipuberty: review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/pituitary/acromegaly-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Acromegaly: review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/survodutide-synchronize2/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Survodutide in obesity and type 2 diabetes (SYNCHRONIZE-2)",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/retatrutide-triumph1/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Retatrutide in obesity (TRIUMPH-1)",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/optimal-diabetes-trial/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "OPTIMAL-DIABETES trial",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/masld-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "MASLD: review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/glp1-ra-review/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "GLP-1 receptor agonists: a review",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/cgm-connect-t2dm/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "CGM in non-insulin-treated type 2 diabetes (CONNECT)",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/reproductive-endocrinology/mrkh-primary-amenorrhea/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Primary amenorrhoea to MRKH: a gene-by-gene guide",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/glp1-skeletal-muscle/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "GLP-1 receptor agonists and skeletal muscle",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/glp1-field-guide/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Newer GLP-1s: a field guide for MBBS students",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/reproductive-endocrinology/hypogonadism-dispensing-protocol/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Hypogonadism dispensing protocol",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/genetics/iem-clinical-approach/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Inborn errors of metabolism: clinical approach",
+   "s": "Notes"
+  },
+  {
+   "u": "notes/diabetes/incretin-axis/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "The incretin axis: GLP-1, GIP and glucagon",
+   "s": "Notes"
+  },
+  {
+   "u": "clinical-tools/metabolic-index-panel/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "Metabolic index panel",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/gh-initiation-protocol/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "GH initiation protocol",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/780g-pump-simulator/",
+   "d": "2026-12-17",
+   "k": "new",
+   "t": "MiniMed 780G pump simulator",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/quick-access/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Quick access",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/semaglutide-health-check/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "GLP-1 health check and consent",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "infographics/thyroid/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 10,
+   "t": "Thyroid infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/female-reproductive/",
+   "d": "2026-12-16",
+   "k": "new",
+   "n": 29,
+   "t": "Female reproductive infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/bone-mineral-and-metabolism/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 9,
+   "t": "Bone mineral and metabolism infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/adrenal/",
+   "d": "2026-12-16",
+   "k": "new",
+   "n": 1,
+   "t": "Adrenal infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "clinical-tools/thyroid-quick-opd/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Thyroid quick OPD form",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/short-stature-calculator/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Short stature calculator",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ptc-risk-stratification/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA risk stratification for PTC",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/precocious-puberty-calculator/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Precocious puberty calculator",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/decision-support-suite/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Endocrine decision-support suite",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ata-thyroid-workup/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA thyroid workup form",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ata-2026-thyroid-pregnancy/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA 2026 thyroid in pregnancy",
+   "s": "Clinical tools"
+  }
+ ]
+}
