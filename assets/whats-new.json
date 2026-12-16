@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:54:31+05:30",
+ "updated": "2026-12-16T21:47:08Z",
  "items": [
   {
    "u": "exam-corner/primary-amenorrhoea-approach/",
@@ -170,6 +170,46 @@
    "s": "Clinical tools"
   },
   {
+   "u": "infographics/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 1,
+   "t": "Infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/female-reproductive/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 42,
+   "t": "Female reproductive infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/diabetes/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 2,
+   "t": "Diabetes infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/bone-mineral-and-metabolism/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 19,
+   "t": "Bone mineral and metabolism infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/adrenal/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 5,
+   "t": "Adrenal infographics",
+   "s": "Infographics"
+  },
+  {
    "u": "clinical-tools/quick-access/",
    "d": "2026-12-16",
    "k": "new",
@@ -189,30 +229,6 @@
    "k": "images",
    "n": 10,
    "t": "Thyroid infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/female-reproductive/",
-   "d": "2026-12-16",
-   "k": "new",
-   "n": 29,
-   "t": "Female reproductive infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/bone-mineral-and-metabolism/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 9,
-   "t": "Bone mineral and metabolism infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/adrenal/",
-   "d": "2026-12-16",
-   "k": "new",
-   "n": 1,
-   "t": "Adrenal infographics",
    "s": "Infographics"
   },
   {
