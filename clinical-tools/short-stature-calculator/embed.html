@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short Stature — Assessment & Auto-Calculator (IAP 2015)</title>
+<style>
+  :root{--primary:#145a32;--accent:#1e8449;--warn:#c0392b;--ok:#27ae60;--bg:#f4f7f9;--line:#d0d7de;--soft:#e8f6ee;}
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;margin:0;background:var(--bg);color:#222;line-height:1.45;}
+  header{background:var(--primary);color:#fff;padding:18px 24px;}
+  header h1{margin:0;font-size:20px;}header p{margin:4px 0 0;font-size:13px;opacity:.9;}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px;}
+  fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 18px;background:#fff;padding:14px 16px;}
+  legend{font-weight:700;color:var(--primary);padding:0 8px;font-size:15px;}
+  .grid{display:grid;gap:10px 18px;}
+  .g2{grid-template-columns:1fr 1fr;}.g3{grid-template-columns:1fr 1fr 1fr;}.g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:780px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  label.fld{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:#34495e;gap:3px;}
+  input,select,textarea{padding:6px 8px;border:1px solid var(--line);border-radius:5px;font-size:13px;font-weight:400;font-family:inherit;}
+  textarea{resize:vertical;min-height:46px;}
+  input[readonly]{background:#e8f6ee;font-weight:700;color:#145a32;border-color:#aedbc0;}
+  .checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;}
+  .chk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer;}
+  .chk input{transform:scale(1.1);}
+  .sub{font-weight:700;color:var(--accent);margin:12px 0 4px;font-size:13.5px;border-bottom:1px solid var(--soft);padding-bottom:3px;}
+  .warn{color:var(--warn);font-weight:700;}
+  .hint{background:var(--soft);border-left:4px solid var(--accent);padding:6px 10px;font-size:12px;border-radius:4px;margin:6px 0;}
+  .calcbox{background:#e8f6ee;border:1px solid #aedbc0;border-radius:6px;padding:10px 12px;font-size:12.5px;}
+  .calcbox b{color:#145a32;}
+  .interp{font-style:italic;font-size:11.5px;color:#555;}
+  .tg{display:flex;gap:4px;align-items:center;}
+  .tg span{font-size:12px;font-weight:600;color:#555;min-width:120px;}.tg select{flex:1;}
+  .actions{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--primary);padding:12px 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;box-shadow:0 -2px 8px rgba(0,0,0,.08);}
+  button{padding:10px 20px;font-size:14px;font-weight:700;border:none;border-radius:6px;cursor:pointer;}
+  .btn-gen{background:var(--primary);color:#fff;}.btn-copy{background:var(--ok);color:#fff;}
+  .btn-clear{background:#7f8c8d;color:#fff;}.btn-print{background:var(--accent);color:#fff;}
+  #summary{width:100%;min-height:360px;font-family:'Courier New',monospace;font-size:13px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#fffef7;}
+</style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<header>
+  <h1>SHORT STATURE — Assessment & Auto-Calculator</h1>
+  <p>IAP 2015 SDS · MPH discordance · Proportionality · GH-axis logic · Note Generator · Paediatric Endocrinology — Ashok Pillai Unit</p>
+</header>
+
+<div class="wrap">
+
+<!-- DEMOGRAPHICS -->
+<fieldset>
+  <legend>Part B · Demographics & Referral</legend>
+  <div class="grid g3">
+    <label class="fld">Patient Name<input type="text" id="name"></label>
+    <label class="fld">MRN / IP No.<input type="text" id="mrn"></label>
+    <label class="fld">Sex<select id="sex" onchange="calcAll()"><option value="">--</option><option>Female</option><option>Male</option></select></label>
+    <label class="fld">Date of Birth<input type="date" id="dob" onchange="calcAll()"></label>
+    <label class="fld">Date of Assessment<input type="date" id="doa" onchange="calcAll()"></label>
+    <label class="fld">Chronological Age <span style="font-weight:400;color:#888">(auto)</span><input type="text" id="age" readonly></label>
+    <label class="fld">Referred by<input type="text" id="refby"></label>
+    <label class="fld">Assessor<input type="text" id="assessor"></label>
+    <label class="fld">Presenting concern / duration<input type="text" id="concern"></label>
+  </div>
+</fieldset>
+
+<!-- AUTO CALCULATORS -->
+<fieldset>
+  <legend>⚙ Auto-Calculators <span style="font-weight:400;font-size:12px;color:#888">(live; SDS via IAP 2015)</span></legend>
+
+  <div class="sub">Anthropometry & SDS (IAP 2015, 5–18 yr)</div>
+  <div class="grid g4">
+    <label class="fld">Height (cm)<input type="number" id="ht" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Height SDS (auto)<input type="text" id="htsds" readonly></label>
+    <label class="fld">Height centile (auto)<input type="text" id="htcent" readonly></label>
+    <label class="fld">Weight (kg)<input type="number" id="wt" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Weight SDS (auto)<input type="text" id="wtsds" readonly></label>
+    <label class="fld">Weight centile (auto)<input type="text" id="wtcent" readonly></label>
+    <label class="fld">BMI (auto)<input type="text" id="bmi" readonly></label>
+    <label class="fld">BMI SDS (auto)<input type="text" id="bmisds" readonly></label>
+    <label class="fld">BMI centile (auto)<input type="text" id="bmicent" readonly></label>
+    <label class="fld">OFC (cm)<input type="number" id="ofc" step="0.1"></label>
+    <label class="fld">OFC SDS (manual)<input type="text" id="ofcsds"></label>
+    <label class="fld">Severity flag (auto)<input type="text" id="sevflag" readonly></label>
+  </div>
+  <div class="interp">SDS = (measured − M)/SD using IAP 2015 median &amp; SD, interpolated to decimal age. Valid 5–18 yr (use WHO &lt;5 yr). Height SDS ≤−2 = short; ≤−3 = severe ⚠.</div>
+
+  <div class="sub">Target / Mid-Parental Height & MPH Discordance</div>
+  <div class="grid g4">
+    <label class="fld">Father height (cm) — measured<input type="number" id="fht" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Mother height (cm) — measured<input type="number" id="mht" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">MPH (auto)<input type="text" id="mph" readonly></label>
+    <label class="fld">Target range ±8.5cm (auto)<input type="text" id="tgtrange" readonly></label>
+    <label class="fld">MPH SDS (auto, adult ref)<input type="text" id="mphsds" readonly></label>
+    <label class="fld">Child SDS − MPH SDS (auto)<input type="text" id="discord" readonly></label>
+    <label class="fld">MPH discordance flag<input type="text" id="discordflag" readonly></label>
+    <label class="fld">&nbsp;</label>
+  </div>
+  <div class="interp">MPH SDS estimated against adult reference (mean ♂176.5 / ♀163.5 cm, SD 7/6.5 cm). Child height SDS &gt;2 below MPH SDS suggests pathology, not familial. Parents MUST be measured.</div>
+
+  <div class="sub">Proportionality (Sitting Height & Arm Span)</div>
+  <div class="grid g4">
+    <label class="fld">Sitting height (cm)<input type="number" id="sh" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">SH:Standing-ht ratio (auto)<input type="text" id="shratio" readonly></label>
+    <label class="fld">Arm span (cm)<input type="number" id="span" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Arm span − height (auto)<input type="text" id="spandiff" readonly></label>
+  </div>
+  <label class="fld" style="margin-top:6px;">Proportionality interpretation (auto)<input type="text" id="propinterp" readonly></label>
+  <div class="interp">Normal SH:height ratio ~0.50–0.52 childhood. &gt;0.60 → short-limb dysplasia (e.g. achondroplasia). &lt;0.48 → short-trunk (e.g. SED/Morquio). Arm span ≫ height also suggests short trunk/limb disproportion.</div>
+
+  <div class="sub">Growth Velocity</div>
+  <div class="grid g4">
+    <label class="fld">Previous height (cm)<input type="number" id="prevht" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Interval (months)<input type="number" id="ivl" step="0.5" oninput="calcAll()"></label>
+    <label class="fld">Growth velocity (auto, cm/yr)<input type="text" id="gv" readonly></label>
+    <label class="fld">GV interpretation (auto)<input type="text" id="gvinterp" readonly></label>
+  </div>
+  <div class="interp">Prepubertal normal 5–7 cm/yr; &lt;4 cm/yr warrants evaluation ⚠; &lt;2 cm/yr likely pathological ⚠.</div>
+
+  <div class="sub">Bone Age & Predicted Adult Height (Bayley–Pinneau, average maturer)</div>
+  <div class="grid g4">
+    <label class="fld">Bone Age (yr)<input type="number" id="ba" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">BA vs CA (auto)<input type="text" id="baadv" readonly></label>
+    <label class="fld">% adult ht achieved<input type="text" id="bppct" readonly></label>
+    <label class="fld">Predicted adult height<input type="text" id="pah" readonly></label>
+  </div>
+  <div class="interp">Delayed BA → CDGP/GHD; BA = CA → FSS; advanced → precocious/Cushing. PAH = Bayley–Pinneau estimate; compare with target range.</div>
+
+  <div class="sub">GH Axis — IGF-1 & Stimulation Test Logic</div>
+  <div class="grid g4">
+    <label class="fld">IGF-1 SDS (enter)<input type="number" id="igf1sds" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">IGF-1 interpretation (auto)<input type="text" id="igfinterp" readonly></label>
+    <label class="fld">Clonidine peak GH (ng/mL)<input type="number" id="ghclon" step="0.1" oninput="calcAll()"></label>
+    <label class="fld">Glucagon peak GH (ng/mL)<input type="number" id="ghgluc" step="0.1" oninput="calcAll()"></label>
+  </div>
+  <label class="fld" style="margin-top:6px;">GH stimulation verdict (auto)<input type="text" id="ghverdict" readonly></label>
+  <div class="interp">Peak GH &gt;10 both tests = GHD excluded; &lt;5 both = severe GHD ⚠ (MRI pituitary); 5–10 = partial. Low IGF-1 + high stimulated GH = GH insensitivity (Laron).</div>
+
+  <div class="calcbox" id="calcSummary" style="margin-top:12px;">Calculator outputs will appear here…</div>
+</fieldset>
+
+<!-- HISTORY -->
+<fieldset>
+  <legend>Part C · History</legend>
+  <div class="sub">Growth pattern on chart</div>
+  <select id="pattern" style="max-width:520px;">
+    <option value="">--</option>
+    <option>Always short (consistent with MPH)</option>
+    <option>Previously normal, now crossing centiles downward ⚠</option>
+    <option>Growth acceleration (consider early puberty)</option>
+  </select>
+
+  <div class="sub">Perinatal / Neonatal red flags</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="Preterm">Preterm (<37wk)</label>
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="SGA (birth wt/length <−2SDS)">SGA</label>
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="Prolonged neonatal jaundice ⚠hypothyroid">Prolonged jaundice ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="Neonatal hypoglycaemia ⚠GHD">Neonatal hypoglycaemia ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="Micropenis ⚠GHD">Micropenis ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="perinatal" value="Midline anomaly ⚠pituitary defect">Midline anomaly ⚠</label>
+  </div>
+
+  <div class="sub">Systems review (secondary causes)</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Chronic diarrhoea ⚠coeliac/IBD">Chronic diarrhoea ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Poor appetite/restricted diet">Poor appetite</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Pallor ⚠anaemia">Pallor ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Polyuria/polydipsia">Polyuria/polydipsia</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Recurrent UTI">Recurrent UTI</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Chronic cough/exercise intolerance">Resp/cardiac sx</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Cold intolerance/constipation ⚠hypothyroid">Hypothyroid sx ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Wt gain disproportionate ⚠Cushing/hypothyroid">Wt↑ height↓ ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Headaches/visual sx ⚠pituitary mass">Headaches/visual ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Limb bowing/bone pain">Bone/skeletal sx</label>
+    <label class="chk"><input type="checkbox" data-grp="systems" value="Emotional neglect ⚠psychosocial">Psychosocial ⚠</label>
+  </div>
+
+  <div class="sub">Puberty & Family / PMH</div>
+  <div class="grid g2">
+    <label class="fld">Pubertal status
+      <select id="pubstatus"><option value="">--</option><option>On track</option><option>Delayed</option><option>Precocious</option></select>
+    </label>
+    <label class="fld">Pubertal details (thelarche/menarche/gonadarche ages)<input type="text" id="pubdetail"></label>
+    <label class="fld">Family Hx (parent short / delayed puberty, consanguinity, dysplasia, thyroid)<input type="text" id="fhx"></label>
+    <label class="fld">PMH / Meds (steroids ⚠, IBD, coeliac, renal, malignancy, irradiation)<input type="text" id="pmh"></label>
+  </div>
+</fieldset>
+
+<!-- EXAMINATION -->
+<fieldset>
+  <legend>Part D · Examination</legend>
+  <div class="grid g2">
+    <label class="fld">BP (mmHg)<input type="text" id="bp"></label>
+    <label class="fld">Proportionality assessment
+      <select id="propsel"><option value="">--</option><option>Proportionate</option><option>Disproportionate — short limbs</option><option>Disproportionate — short trunk</option></select>
+    </label>
+  </div>
+  <div class="sub">Dysmorphology & Skin</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Coarse features (hypothyroid/MPS)">Coarse features</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Cushingoid/moon face">Cushingoid</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Triangular face/bossing (SRS)">Triangular face (SRS)</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Webbed neck ⚠Turner/Noonan">Webbed neck ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Low-set ears/ptosis">Low-set ears/ptosis</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Dry/myxoedematous skin ⚠hypothyroid">Myxoedematous skin ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Purple striae ⚠Cushing">Purple striae ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Café-au-lait macules">Café-au-lait</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Short 4th metacarpal ⚠Turner/PHP">Short 4th MC ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Madelung deformity ⚠SHOX">Madelung ⚠SHOX</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Trident hand ⚠achondroplasia">Trident hand ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Lymphoedema ⚠Turner">Lymphoedema ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Clinodactyly/brachydactyly">Clino/brachydactyly</label>
+    <label class="chk"><input type="checkbox" data-grp="dys" value="Genu varum/valgum">Genu varum/valgum</label>
+  </div>
+  <div class="sub">Tanner Staging</div>
+  <div class="grid g2">
+    <div class="tg"><span>Breast (girls)</span><select id="tBreast"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="tg"><span>Pubic hair</span><select id="tPub"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="tg"><span>Genitalia (boys)</span><select id="tGen"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="tg"><span>Testis vol (mL, boys)</span><input type="text" id="testvol"></div>
+  </div>
+  <div class="sub">Systemic</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Thyroid goitre/nodule">Goitre/nodule</label>
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Abdominal organomegaly">Organomegaly</label>
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Cardiac murmur">Cardiac murmur</label>
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Scoliosis/kyphosis">Scoliosis/kyphosis</label>
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Bitemporal hemianopia ⚠craniopharyngioma">Visual field defect ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="sys" value="Papilloedema">Papilloedema</label>
+  </div>
+  <label class="fld" style="margin-top:8px;">Other examination notes<textarea id="exnotes"></textarea></label>
+</fieldset>
+
+<!-- INVESTIGATIONS -->
+<fieldset>
+  <legend>Part E · Investigations</legend>
+  <div class="sub">First-line (all children)</div>
+  <div class="grid g3">
+    <label class="fld">Hb / FBC<input type="text" id="fbc"></label>
+    <label class="fld">ESR / CRP<input type="text" id="esr"></label>
+    <label class="fld">Renal function / bicarbonate<input type="text" id="rft"></label>
+    <label class="fld">LFT / albumin<input type="text" id="lft"></label>
+    <label class="fld">Ca / PO4 / ALP<input type="text" id="bone"></label>
+    <label class="fld">tTG IgA + total IgA (coeliac)<input type="text" id="ttg"></label>
+    <label class="fld">Free T4 / TSH<input type="text" id="tft"></label>
+    <label class="fld">IGF-1 (value)<input type="text" id="igf1"></label>
+    <label class="fld">IGF-BP3<input type="text" id="igfbp3"></label>
+    <label class="fld">Karyotype (all girls)<input type="text" id="karyo"></label>
+    <label class="fld">Prolactin<input type="text" id="prl"></label>
+    <label class="fld">Urine micro / culture<input type="text" id="urine"></label>
+  </div>
+  <div class="sub">Second-line / targeted</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="second" value="Cortisol/DST (Cushing)">Cortisol/DST</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="ACTH stim">ACTH stim</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="Sweat chloride (CF)">Sweat chloride</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="FSH/LH">FSH/LH</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="Skeletal survey">Skeletal survey</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="Chromosomal microarray">CMA/SNP array</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="SHOX analysis">SHOX gene</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="Methylation (SRS/Temple)">Methylation study</label>
+    <label class="chk"><input type="checkbox" data-grp="second" value="Exome/genome sequencing">Exome/genome</label>
+  </div>
+  <div class="sub">MRI Pituitary / Brain</div>
+  <div class="grid g2">
+    <label class="fld">MRI status<select id="mristat"><option value="">--</option><option>Not done</option><option>Pending</option><option>Done</option></select></label>
+    <label class="fld">MRI findings<input type="text" id="mri"></label>
+  </div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="mrifind" value="Small anterior pituitary">Small ant. pituitary</label>
+    <label class="chk"><input type="checkbox" data-grp="mrifind" value="Ectopic posterior pituitary ⚠GHD">Ectopic post. pituitary ⚠</label>
+    <label class="chk"><input type="checkbox" data-grp="mrifind" value="Pituitary stalk interruption (PSIS)">PSIS</label>
+    <label class="chk"><input type="checkbox" data-grp="mrifind" value="Craniopharyngioma">Craniopharyngioma</label>
+    <label class="chk"><input type="checkbox" data-grp="mrifind" value="Empty sella">Empty sella</label>
+  </div>
+</fieldset>
+
+<!-- ASSESSMENT -->
+<fieldset>
+  <legend>Part F · Assessment & Plan</legend>
+  <div class="grid g2">
+    <label class="fld">Working Diagnosis
+      <select id="dx"><option value="">--</option>
+        <option>Familial Short Stature (FSS)</option>
+        <option>Constitutional Delay (CDGP)</option>
+        <option>Idiopathic Short Stature (ISS)</option>
+        <option>GH deficiency (isolated)</option>
+        <option>GH deficiency (MPHD)</option>
+        <option>Hypothyroidism</option>
+        <option>Cushing syndrome</option>
+        <option>GH insensitivity (Laron)</option>
+        <option>Turner syndrome</option>
+        <option>SHOX deficiency</option>
+        <option>Silver-Russell syndrome</option>
+        <option>Noonan syndrome</option>
+        <option>Skeletal dysplasia</option>
+        <option>Systemic/secondary cause</option>
+        <option>Persistent SGA, no catch-up</option>
+        <option>Under investigation</option>
+      </select>
+    </label>
+    <label class="fld">Specify / aetiology<input type="text" id="aetiology"></label>
+  </div>
+  <div class="sub">Management & Referrals</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" data-grp="mgmt" value="rhGH therapy initiated">rhGH initiated</label>
+    <label class="chk"><input type="checkbox" data-grp="mgmt" value="Thyroxine replacement">Thyroxine</label>
+    <label class="chk"><input type="checkbox" data-grp="mgmt" value="Treat underlying systemic cause">Treat systemic cause</label>
+    <label class="chk"><input type="checkbox" data-grp="mgmt" value="Watchful monitoring / observation">Monitor</label>
+    <label class="chk"><input type="checkbox" data-grp="ref" value="Clinical genetics">Genetics</label>
+    <label class="chk"><input type="checkbox" data-grp="ref" value="Gastroenterology">Gastro</label>
+    <label class="chk"><input type="checkbox" data-grp="ref" value="Nephrology">Nephrology</label>
+    <label class="chk"><input type="checkbox" data-grp="ref" value="Psychology/counselling">Psychology</label>
+    <label class="chk"><input type="checkbox" data-grp="ref" value="Neurosurgery">Neurosurgery</label>
+  </div>
+  <div class="grid g2" style="margin-top:8px;">
+    <label class="fld">rhGH dose / route (if started)<input type="text" id="ghdose" placeholder="e.g. 0.035 mg/kg/day SC nocte"></label>
+    <label class="fld">Plan / follow-up<input type="text" id="fu" placeholder="Next review, HV 3-monthly, BA 6-monthly, IGF-1"></label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Generated Summary</legend>
+  <div id="flags"></div>
+  <textarea id="summary" placeholder="Click Generate Summary…"></textarea>
+</fieldset>
+</div>
+
+<div class="actions">
+  <button class="btn-gen" onclick="generate()">⚙ Generate Summary</button>
+  <button class="btn-copy" onclick="copySummary()">📋 Copy</button>
+  <button class="btn-print" onclick="window.print()">🖨 Print</button>
+  <button class="btn-clear" onclick="if(confirm('Clear all?'))location.reload()">✖ Clear</button>
+</div>
+
+<script>
+function v(id){return (document.getElementById(id)?.value||'').trim();}
+function num(id){const n=parseFloat(v(id));return isNaN(n)?null:n;}
+function set(id,val){const e=document.getElementById(id);if(e)e.value=val;}
+function checks(grp){return [...document.querySelectorAll('input[data-grp="'+grp+'"]:checked')].map(c=>c.value);}
+function join(a){return a.length?a.join(', '):'Nil';}
+
+/* IAP 2015 reference: [age, M50, SD] */
+const IAP = {
+ height:{
+  Male:[[5,108.9,5.7],[5.5,111.9,5.3],[6,114.8,5.6],[6.5,117.8,5.5],[7,120.7,5.9],[7.5,123.5,5.7],
+    [8,126.4,6.3],[8.5,129.1,6.1],[9,131.8,6.4],[9.5,134.5,6.4],[10,137.2,6.8],[10.5,139.9,6.5],
+    [11,142.7,7.6],[11.5,145.5,7.3],[12,148.4,8.1],[12.5,151.4,7.9],[13,154.3,9.0],[13.5,157.2,8.4],
+    [14,159.9,9.0],[14.5,162.3,7.8],[15,164.5,7.9],[15.5,166.5,6.6],[16,168.1,7.2],[16.5,169.6,6.7],
+    [17,171.0,6.9],[17.5,172.3,6.1],[18,173.6,6.9]],
+  Female:[[5,107.5,5.4],[5.5,110.5,5.7],[6,113.5,5.8],[6.5,116.5,5.5],[7,119.4,6.1],[7.5,122.4,6.0],
+    [8,125.4,6.2],[8.5,128.4,6.8],[9,131.4,6.9],[9.5,134.4,6.6],[10,137.4,7.8],[10.5,140.4,7.3],
+    [11,143.3,7.9],[11.5,145.9,7.1],[12,148.4,7.0],[12.5,150.5,6.7],[13,152.2,6.9],[13.5,153.6,6.0],
+    [14,154.7,6.6],[14.5,155.5,5.9],[15,156.1,6.6],[15.5,156.6,5.9],[16,156.9,6.1],[16.5,157.2,6.4],
+    [17,157.4,6.5],[17.5,157.6,6.7],[18,157.8,6.6]]
+ },
+ weight:{
+  Male:[[5,17.1,3.2],[5.5,18.2,2.9],[6,19.3,3.6],[6.5,20.7,3.8],[7,21.9,4.2],[7.5,23.3,4.9],
+    [8,24.8,5.7],[8.5,26.4,6.5],[9,27.9,6.3],[9.5,29.4,7.0],[10,31.1,7.9],[10.5,32.8,8.3],
+    [11,34.7,8.9],[11.5,36.9,9.3],[12,39.0,10.0],[12.5,41.2,10.6],[13,43.3,11.3],[13.5,45.7,11.4],
+    [14,48.2,12.1],[14.5,50.8,11.6],[15,53.1,12.1],[15.5,55.2,11.2],[16,56.8,12.2],[16.5,58.2,12.6],
+    [17,59.5,12.3],[17.5,60.6,12.3],[18,61.6,11.3]],
+  Female:[[5,16.4,2.5],[5.5,17.6,3.5],[6,18.7,3.4],[6.5,19.9,4.1],[7,21.2,4.4],[7.5,22.5,4.8],
+    [8,24.0,5.2],[8.5,25.5,6.4],[9,27.2,6.4],[9.5,29.0,6.9],[10,31.0,7.7],[10.5,33.2,8.3],
+    [11,35.4,8.5],[11.5,37.6,9.1],[12,39.8,9.0],[12.5,41.8,9.7],[13,43.6,9.4],[13.5,45.1,9.8],
+    [14,46.4,9.6],[14.5,47.5,9.4],[15,48.4,9.6],[15.5,49.1,8.7],[16,49.7,8.7],[16.5,50.3,9.2],
+    [17,50.9,8.8],[17.5,51.5,9.5],[18,52.0,10.2]]
+ },
+ bmi:{
+  Male:[[5,14.7,1.6],[5.5,14.8,1.5],[6,14.9,1.8],[6.5,15.0,1.8],[7,15.1,1.9],[7.5,15.3,2.2],
+    [8,15.5,2.5],[8.5,15.7,2.8],[9,15.9,2.6],[9.5,16.2,2.8],[10,16.4,3.1],[10.5,16.7,3.2],
+    [11,17.0,3.2],[11.5,17.3,3.3],[12,17.7,3.4],[12.5,17.9,3.6],[13,18.2,3.5],[13.5,18.5,3.7],
+    [14,18.7,3.7],[14.5,19.0,3.5],[15,19.3,3.7],[15.5,19.6,3.4],[16,19.9,3.7],[16.5,20.2,3.8],
+    [17,20.5,3.8],[17.5,20.8,3.6],[18,21.1,3.2]],
+  Female:[[5,14.3,1.4],[5.5,14.4,1.7],[6,14.5,1.7],[6.5,14.7,2.0],[7,14.9,2.1],[7.5,15.1,2.2],
+    [8,15.3,2.3],[8.5,15.6,2.5],[9,15.9,2.6],[9.5,16.3,2.8],[10,16.7,3.0],[10.5,17.1,3.1],
+    [11,17.5,3.2],[11.5,17.9,3.3],[12,18.3,3.3],[12.5,18.7,3.4],[13,19.0,3.4],[13.5,19.3,3.4],
+    [14,19.6,3.4],[14.5,19.8,3.3],[15,20.0,3.4],[15.5,20.2,3.2],[16,20.4,3.2],[16.5,20.6,3.3],
+    [17,20.7,3.2],[17.5,20.9,3.4],[18,21.0,3.5]]
+ }
+};
+function iapInterp(metric,sex,age){
+  const t=IAP[metric]&&IAP[metric][sex]; if(!t)return null;
+  if(age<=t[0][0])return {M:t[0][1],SD:t[0][2]};
+  if(age>=t[t.length-1][0])return {M:t[t.length-1][1],SD:t[t.length-1][2]};
+  for(let i=0;i<t.length-1;i++){if(age>=t[i][0]&&age<=t[i+1][0]){const f=(age-t[i][0])/(t[i+1][0]-t[i][0]);
+    return {M:t[i][1]+f*(t[i+1][1]-t[i][1]), SD:t[i][2]+f*(t[i+1][2]-t[i][2])};}}
+  return null;
+}
+function sdsCalc(val,M,SD){return (val-M)/SD;}
+function normCDF(z){const t=1/(1+0.2316419*Math.abs(z));const d=0.3989423*Math.exp(-z*z/2);
+  let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
+function fmtCent(z){const c=normCDF(z)*100;if(c<0.1)return '<0.1th';if(c>99.9)return '>99.9th';return c.toFixed(1)+'th';}
+
+const BP={Female:{6:73.3,6.5:75.1,7:77.0,7.5:79.0,8:80.4,8.5:82.8,9:84.1,9.5:85.6,10:88.4,10.5:90.5,11:91.8,11.5:93.2,12:94.6,12.5:95.8,13:96.8,13.5:97.4,14:98.0,14.5:98.6,15:99.0},
+Male:{7:69.5,7.5:70.9,8:72.3,8.5:73.9,9:75.0,9.5:76.7,10:78.4,10.5:79.5,11:80.4,11.5:81.8,12:83.4,12.5:85.3,13:87.6,13.5:90.2,14:92.7,14.5:94.8,15:96.8,15.5:97.6,16:98.2}};
+function bpPct(sex,ba){const t=BP[sex];if(!t)return null;const k=Object.keys(t).map(Number).sort((a,b)=>a-b);
+  if(ba<=k[0])return t[k[0]];if(ba>=k[k.length-1])return t[k[k.length-1]];
+  for(let i=0;i<k.length-1;i++){if(ba>=k[i]&&ba<=k[i+1]){const f=(ba-k[i])/(k[i+1]-k[i]);return t[k[i]]+f*(t[k[i+1]]-t[k[i]]);}}return null;}
+
+function calcAll(){
+  const sex=v('sex');const out=[];
+
+  // Age
+  const dob=v('dob'),doa=v('doa')||new Date().toISOString().slice(0,10);
+  let ageYr=null;
+  if(dob){const d1=new Date(dob),d2=new Date(doa);if(d2>=d1){
+    let mo=(d2.getFullYear()-d1.getFullYear())*12+(d2.getMonth()-d1.getMonth());if(d2.getDate()<d1.getDate())mo--;
+    set('age',Math.floor(mo/12)+' yr '+(mo%12)+' mo');ageYr=mo/12;}}
+
+  // BMI
+  const ht=num('ht'),wt=num('wt');let bmiVal=null;
+  if(ht&&wt){bmiVal=wt/Math.pow(ht/100,2);set('bmi',bmiVal.toFixed(1));}else set('bmi','');
+
+  // SDS
+  ['htsds','htcent','wtsds','wtcent','bmisds','bmicent','sevflag'].forEach(id=>set(id,''));
+  let htSDS=null;
+  if(sex&&ageYr!==null){
+    if(ageYr<5||ageYr>18){set('htsds','<5 or >18 — use WHO');}
+    else{
+      if(ht){const p=iapInterp('height',sex,ageYr);if(p){htSDS=sdsCalc(ht,p.M,p.SD);
+        set('htsds',htSDS.toFixed(2)+(htSDS<=-2?' ⚠':''));set('htcent',fmtCent(htSDS));out.push('Ht SDS '+htSDS.toFixed(2));
+        set('sevflag',htSDS<=-3?'SEVERE short stature (≤−3 SDS) ⚠':htSDS<=-2?'Short stature (≤−2 SDS)':'Within normal range');}}
+      if(wt){const p=iapInterp('weight',sex,ageYr);if(p){const z=sdsCalc(wt,p.M,p.SD);set('wtsds',z.toFixed(2));set('wtcent',fmtCent(z));}}
+      if(bmiVal){const p=iapInterp('bmi',sex,ageYr);if(p){const z=sdsCalc(bmiVal,p.M,p.SD);set('bmisds',z.toFixed(2));set('bmicent',fmtCent(z));}}
+    }
+  }
+
+  // MPH + discordance
+  const fht=num('fht'),mht=num('mht');
+  let mphSDS=null;
+  if(fht&&mht&&sex){const adj=sex==='Male'?13:-13;const mph=((fht+mht)+adj)/2;
+    set('mph',mph.toFixed(1)+' cm');set('tgtrange',(mph-8.5).toFixed(1)+' – '+(mph+8.5).toFixed(1)+' cm');
+    const adultM=sex==='Male'?176.5:163.5, adultSD=sex==='Male'?7:6.5;
+    mphSDS=(mph-adultM)/adultSD;set('mphsds',mphSDS.toFixed(2));out.push('MPH '+mph.toFixed(1));
+    if(htSDS!==null){const dz=htSDS-mphSDS;set('discord',dz.toFixed(2)+' SDS');
+      set('discordflag',dz<=-2?'⚠ >2 SDS below MPH — suggests pathology':'within familial range');}
+  }else{['mph','tgtrange','mphsds','discord','discordflag'].forEach(id=>set(id,''));}
+
+  // Proportionality
+  const sh=num('sh'),span=num('span');
+  if(sh&&ht){const r=sh/ht;set('shratio',r.toFixed(3));
+    let pi=r>0.60?'⚠ ratio >0.60 — short-limb disproportion (?achondroplasia)':r<0.48?'⚠ ratio <0.48 — short-trunk disproportion (?SED/Morquio)':'proportionate (~0.50)';
+    set('propinterp',pi);}else{set('shratio','');set('propinterp','');}
+  if(span&&ht){set('spandiff',(span-ht).toFixed(1)+' cm');}else set('spandiff','');
+
+  // Growth velocity
+  const prev=num('prevht'),ivl=num('ivl');
+  if(ht&&prev&&ivl&&ivl>0){const gv=(ht-prev)/(ivl/12);set('gv',gv.toFixed(1));
+    set('gvinterp',gv<2?'⚠ severely reduced (<2) — likely pathological':gv<4?'⚠ reduced (<4) — evaluate':'normal (≥4–5 prepubertal)');out.push('GV '+gv.toFixed(1)+'cm/yr');}
+  else{set('gv','');set('gvinterp','');}
+
+  // Bone age
+  const ba=num('ba');
+  if(ba&&ageYr!==null){const d=ba-ageYr;set('baadv',d.toFixed(1)+' yr '+(d<=-2?'(delayed ⚠ CDGP/GHD)':d>=2?'(advanced)':'(≈ CA → FSS pattern)'));out.push('BA '+ba+'yr');}
+  else if(ba){set('baadv','—');}else set('baadv','');
+  if(ba&&ht&&sex){const pct=bpPct(sex,ba);if(pct){set('bppct',pct.toFixed(1)+'%');set('pah',(ht/(pct/100)).toFixed(1)+' cm');out.push('PAH '+(ht/(pct/100)).toFixed(1));}else{set('bppct','BA out of range');set('pah','');}}
+  else{set('bppct','');set('pah','');}
+
+  // IGF-1
+  const igf=num('igf1sds');
+  if(igf!==null){set('igfinterp',igf<=-2?'⚠ ≤−2 SDS — GHD/resistance/malnutrition; proceed to GH stim':igf<=-1?'−1 to −2 borderline — stim if criteria met':'within normal range');out.push('IGF-1 SDS '+igf);}
+  else set('igfinterp','');
+
+  // GH stim
+  const c=num('ghclon'),g=num('ghgluc');
+  let verdict='';
+  const peaks=[c,g].filter(x=>x!==null);
+  if(peaks.length){
+    const allHigh=peaks.every(x=>x>10), allLow=peaks.every(x=>x<5);
+    if(peaks.length===2){
+      if(allHigh)verdict='✓ Peak GH >10 on both — GHD excluded (consider ISS/CDGP/FSS/systemic)';
+      else if(allLow)verdict='⚠ Peak GH <5 on both — severe GHD confirmed; MRI pituitary';
+      else verdict='Partial / discordant — correlate IGF-1 & MRI; consider repeat';
+    } else {
+      verdict='Single test only — '+(peaks[0]<5?'<5 borderline, confirm 2nd test (~30% false+)':peaks[0]<=10?'5–10 partial, needs 2nd test':'>10, but 2 tests required for diagnosis');
+    }
+    if(igf!==null&&igf<=-2&&allHigh&&peaks.length>=1)verdict+=' | Low IGF-1 + high GH → consider GH insensitivity (Laron)';
+    out.push('GH stim assessed');
+  }
+  set('ghverdict',verdict);
+
+  document.getElementById('calcSummary').innerHTML='<b>Live calc (IAP 2015):</b> '+(out.length?out.join(' · '):'enter values above')+'<br><span class="interp">SDS uses IAP 2015 median &amp; SD, 5–18 yr. MPH SDS vs adult reference. PAH = Bayley–Pinneau estimate. Interpret extremes cautiously.</span>';
+}
+
+function generate(){
+  calcAll();
+  const sex=v('sex');const flags=[];
+  if(v('sevflag').includes('SEVERE'))flags.push('Height ≤−3 SDS — always investigate (high yield for pathology).');
+  if(v('pattern').includes('crossing'))flags.push('Crossing centiles downward — suggests acquired/pathological cause.');
+  if(v('discordflag').includes('⚠'))flags.push('Height >2 SDS below MPH — suggests pathology, not familial.');
+  if(v('propinterp').includes('⚠'))flags.push('Disproportion detected — consider skeletal dysplasia (sitting-height ratio).');
+  if(v('gvinterp').includes('⚠'))flags.push('Reduced growth velocity — evaluate further.');
+  if(sex==='Female'&&(v('htsds').includes('⚠')||v('pubstatus')==='Delayed'))flags.push('Short girl ± delayed puberty — KARYOTYPE for Turner syndrome.');
+  if(checks('perinatal').some(x=>/hypoglyc|Micropenis|Midline/i.test(x)))flags.push('Neonatal hypoglycaemia/micropenis/midline defect — MRI pituitary for GHD/MPHD.');
+  if(v('ghverdict').includes('severe GHD'))flags.push('Severe GHD confirmed on stimulation — MRI pituitary.');
+  if(checks('sys').some(x=>/hemianopia|Papilloedema/i.test(x)))flags.push('Visual field/fundus abnormality — pituitary/hypothalamic mass; urgent imaging.');
+
+  document.getElementById('flags').innerHTML=flags.length?'<div class="hint" style="border-color:#c0392b;background:#fdecea;"><b class="warn">⚠ RED FLAGS:</b><br>'+flags.map(f=>'• '+f).join('<br>')+'</div>':'';
+
+  const labs=[];
+  [['fbc','FBC'],['esr','ESR/CRP'],['rft','RFT'],['lft','LFT'],['bone','Ca/PO4/ALP'],['ttg','tTG IgA'],['tft','T4/TSH'],['igf1','IGF-1'],['igfbp3','IGF-BP3'],['karyo','Karyotype'],['prl','Prolactin'],['urine','Urine']].forEach(([id,l])=>{if(v(id))labs.push(l+' '+v(id));});
+
+  const tanner=[];
+  if(v('tBreast'))tanner.push('B'+v('tBreast'));
+  if(v('tPub'))tanner.push('PH'+v('tPub'));
+  if(v('tGen'))tanner.push('G'+v('tGen'));
+  if(v('testvol'))tanner.push('testis '+v('testvol')+'mL');
+
+  let s='';
+  s+='=== SHORT STATURE ASSESSMENT ===\n';
+  s+=`Name: ${v('name')||'—'}   MRN: ${v('mrn')||'—'}   Sex: ${sex||'—'}\n`;
+  s+=`DOB: ${v('dob')||'—'}   Age: ${v('age')||'—'}   Date: ${v('doa')||new Date().toISOString().slice(0,10)}\n`;
+  s+=`Referred by: ${v('refby')||'—'}   Assessor: ${v('assessor')||'—'}\n`;
+  if(v('concern'))s+=`Presenting concern: ${v('concern')}.\n`;
+
+  s+='\n-- AUXOLOGY / CALCULATED (IAP 2015) --\n';
+  s+=`Ht ${v('ht')||'—'} cm (SDS ${v('htsds')||'—'}, ${v('htcent')||'—'}); Wt ${v('wt')||'—'} kg (SDS ${v('wtsds')||'—'}, ${v('wtcent')||'—'}).\n`;
+  s+=`BMI ${v('bmi')||'—'} (SDS ${v('bmisds')||'—'}, ${v('bmicent')||'—'}). OFC ${v('ofc')||'—'} cm (SDS ${v('ofcsds')||'—'}).\n`;
+  if(v('sevflag'))s+=`Severity: ${v('sevflag')}.\n`;
+  if(v('mph'))s+=`MPH ${v('mph')} (SDS ${v('mphsds')||'—'}); target range ${v('tgtrange')}. Child−MPH discordance ${v('discord')||'—'} (${v('discordflag')||'—'}).\n`;
+  if(v('shratio'))s+=`Sitting-ht ratio ${v('shratio')} — ${v('propinterp')}.`+(v('spandiff')?` Arm span − ht ${v('spandiff')}.`:'')+'\n';
+  if(v('gv'))s+=`Growth velocity ${v('gv')} cm/yr (${v('gvinterp')}).\n`;
+  if(v('ba'))s+=`Bone age ${v('ba')} yr — ${v('baadv')}.`+(v('pah')?` PAH ${v('pah')} (BP ${v('bppct')}).`:'')+'\n';
+  if(v('pattern'))s+=`Growth pattern: ${v('pattern')}.\n`;
+
+  s+='\n-- HISTORY --\n';
+  if(checks('perinatal').length)s+=`Perinatal: ${join(checks('perinatal'))}.\n`;
+  if(checks('systems').length)s+=`Systems review: ${join(checks('systems'))}.\n`;
+  if(v('pubstatus'))s+=`Puberty: ${v('pubstatus')}`+(v('pubdetail')?` (${v('pubdetail')})`:'')+'.\n';
+  if(v('fhx'))s+=`Family hx: ${v('fhx')}.\n`;
+  if(v('pmh'))s+=`PMH/meds: ${v('pmh')}.\n`;
+
+  s+='\n-- EXAMINATION --\n';
+  if(v('bp'))s+=`BP ${v('bp')}.\n`;
+  if(v('propsel'))s+=`Proportionality: ${v('propsel')}.\n`;
+  if(checks('dys').length)s+=`Dysmorphology/skin: ${join(checks('dys'))}.\n`;
+  if(tanner.length)s+=`Tanner: ${tanner.join(' ')}.\n`;
+  if(checks('sys').length)s+=`Systemic: ${join(checks('sys'))}.\n`;
+  if(v('exnotes'))s+=`Notes: ${v('exnotes')}.\n`;
+
+  s+='\n-- INVESTIGATIONS --\n';
+  s+=`First-line: ${labs.length?labs.join('; '):'—'}.\n`;
+  if(v('igfinterp'))s+=`IGF-1 interpretation: ${v('igfinterp')}.\n`;
+  if(v('ghverdict'))s+=`GH stimulation (clonidine ${v('ghclon')||'—'}, glucagon ${v('ghgluc')||'—'} ng/mL): ${v('ghverdict')}.\n`;
+  if(checks('second').length)s+=`Second-line: ${join(checks('second'))}.\n`;
+  if(v('mristat')||v('mri')||checks('mrifind').length)s+=`MRI (${v('mristat')||'—'}): ${v('mri')||'—'}${checks('mrifind').length?'; '+join(checks('mrifind')):''}.\n`;
+
+  s+='\n-- ASSESSMENT & PLAN --\n';
+  s+=`Working dx: ${v('dx')||'—'}`+(v('aetiology')?` (${v('aetiology')})`:'')+'.\n';
+  s+=`Management: ${join(checks('mgmt'))}.`+(v('ghdose')?` rhGH: ${v('ghdose')}.`:'')+'\n';
+  if(checks('ref').length)s+=`Referrals: ${join(checks('ref'))}.\n`;
+  if(v('fu'))s+=`Follow-up: ${v('fu')}.\n`;
+  if(flags.length)s+='\n⚠ RED FLAGS: '+flags.join(' ')+'\n';
+  s+='\nRef: BSPED 2024 | Endocrine/Pediatric Endocrine Society | SDS: IAP 2015 (Khadilkar et al).\n';
+
+  document.getElementById('summary').value=s;
+  document.getElementById('summary').scrollIntoView({behavior:'smooth'});
+}
+
+function copySummary(){const t=document.getElementById('summary');if(!t.value)generate();t.select();navigator.clipboard.writeText(t.value).then(()=>alert('Copied ✓'),()=>{document.execCommand('copy');alert('Copied ✓');});}
+</script>
+</body>
+</html>

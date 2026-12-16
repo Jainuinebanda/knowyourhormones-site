@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATA Risk Stratification for PTC and Subtypes</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#9fb0ff;
+      --text:#e8ecff;
+      --sub:#c9d2ff;
+      --accent:#7aa2ff;
+      --danger:#ff6b6b;
+      --ok:#69db7c;
+      --warn:#ffd43b;
+      --border: rgba(255,255,255,.14);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(122,162,255,.18), transparent 50%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(255,212,59,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    header{
+      max-width:1180px;
+      margin:24px auto 12px;
+      padding:0 16px;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: 22px;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size: 13px;
+    }
+    main{
+      max-width:1180px;
+      margin: 12px auto 60px;
+      padding:0 16px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      main{grid-template-columns: 1fr;}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding:16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.30);
+    }
+    .section-title{
+      margin:0 0 12px;
+      font-size: 14px;
+      color: var(--sub);
+      letter-spacing:.2px;
+      text-transform: uppercase;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .grid{grid-template-columns: 1fr;}
+    }
+    label{
+      display:block;
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="number"], select{
+      width:100%;
+      padding:10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(18,26,51,.65);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+    .field{
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,.14);
+      background: rgba(0,0,0,.10);
+    }
+    .options{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 6px;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(18,26,51,.55);
+      cursor:pointer;
+      user-select:none;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .pill input{accent-color: var(--accent);}
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color: rgba(233,236,255,.72);
+    }
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    button{
+      border:0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 600;
+      color: #08122a;
+      background: var(--accent);
+    }
+    button.secondary{
+      background: rgba(255,255,255,.14);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .error{
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,107,107,.45);
+      background: rgba(255,107,107,.10);
+      color: #ffd7d7;
+      font-size: 13px;
+      display:none;
+      white-space: pre-line;
+    }
+    .warn{
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,212,59,.55);
+      background: rgba(255,212,59,.10);
+      color: #ffeaa7;
+      font-size: 13px;
+      display:none;
+      white-space: pre-line;
+    }
+    .result{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:flex-start;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(18,26,51,.6);
+    }
+    .badge strong{font-size: 14px;}
+    .risk-low{border-color: rgba(105,219,124,.55); background: rgba(105,219,124,.10);}
+    .risk-int{border-color: rgba(255,212,59,.55); background: rgba(255,212,59,.10);}
+    .risk-high{border-color: rgba(255,107,107,.55); background: rgba(255,107,107,.10);}
+    .muted{
+      color: rgba(233,236,255,.75);
+      font-size: 13px;
+    }
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: rgba(233,236,255,.85);
+      white-space: pre-wrap;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 10px;
+      overflow:auto;
+      max-height: 360px;
+    }
+    .small{
+      font-size: 12px;
+      color: rgba(233,236,255,.75);
+    }
+  </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+  <header>
+    <h1>ATA Risk stratification for Papillary thyroid carcinoma and subtypes</h1>
+    <p class="subtitle">Rule engine implemented from your provided slides (High / Intermediate-high / Low-intermediate / Low). “Unknown” values trigger warnings and may prevent “Low risk” assignment.</p>
+  </header>
+
+  <main>
+    <!-- LEFT: FORM -->
+    <section class="card">
+      <div class="section-title">Inputs</div>
+
+      <div class="grid">
+
+        <!-- 1 Age -->
+        <div class="field">
+          <label for="age">1. Age</label>
+          <input id="age" type="number" min="0" step="1" placeholder="e.g., 42" />
+          <div class="hint">Type age in years (not used in the slide criteria you shared, but kept as you requested).</div>
+        </div>
+
+        <!-- 2 Histological subtype -->
+        <div class="field">
+          <label for="histSubtype">2. Histological subtype</label>
+          <select id="histSubtype">
+            <option value="">— Select —</option>
+            <option value="Papillary carcinoma">Papillary carcinoma</option>
+            <option value="Follicular variant of PTC">Follicular variant of PTC</option>
+            <option value="Encapsulated variant of PTC">Encapsulated variant of PTC</option>
+            <option value="Papillary microcarcinoma">Papillary microcarcinoma</option>
+            <option value="Columnar cell variant of PTC">Columnar cell variant of PTC</option>
+            <option value="Oncocytic variant of PTC">Oncocytic variant of PTC</option>
+          </select>
+          <div class="hint">The provided slide rules are for “PTC and subtypes”. Histology is still captured.</div>
+        </div>
+
+        <!-- 3 Tumor focality -->
+        <div class="field">
+          <label>3. Tumor focality</label>
+          <div class="options" role="radiogroup" aria-label="Tumor focality">
+            <label class="pill"><input type="radio" name="focality" value="Unifocal"> Unifocal</label>
+            <label class="pill"><input type="radio" name="focality" value="Unilateral multifocal"> Unilateral multifocal</label>
+            <label class="pill"><input type="radio" name="focality" value="Bilateral multifocal"> Bilateral multifocal</label>
+          </div>
+        </div>
+
+        <!-- 4 Tumor dimension + unit -->
+        <div class="field">
+          <label>4. Tumor dimensions (largest diameter)</label>
+          <div class="grid" style="grid-template-columns: 1fr .6fr;">
+            <input id="tumorSize" type="number" min="0" step="0.1" placeholder="e.g., 2.4" />
+            <select id="tumorUnit">
+              <option value="cm" selected>cm</option>
+              <option value="mm">mm</option>
+            </select>
+          </div>
+          <div class="hint">Thresholds in the slide are in cm (4 cm, 1 cm), so the app converts automatically.</div>
+        </div>
+
+        <!-- Added: Largest contralateral focus size (for bilateral multifocality >1cm) -->
+        <div class="field">
+          <label>4a. Largest contralateral focus size (only if bilateral multifocal)</label>
+          <div class="grid" style="grid-template-columns: 1fr .6fr;">
+            <input id="contraFocus" type="number" min="0" step="0.1" placeholder="e.g., 1.2 (optional)" />
+            <select id="contraUnit">
+              <option value="cm" selected>cm</option>
+              <option value="mm">mm</option>
+            </select>
+          </div>
+          <div class="hint">Needed because the slide has a specific criterion: “Bilateral multifocality &gt;1 cm”.</div>
+        </div>
+
+        <!-- 5 Extrathyroidal extension -->
+        <div class="field">
+          <label>5. Extrathyroidal extension</label>
+          <div class="options" role="radiogroup" aria-label="ETE">
+            <label class="pill"><input type="radio" name="ete" value="No"> No</label>
+            <label class="pill"><input type="radio" name="ete" value="Yes"> Yes (gross ETE)</label>
+            <label class="pill"><input type="radio" name="ete" value="Microscopic ETE"> Microscopic ETE</label>
+          </div>
+          <div class="hint">Per slide: gross ETE (T3b/T4) → High risk. Microscopic ETE impacts Low-intermediate and a specific High risk rule (&gt;4cm T3a with microscopic ETE).</div>
+        </div>
+
+        <!-- 6 Margin status -->
+        <div class="field">
+          <label>6. Margin status</label>
+          <div class="options" role="radiogroup" aria-label="Margins">
+            <label class="pill"><input type="radio" name="margins" value="Margins negative"> Margins negative</label>
+            <label class="pill"><input type="radio" name="margins" value="Positive only at anterior margin (R1)"> Positive only at the anterior margin (R1)</label>
+            <label class="pill"><input type="radio" name="margins" value="Positive at posterior margin (R1)"> Positive at the posterior margin (R1)</label>
+          </div>
+        </div>
+
+        <!-- 7 Vascular invasion -->
+        <div class="field">
+          <label>7. Vascular invasion</label>
+          <div class="options" role="radiogroup" aria-label="Vascular invasion">
+            <label class="pill"><input type="radio" name="vascular" value="No"> No</label>
+            <label class="pill"><input type="radio" name="vascular" value="Yes"> Yes</label>
+          </div>
+        </div>
+
+        <!-- 8 Perineural invasion -->
+        <div class="field">
+          <label>8. Perineural invasion</label>
+          <div class="options" role="radiogroup" aria-label="Perineural invasion">
+            <label class="pill"><input type="radio" name="perineural" value="No"> No</label>
+            <label class="pill"><input type="radio" name="perineural" value="Yes"> Yes</label>
+          </div>
+          <div class="hint">Not used in the provided slide rules, but retained as you requested.</div>
+        </div>
+
+        <!-- 9 Mitosis -->
+        <div class="field">
+          <label>9. Mitosis</label>
+          <div class="options" role="radiogroup" aria-label="Mitosis">
+            <label class="pill"><input type="radio" name="mitosis" value="No"> No</label>
+            <label class="pill"><input type="radio" name="mitosis" value="Yes"> Yes</label>
+          </div>
+          <div class="hint">Not used in the provided slide rules, but retained as you requested.</div>
+        </div>
+
+        <!-- 10 Necrosis -->
+        <div class="field">
+          <label>10. Necrosis</label>
+          <div class="options" role="radiogroup" aria-label="Necrosis">
+            <label class="pill"><input type="radio" name="necrosis" value="No"> No</label>
+            <label class="pill"><input type="radio" name="necrosis" value="Yes"> Yes</label>
+          </div>
+          <div class="hint">Not used in the provided slide rules, but retained as you requested.</div>
+        </div>
+
+        <!-- 11 Number of LN positive -->
+        <div class="field">
+          <label for="lnPositive">11. Number of lymph nodes positive (optional but strongly recommended)</label>
+          <input id="lnPositive" type="number" min="0" step="1" placeholder="e.g., 3" />
+          <div class="hint">Needed for criteria such as “&gt;5 LNs” and for low risk small-volume pN1a.</div>
+        </div>
+
+        <!-- 12 LN deposit size + unit -->
+        <div class="field">
+          <label>12. Lymph node deposit size (optional but strongly recommended)</label>
+          <div class="grid" style="grid-template-columns: 1fr .6fr;">
+            <input id="lnDeposit" type="number" min="0" step="0.1" placeholder="e.g., 2.0" />
+            <select id="lnUnit">
+              <option value="mm" selected>mm</option>
+              <option value="cm">cm</option>
+            </select>
+          </div>
+          <div class="hint">Slide thresholds: &gt;2 mm; &lt;3 cm; ≥3 cm. App converts automatically.</div>
+        </div>
+
+        <!-- Added: Extranodal extension -->
+        <div class="field">
+          <label>12a. Extranodal extension (required for High risk rule)</label>
+          <select id="extranodal">
+            <option value="Unknown" selected>Unknown</option>
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        <!-- Added: Clinically evident lateral LN mets? -->
+        <div class="field">
+          <label>12b. Clinically evident lateral LN metastases? (for “clinically evident cN1b &lt;3 cm”)</label>
+          <select id="clinLat">
+            <option value="Unknown" selected>Unknown</option>
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+          <div class="hint">If Unknown, the app will not apply that specific intermediate-high criterion.</div>
+        </div>
+
+        <!-- 13 TNM staging -->
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>13. TNM staging</label>
+          <div class="grid">
+            <div>
+              <label for="tStage">T</label>
+              <select id="tStage">
+                <option value="">— Select —</option>
+                <option value="T0">T0</option>
+                <option value="T1a">T1a</option>
+                <option value="T1b">T1b</option>
+                <option value="T2">T2</option>
+                <option value="T3a">T3a</option>
+                <option value="T3b">T3b</option>
+                <option value="T4a">T4a</option>
+                <option value="T4b">T4b</option>
+              </select>
+              <div class="hint small">Slide: T1/T2/T3a = limited to thyroid. T3b/T4 = gross ETE.</div>
+            </div>
+            <div>
+              <label for="nStage">N</label>
+              <select id="nStage">
+                <option value="">— Select —</option>
+                <option value="NX">NX</option>
+                <option value="N0">N0</option>
+                <option value="N1a">N1a</option>
+                <option value="N1b">N1b</option>
+              </select>
+            </div>
+            <div>
+              <label for="mStage">M</label>
+              <select id="mStage">
+                <option value="">— Select —</option>
+                <option value="M0">M0</option>
+                <option value="M1">M1</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14 Aggressive histology -->
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>14. Aggressive histology (single choice)</label>
+          <div class="options" role="radiogroup" aria-label="Aggressive histology">
+            <label class="pill"><input type="radio" name="aggressiveHist" value=""> None / Not selected</label>
+            <label class="pill"><input type="radio" name="aggressiveHist" value="Tall cell subtype"> Tall cell subtype</label>
+            <label class="pill"><input type="radio" name="aggressiveHist" value="Columnar cell subtype"> Columnar cell subtype</label>
+            <label class="pill"><input type="radio" name="aggressiveHist" value="Hobnail subtype"> Hobnail subtype</label>
+            <label class="pill"><input type="radio" name="aggressiveHist" value="Diffuse sclerosing subtype"> Diffuse sclerosing subtype</label>
+          </div>
+        </div>
+
+        <!-- 15 Other features -->
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>15. Other features (multi-select)</label>
+          <div class="options" aria-label="Other features">
+            <label class="pill"><input type="checkbox" name="otherFeatures" value="Poorly differentiated thyroid cancer"> Poorly differentiated thyroid cancer</label>
+            <label class="pill"><input type="checkbox" name="otherFeatures" value="High-grade differentiated thyroid cancer"> High-grade differentiated thyroid cancer</label>
+            <label class="pill"><input type="checkbox" name="otherFeatures" value="Gross incomplete resection (R2)"> Gross incomplete resection (R2)</label>
+            <label class="pill"><input type="checkbox" name="otherFeatures" value="Any nodal mets ≥3 cm"> Any nodal mets ≥3 cm</label>
+          </div>
+          <div class="hint">These map directly to “any size tumor demonstrating any of the following features” under High risk in your slide.</div>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button id="btnCalc" type="button">Calculate ATA risk</button>
+        <button id="btnReset" type="button" class="secondary">Reset</button>
+      </div>
+
+      <div id="errorBox" class="error"></div>
+      <div id="warnBox" class="warn"></div>
+    </section>
+
+    <!-- RIGHT: OUTPUT -->
+    <aside class="card">
+      <div class="section-title">Output</div>
+
+      <div class="result">
+        <div id="riskBadge" class="badge">
+          <strong>Risk:</strong>
+          <span id="riskText" class="muted">Not calculated</span>
+        </div>
+
+        <div class="badge">
+          <strong>Why this risk:</strong>
+          <span id="notesText" class="muted">—</span>
+        </div>
+
+        <div>
+          <div class="section-title" style="margin-top:4px;">Captured inputs</div>
+          <div id="jsonOut" class="mono">{}</div>
+        </div>
+
+        <div class="small">
+          <div><strong>Implementation notes (from your slide footnotes):</strong></div>
+          <div>• Risk is often dependent on coexisting factors; single-factor estimates can overestimate.</div>
+          <div>• Some criteria in the slide are marked as “may require additional risk factors”. This tool applies the criterion when present, but also warns if key supportive data are missing.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (id) => document.getElementById(id);
+
+    function getRadioValue(name){
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+    function getCheckboxValues(name){
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(x => x.value);
+    }
+
+    function setBadge(risk){
+      const badge = $("riskBadge");
+      badge.classList.remove("risk-low","risk-int","risk-high");
+      if (risk === "Low") badge.classList.add("risk-low");
+      else if (risk === "Low-intermediate" || risk === "Intermediate-high") badge.classList.add("risk-int");
+      else if (risk === "High") badge.classList.add("risk-high");
+    }
+
+    function showError(msg){
+      const box = $("errorBox");
+      if (!msg){
+        box.style.display = "none";
+        box.textContent = "";
+        return;
+      }
+      box.style.display = "block";
+      box.textContent = msg;
+    }
+
+    function showWarn(msg){
+      const box = $("warnBox");
+      if (!msg){
+        box.style.display = "none";
+        box.textContent = "";
+        return;
+      }
+      box.style.display = "block";
+      box.textContent = msg;
+    }
+
+    function toCm(value, unit){
+      if (value === null || value === undefined || Number.isNaN(value)) return null;
+      if (unit === "cm") return value;
+      if (unit === "mm") return value / 10.0;
+      return null;
+    }
+    function toMm(value, unit){
+      if (value === null || value === undefined || Number.isNaN(value)) return null;
+      if (unit === "mm") return value;
+      if (unit === "cm") return value * 10.0;
+      return null;
+    }
+
+    // ---------- Data capture ----------
+    function readForm(){
+      const age = $("age").value.trim();
+      const tumorSizeRaw = $("tumorSize").value.trim();
+      const contraRaw = $("contraFocus").value.trim();
+      const lnPositiveRaw = $("lnPositive").value.trim();
+      const lnDepositRaw = $("lnDeposit").value.trim();
+
+      return {
+        age: age === "" ? null : Number(age),
+        histologicalSubtype: $("histSubtype").value || null,
+        tumorFocality: getRadioValue("focality") || null,
+
+        tumorLargestDiameterRaw: tumorSizeRaw === "" ? null : Number(tumorSizeRaw),
+        tumorUnit: $("tumorUnit").value,
+
+        contraFocusRaw: contraRaw === "" ? null : Number(contraRaw),
+        contraUnit: $("contraUnit").value,
+
+        extrathyroidalExtension: getRadioValue("ete") || null,
+        marginStatus: getRadioValue("margins") || null,
+        vascularInvasion: getRadioValue("vascular") || null,
+        perineuralInvasion: getRadioValue("perineural") || null,
+        mitosis: getRadioValue("mitosis") || null,
+        necrosis: getRadioValue("necrosis") || null,
+
+        numberOfLymphNodesPositive: lnPositiveRaw === "" ? null : Number(lnPositiveRaw),
+        lymphNodeDepositSizeRaw: lnDepositRaw === "" ? null : Number(lnDepositRaw),
+        lnUnit: $("lnUnit").value,
+
+        extranodalExtension: $("extranodal").value, // Yes/No/Unknown
+        clinicallyEvidentLateralLN: $("clinLat").value, // Yes/No/Unknown
+
+        tnm: {
+          T: $("tStage").value || null,
+          N: $("nStage").value || null,
+          M: $("mStage").value || null
+        },
+
+        aggressiveHistology: (getRadioValue("aggressiveHist") !== "" ? getRadioValue("aggressiveHist") : null),
+        otherFeatures: getCheckboxValues("otherFeatures")
+      };
+    }
+
+    // ---------- Validation ----------
+    function validate(d){
+      const errs = [];
+
+      if (d.age === null || Number.isNaN(d.age) || d.age < 0) errs.push("• Age: enter a valid number (>=0).");
+      if (!d.histologicalSubtype) errs.push("• Histological subtype: select one option.");
+      if (!d.tumorFocality) errs.push("• Tumor focality: select one option.");
+
+      if (d.tumorLargestDiameterRaw === null || Number.isNaN(d.tumorLargestDiameterRaw) || d.tumorLargestDiameterRaw < 0) {
+        errs.push("• Tumor dimensions (largest diameter): enter a valid number (>=0).");
+      }
+
+      if (!d.extrathyroidalExtension) errs.push("• Extrathyroidal extension: select one option.");
+      if (!d.marginStatus) errs.push("• Margin status: select one option.");
+      if (!d.vascularInvasion) errs.push("• Vascular invasion: select one option.");
+
+      // kept because you wanted these fields; not mandatory for slide logic
+      if (!d.perineuralInvasion) errs.push("• Perineural invasion: select one option.");
+      if (!d.mitosis) errs.push("• Mitosis: select one option.");
+      if (!d.necrosis) errs.push("• Necrosis: select one option.");
+
+      if (!d.tnm.T || !d.tnm.N || !d.tnm.M) errs.push("• TNM staging: select T, N, and M.");
+
+      // Optional numeric check if entered
+      if (d.numberOfLymphNodesPositive !== null && (Number.isNaN(d.numberOfLymphNodesPositive) || d.numberOfLymphNodesPositive < 0)) {
+        errs.push("• Number of lymph nodes positive: must be >=0 if provided.");
+      }
+      if (d.lymphNodeDepositSizeRaw !== null && (Number.isNaN(d.lymphNodeDepositSizeRaw) || d.lymphNodeDepositSizeRaw < 0)) {
+        errs.push("• Lymph node deposit size: must be >=0 if provided.");
+      }
+      if (d.contraFocusRaw !== null && (Number.isNaN(d.contraFocusRaw) || d.contraFocusRaw < 0)) {
+        errs.push("• Largest contralateral focus size: must be >=0 if provided.");
+      }
+
+      return errs;
+    }
+
+    // ---------- ATA Risk Logic from your slides ----------
+    function computeATARisk(d){
+      const reasons = [];
+      const warnings = [];
+
+      // Convert sizes for thresholds
+      const tumorCm = toCm(d.tumorLargestDiameterRaw, d.tumorUnit);   // cm
+      const lnCm = (d.lymphNodeDepositSizeRaw === null) ? null : toCm(d.lymphNodeDepositSizeRaw, d.lnUnit); // cm
+      const lnMm = (d.lymphNodeDepositSizeRaw === null) ? null : toMm(d.lymphNodeDepositSizeRaw, d.lnUnit); // mm
+      const contraCm = (d.contraFocusRaw === null) ? null : toCm(d.contraFocusRaw, d.contraUnit); // cm
+
+      const T = d.tnm.T;
+      const N = d.tnm.N;
+      const M = d.tnm.M;
+
+      const other = new Set(d.otherFeatures || []);
+
+      // Derived concepts from slide
+      const limitedToThyroid = (T === "T1a" || T === "T1b" || T === "T2" || T === "T3a");
+      const grossETE_byT = (T === "T3b" || T === "T4a" || T === "T4b");
+      const grossETE_byChoice = (d.extrathyroidalExtension === "Yes");
+      const grossETE = grossETE_byT || grossETE_byChoice; // slide: gross ETE drives High risk
+      const microscopicETE = (d.extrathyroidalExtension === "Microscopic ETE");
+
+      const unifocal = (d.tumorFocality === "Unifocal");
+      const unilateralMultifocal = (d.tumorFocality === "Unilateral multifocal");
+      const bilateralMultifocal = (d.tumorFocality === "Bilateral multifocal");
+
+      const aggressive = !!d.aggressiveHistology;
+      const vascularYes = (d.vascularInvasion === "Yes");
+
+      // Nodal details
+      const lnCount = d.numberOfLymphNodesPositive; // null or number
+      const hasLNInfo = (lnCount !== null || lnCm !== null);
+
+      // "Any nodal mets ≥3 cm" (High risk slide item: cN1 ≥3 cm)
+      const nodalGe3cm = (() => {
+        if (other.has("Any nodal mets ≥3 cm")) return true;
+        if (lnCm === null) return false;
+        return lnCm >= 3.0;
+      })();
+
+      // For low-risk small-volume pN1a: (<=5 LNs, all <=2 mm)
+      // We cannot know "all" deposits; we approximate using provided deposit size and count.
+      const smallVolumePN1a = (() => {
+        if (N !== "N1a") return false;
+        if (lnCount === null || lnMm === null) return false;
+        return (lnCount <= 5 && lnMm <= 2.0);
+      })();
+
+      // Low-intermediate nodal criterion: "cN1a or pN1a >2 mm OR >5 LNs"
+      const lowInterNodalFactor = (() => {
+        if (N !== "N1a") return false;
+        // if size known and >2mm
+        if (lnMm !== null && lnMm > 2.0) return true;
+        // if count known and >5
+        if (lnCount !== null && lnCount > 5) return true;
+        return false;
+      })();
+
+      // Intermediate-high: "Clinically evident lateral LN mets <3 cm (cN1b)"
+      const clinicallyEvidentLateralLN_lt3cm = (() => {
+        if (N !== "N1b") return false;
+        if (d.clinicallyEvidentLateralLN !== "Yes") return false; // must be "clinically evident"
+        if (lnCm === null) return false;
+        return lnCm < 3.0;
+      })();
+
+      // Intermediate-high: "Bilateral multifocality >1 cm"
+      const bilateralMultifocal_gt1cm = (() => {
+        if (!bilateralMultifocal) return false;
+        // Prefer contralateral focus size if entered; otherwise fall back to largest tumour diameter
+        const sizeForRule = (contraCm !== null) ? contraCm : tumorCm;
+        if (sizeForRule === null) return false;
+        return sizeForRule > 1.0;
+      })();
+
+      // Low-intermediate factors list (for the “2 or more low-intermediate risk factors” rule)
+      // From your slide under Low-intermediate: unilateral multifocality, microscopic ETE, cN1a/pN1a >2mm or >5LNs, posterior margin R1
+      const posteriorMarginR1 = (d.marginStatus === "Positive at posterior margin (R1)");
+      const lowInterFactors = [
+        { key: "unilateralMultifocal", present: unilateralMultifocal, label: "Unilateral multifocality" },
+        { key: "microscopicETE", present: microscopicETE, label: "Microscopic ETE" },
+        { key: "N1a_gt2mm_or_gt5", present: lowInterNodalFactor, label: "cN1a/pN1a with >2 mm deposit OR >5 LNs" },
+        { key: "posteriorR1", present: posteriorMarginR1, label: "Posterior margin positive (R1)" }
+      ];
+      const lowInterFactorCount = lowInterFactors.filter(x => x.present).length;
+
+      // Warn if user tries to qualify for rules that need LN details but they are missing
+      if ((N === "N1a" || N === "N1b") && !hasLNInfo){
+        warnings.push("LN stage is N1 (N1a/N1b), but LN count and deposit size are missing. Several ATA criteria depend on these (e.g., >2 mm, >5 nodes, <3 cm, ≥3 cm, small-volume pN1a).");
+      }
+      if (bilateralMultifocal && contraCm === null){
+        warnings.push("Bilateral multifocality selected. To apply “bilateral multifocality >1 cm” accurately, enter the largest contralateral focus size (otherwise the tool uses the largest tumour diameter as a proxy).");
+      }
+      if (N === "N1b" && d.clinicallyEvidentLateralLN === "Unknown"){
+        warnings.push("N1b selected but “clinically evident lateral LN metastases” is Unknown. The intermediate-high criterion requires it to be clinically evident.");
+      }
+      if (d.extranodalExtension === "Unknown"){
+        warnings.push("Extranodal extension is Unknown. If present, it is a High risk feature in your slide.");
+      }
+
+      // -------------------------
+      // 1) HIGH RISK (slide)
+      // -------------------------
+      // High risk (>30%): any of:
+      // - Distant metastasis (M1)
+      // - Any size with gross ETE (T3b/T4)
+      // - Any size with poorly differentiated, high-grade differentiated, gross incomplete resection (R2), cN1 ≥3cm, extranodal extension
+      // - >4 cm primary tumour (T3a) with microscopic ETE (*)
+      const highTriggers = [];
+
+      if (M === "M1"){
+        highTriggers.push("Distant metastasis present (M1) → High risk.");
+      }
+      if (grossETE){
+        // specify based on T if possible
+        if (grossETE_byT){
+          highTriggers.push(`Gross ETE by T stage (${T}) → High risk.`);
+        } else {
+          highTriggers.push("Gross ETE selected (ETE = Yes) → High risk.");
+        }
+      }
+
+      if (other.has("Poorly differentiated thyroid cancer")){
+        highTriggers.push("Poorly differentiated thyroid cancer → High risk.");
+      }
+      if (other.has("High-grade differentiated thyroid cancer")){
+        highTriggers.push("High-grade differentiated thyroid cancer → High risk.");
+      }
+      if (other.has("Gross incomplete resection (R2)")){
+        highTriggers.push("Gross incomplete resection (R2) → High risk.");
+      }
+      if (nodalGe3cm){
+        highTriggers.push("Nodal metastasis size ≥3 cm (cN1 ≥3 cm) → High risk.");
+      }
+      if (d.extranodalExtension === "Yes"){
+        highTriggers.push("Extranodal extension present → High risk.");
+      }
+
+      if (T === "T3a" && tumorCm !== null && tumorCm > 4.0 && microscopicETE){
+        highTriggers.push(">4 cm primary tumour (T3a) with microscopic ETE → High risk (slide criterion marked with *).");
+      }
+
+      if (highTriggers.length){
+        reasons.push(...highTriggers);
+        return {
+          risk: "High",
+          reasons,
+          warnings
+        };
+      }
+
+      // -------------------------
+      // 2) INTERMEDIATE-HIGH RISK (slide)
+      // ≥16–30%: Any tumour size limited to thyroid (T1/T2/T3a) with ANY:
+      // - Bilateral multifocality >1 cm
+      // - Clinically evident lateral LN metastases <3 cm (cN1b)
+      // - 2 or more low-intermediate risk factors
+      // - Aggressive histology (tall/columnar/hobnail/diffuse sclerosing)
+      // - Vascular invasion
+      // -------------------------
+      const interHighTriggers = [];
+      if (limitedToThyroid){
+        if (bilateralMultifocal_gt1cm){
+          interHighTriggers.push("Tumour limited to thyroid (T1/T2/T3a) + bilateral multifocality >1 cm → Intermediate-high risk.");
+        }
+        if (clinicallyEvidentLateralLN_lt3cm){
+          interHighTriggers.push("Tumour limited to thyroid (T1/T2/T3a) + clinically evident lateral LN metastases (cN1b) <3 cm → Intermediate-high risk.");
+        }
+        if (lowInterFactorCount >= 2){
+          const presentLabels = lowInterFactors.filter(x => x.present).map(x => x.label).join("; ");
+          interHighTriggers.push(`Tumour limited to thyroid (T1/T2/T3a) + ≥2 low-intermediate factors (${lowInterFactorCount}): ${presentLabels} → Intermediate-high risk.`);
+        }
+        if (aggressive){
+          interHighTriggers.push(`Tumour limited to thyroid (T1/T2/T3a) + aggressive histology (${d.aggressiveHistology}) → Intermediate-high risk.`);
+        }
+        if (vascularYes){
+          interHighTriggers.push("Tumour limited to thyroid (T1/T2/T3a) + vascular invasion → Intermediate-high risk.");
+        }
+      }
+
+      if (interHighTriggers.length){
+        reasons.push(...interHighTriggers);
+        return {
+          risk: "Intermediate-high",
+          reasons,
+          warnings
+        };
+      }
+
+      // -------------------------
+      // 3) LOW-INTERMEDIATE RISK (slide)
+      // 10–15%:
+      // - >4 cm primary tumour limited to thyroid (T3a)
+      // OR
+      // - Primary tumour ≤4 cm limited to thyroid (T1/T2) with ANY:
+      //   • Unilateral multifocality
+      //   • Microscopic ETE
+      //   • cN1a or pN1a >2 mm OR >5 LNs
+      //   • Margins negative or positive at the posterior margin (R1)
+      // -------------------------
+      const lowInterTriggers = [];
+
+      if (T === "T3a" && tumorCm !== null && tumorCm > 4.0){
+        lowInterTriggers.push(">4 cm primary tumour limited to thyroid (T3a) → Low-intermediate risk.");
+      }
+
+      const T1T2 = (T === "T1a" || T === "T1b" || T === "T2");
+      if (T1T2 && tumorCm !== null && tumorCm <= 4.0){
+        if (unilateralMultifocal){
+          lowInterTriggers.push("Primary tumour ≤4 cm limited to thyroid (T1/T2) + unilateral multifocality → Low-intermediate risk.");
+        }
+        if (microscopicETE){
+          lowInterTriggers.push("Primary tumour ≤4 cm limited to thyroid (T1/T2) + microscopic ETE → Low-intermediate risk.");
+        }
+        if (lowInterNodalFactor){
+          lowInterTriggers.push("Primary tumour ≤4 cm limited to thyroid (T1/T2) + cN1a/pN1a with >2 mm deposit OR >5 LNs → Low-intermediate risk.");
+        }
+        // Slide text: "Margins negative or positive at the posterior margin (R1)"
+        if (d.marginStatus === "Margins negative" || posteriorMarginR1){
+          // Important nuance: margin negative alone should NOT upstage; it is included as a bullet in the slide under low-intermediate features.
+          // We interpret it as: posterior margin R1 is the true risk-raising feature; margin negative is just allowed/not excluding.
+          // So we only trigger on posterior R1 here.
+          if (posteriorMarginR1){
+            lowInterTriggers.push("Primary tumour ≤4 cm limited to thyroid (T1/T2) + posterior margin positive (R1) → Low-intermediate risk.");
+          }
+        }
+      }
+
+      if (lowInterTriggers.length){
+        reasons.push(...lowInterTriggers);
+        return {
+          risk: "Low-intermediate",
+          reasons,
+          warnings
+        };
+      }
+
+      // -------------------------
+      // 4) LOW RISK (slide)
+      // <10%:
+      // Primary tumour ≤4 cm limited to thyroid (T1/T2) demonstrating ALL:
+      // - Unifocal
+      // - pN0a OR cN0 OR pN1a (≤5 LNs, all ≤2 mm)
+      // - Margins negative OR positive only at anterior margin (R1)
+      // -------------------------
+      const lowReasons = [];
+      const marginOK_low = (d.marginStatus === "Margins negative" || d.marginStatus === "Positive only at anterior margin (R1)");
+
+      // nodal OK for low risk:
+      const nodalOK_low = (() => {
+        if (N === "N0") return true; // cN0
+        if (smallVolumePN1a) return true; // pN1a small volume approximation
+        // pN0a is not explicitly represented in inputs; N0 is the closest.
+        return false;
+      })();
+
+      const lowPossible = (T1T2 && tumorCm !== null && tumorCm <= 4.0 && unifocal && nodalOK_low && marginOK_low);
+
+      if (lowPossible){
+        lowReasons.push("Primary tumour ≤4 cm limited to thyroid (T1/T2).");
+        lowReasons.push("Unifocal.");
+        if (N === "N0") lowReasons.push("Nodal status: cN0 (N0).");
+        else lowReasons.push("Nodal status: pN1a small-volume approximation (≤5 LNs and deposit ≤2 mm).");
+        if (d.marginStatus === "Margins negative") lowReasons.push("Margins negative.");
+        else lowReasons.push("Positive only at anterior margin (R1).");
+
+        reasons.push(...lowReasons);
+
+        // Warn if nodal data incomplete but still classified low (should not happen due to conditions)
+        if (N === "N1a" && (lnCount === null || lnMm === null)){
+          warnings.push("Low risk requires small-volume pN1a details (≤5 nodes and all ≤2 mm). LN count/deposit size incomplete.");
+        }
+
+        return {
+          risk: "Low",
+          reasons,
+          warnings
+        };
+      }
+
+      // -------------------------
+      // If none match cleanly, return “Uncertain” (data pattern not covered by slide snippets)
+      // -------------------------
+      warnings.push("Inputs do not match any complete rule-set for Low / Low-intermediate / Intermediate-high / High as per the slide excerpts. This may occur with NX, missing LN size/count, or patterns outside the shown table.");
+      return {
+        risk: "Uncertain",
+        reasons: ["No definitive category met with available data."],
+        warnings
+      };
+    }
+
+    // ---------- Wiring ----------
+    function render(){
+      const d = readForm();
+      $("jsonOut").textContent = JSON.stringify(d, null, 2);
+    }
+    document.addEventListener("input", render);
+
+    $("btnCalc").addEventListener("click", () => {
+      showError("");
+      showWarn("");
+
+      const d = readForm();
+      $("jsonOut").textContent = JSON.stringify(d, null, 2);
+
+      const errs = validate(d);
+      if (errs.length){
+        showError("Please fix the following:\n" + errs.join("\n"));
+        $("riskText").textContent = "Not calculated";
+        setBadge("");
+        $("notesText").textContent = "—";
+        return;
+      }
+
+      const out = computeATARisk(d);
+      $("riskText").textContent = out.risk;
+      setBadge(out.risk);
+      $("notesText").textContent = out.reasons.join(" ");
+
+      if (out.warnings && out.warnings.length){
+        showWarn("Warnings / missing details:\n• " + out.warnings.join("\n• "));
+      }
+    });
+
+    $("btnReset").addEventListener("click", () => {
+      $("age").value = "";
+      $("histSubtype").value = "";
+      $("tumorSize").value = "";
+      $("tumorUnit").value = "cm";
+      $("contraFocus").value = "";
+      $("contraUnit").value = "cm";
+      $("lnPositive").value = "";
+      $("lnDeposit").value = "";
+      $("lnUnit").value = "mm";
+      $("extranodal").value = "Unknown";
+      $("clinLat").value = "Unknown";
+
+      $("tStage").value = "";
+      $("nStage").value = "";
+      $("mStage").value = "";
+
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+
+      $("riskText").textContent = "Not calculated";
+      setBadge("");
+      $("notesText").textContent = "—";
+      showError("");
+      showWarn("");
+      render();
+    });
+
+    // initial
+    render();
+  </script>
+</body>
+</html>

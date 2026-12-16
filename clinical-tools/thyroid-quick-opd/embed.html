@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thyroid Quick OPD Form</title>
+  <style>
+    :root{
+      --primary:#0b5cab;
+      --primary2:#1f7ae0;
+      --bg:#f4f8fc;
+      --card:#ffffff;
+      --border:#d6dee8;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --ok:#e8fff1;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1100px;margin:18px auto;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.08)}
+    .head{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:18px 22px}
+    .head h1{margin:0;font-size:24px}
+    .head p{margin:4px 0 0;font-size:13px;opacity:.95}
+    .toolbar{padding:12px 18px;background:#eef6ff;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .content{padding:18px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-3{grid-column:span 3}.col-2{grid-column:span 2}
+    .card{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--card)}
+    .card h2{margin:0 0 10px;font-size:17px;color:var(--primary)}
+    .muted{font-size:12px;color:var(--muted);margin-top:-4px;margin-bottom:8px}
+    .field{display:flex;flex-direction:column;gap:5px}
+    label{font-size:11px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:.3px}
+    input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff}
+    textarea{min-height:72px;resize:vertical}
+    .mini textarea{min-height:54px}
+    .btns{display:flex;gap:8px;flex-wrap:wrap}
+    button{border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
+    .btn-primary{background:#059669;color:#fff}
+    .btn-copy{background:#7c3aed;color:#fff}
+    .btn-print{background:var(--primary);color:#fff}
+    .btn-clear{background:#e5e7eb;color:#111827}
+    .pill{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid var(--border);padding:7px 8px;font-size:12px;vertical-align:middle}
+    th{background:#f1f5f9;text-align:left}
+    td input,td select{border:none;padding:4px 5px;background:transparent}
+    .summary{background:#f8fffb;border:2px solid #86efac}
+    .hidden{display:none !important}
+    @media (max-width:900px){.col-8,.col-6,.col-4,.col-3,.col-2{grid-column:span 12}}
+    @media print{
+      body{background:#fff}.wrap{margin:0;max-width:100%;border:none;box-shadow:none;border-radius:0}
+      .no-print{display:none !important}.card{break-inside:avoid;page-break-inside:avoid}
+    }
+  </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Thyroid Quick OPD Form</h1>
+    <p>1-minute clinician entry • compact • dropdown-based • printable</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="field" style="min-width:220px;flex:0 0 220px;">
+      <label>Quick Category</label>
+      <select id="category" onchange="toggleSection()">
+        <option value="all">All</option>
+        <option value="hypo">Hypothyroid</option>
+        <option value="hyper">Hyperthyroid</option>
+        <option value="nodule">Thyroid Nodule</option>
+        <option value="cancer">Thyroid Cancer</option>
+      </select>
+    </div>
+    <div class="field" style="min-width:140px;flex:0 0 140px;">
+      <label>Visit</label>
+      <select id="visitType">
+        <option></option>
+        <option>New</option>
+        <option>Follow-up</option>
+        <option>Post-op</option>
+        <option>Review</option>
+      </select>
+    </div>
+    <div class="field" style="min-width:200px;flex:1;">
+      <label>Clinician</label>
+      <input type="text" id="clinician">
+    </div>
+    <div class="btns no-print">
+      <button class="btn-primary" onclick="generateQuickSummary()">Submit & Generate</button>
+      <button class="btn-copy" onclick="copyQuickSummary()">Copy Summary</button>
+      <button class="btn-print" onclick="window.print()">Print</button>
+      <button class="btn-clear" onclick="clearQuickForm()">Clear</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="card mini">
+      <h2>Patient Snapshot</h2>
+      <div class="grid">
+        <div class="field col-3"><label>Name</label><input type="text" id="name"></div>
+        <div class="field col-2"><label>Age</label><input type="text" id="age"></div>
+        <div class="field col-2"><label>Sex</label><select id="sex"><option></option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field col-2"><label>MRN</label><input type="text" id="mrn"></div>
+        <div class="field col-3"><label>Date</label><input type="date" id="date"></div>
+
+        <div class="field col-2"><label>BP</label><input type="text" id="bp" placeholder="120/80"></div>
+        <div class="field col-2"><label>Pulse</label><input type="text" id="pulse"></div>
+        <div class="field col-2"><label>Wt (kg)</label><input type="text" id="weight"></div>
+        <div class="field col-2"><label>BMI</label><input type="text" id="bmi"></div>
+        <div class="field col-4"><label>Chief Complaint</label><input type="text" id="cc"></div>
+      </div>
+    </div>
+
+    <div class="card mini">
+      <h2>Quick Global Entry</h2>
+      <div class="grid">
+        <div class="field col-3"><label>General Status</label>
+          <select id="generalStatus"><option></option><option>Stable</option><option>Symptomatic</option><option>Toxic-looking</option><option>Post-op stable</option></select>
+        </div>
+        <div class="field col-3"><label>Thyroid Size</label>
+          <select id="thyroidSize"><option></option><option>Normal</option><option>Diffuse goiter</option><option>Small goiter</option><option>Large goiter</option><option>Nodule palpable</option></select>
+        </div>
+        <div class="field col-3"><label>Lymph Nodes</label>
+          <select id="nodes"><option></option><option>Not palpable</option><option>Suspicious central</option><option>Suspicious lateral</option><option>Multiple cervical nodes</option></select>
+        </div>
+        <div class="field col-3"><label>Voice</label>
+          <select id="voice"><option></option><option>Normal</option><option>Hoarseness</option><option>Voice fatigue</option></select>
+        </div>
+
+        <div class="field col-3"><label>Eye Signs</label>
+          <select id="eyes"><option></option><option>Absent</option><option>Lid lag / stare</option><option>Proptosis</option><option>Active TED features</option></select>
+        </div>
+        <div class="field col-3"><label>Tremor</label>
+          <select id="tremor"><option></option><option>Absent</option><option>Fine tremor</option><option>Coarse tremor</option></select>
+        </div>
+        <div class="field col-3"><label>Skin</label>
+          <select id="skin"><option></option><option>Normal</option><option>Warm moist</option><option>Dry coarse</option><option>Puffy / edema</option></select>
+        </div>
+        <div class="field col-3"><label>Reflexes</label>
+          <select id="reflexes"><option></option><option>Normal</option><option>Brisk</option><option>Delayed relaxation</option></select>
+        </div>
+      </div>
+    </div>
+
+    <section id="sec-hypo" class="quick-section">
+      <div class="card mini">
+        <div class="pill">Hypothyroid</div>
+        <h2>Quick Hypothyroid Entry</h2>
+        <div class="grid">
+          <div class="field col-3"><label>Symptoms</label>
+            <select id="hypoSymptoms">
+              <option></option>
+              <option>Fatigue + cold intolerance</option>
+              <option>Weight gain + constipation</option>
+              <option>Dry skin + hair fall</option>
+              <option>Multiple classic symptoms</option>
+              <option>Minimal symptoms</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Etiology / History</label>
+            <select id="hypoEtiology">
+              <option></option>
+              <option>Autoimmune / Hashimoto likely</option>
+              <option>Post-thyroidectomy</option>
+              <option>Post-RAI</option>
+              <option>Drug-related</option>
+              <option>Under evaluation</option>
+            </select>
+          </div>
+          <div class="field col-2"><label>TSH</label>
+            <select id="hypoTSH"><option></option><option>High</option><option>Normal</option><option>Low</option></select>
+          </div>
+          <div class="field col-2"><label>Free T4</label>
+            <select id="hypoFT4"><option></option><option>Low</option><option>Normal</option><option>High</option></select>
+          </div>
+          <div class="field col-2"><label>Anti-TPO</label>
+            <select id="hypoTPO"><option></option><option>Positive</option><option>Negative</option><option>Not done</option></select>
+          </div>
+
+          <div class="field col-3"><label>Quick Impression</label>
+            <select id="hypoImpression">
+              <option></option>
+              <option>Overt hypothyroid likely</option>
+              <option>Subclinical hypothyroid likely</option>
+              <option>Autoimmune hypothyroid likely</option>
+              <option>Need repeat labs</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Treatment</label>
+            <select id="hypoPlan">
+              <option></option>
+              <option>Start levothyroxine</option>
+              <option>Adjust levothyroxine</option>
+              <option>Continue same dose</option>
+              <option>Observe + repeat TSH/FT4</option>
+            </select>
+          </div>
+          <div class="field col-6"><label>Short Notes</label><input type="text" id="hypoNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-hyper" class="quick-section">
+      <div class="card mini">
+        <div class="pill">Hyperthyroid</div>
+        <h2>Quick Hyperthyroid Entry</h2>
+        <div class="grid">
+          <div class="field col-3"><label>Symptoms</label>
+            <select id="hyperSymptoms">
+              <option></option>
+              <option>Palpitations + tremor + weight loss</option>
+              <option>Heat intolerance + sweating</option>
+              <option>Hyperdefecation / diarrhea</option>
+              <option>Multiple classic symptoms</option>
+              <option>Minimal symptoms</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Likely Etiology</label>
+            <select id="hyperEtiology">
+              <option></option>
+              <option>Graves likely</option>
+              <option>Toxic nodule likely</option>
+              <option>Toxic MNG likely</option>
+              <option>Thyroiditis likely</option>
+              <option>Under evaluation</option>
+            </select>
+          </div>
+          <div class="field col-2"><label>TSH</label>
+            <select id="hyperTSH"><option></option><option>Suppressed</option><option>Low</option><option>Normal</option></select>
+          </div>
+          <div class="field col-2"><label>Free T4</label>
+            <select id="hyperFT4"><option></option><option>High</option><option>Normal</option><option>Low</option></select>
+          </div>
+          <div class="field col-2"><label>T3</label>
+            <select id="hyperT3"><option></option><option>High</option><option>Normal</option><option>Low</option></select>
+          </div>
+
+          <div class="field col-3"><label>TRAb / TSI</label>
+            <select id="hyperTRAB"><option></option><option>Positive</option><option>Negative</option><option>Not done</option></select>
+          </div>
+          <div class="field col-3"><label>Quick Impression</label>
+            <select id="hyperImpression">
+              <option></option>
+              <option>Overt hyperthyroid likely</option>
+              <option>Subclinical hyperthyroid likely</option>
+              <option>Graves disease likely</option>
+              <option>Need scan / antibodies</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Treatment</label>
+            <select id="hyperPlan">
+              <option></option>
+              <option>Start beta blocker</option>
+              <option>Start methimazole</option>
+              <option>Continue ATD</option>
+              <option>Scan / further workup</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Short Notes</label><input type="text" id="hyperNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-nodule" class="quick-section">
+      <div class="card mini">
+        <div class="pill">Thyroid Nodule</div>
+        <h2>Quick Nodule Entry</h2>
+        <div class="grid">
+          <div class="field col-3"><label>Presentation</label>
+            <select id="nodulePresentation">
+              <option></option>
+              <option>Incidental nodule</option>
+              <option>Palpable solitary nodule</option>
+              <option>Multinodular goiter</option>
+              <option>Compressive symptoms present</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Risk Features</label>
+            <select id="noduleRisk">
+              <option></option>
+              <option>No major red flags</option>
+              <option>Rapid growth / hoarseness</option>
+              <option>Radiation / family history</option>
+              <option>Suspicious nodes</option>
+            </select>
+          </div>
+          <div class="field col-2"><label>TSH</label>
+            <select id="noduleTSH"><option></option><option>Low</option><option>Normal</option><option>High</option></select>
+          </div>
+          <div class="field col-2"><label>US Risk</label>
+            <select id="noduleUS"><option></option><option>Low suspicion</option><option>Intermediate suspicion</option><option>High suspicion</option><option>Not done</option></select>
+          </div>
+          <div class="field col-2"><label>FNA</label>
+            <select id="noduleFNA"><option></option><option>Not indicated yet</option><option>Planned</option><option>Benign</option><option>Indeterminate</option><option>Suspicious / malignant</option></select>
+          </div>
+
+          <div class="field col-3"><label>Quick Impression</label>
+            <select id="noduleImpression">
+              <option></option>
+              <option>Likely benign nodule</option>
+              <option>Need FNA</option>
+              <option>Need radionuclide scan</option>
+              <option>Suspicious nodule</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Plan</label>
+            <select id="nodulePlan">
+              <option></option>
+              <option>Ultrasound follow-up</option>
+              <option>FNA referral</option>
+              <option>Surgery referral</option>
+              <option>Endocrine review</option>
+            </select>
+          </div>
+          <div class="field col-6"><label>Short Notes</label><input type="text" id="noduleNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cancer" class="quick-section">
+      <div class="card mini">
+        <div class="pill">Thyroid Cancer</div>
+        <h2>Quick Cancer Entry</h2>
+        <div class="grid">
+          <div class="field col-3"><label>Status</label>
+            <select id="cancerStatus">
+              <option></option>
+              <option>Suspected</option>
+              <option>Confirmed</option>
+              <option>Post-op surveillance</option>
+              <option>Recurrence concern</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Histology</label>
+            <select id="cancerHistology">
+              <option></option>
+              <option>Papillary</option>
+              <option>Follicular</option>
+              <option>Hurthle cell</option>
+              <option>Medullary</option>
+              <option>Anaplastic</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+          <div class="field col-2"><label>Nodes</label>
+            <select id="cancerNodes"><option></option><option>N0 clinically</option><option>Central nodes</option><option>Lateral nodes</option><option>Both</option></select>
+          </div>
+          <div class="field col-2"><label>ETE</label>
+            <select id="cancerETE"><option></option><option>No</option><option>Suspected</option><option>Confirmed</option></select>
+          </div>
+          <div class="field col-2"><label>Tg Trend</label>
+            <select id="cancerTg"><option></option><option>Low / undetectable</option><option>Rising</option><option>Stable</option><option>Not done</option></select>
+          </div>
+
+          <div class="field col-3"><label>Current Concern</label>
+            <select id="cancerConcern">
+              <option></option>
+              <option>No active concern</option>
+              <option>Structural disease concern</option>
+              <option>Biochemical incomplete response</option>
+              <option>Post-op low calcium concern</option>
+            </select>
+          </div>
+          <div class="field col-3"><label>Plan</label>
+            <select id="cancerPlan">
+              <option></option>
+              <option>Neck US follow-up</option>
+              <option>Tg / Anti-Tg follow-up</option>
+              <option>Surgery / oncology review</option>
+              <option>Cross-sectional imaging</option>
+            </select>
+          </div>
+          <div class="field col-6"><label>Short Notes</label><input type="text" id="cancerNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card summary">
+      <h2>Auto Summary</h2>
+      <p class="muted">Designed for fast OPD note generation. Edit if needed before printing/copying.</p>
+      <div class="grid">
+        <div class="field col-12"><label>Summary</label><textarea id="quickSummary" style="min-height:160px"></textarea></div>
+        <div class="field col-12"><label>Impression / Plan</label><textarea id="quickImpression" style="min-height:110px"></textarea></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleSection(){
+  const v=document.getElementById('category').value;
+  ['hypo','hyper','nodule','cancer'].forEach(id=>{
+    const el=document.getElementById('sec-'+id);
+    if(v==='all' || v===id) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+}
+
+function text(id){ const el=document.getElementById(id); return el ? el.value.trim() : ''; }
+function selected(id){ const el=document.getElementById(id); return el ? (el.options[el.selectedIndex]?.text || '').trim() : ''; }
+function addLine(arr, txt){ if(txt && txt.trim()) arr.push(txt.trim()); }
+
+function generateQuickSummary(){
+  const s=[];
+  const i=[];
+  const category=selected('category');
+  const visit=selected('visitType');
+  const name=text('name');
+  const age=text('age');
+  const sex=selected('sex');
+  const mrn=text('mrn');
+  const date=text('date');
+  const cc=text('cc');
+  const clinician=text('clinician');
+
+  let intro='Patient';
+  if(name) intro+=' '+name;
+  if(age || sex){
+    intro+=', ';
+    if(age) intro+=age+'-year-old ';
+    if(sex) intro+=sex;
+  }
+  if(mrn) intro+=' (MRN: '+mrn+')';
+  if(date) intro+=', seen on '+date;
+  if(visit) intro+=' for '+visit.toLowerCase()+' visit';
+  if(category) intro+=' under '+category+' evaluation';
+  intro+='.';
+  addLine(s,intro);
+
+  if(cc) addLine(s,'Chief complaint: '+cc+'.');
+
+  const vitals=[];
+  if(text('bp')) vitals.push('BP '+text('bp'));
+  if(text('pulse')) vitals.push('Pulse '+text('pulse'));
+  if(text('weight')) vitals.push('Weight '+text('weight')+' kg');
+  if(text('bmi')) vitals.push('BMI '+text('bmi'));
+  if(vitals.length) addLine(s,'Vitals: '+vitals.join(', ')+'.');
+
+  const globals=[];
+  ['generalStatus','thyroidSize','nodes','voice','eyes','tremor','skin','reflexes'].forEach(id=>{
+    const v=selected(id); if(v) globals.push(v);
+  });
+  if(globals.length) addLine(s,'Exam snapshot: '+globals.join(', ')+'.');
+
+  const catVal=document.getElementById('category').value;
+
+  if(catVal==='hypo' || catVal==='all'){
+    const items=[selected('hypoSymptoms'),selected('hypoEtiology'),selected('hypoTSH') ? 'TSH '+selected('hypoTSH') : '',selected('hypoFT4') ? 'FT4 '+selected('hypoFT4') : '',selected('hypoTPO') ? 'Anti-TPO '+selected('hypoTPO') : '',text('hypoNotes')];
+    const clean=items.filter(Boolean);
+    if(clean.length) addLine(s,'Hypothyroid entry: '+clean.join(', ')+'.');
+    const imp=selected('hypoImpression');
+    const plan=selected('hypoPlan');
+    if(imp) i.push(imp+'.');
+    if(plan) i.push('Plan: '+plan+'.');
+  }
+
+  if(catVal==='hyper' || catVal==='all'){
+    const items=[selected('hyperSymptoms'),selected('hyperEtiology'),selected('hyperTSH') ? 'TSH '+selected('hyperTSH') : '',selected('hyperFT4') ? 'FT4 '+selected('hyperFT4') : '',selected('hyperT3') ? 'T3 '+selected('hyperT3') : '',selected('hyperTRAB') ? 'TRAb '+selected('hyperTRAB') : '',text('hyperNotes')];
+    const clean=items.filter(Boolean);
+    if(clean.length) addLine(s,'Hyperthyroid entry: '+clean.join(', ')+'.');
+    const imp=selected('hyperImpression');
+    const plan=selected('hyperPlan');
+    if(imp) i.push(imp+'.');
+    if(plan) i.push('Plan: '+plan+'.');
+  }
+
+  if(catVal==='nodule' || catVal==='all'){
+    const items=[selected('nodulePresentation'),selected('noduleRisk'),selected('noduleTSH') ? 'TSH '+selected('noduleTSH') : '',selected('noduleUS') ? 'US '+selected('noduleUS') : '',selected('noduleFNA') ? 'FNA '+selected('noduleFNA') : '',text('noduleNotes')];
+    const clean=items.filter(Boolean);
+    if(clean.length) addLine(s,'Nodule entry: '+clean.join(', ')+'.');
+    const imp=selected('noduleImpression');
+    const plan=selected('nodulePlan');
+    if(imp) i.push(imp+'.');
+    if(plan) i.push('Plan: '+plan+'.');
+  }
+
+  if(catVal==='cancer' || catVal==='all'){
+    const items=[selected('cancerStatus'),selected('cancerHistology'),selected('cancerNodes') ? 'Nodes '+selected('cancerNodes') : '',selected('cancerETE') ? 'ETE '+selected('cancerETE') : '',selected('cancerTg') ? 'Tg '+selected('cancerTg') : '',selected('cancerConcern'),text('cancerNotes')];
+    const clean=items.filter(Boolean);
+    if(clean.length) addLine(s,'Cancer entry: '+clean.join(', ')+'.');
+    if(selected('cancerConcern')) i.push(selected('cancerConcern')+'.');
+    if(selected('cancerPlan')) i.push('Plan: '+selected('cancerPlan')+'.');
+  }
+
+  if(clinician) addLine(s,'Clinician: '+clinician+'.');
+  if(i.length===0) i.push('Clinical correlation and follow-up as per entered category.');
+
+  document.getElementById('quickSummary').value=s.join('\n\n');
+  document.getElementById('quickImpression').value=i.join('\n');
+}
+
+function copyQuickSummary(){
+  const s=document.getElementById('quickSummary').value.trim();
+  const i=document.getElementById('quickImpression').value.trim();
+  if(!s && !i){ alert('Generate summary first.'); return; }
+  const txt='SUMMARY\n'+s+'\n\nIMPRESSION / PLAN\n'+i;
+  navigator.clipboard.writeText(txt).then(()=>alert('Copied to clipboard.')).catch(()=>alert('Copy failed.'));
+}
+
+function clearQuickForm(){
+  document.querySelectorAll('input, textarea, select').forEach(el=>{
+    if(el.id==='category') el.value='all';
+    else if(el.tagName.toLowerCase()==='select') el.selectedIndex=0;
+    else el.value='';
+  });
+  toggleSection();
+}
+
+window.onload=toggleSection;
+</script>
+</body>
+</html>

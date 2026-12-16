@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATA 2026 Thyroid Guidelines - Clinical Algorithm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media(min-width: 768px) {
+            .container {
+                grid-template-columns: 2fr 3fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .step-indicator {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            line-height: 30px;
+            text-align: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .unit-note {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        select:focus, input:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            flex: 1;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #495057;
+        }
+
+        .btn-next {
+            background: #28a745;
+        }
+
+        .btn-next:hover {
+            background: #218838;
+        }
+
+        .result-box {
+            background: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .strong-recommendation {
+            color: #1b5e20;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .conditional-recommendation {
+            color: #f57c00;
+            font-weight: 700;
+        }
+
+        .good-practice {
+            color: #1565c0;
+            font-weight: 700;
+        }
+
+        .risk-factor {
+            background: #fff3cd;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .references {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-step {
+            text-align: center;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 100px;
+            margin-bottom: 5px;
+        }
+
+        .progress-step.active {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .progress-step.completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .lab-range {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .success-message {
+            color: #388e3c;
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #666;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .recommendation-box {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .recommendation-box strong {
+            color: #1565c0;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .step-counter {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2a5298;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+           0% { transform: rotate(0deg); }
+           100% { transform: rotate(360deg); }
+        }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+    <header>
+        <h1>ATA 2026 Thyroid Guidelines Algorithm</h1>
+        <div class="subtitle">Step-by-Step Clinical Decision Support Tool</div>
+    </header>
+
+    <div class="container">
+        <!-- Left Column: Input Form -->
+        <div class="left-column">
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-indicator">1</span> Patient Profile
+                </div>
+                
+                <div class="error-message" id="statusError">Please select patient status.</div>
+                <div class="form-group">
+                    <label for="patientStatus">Current Clinical Status</label>
+                    <select id="patientStatus">
+                        <option value="">-- Select Status --</option>
+                        <option value="pregnant">Pregnant (any trimester)</option>
+                        <option value="preconception">Preconception / Infertility</option>
+                        <option value="postpartum">Postpartum (within 12 months)</option>
+                        <option value="nodule">Thyroid Nodule or Cancer</option>
+                        <option value="general">General Population (non-pregnant)</option>
+                    </select>
+                    <div class="unit-note">Select the patient's current clinical status</div>
+                </div>
+
+                <div class="form-group hidden" id="gestationalAgeGroup">
+                    <label for="gestationalAge">Gestational Age</label>
+                    <select id="gestationalAge">
+                        <option value="1st">1st Trimester (0-13 weeks)</option>
+                        <option value="2nd">2nd Trimester (14-27 weeks)</option>
+                        <option value="3rd">3rd Trimester (28+ weeks)</option>
+                    </select>
+                    <div class="unit-note">Enter gestational age in weeks</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgUse">Is patient on Levothyroxine (LT4)?</label>
+                    <select id="ttgUse">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgCurrentDose">Current LT4 Dose (mcg/day) if applicable</label>
+                    <input type="number" id="ttgCurrentDose" placeholder="e.g., 100" step="12.5">
+                    <div class="unit-note">Enter dose in micrograms per day</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="thyroidSurgery">History of Thyroid Surgery or Radioactive Iodine (RAI)?</label>
+                    <select id="thyroidSurgery">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgTarget">Target TSH Range (if on LT4)</label>
+                    <select id="ttgTarget">
+                        <option value="0.5-2.5">0.5-2.5 mIU/L (Pregnancy/Preconception)</option>
+                        <option value="0.5-3.0">0.5-3.0 mIU/L</option>
+                        <option value="0.4-4.0">0.4-4.0 mIU/L (General)</option>
+                        <option value="other">Other/Unknown</option>
+                    </select>
+                    <div class="unit-note">Target TSH range in mIU/L</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-indicator">2</span> Laboratory Results
+                </div>
+                
+                <div class="error-message" id="labError">Please enter at least TSH result.</div>
+                
+                <div class="form-group">
+                    <label for="ttgResult">TSH Result (mIU/L)</label>
+                    <input type="number" id="ttgResult" placeholder="e.g., 2.5" step="0.01">
+                    <div class="unit-note">Most recent TSH in mIU/L. Use trimester-specific reference if available.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ft4Result">Free T4 (FT4) Result</label>
+                    <input type="number" id="ft4Result" placeholder="e.g., 15.0" step="0.1">
+                    <div class="unit-note">Enter in pmol/L or ng/dL. Typical pregnancy range: 9-22 pmol/L (0.7-1.7 ng/dL).</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgAntibodies">TPO Antibodies (TPOAb) Status</label>
+                    <select id="ttgAntibodies">
+                        <option value="negative">Negative</option>
+                        <option value="positive">Positive</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                    <div class="unit-note">TPOAb positive suggests autoimmune thyroid disease</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgTRAb">TSH Receptor Antibodies (TRAb) if applicable</label>
+                    <select id="ttgTRAb">
+                        <option value="negative">Negative</option>
+                        <option value="positive_low">Positive, ≤3x ULN</option>
+                        <option value="positive_high">Positive, >3x ULN</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                    <div class="unit-note">TRAb positive suggests Graves' disease. >3x ULN indicates high risk of fetal/neonatal hyperthyroidism.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttgIodine">Iodine Supplementation</label>
+                    <select id="ttgIodine">
+                        <option value="none">None</option>
+                        <option value="150mcg">150 mcg/day</option>
+                        <option value="220mcg">220 mcg/day</option>
+                        <option value="250mcg">250 mcg/day</option>
+                        <option value="excess">>500 mcg/day (excess)</option>
+                    </select>
+                    <div class="unit-note">Pregnancy/lactation require 250 mcg/day. Excess (>500 mcg/day) can cause dysfunction.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-indicator">3</span> Clinical Presentation
+                </div>
+                
+                <div class="form-group">
+                    <label>Symptoms Suggestive of Thyroid Disorder:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="symFatigue"> Fatigue</label>
+                        <label><input type="checkbox" id="symWeight"> Weight changes</label>
+                        <label><input type="checkbox" id="symHair"> Hair loss</label>
+                        <label><input type="checkbox" id="symMood"> Mood changes</label>
+                        <label><input type="checkbox" id="symMenstrual"> Menstrual irregularities</label>
+                        <label><input type="checkbox" id="symPalpitations"> Palpitations</label>
+                        <label><input type="checkbox" id="symHeat"> Heat/cold intolerance</label>
+                        <label><input type="checkbox" id="symNeck"> Neck swelling/pain</label>
+                    </div>
+                    <div class="unit-note">Check all that apply</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Any History Of:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="histInfertility"> Infertility</label>
+                        <label><input type="checkbox" id="histMiscarriage"> Recurrent miscarriage</label>
+                        <label><input type="checkbox" id="histAutoimmune"> Autoimmune disease (Type 1 DM, etc.)</label>
+                        <label><input type="checkbox" id="histThyroidDisease"> Personal thyroid history</label>
+                        <label><input type="checkbox" id="histFamilyThyroid"> Family thyroid disease</label>
+                    </div>
+                    <div class="unit-note">Check all that apply</div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="analyzeBtn" class="btn btn-next">Get Recommendations</button>
+                    <button class="secondary" onclick="resetForm()">Reset Form</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Results -->
+        <div class="right-column">
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-indicator">4</span> Recommendations
+                </div>
+                <div id="resultsArea">
+                    <div class="loading">
+                        <p><strong>ATA 2026 Thyroid Guidelines Algorithm</strong></p>
+                        <p>Please complete the patient profile and laboratory results to receive personalized recommendations.</p>
+                        <p><em>Note: All laboratory values should be interpreted using trimester-specific reference ranges where available.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion for detailed guidelines -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-indicator">5</span> Guideline Details & References
+                </div>
+                <div class="accordion" id="guidelinesAccordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Thyroid Function Testing Indications
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Key Recommendations:</strong></p>
+                            <ul>
+                                <li><strong>All newly pregnant women</strong> should undergo clinical evaluation and assessment for risk factors for thyroid dysfunction.</li>
+                                <li><strong>Women without known thyroid disease:</strong> TSH testing offered upon positive pregnancy test to those at increased risk.</li>
+                                <li><strong>Women on levothyroxine:</strong> Test upon pregnancy confirmation, every 4 weeks during first half, at least once in third trimester, and after dose adjustments.</li>
+                            </ul>
+                            <p><strong>Risk Factors for Thyroid Dysfunction in Pregnancy:</strong> History of thyroid disease, thyroid antibodies, symptoms, goiter, autoimmune disease, ≥2 miscarriages, infertility, Down/Turner syndrome, prior radiation/thyroid surgery, family history, severe iodine insufficiency.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Iodine Supplementation Recommendations
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Daily Intake:</strong> Pregnant/lactating women should strive for <strong>250 mcg/day</strong> from diet + supplements.</p>
+                            <p><strong>Supplementation (150 mcg/day):</strong> Start ≥3 months preconception and continue through lactation for women at risk (iodine-deficient region, dietary restrictions, malabsorption).</p>
+                            <p><strong>Avoid Excess:</strong> >500 mcg/day sustained intake should be avoided (risk fetal/maternal thyroid dysfunction).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Overt Hypothyroidism Management
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Pregnancy:</strong> TSH > upper limit of pregnancy RI (or >4.0 mIU/L if no pregnancy RI). For mild (TSH <6 mIU/L), consider confirmatory test after 1-3 weeks.</p>
+                            <p><strong>Treatment:</strong> LT4 monotherapy (not LT3/desiccated). Target TSH <2.5 mIU/L. Dose increase ~25% by week 12, ~50% by week 20.</p>
+                            <p><strong>Preconception:</strong> Delay fertility treatment until euthyroidism restored. Target TSH <2.5 mIU/L.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Subclinical Hypothyroidism Management
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Pregnancy:</strong> TSH >10 mIU/L: treat. Mild (TSH <6 mIU/L): 1st tri may consider LT4; ≥2nd tri do NOT offer.</p>
+                            <p><strong>Diagnostic Confirmation:</strong> Recheck TSH/FT4 in 4-6 weeks before starting LT4 (many normalize spontaneously).</p>
+                            <p><strong>Target (if treated):</strong> TSH <2.5 mIU/L. Monitor every 4 weeks until mid-pregnancy, ≥once at ~30 weeks.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Thyroid Autoimmunity (TPOAb+) Management
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Euthyroid TPOAb+:</strong> LT4 NOT offered (no benefit from RCTs). Do NOT offer selenium, glucocorticoids, IVIG.</p>
+                            <p><strong>Follow-up:</strong> Recheck TSH every 3-6 months if planning pregnancy. Risk: 7-9% develop (sub)clinical hypothyroidism within 1 year.</p>
+                            <p><strong>Pregnancy:</strong> Higher miscarriage & postpartum thyroiditis risk (+2% to +8%).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Hyperthyroidism (Graves' Disease) Management
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Preconception:</strong> Switch MMI → PTU (if available). If PTU unavailable, use lowest MFI dose for shortest duration. ¹³¹I: wait ≥6 months before pregnancy.</p>
+                            <p><strong>Pregnancy:</strong> PTU preferred 1st tri (≤16 wks). Target FT4 at/or slightly above upper third of pregnancy RI. Monitor TSH/FT4 every 2-4 weeks.</p>
+                            <p><strong>Fetal Monitoring:</strong> Monthly ultrasound starting 18-20 weeks if on ATDs.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Postpartum Thyroid Dysfunction
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Postpartum Thyroiditis:</strong> PPT (8% prevalence). Thyrotoxic phase (1-6 mo): β-blocker for symptoms, no ATDs. Hypothyroid phase (2-8 mo): LT4 if symptomatic, breastfeeding, or planning pregnancy ≤6 months.</p>
+                            <p><strong>Follow-up:</strong> Recheck TSH at 1 year or if symptoms.</p>
+                            <p><strong>Hyperthyroidism (non-PPT):</strong> Manage as non-pregnant. β-blocker for symptoms. ATDs compatible with lactation (PTU ≤450 mg/day, MMI ≤20 mg/day).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ▼ Thyroid Nodule/Cancer in Pregnancy
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Differentiated Thyroid Cancer (DTC):</strong> Low-risk: delay surgery until postpartum. High-risk: surgery can be performed (2nd tri preferred). ¹³¹I: absolutely contraindicated in pregnancy & lactation.</p>
+                            <p><strong>Medullary/Advanced Cancers:</strong> Treat urgently (surgery ± EBRT ± systemic therapy) with same priority as non-pregnant. 1st tri preferred for EBRT if needed.</p>
+                            <p><strong>Lactation:</strong> Surgery generally safe; can often breastfeed once awake. Stop breastfeeding for 3-4 days after diagnostic ¹²³I/⁹⁹ᵐTc scan. Stop permanently if ¹³¹I therapy needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> This algorithm is a decision support tool based on the ATA 2026 Guidelines. It is not a substitute for clinical judgment. Always consider individual patient factors and consult full guidelines for comprehensive management.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show/hide gestational age based on patient status
+            document.getElementById('patientStatus').addEventListener('change', function() {
+                const gestationalAgeGroup = document.getElementById('gestationalAgeGroup');
+                if (this.value === 'pregnant') {
+                    gestationalAgeGroup.classList.remove('hidden');
+                } else {
+                    gestationalAgeGroup.classList.add('hidden');
+                }
+            });
+
+            // Set default TSH ranges based on patient status
+            document.getElementById('patientStatus').addEventListener('change', function() {
+                const ttgTarget = document.getElementById('ttgTarget');
+                if (this.value === 'pregnant') {
+                    ttgTarget.value = '0.5-2.5';
+                } else if (this.value === 'preconception') {
+                    ttgTarget.value = '0.5-2.5';
+                } else {
+                    ttgTarget.value = '0.4-4.0';
+                }
+            });
+
+            // Hide error messages initially
+            document.getElementById('statusError').style.display = 'none';
+            document.getElementById('labError').style.display = 'none';
+        });
+
+        function toggleAccordion(header) {
+            const accordion = header.parentElement;
+            const wasActive = accordion.classList.contains('active');
+            
+            // Deactivate all accordions
+            document.querySelectorAll('.accordion').forEach(acc => {
+                acc.classList.remove('active');
+            });
+            
+            // Activate clicked if it wasn't active
+            if (!wasActive) {
+                accordion.classList.add('active');
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('patientStatus').value = '';
+            document.getElementById('gestationalAge').value = '1st';
+            document.getElementById('ttgUse').value = 'no';
+            document.getElementById('ttgCurrentDose').value = '';
+            document.getElementById('thyroidSurgery').value = 'no';
+            document.getElementById('ttgTarget').value = '0.4-4.0';
+            document.getElementById('ttgResult').value = '';
+            document.getElementById('ft4Result').value = '';
+            document.getElementById('ttgAntibodies').value = 'negative';
+            document.getElementById('ttgTRAb').value = 'unknown';
+            document.getElementById('ttgIodine').value = 'none';
+            
+            // Reset checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb -> {
+                cb.checked = false;
+            });
+            
+            // Reset results
+            document.getElementById('resultsArea').innerHTML = `
+                <div class="loading">
+                    <p><strong>ATA 2026 Thyroid Guidelines Algorithm</strong></p>
+                    <p>Please complete the patient profile and laboratory results to receive personalized recommendations.</p>
+                    <p><em>Note: All laboratory values should be interpreted using trimester-specific reference ranges where available.</em></p>
+                </div>
+            `;
+            
+            // Hide error messages
+            document.getElementById('statusError').style.display = 'none';
+            document.getElementById('labError').style.display = 'none';
+        }
+
+        function analyzePatient() {
+            // Validate required fields
+            const status = document.getElementById('patientStatus').value;
+            const ttgResult = document.getElementById('ttgResult').value;
+            
+            let hasError = false;
+            let errorMessage = '';
+            
+            // Hide previous errors
+            document.getElementById('statusError').style.display = 'none';
+            document.getElementById('labError').style.display = 'none';
+            
+            // Check required fields
+            if (!status) {
+                document.getElementById('statusError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!ttgResult && status) {
+                document.getElementById('labError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            // Parse numeric values
+            const ttgResultVal = parseFloat(ttgResult) || null;
+            const ft4ResultVal = parseFloat(document.getElementById('ft4Result').value) || null;
+            const isOnLT4 = document.getElementById('ttgUse').value === 'yes';
+            const currentLT4Dose = parseFloat(document.getElementById('ttgCurrentDose').value) || 0;
+            const gestationalAge = document.getElementById('gestationalAge').value;
+            const antibodies = document.getElementById('ttgAntibodies').value;
+            const trabStatus = document.getElementById('ttgTRAb').value;
+            const iodineSupplement = document.getElementById('ttgIodine').value;
+            const hasSurgeryHistory = document.getElementById('thyroidSurgery').value === 'yes';
+            
+            // Get clinical factors
+            const symptoms = [];
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                if (cb.checked) symptoms.push(cb.id.replace('sym', ''));
+            });
+            
+            const history = [];
+            document.querySelectorAll('#histInfertility, #histMiscarriage, #histAutoimmune, #histThyroidDisease, #histFamilyThyroid').forEach(cb => {
+                if (cb.checked) history.push(cb.id.replace('hist', ''));
+            });
+            
+            // Initialize results
+            let resultsHTML = '';
+            
+            // General disclaimer
+            resultsHTML += '<p><em>Note: These recommendations are based on ATA 2026 Guidelines. Always consider individual patient context.</em></p>';
+            
+            // Scenario-based logic
+            if (status === 'pregnant') {
+                resultsHTML += generatePregnancyRecommendations(status, ttgResultVal, ft4ResultVal, antibodies, trabStatus, iodineSupplement, isOnLT4, currentLT4Dose, gestationalAge, symptoms, history);
+            } else if (status === 'preconception') {
+                resultsHTML += generatePreconceptionRecommendations(status, ttgResultVal, ft4ResultVal, antibodies, isOnLT4, currentLT4Dose, symptoms, history);
+            } else if (status === 'postpartum') {
+                resultsHTML += generatePostpartumRecommendations(status, ttgResultVal, ft4ResultVal, antibodies, isOnLT4, currentLT4Dose, symptoms, history);
+            } else if (status === 'nodule') {
+                resultsHTML += generateNoduleRecommendations(status, ttgResultVal, ft4ResultVal, antibodies, hasSurgeryHistory, symptoms, history);
+            } else {
+                resultsHTML += generateGeneralRecommendations(status, ttgResultVal, ft4ResultVal, antibodies, isOnLT4, currentLT4Dose, symptoms, history);
+            }
+            
+            // Display results
+            document.getElementById('resultsArea').innerHTML = resultsHTML;
+        }
+
+        function generatePregnancyRecommendations(status, ttgResult, ft4Result, antibodies, trabStatus, iodineSupplement, isOnLT4, currentLT4Dose, gestationalAge, symptoms, history) {
+            let html = '';
+            let actionNeeded = false;
+            
+            // First, check for overt hyperthyroidism
+            if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result > 20.5) {
+                html += generateStrongRec('Treat overt hyperthyroidism', 'This requires treatment with antithyroid drugs (ATDs). PTU preferred in 1st trimester (≤16 wks). Target FT4 at upper third of pregnancy reference interval.');
+                html += `<p><strong>Immediate Actions:</strong> Start PTU (if available) or MMI at lowest effective dose. Monitor TSH/FT4 every 2-4 weeks. Begin fetal ultrasound monitoring at 18-20 weeks.</p>`;
+                actionNeeded = true;
+            }
+            // Check for subclinical hyperthyroidism
+            else if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result <= 20.5) {
+                html += generateConditionalRec('Subclinical hyperthyroidism/Gestational Transient Thyrotoxicosis (GTT)', 'Usually no treatment needed. If symptomatic (palpitations), consider propranolol. Monitor TSH every 2-4 weeks.');
+                html += `<p><strong>Note:</strong> Most cases are GTT and resolve by 3rd trimester. Only treat if persistent beyond 2-3 months or symptomatic.</p>`;
+                actionNeeded = true;
+            }
+            // Check for overt hypothyroidism
+            else if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateStrongRec('Treat overt hypothyroidism', 'Start levothyroxine (LT4) monotherapy. Target TSH in pregnancy range but <2.5 mIU/L.');
+                html += `<p><strong>Dosing:</strong> Full replacement (1.5-1.7 µg/kg/day) + 20-30% for gestation. Increase by ~25% upon positive pregnancy test. Monitor every 4 weeks until mid-pregnancy.</p>`;
+                actionNeeded = true;
+            }
+            // Check for subclinical hypothyroidism
+            else if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result >= 9.1) {
+                if (gestationalAge === '1st' && ttgResult < 6) {
+                    html += generateConditionalRec('Mild subclinical hypothyroidism (1st trimester)', 'Consider LT4 treatment based on shared decision-making. Benefits uncertain but may reduce preterm birth risk.');
+                    html += `<p><strong>Alternative:</strong> Recheck TSH/FT4 in 2-3 weeks as many cases resolve spontaneously.</p>`;
+                } else if (gestationalAge === '2nd' || ttgResult >= 6) {
+                    html += generateStrongRec('Treat subclinical hypothyroidism', 'LT4 recommended. Target TSH <2.5 mIU/L.');
+                    html += `<p><strong>Dosing:</strong> Start 25-50 µg/day, adjust to target. Monitor every 4 weeks until mid-pregnancy.</p>`;
+                }
+                actionNeeded = true;
+            }
+            // Check for isolated hypothyroxinemia
+            else if (ttgResult !== null && ttgResult <= 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateConditionalRec('Isolated hypothyroxinemia', 'LT4 NOT recommended in any trimester based on current evidence.');
+                html += `<p><strong>Management:</strong> Recheck in 2-6 weeks to exclude progression to overt hypothyroidism. Ensure adequate iodine intake (250 µg/day).</p>`;
+                actionNeeded = true;
+            }
+            // Check for thyroid antibodies (euthyroid)
+            else if (antibodies === 'positive') {
+                html += generateConditionalRec('TPOAb positive (euthyroid)', 'LT4 NOT offered (no benefit for pregnancy outcomes). Recheck TSH every 3-6 months if planning future pregnancy.');
+                html += `<p><strong>Risk:</strong> Higher risk of miscarriage (+2-8%) and postpartum thyroiditis. Counsel about symptoms of hypothyroidism.</p>`;
+                actionNeeded = true;
+            }
+            // Iodine supplementation check
+            if (iodineSupplement === 'none' || iodineSupplement === '150mcg') {
+                html += generateStrongRec('Iodine supplementation', 'Pregnant women need 250 µg iodine daily. Start 150 µg supplement immediately if not already taking.');
+            } else if (iodineSupplement === 'excess') {
+                html += generateStrongRec('Avoid excessive iodine', '>500 µg/day can cause thyroid dysfunction. Discontinue excess supplement.');
+            }
+            
+            // Pre-existing hypothyroidism on LT4
+            if (isOnLT4 && currentLT4Dose > 0) {
+                html += generateGoodPractice('LT4 management in pregnancy', 'Increase LT4 dose by ~25% upon positive pregnancy test. Monitor TSH every 4 weeks until mid-pregnancy.');
+                html += `<p><strong>Target:</strong> TSH <2.5 mIU/L. Recheck after dose adjustment in 4-6 weeks.</p>`;
+            }
+            
+            // Risk factors
+            if (history.includes('Infertility') || history.includes('Miscarriage')) {
+                html += generateConditionalRec('History of infertility/miscarriage', 'Screen for thyroid dysfunction if not already done. TPOAb testing may be considered.');
+            }
+            
+            if (!actionNeeded) {
+                html += generateGoodPractice('Euthyroid, no indications for treatment', 'Continue routine prenatal care. Recheck TSH in 2nd trimester if risk factors present.');
+            }
+            
+            return html;
+        }
+
+        function generatePreconceptionRecommendations(status, ttgResult, ft4Result, antibodies, isOnLT4, currentLT4Dose, symptoms, history) {
+            let html = '';
+            let actionNeeded = false;
+            
+            // Overt hypothyroidism
+            if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateStrongRec('Treat overt hypothyroidism before pregnancy', 'Start LT4 monotherapy. Target TSH <2.5 mIU/L preconception.');
+                html += `<p><strong>Delay conception:</strong> Until euthyroidism confirmed (2 normal TSH 6 weeks apart).</p>`;
+                actionNeeded = true;
+            }
+            // Subclinical hypothyroidism (TSH >10)
+            else if (ttgResult !== null && ttgResult > 10 && ft4Result !== null && ft4Result >= 9.1) {
+                html += generateStrongRec('Treat subclinical hypothyroidism', 'LT4 recommended to prevent progression to overt hypothyroidism.');
+                html += `<p><strong>Dosing:</strong> Start 25-50 µg/day, target TSH 0.5-2.5 mIU/L. Recheck in 4-6 weeks.</p>`;
+                actionNeeded = true;
+            }
+            // Mild subclinical hypothyroidism (TSH 4-10)
+            else if (ttgResult !== null && ttgResult > 4 && ttgResult <= 10 && ft4Result !== null && ft4Result >= 9.1) {
+                html += generateConditionalRec('Mild subclinical hypothyroidism', 'Consider LT4 treatment based on shared decision-making. Alternative: recheck in 4-6 weeks as many normalize.');
+                actionNeeded = true;
+            }
+            // Thyroid antibodies (euthyroid)
+            else if (antibodies === 'positive') {
+                html += generateStrongRec('Euthyroid TPOAb positive', 'LT4 NOT offered (no benefit for fertility/pregnancy outcomes). Recheck TSH every 3-6 months if planning pregnancy.');
+                html += `<p><strong>Risk:</strong> 7-9% develop hypothyroidism within 1 year. Counsel about symptoms.</p>`;
+                actionNeeded = true;
+            }
+            // Hyperthyroidism
+            else if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result > 20.5) {
+                html += generateStrongRec('Treat overt hyperthyroidism', 'Goal: euthyroidism before conception. Options: ATDs (switch MMI→PTU), surgery, or ¹³¹I (wait 6 months before pregnancy).');
+                actionNeeded = true;
+            }
+            
+            // Risk factors for infertility
+            if (history.includes('Infertility') || history.includes('Miscarriage')) {
+                html += generateConditionalRec('History of infertility/miscarriage', 'Screen for thyroid dysfunction. TPOAb testing may be considered.');
+            }
+            
+            if (!actionNeeded) {
+                html += generateGoodPractice('Euthyroid, no treatment needed', 'Continue trying to conceive. Recheck TSH every 1-2 years or if symptoms develop.');
+            }
+            
+            return html;
+        }
+
+        function generatePostpartumRecommendations(status, ttgResult, ft4Result, antibodies, isOnLT4, currentLT4Dose, symptoms, history) {
+            let html = '';
+            let actionNeeded = false;
+            
+            // Postpartum thyroiditis (PPT) - common in first year
+            if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateConditionalRec('Postpartum Thyroiditis (Hypothyroid phase)', 'Consider LT4 if symptomatic, breastfeeding, or planning pregnancy ≤6 months.');
+                html += `<p><strong>Dosing:</strong> Start low dose (25-50 µg/day). Trial taper after 6-12 months to assess recovery.</p>`;
+                actionNeeded = true;
+            }
+            // PPT thyrotoxic phase
+            else if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result > 20.5) {
+                html += generateStrongRec('Postpartum Thyroiditis (Thyrotoxic phase)', 'No ATDs needed. β-blocker (propranolol) for palpitations if symptomatic.');
+                html += `<p><strong>Note:</strong> Usually self-limited (1-3 months). Monitor clinically.</p>`;
+                actionNeeded = true;
+            }
+            // New onset hypothyroidism
+            else if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result >= 9.1) {
+                html += generateStrongRec('Treat hypothyroidism', 'Start LT4 monotherapy. Target TSH <2.5 mIU/L (if planning future pregnancy) or general range.');
+                html += `<p><strong>Dosing:</strong> Full replacement (1.7 µg/kg/day). Monitor every 4-6 weeks until stable.</p>`;
+                actionNeeded = true;
+            }
+            // New onset hyperthyroidism
+            else if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result > 20.5) {
+                html += generateStrongRec('Treat hyperthyroidism', 'Goal: euthyroidism. ATDs preferred (PTU if breastfeeding). Monitor TSH/FT4 every 2-4 weeks.');
+                actionNeeded = true;
+            }
+            // TPOAb positive (euthyroid)
+            else if (antibodies === 'positive') {
+                html += generateStrongRec('Euthyroid TPOAb positive', 'LT4 NOT offered. Recheck TSH every 3-6 months or if symptoms.');
+                html += `<p><strong>Risk:</strong> Higher risk of hypothyroidism and PPT in future pregnancies.</p>`;
+                actionNeeded = true;
+            }
+            
+            // For women on LT4 from pregnancy
+            if (isOnLT4 && currentLT4Dose > 0) {
+                html += generateGoodPractice('Postpartum LT4 adjustment', 'Reduce dose to pre-pregnancy level (or higher if significant weight gain). Recheck TSH at ~6 weeks.');
+            }
+            
+            if (!actionNeeded) {
+                html += generateGoodPractice('Euthyroid, no treatment needed', 'Routine follow-up. Recheck TSH annually or if symptoms.');
+            }
+            
+            return html;
+        }
+
+        function generateNoduleRecommendations(status, ttgResult, ft4Result, antibodies, hasSurgeryHistory, symptoms, history) {
+            let html = '';
+            let actionNeeded = false;
+            
+            // Differentiated thyroid cancer (DTC) suspicion
+            if (hasSurgeryHistory || (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result < 9.1 && antibodies === 'positive')) {
+                html += generateConditionalRec('Suspicious for thyroid cancer', 'Refer to endocrinology. FNA biopsy recommended if not already done.');
+                html += `<p><strong>Pregnancy:</strong> If pregnant, low-risk DTC can often be delayed until postpartum. High-risk requires surgery (2nd tri preferred).</p>`;
+                actionNeeded = true;
+            }
+            // Autonomous thyroid nodule (hyperthyroidism)
+            else if (ttgResult !== null && ttgResult < 0.1 && ft4Result !== null && ft4Result > 20.5 && antibodies === 'negative') {
+                html += generateStrongRec('Autonomous thyroid nodule', 'Treat hyperthyroidism definitively before pregnancy (surgery/RAI/ethanol ablation). Avoid pregnancy 6 months after RAI.');
+                actionNeeded = true;
+            }
+            // Benign nodule with normal thyroid function
+            else if (ttgResult !== null && ttgResult >= 0.5 && ttgResult <= 4.0 && ft4Result !== null && ft4Result >= 9.1 && ft4Result <= 22.0 && antibodies === 'negative') {
+                html += generateGoodPractice('Benign nodule, euthyroid', 'Routine monitoring: US in 6-12 months, then annually if stable. No treatment needed.');
+                actionNeeded = true;
+            }
+            
+            // Additional considerations
+            if (isOnLT4 && currentLT4Dose > 0) {
+                html += generateGoodPractice('LT4 management', 'Continue LT4 as prescribed. Monitor TSH every 4-6 weeks if dose recently changed.');
+            }
+            
+            if (!actionNeeded) {
+                html += generateGoodPractice('Nodule monitoring needed', 'Based on size, ultrasound characteristics, and thyroid function, determine follow-up schedule with endocrinology.');
+            }
+            
+            return html;
+        }
+
+        function generateGeneralRecommendations(status, ttgResult, ft4Result, antibodies, isOnLT4, currentLT4Dose, symptoms, history) {
+            let html = '';
+            let actionNeeded = false;
+            
+            // Overt hypothyroidism
+            if (ttgResult !== null && ttgResult > 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateStrongRec('Treat overt hypothyroidism', 'Start LT4 monotherapy. Target TSH in age-appropriate range (usually 0.4-4.0 mIU/L).');
+                html += `<p><strong>Dosing:</strong> Full replacement (1.7 µg/kg/day). Monitor every 6-8 weeks until stable, then every 6-12 months.</p>`;
+                actionNeeded = true;
+            }
+            // Subclinical hypothyroidism (TSH >10)
+            else if (ttgResult !== null && ttgResult > 10 && ft4Result !== null && ft4Result >= 9.1) {
+                html += generateStrongRec('Treat subclinical hypothyroidism', 'LT4 recommended, especially if symptomatic, TPOAb+, or planning pregnancy.');
+                html += `<p><strong>Dosing:</strong> Start 25-50 µg/day, target TSH <2.5 mIU/L if TPOAb+, else age-appropriate range.</p>`;
+                actionNeeded = true;
+            }
+            // Isolated hypothyroxinemia
+            else if (ttgResult !== null && ttgResult <= 4.0 && ft4Result !== null && ft4Result < 9.1) {
+                html += generateConditionalRec('Isolated hypothyroxinemia', 'LT4 NOT routinely recommended. Recheck in 4-6 weeks. Ensure adequate iodine intake (150 µg/day).');
+                actionNeeded = true;
+            }
+            // Thyroid antibodies (euthyroid)
+            else if (antibodies === 'positive') {
+                html += generateStrongRec('Euthyroid TPOAb positive', 'LT4 NOT offered (no clear benefit). Recheck TSH every 1-2 years or if symptoms.');
+                html += `<p><strong>Risk:</strong> Higher risk of developing hypothyroidism. Counsel about symptoms.</p>`;
+                actionNeeded = true;
+            }
+            
+            // For those on LT4
+            if (isOnLT4 && currentLT4Dose > 0) {
+                html += generateGoodPractice('LT4 management', 'Continue current dose. Monitor TSH every 6-12 months when stable.');
+            }
+            
+            if (!actionNeeded) {
+                html += generateGoodPractice('Euthyroid, no treatment needed', 'Routine follow-up. Recheck TSH every 1-2 years or if symptoms develop.');
+            }
+            
+            return html;
+        }
+
+        // Helper functions for recommendation formatting
+        function generateStrongRec(title, text) {
+            return `<div class="strong-recommendation">🔴 STRONG RECOMMENDATION: ${title}</div><p>${text}</p>`;
+        }
+
+        function generateConditionalRec(title, text) {
+            return `<div class="conditional-recommendation">🟠 CONDITIONAL RECOMMENDATION: ${title}</div><p>${text}</p>`;
+        }
+
+        function generateGoodPractice(title, text) {
+            return `<div class="good-practice">🔵 GOOD PRACTICE STATEMENT: ${title}</div><p>${text}</p>`;
+        }
+    </script>
+</body>
+</html>
