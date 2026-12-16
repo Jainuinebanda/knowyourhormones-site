@@ -104,11 +104,12 @@ main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;
 /* Dr. Sugar helper: a small button bottom-right, tips open only on a tap or once per visitor */
 .drs{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
 .drs-btn{width:72px;height:72px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:linear-gradient(135deg,#3cc4c4,#7b3fa0);box-shadow:0 8px 20px -6px rgba(12,74,110,.55);animation:kyh-float 3.2s ease-in-out infinite;overflow:hidden}
-.drs-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.drs-btn img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(4px)}
 @keyframes kyh-float{50%{transform:translateY(-6px) rotate(-3deg)}}
 .drs-pop{width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c2);border-radius:16px;padding:14px 16px 12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);transform-origin:bottom right;animation:kyh-pop .28s cubic-bezier(.2,1.4,.4,1)}
 .drs-pop[hidden]{display:none}
-.drs-pop b{display:block;font-size:16px;margin-bottom:4px}
+.drs-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}.drs-head img{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3cc4c4,#7b3fa0);flex:none}
+.drs-pop b{display:block;font-size:16px}
 .drs-pop p{margin:0 0 10px;color:var(--mute)}
 .drs-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .drs-pop li a{display:block;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px;background:var(--soft)}

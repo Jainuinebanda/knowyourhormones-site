@@ -18,7 +18,7 @@
 })();
 /* Dr. Sugar helper: colour, a pointer on the home page, and a small pop-up with section links.
    The pop-up opens by itself only once per visitor (after a few seconds), never blocks the page,
-   and closes with the cross, Escape or a tap outside. Swap the picture by replacing assets/dr-sugar.svg. */
+   and closes with the cross, Escape or a tap outside. Dr. Sugar's picture is assets/dr-sugar.png (cut out from Rohil's mascot image). */
 (function(){
   if(window.top!==window)return;
   var css=document.querySelector('link[href$="assets/site.css"]');var root=css?css.getAttribute('href').replace('assets/site.css',''):'';
@@ -39,8 +39,8 @@
   var links=[['Quick access (OPD mode)','clinical-tools/quick-access/'],['All clinical tools','clinical-tools/'],['Notes','notes/'],['Infographics','infographics/'],['YouTube @TheSugarDr','https://www.youtube.com/@TheSugarDr']];
   var w=document.createElement('div');w.className='drs';
   var li=links.map(function(l){var ext=/^https?:/.test(l[1]);return '<li><a href="'+(ext?l[1]:root+l[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a></li>'}).join('');
-  w.innerHTML='<div class="drs-pop" id="drs-pop" role="dialog" aria-label="Dr. Sugar tips" hidden><button class="drs-x" type="button" aria-label="Close">×</button><b></b><p></p><ul>'+li+'</ul></div>'+
-    '<button class="drs-btn" type="button" aria-expanded="false" aria-controls="drs-pop" aria-label="Open Dr. Sugar tips"><img src="'+root+'assets/dr-sugar.svg" alt="" width="72" height="72"></button>';
+  w.innerHTML='<div class="drs-pop" id="drs-pop" role="dialog" aria-label="Dr. Sugar tips" hidden><button class="drs-x" type="button" aria-label="Close">×</button><div class="drs-head"><img src="'+root+'assets/dr-sugar.png" alt="" width="52" height="52"><b></b></div><p></p><ul>'+li+'</ul></div>'+
+    '<button class="drs-btn" type="button" aria-expanded="false" aria-controls="drs-pop" aria-label="Open Dr. Sugar tips"><img src="'+root+'assets/dr-sugar.png" alt="Dr. Sugar" width="72" height="72"></button>';
   w.querySelector('b').textContent=t[0];w.querySelector('p').textContent=t[1];
   document.body.appendChild(w);
   var pop=w.querySelector('.drs-pop'),btn=w.querySelector('.drs-btn');
