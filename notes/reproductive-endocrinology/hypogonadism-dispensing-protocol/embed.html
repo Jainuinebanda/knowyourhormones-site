@@ -1,0 +1,896 @@
+<title>Hypogonadism Dispensing Protocol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: clinical binder — sticky patient selector, step rail on the left, six protocol steps stacked on the right */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --sunk:#eceeea; --ink:#1b2629; --muted:#5a676a; --line:#d6dbd7;
+  --accent:#0d6b70; --accent-soft:#dcecec;
+  --male:#2f5597; --male-soft:#e1e8f4; --female:#9a3566; --female-soft:#f4e2ea;
+  --ok:#2b7a4b; --ok-soft:#dff0e5; --warn:#a0670f; --warn-soft:#f7ebd4; --stop:#b02a22; --stop-soft:#f7dfdc;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --sex:var(--male); --sex-soft:var(--male-soft);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121819; --surface:#1a2224; --sunk:#0e1314; --ink:#e4ebea; --muted:#9aa8a8; --line:#2c3739;
+  --accent:#4fb3b6; --accent-soft:#173235;
+  --male:#86a6e0; --male-soft:#1c2840; --female:#e08ab3; --female-soft:#3a1d2b;
+  --ok:#6cc792; --ok-soft:#173022; --warn:#e2b25a; --warn-soft:#352813; --stop:#ef7f74; --stop-soft:#3b1b18;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#121819; --surface:#1a2224; --sunk:#0e1314; --ink:#e4ebea; --muted:#9aa8a8; --line:#2c3739;
+  --accent:#4fb3b6; --accent-soft:#173235;
+  --male:#86a6e0; --male-soft:#1c2840; --female:#e08ab3; --female-soft:#3a1d2b;
+  --ok:#6cc792; --ok-soft:#173022; --warn:#e2b25a; --warn-soft:#352813; --stop:#ef7f74; --stop-soft:#3b1b18;
+  color-scheme:dark;}
+body.female{--sex:var(--female); --sex-soft:var(--female-soft);}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.55;}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface);}
+.wrap{max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; margin:0; line-height:1.15}
+h1{font-size:clamp(1.9rem, 4vw, 2.7rem)}
+h2{font-size:1.55rem}
+h3{font-size:1.12rem}
+p{margin:0}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+a{color:var(--accent)}
+button,select,input{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+header.top{border-bottom:1px solid var(--line); background:var(--surface)}
+header.top .wrap{padding-block:28px 22px; display:grid; gap:12px}
+.lede{max-width:70ch; color:var(--muted)}
+.disclaimer{max-width:80ch; font-size:.84rem; color:var(--muted); border-left:3px solid var(--warn); padding-left:10px}
+
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--surface); border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+.seg button{border:0; background:transparent; padding:7px 16px; cursor:pointer; font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--sex); color:var(--surface)}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:.86rem}
+.chip[aria-pressed="true"]{border-color:var(--sex); background:var(--sex-soft); color:var(--ink); font-weight:600}
+
+.layout{display:grid; grid-template-columns:210px minmax(0,1fr); gap:32px; padding-block:28px 60px}
+nav.rail{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:2px}
+nav.rail a{display:flex; gap:10px; align-items:baseline; padding:7px 10px; border-radius:6px; text-decoration:none; color:var(--muted); font-size:.9rem}
+nav.rail a:hover{background:var(--sunk); color:var(--ink)}
+nav.rail a span{font-family:var(--f-mono); font-size:.75rem; color:var(--sex)}
+@media (max-width:860px){.layout{grid-template-columns:1fr} nav.rail{display:none}}
+
+main{display:grid; gap:40px; min-width:0}
+section{display:grid; gap:16px; min-width:0; scroll-margin-top:90px}
+.sechead{display:flex; gap:12px; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:8px}
+.sechead .num{font-family:var(--f-mono); color:var(--sex); font-size:.85rem}
+.pathsum{background:var(--sex-soft); border-radius:10px; padding:16px 18px; display:grid; gap:6px}
+.pathsum h2{font-size:1.35rem}
+
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:14px}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; display:grid; gap:10px; align-content:start; min-width:0}
+ul.clean{margin:0; padding-left:18px; display:grid; gap:5px}
+.tbl{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.88rem}
+th,td{padding:9px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+th{font-weight:600; background:var(--sunk); font-size:.8rem}
+tr:last-child td{border-bottom:0}
+td.mono,th.mono{white-space:nowrap}
+
+.check{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px dashed var(--line); cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{margin-top:4px; accent-color:var(--sex); width:16px; height:16px; flex:none}
+.status{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:10px; font-weight:500}
+.status .pill{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; flex:none}
+.s-ok{background:var(--ok-soft)} .s-ok .pill{background:var(--ok); color:var(--surface)}
+.s-warn{background:var(--warn-soft)} .s-warn .pill{background:var(--warn); color:var(--surface)}
+.s-stop{background:var(--stop-soft)} .s-stop .pill{background:var(--stop); color:var(--surface)}
+
+.filters{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:14px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; display:grid; gap:10px; align-content:start; min-width:0}
+.card.sel{border-color:var(--sex); box-shadow:0 0 0 2px var(--sex-soft)}
+.card .meta{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-family:var(--f-mono); font-size:.7rem; padding:2px 7px; border-radius:4px; background:var(--sunk); color:var(--muted)}
+.tag.route{background:var(--sex-soft); color:var(--ink)}
+.tag.flag{background:var(--warn-soft); color:var(--warn)}
+dl.kv{display:grid; grid-template-columns:88px minmax(0,1fr); gap:6px 10px; margin:0; font-size:.88rem}
+dl.kv dt{color:var(--muted); font-size:.78rem; padding-top:2px}
+dl.kv dd{margin:0}
+.note{font-size:.84rem; color:var(--muted)}
+.btn{border:1px solid var(--sex); background:transparent; color:var(--sex); padding:7px 14px; border-radius:7px; cursor:pointer; font-weight:500; justify-self:start}
+.btn.solid{background:var(--sex); color:var(--surface)}
+.btn:hover{background:var(--sex-soft); color:var(--ink)}
+.btn.solid:hover{background:var(--sex); color:var(--surface); filter:brightness(1.08)}
+
+.form{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:12px}
+label.f{display:grid; gap:4px; font-size:.82rem; color:var(--muted)}
+label.f input,label.f select{padding:8px 10px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); font-size:.95rem; min-width:0; width:100%}
+.result{border-radius:10px; padding:14px 16px; display:grid; gap:6px}
+.r-ok{background:var(--ok-soft)} .r-warn{background:var(--warn-soft)} .r-stop{background:var(--stop-soft)} .r-info{background:var(--sunk)}
+.result strong{font-size:1rem}
+
+.timeline{display:grid; gap:0}
+.tl{display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; padding:14px 0; border-bottom:1px solid var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .when{font-family:var(--f-mono); font-size:.82rem; color:var(--sex); font-weight:500}
+@media (max-width:560px){.tl{grid-template-columns:1fr; gap:6px}}
+
+.progress{height:6px; background:var(--sunk); border-radius:4px; overflow:hidden}
+.progress div{height:100%; background:var(--sex); transition:width .2s}
+pre.record{white-space:pre-wrap; font-family:var(--f-mono); font-size:.8rem; background:var(--sunk); border-radius:8px; padding:12px; margin:0; max-height:320px; overflow:auto}
+.refs{font-size:.86rem; display:grid; gap:6px; margin:0; padding-left:20px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important; scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Pharmacy &amp; endocrine clinic protocol · Content reviewed Nov 2026</div>
+    <h1>Hypogonadism Dispensing Protocol</h1>
+    <p class="lede">A step-by-step protocol for dispensing hormone therapy to male and female patients with hypogonadism. Pick the patient group, confirm the diagnosis, screen for contraindications, choose a formulation, titrate, counsel, and set the monitoring schedule.</p>
+    <p class="disclaimer">Decision support for licensed prescribers and pharmacists. Doses summarise current guidelines and product labels (Endocrine Society, AUA, EAU, Society for Endocrinology, ESHRE, NICE, Menopause Society, Turner syndrome and testosterone-in-women consensus statements). Brands and licensed indications differ by country. Always confirm against the local label, formulary and the treating specialist. Items tagged <em>off-label</em> or <em>specialist</em> need a documented specialist decision.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Patient sex">
+      <button id="sexM" aria-pressed="true">Male</button>
+      <button id="sexF" aria-pressed="false">Female</button>
+    </div>
+    <div class="chips" id="pathChips" role="group" aria-label="Patient group"></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="rail" aria-label="Protocol steps">
+    <a href="#diagnosis"><span>1</span>Confirm diagnosis</a>
+    <a href="#screen"><span>2</span>Screen contraindications</a>
+    <a href="#formulary"><span>3</span>Choose formulation</a>
+    <a href="#titrate"><span>4</span>Titrate dose</a>
+    <a href="#dispense"><span>5</span>Dispense &amp; counsel</a>
+    <a href="#monitor"><span>6</span>Monitor</a>
+    <a href="#refs"><span>R</span>Guideline sources</a>
+  </nav>
+
+  <main>
+    <div class="pathsum" id="pathSum"></div>
+
+    <section id="diagnosis">
+      <div class="sechead"><span class="num">STEP 1</span><h2>Confirm the diagnosis</h2></div>
+      <div class="grid2" id="diagBody"></div>
+    </section>
+
+    <section id="screen">
+      <div class="sechead"><span class="num">STEP 2</span><h2>Screen contraindications</h2></div>
+      <p class="note">Tick every item that applies to this patient. The status updates as you go.</p>
+      <div id="screenStatus"></div>
+      <div class="grid2" id="screenBody"></div>
+    </section>
+
+    <section id="formulary">
+      <div class="sechead"><span class="num">STEP 3</span><h2>Choose a formulation</h2></div>
+      <div class="filters" id="routeFilters"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="titrate">
+      <div class="sechead"><span class="num">STEP 4</span><h2>Titrate the dose</h2></div>
+      <div id="tools" style="display:grid; gap:16px"></div>
+    </section>
+
+    <section id="dispense">
+      <div class="sechead"><span class="num">STEP 5</span><h2>Dispense &amp; counsel</h2></div>
+      <div class="progress" aria-hidden="true"><div id="progBar" style="width:0"></div></div>
+      <div class="grid2" id="dispBody"></div>
+      <div class="panel">
+        <h3>Dispensing record</h3>
+        <p class="note">A text summary of this patient group, selected product, screen result and checklist. Copy it into the patient record.</p>
+        <pre class="record" id="record"></pre>
+        <button class="btn solid" id="copyRec">Copy record</button>
+      </div>
+    </section>
+
+    <section id="monitor">
+      <div class="sechead"><span class="num">STEP 6</span><h2>Monitoring schedule</h2></div>
+      <div class="panel"><div class="timeline" id="timeline"></div></div>
+      <div id="actionTbl"></div>
+    </section>
+
+    <section id="refs">
+      <div class="sechead"><span class="num">SOURCES</span><h2>Guideline sources</h2></div>
+      <ol class="refs">
+        <li>Bhasin S, et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. <em>J Clin Endocrinol Metab</em> 2018;103:1715–44.</li>
+        <li>Mulhall JP, et al. Evaluation and management of testosterone deficiency: AUA guideline (2018, amended 2024). <em>J Urol</em>.</li>
+        <li>European Association of Urology. Guidelines on Sexual and Reproductive Health — Male hypogonadism (2025 edition).</li>
+        <li>Jayasena CN, et al. Society for Endocrinology guidelines for testosterone replacement therapy in male hypogonadism. <em>Clin Endocrinol</em> 2022;96:200–19.</li>
+        <li>Lincoff AM, et al. Cardiovascular safety of testosterone-replacement therapy (TRAVERSE). <em>N Engl J Med</em> 2023;389:107–17; and FDA class-wide testosterone labeling update (2025) incorporating TRAVERSE and blood-pressure findings.</li>
+        <li>ESHRE, ASRM, CRE &amp; IMS. Evidence-based guideline: Management of premature ovarian insufficiency (2024). <em>Hum Reprod</em> 2024.</li>
+        <li>Gordon CM, et al. Functional hypothalamic amenorrhea: an Endocrine Society clinical practice guideline. <em>J Clin Endocrinol Metab</em> 2017;102:1413–39.</li>
+        <li>Gravholt CH, et al. Clinical practice guidelines for the care of girls and women with Turner syndrome. <em>Eur J Endocrinol</em> 2024;190:G53–G151.</li>
+        <li>Young J, et al. Clinical management of congenital hypogonadotropic hypogonadism. <em>Endocr Rev</em> 2019;40:669–710; Boehm U, et al. European consensus statement on CHH. <em>Nat Rev Endocrinol</em> 2015.</li>
+        <li>Davis SR, et al. Global consensus position statement on the use of testosterone therapy for women. <em>J Clin Endocrinol Metab</em> 2019;104:4660–6.</li>
+        <li>NICE NG23. Menopause: identification and management (updated Nov 2024); The Menopause Society 2022 Hormone Therapy Position Statement; British Menopause Society practical prescribing tools.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ---------- Product library ---------- */
+const P = {
+  te_im:{name:"Testosterone enanthate", route:"Injection", brands:"Generic; Testoviron Depot (EU, India)", strength:"200 mg/mL; 250 mg/mL (oil)",
+    start:"100 mg IM weekly, or 200 mg IM every 2 weeks", range:"50–100 mg weekly; 100–200 mg every 2 weeks (some EU labels: 250 mg every 2–3 weeks)",
+    check:"Mid-interval level after the 3rd–4th dose (day 3–4 of weekly, day 7 of 2-weekly). Target mid-normal, 400–700 ng/dL.",
+    notes:"Deep IM (ventrogluteal, gluteal, vastus lateralis). Weekly dosing smooths peaks and troughs. Highest erythrocytosis rate of all forms. SC use of the same weekly dose is off-label but common.",
+    flags:["Controlled"], titr:{low:400, high:700, timing:"midway between injections", up:"Increase by 25–50 mg per dose, or shorten the interval (e.g. 2-weekly to weekly).", down:"Reduce by 25–50 mg per dose, or lengthen the interval."},
+    counsel:["Rotate sites; inject slowly; apply pressure after.","If crystals form, warm the vial in the hand and shake; do not refrigerate.","Report pain, swelling or redness in a leg, chest pain or breathlessness."]},
+  tc_im:{name:"Testosterone cypionate", route:"Injection", brands:"Depo-Testosterone; generics", strength:"100 mg/mL; 200 mg/mL (cottonseed oil)",
+    start:"100 mg IM weekly, or 200 mg IM every 2 weeks", range:"50–100 mg weekly; 100–200 mg every 2 weeks",
+    check:"Mid-interval level after the 3rd–4th dose. Target mid-normal, 400–700 ng/dL.",
+    notes:"Ask about cottonseed oil allergy (vehicle). Same kinetics and monitoring as enanthate.",
+    flags:["Controlled"], titr:{low:400, high:700, timing:"midway between injections", up:"Increase by 25–50 mg per dose, or shorten the interval.", down:"Reduce by 25–50 mg per dose, or lengthen the interval."},
+    counsel:["Rotate sites; store at room temperature, protected from light.","Dispose of needles in a sharps container."]},
+  te_sc:{name:"Testosterone enanthate autoinjector (SC)", route:"Injection", brands:"Xyosted (US)", strength:"50, 75, 100 mg per 0.5 mL autoinjector",
+    start:"75 mg SC into the abdomen once weekly", range:"50–100 mg weekly",
+    check:"Trough level (just before the next dose) about 6 weeks after starting or changing dose. Label target 350–650 ng/dL.",
+    notes:"Boxed warning: raises blood pressure. Check BP about 6 weeks after starting and periodically. Avoid in uncontrolled hypertension.",
+    flags:["Boxed: BP increase","Controlled","US only"], titr:{low:350, high:650, timing:"trough, 7 days after a dose", up:"Increase to 100 mg weekly.", down:"Decrease to 50 mg weekly."},
+    counsel:["Inject into the abdomen, avoiding 5 cm around the navel; hold for 10 seconds.","Check home blood pressure and report a sustained rise."]},
+  tu_im:{name:"Testosterone undecanoate, long-acting IM", route:"Injection", brands:"Nebido / Reandron 1000 mg (EU, UK, India); Aveed 750 mg (US)", strength:"1000 mg/4 mL; 750 mg/3 mL",
+    start:"Nebido: 1000 mg, repeat at 6 weeks, then every 10–14 weeks. Aveed: 750 mg at week 0 and 4, then every 10 weeks.", range:"Interval 10–14 weeks (Nebido); fixed 10 weeks (Aveed)",
+    check:"Trough level just before the 3rd or 4th injection. Aim for the low–mid normal range (about 350–600 ng/dL) at trough.",
+    notes:"Inject very slowly (at least 2 minutes) into gluteus medius. Risk of pulmonary oil microembolism (cough, dyspnoea) and anaphylaxis: Aveed is REMS-restricted with 30-minute observation after every dose. Most stable levels and best adherence, but slow to wash out.",
+    flags:["REMS (Aveed)","Controlled","Clinic-administered"], titr:{low:350, high:600, timing:"trough, just before the next injection", up:"Shorten the interval (not below 10 weeks).", down:"Lengthen the interval (up to 14 weeks)."},
+    counsel:["Given in clinic only; book the next injection before leaving.","Stay 30 minutes after the injection (mandatory for Aveed)."]},
+  tu_oral:{name:"Oral testosterone undecanoate (self-emulsifying capsules)", route:"Oral", brands:"Jatenzo, Tlando, Kyzatrex (US)", strength:"Jatenzo 158/198/237 mg; Tlando 112.5 mg; Kyzatrex 100/150/200 mg",
+    start:"Jatenzo 237 mg twice daily; Tlando 225 mg twice daily (fixed dose); Kyzatrex 200 mg twice daily. All with meals.", range:"Jatenzo 158–396 mg twice daily; Kyzatrex 100 mg once daily to 400 mg twice daily; Tlando not titrated",
+    check:"Serum T about 6 hours after the morning dose, at least 7 days after starting or a dose change (Jatenzo, Kyzatrex). Use the product label's titration table.",
+    notes:"Boxed warning: raises blood pressure. Check BP about 3 weeks after starting and after each dose change. No liver toxicity (unlike methyltestosterone, which should not be used).",
+    flags:["Boxed: BP increase","Controlled","US only"], titr:{text:"Use the product-specific titration table in the label. As a reference, the Endocrine Society aims for mid-normal levels."},
+    counsel:["Take with a meal; missing the food reduces absorption.","Check home blood pressure; report headache or a sustained rise."]},
+  tu_andriol:{name:"Oral testosterone undecanoate (oleic acid capsules)", route:"Oral", brands:"Andriol Testocaps (EU, UK, India, Canada)", strength:"40 mg capsule",
+    start:"120–160 mg daily in 2 divided doses for 2–3 weeks", range:"Maintenance 40–120 mg daily",
+    check:"Levels fluctuate widely with meals. Titrate mainly to symptoms; a level 3–5 h post-dose can confirm absorption.",
+    notes:"Must be taken with a meal containing fat. Short half-life means 2–3 doses a day. Useful where injections and gels are unsuitable.",
+    flags:["Controlled","Not US"], titr:{text:"Titrate to symptoms. Absorption is unpredictable; consider another route if levels stay low."},
+    counsel:["Swallow whole with a normal meal that contains some fat.","Store at room temperature."]},
+  gel1:{name:"Testosterone gel 1%", route:"Transdermal", brands:"AndroGel 1%, Testim 1% (US); Testogel 50 mg/5 g sachet (EU, UK)", strength:"50 mg per 5 g",
+    start:"50 mg (5 g) once daily in the morning to shoulders and upper arms", range:"50–100 mg daily",
+    check:"Morning pre-application level about 14 days after starting or a change. Target mid-normal.",
+    notes:"Boxed warning: secondary exposure of children and women (virilisation). Alcohol-based and flammable until dry.",
+    flags:["Boxed: secondary exposure","Controlled"], titr:{low:400, high:700, timing:"morning, before applying", up:"Increase by 25 mg daily (maximum 100 mg).", down:"Decrease by 25 mg daily."},
+    counsel:["Apply to clean, dry, intact skin; let dry; cover with clothing.","Wash hands with soap right after applying.","Wait 2–6 hours before showering or swimming (check the product).","Wash the site before skin-to-skin contact with others."]},
+  gel162:{name:"Testosterone gel 1.62%", route:"Transdermal", brands:"AndroGel 1.62% (US); Testogel 16.2 mg/g pump (EU, UK)", strength:"20.25 mg per pump actuation",
+    start:"40.5 mg (2 pumps) once daily to shoulders and upper arms", range:"20.25–81 mg daily (1–4 pumps)",
+    check:"Morning pre-application level at day 14 and day 28, then periodically. Label window 350–750 ng/dL.",
+    notes:"Boxed warning: secondary exposure. Prime the pump 3 times before first use.",
+    flags:["Boxed: secondary exposure","Controlled"], titr:{low:350, high:750, timing:"morning, before applying", up:"Increase by 20.25 mg (1 pump) daily.", down:"Decrease by 20.25 mg (1 pump) daily."},
+    counsel:["Do not apply to the abdomen, genitals, chest or underarms.","Wash hands after applying; cover the site.","Wait at least 2 hours before showering or swimming."]},
+  gel2:{name:"Testosterone gel 2%", route:"Transdermal", brands:"Fortesta (US); Tostran 2% (UK, EU)", strength:"10 mg per pump actuation",
+    start:"Fortesta: 40 mg (4 pumps) daily to front and inner thighs. Tostran: 60 mg daily to abdomen or inner thighs.", range:"Fortesta 10–70 mg daily; Tostran 10–80 mg daily",
+    check:"Fortesta: level 2 hours after application on about day 14 and 35. Tostran: per SmPC.",
+    notes:"Boxed warning: secondary exposure. Thigh application keeps the gel away from areas partners touch most.",
+    flags:["Boxed: secondary exposure","Controlled"], titr:{text:"Adjust in 10 mg (1-pump) steps using the product label's titration table."},
+    counsel:["Apply with fingers, rub in, let dry before dressing.","Wash hands after applying."]},
+  tsoln:{name:"Testosterone topical solution 2% (underarm)", route:"Transdermal", brands:"Generic testosterone solution (formerly Axiron)", strength:"30 mg per actuation",
+    start:"60 mg (1 actuation each underarm) once daily", range:"30–120 mg daily",
+    check:"Level 2–8 hours after application, at least 14 days after starting or a change.",
+    notes:"Apply with the applicator, not fingers. Antiperspirant must go on before the solution. Availability is limited.",
+    flags:["Boxed: secondary exposure","Controlled"], titr:{text:"Adjust in 30 mg steps per the product label."},
+    counsel:["Apply deodorant first, then the solution.","Avoid swimming or washing the area for 2 hours."]},
+  patch:{name:"Testosterone transdermal patch", route:"Transdermal", brands:"Androderm", strength:"2 mg/24 h; 4 mg/24 h",
+    start:"4 mg patch applied nightly", range:"2–6 mg nightly",
+    check:"Morning level the day after applying the patch, after about 2 weeks. Label window 400–930 ng/dL.",
+    notes:"Skin irritation is common. Per label, 0.1% triamcinolone cream (not ointment, which reduces absorption) under the patch can reduce it. Remove before MRI.",
+    flags:["Controlled"], titr:{low:400, high:930, timing:"next morning after a night-time patch", up:"Increase to 6 mg (4 mg + 2 mg patches).", down:"Decrease to 2 mg nightly."},
+    counsel:["Apply at night to back, abdomen, upper arm or thigh; rotate sites; skip the same site for 7 days.","Avoid bony areas and areas under pressure when sitting or lying."]},
+  nasal:{name:"Testosterone nasal gel", route:"Nasal", brands:"Natesto (US, Canada)", strength:"5.5 mg per actuation",
+    start:"11 mg (1 actuation into each nostril) three times daily, 6–8 hours apart", range:"Label allows twice daily if levels run high",
+    check:"Level 30–60 days after starting, per label.",
+    notes:"Avoid with chronic nasal disease, recent nasal surgery or regular use of other nasal sprays. Short half-life suppresses LH/FSH less than other forms (limited fertility data).",
+    flags:["Controlled"], titr:{text:"Adjust frequency per the product label."},
+    counsel:["Blow the nose first; press the pump into the nostril and rub the outside of the nose gently.","Do not blow the nose or sniff for 1 hour after."]},
+  pellet:{name:"Testosterone pellets", route:"Implant", brands:"Testopel (US)", strength:"75 mg pellet",
+    start:"150–450 mg (2–6 pellets) implanted SC every 3–6 months", range:"Dose set by prior response to other forms",
+    check:"Level at symptom recurrence and before re-implanting.",
+    notes:"Clinic procedure. Extrusion and infection possible. The dose cannot be reduced once implanted. Avoid as a first-line form.",
+    flags:["Controlled","Procedure"], titr:{text:"Change the number of pellets at the next implantation according to symptoms and trough level."},
+    counsel:["Keep the insertion site dry for 3 days; avoid heavy exercise for a week."]},
+  hcg:{name:"Human chorionic gonadotropin (hCG)", route:"Injection", brands:"Urinary hCG (Pregnyl, Novarel, generic); recombinant choriogonadotropin alfa (Ovidrel)", strength:"5,000 or 10,000 IU vials; 250 µg pen",
+    start:"1,500 IU SC or IM 2–3 times weekly", range:"1,000–2,500 IU 2–3 times weekly",
+    check:"Serum T 4–8 weeks after starting (target mid-normal); oestradiol if breast tenderness; semen analysis every 2–3 months.",
+    notes:"Only works when the testes are intact (secondary hypogonadism). Spermatogenesis can take 6–24 months. Can cause gynaecomastia.",
+    flags:["Specialist","Secondary HH only"], titr:{low:400, high:700, timing:"any time, 24–72 h after a dose", up:"Increase the dose (e.g. to 2,000–2,500 IU) or frequency to 3 times weekly.", down:"Reduce the dose or frequency."},
+    counsel:["Reconstitute just before use; refrigerate once mixed and use within the label time.","Report breast tenderness or swelling."]},
+  fsh_m:{name:"FSH (recombinant follitropin) or hMG — men", route:"Injection", brands:"Gonal-f, Puregon/Follistim, Menopur (hMG)", strength:"Pens and vials in IU",
+    start:"75–150 IU SC 3 times weekly", range:"Up to 150 IU 3 times weekly (some centres 225 IU)",
+    check:"Semen analysis every 3 months; testicular volume.",
+    notes:"Add to hCG if still azoospermic after about 6 months, or give 2–4 months before hCG when testes are under 4 mL (pre-pubertal onset).",
+    flags:["Specialist","Fertility"], titr:{text:"Adjust by semen response under fertility specialist care."},
+    counsel:["Pen training needed; keep refrigerated until first use (check product)."]},
+  clom:{name:"Clomiphene citrate (men)", route:"Oral", brands:"Clomid, Serophene, generics", strength:"50 mg tablet",
+    start:"25 mg daily, or 50 mg on alternate days", range:"12.5–50 mg daily",
+    check:"Serum T at 4–6 weeks, then every 3 months; semen analysis if trying to conceive.",
+    notes:"Off-label (SERM). Needs an intact pituitary. Raises LH and T while preserving sperm output. Stop for visual symptoms.",
+    flags:["Off-label","Secondary / functional HH"], titr:{low:400, high:700, timing:"any time, morning preferred", up:"Increase toward 50 mg daily.", down:"Reduce the dose or use alternate days."},
+    counsel:["Stop and report blurred vision, flashes or spots.","Mood change and breast tenderness can occur."]},
+  gnrh:{name:"Pulsatile GnRH (gonadorelin) pump", route:"Pump", brands:"Lutrepulse / gonadorelin (limited availability)", strength:"Pump-delivered pulses",
+    start:"Women: 2.5–10 µg per pulse every 60–90 min SC or IV. Men: 25–100 ng/kg per pulse every 2 h SC.", range:"Titrated by response",
+    check:"Women: follicle tracking ultrasound. Men: T, LH, semen analysis.",
+    notes:"Most physiological route to ovulation or spermatogenesis in hypothalamic disease with an intact pituitary. Low multiple-pregnancy risk.",
+    flags:["Specialist","Fertility","Limited availability"], titr:{text:"Specialist-titrated."},
+    counsel:["Pump and cannula care; keep the pump on at all times."]},
+  te_pub:{name:"Testosterone enanthate / cypionate — puberty induction", route:"Injection", brands:"As adult products", strength:"100–250 mg/mL",
+    start:"25–50 mg IM every 4 weeks (constitutional delay: 50–100 mg every 4 weeks for 3–6 months)", range:"Increase by 25–50 mg every 6–12 months to 100–150 mg every 4 weeks, then adult dosing over 2–3 years",
+    check:"Height velocity, Tanner stage every 3–6 months; bone age every 6–12 months; trough T.",
+    notes:"Slow escalation protects final height. Use a 1 mL syringe for small volumes.",
+    flags:["Paediatric endocrinology"], titr:{text:"Use the escalation schedule tool below."},
+    counsel:["Explain expected changes (voice, hair, growth spurt, acne) and timing."]},
+  tgel_pub:{name:"Testosterone gel — puberty induction", route:"Transdermal", brands:"1% or 2% gels", strength:"As adult products",
+    start:"About 10 mg daily (e.g. 1 pump of 2% gel) applied in the evening", range:"Increase every 6 months toward 40–60 mg daily",
+    check:"As for injections; morning level before application.",
+    notes:"Off-label; based on small series. Secondary exposure risk to siblings and parents.",
+    flags:["Off-label","Paediatric endocrinology"], titr:{text:"Increase every 6 months with growth and bone age monitoring."},
+    counsel:["Apply at night to shoulders/upper arms; wash hands; cover the site."]},
+  tu_pub:{name:"Oral testosterone undecanoate — puberty induction", route:"Oral", brands:"Andriol Testocaps", strength:"40 mg capsule",
+    start:"40 mg daily with a fatty meal", range:"Increase every 6 months to 80–160 mg daily in divided doses",
+    check:"Growth, Tanner stage, bone age.",
+    notes:"Used in Europe for constitutional delay. Variable absorption.",
+    flags:["Not US"], titr:{text:"Increase every 6 months by clinical response."},
+    counsel:["Take with a meal containing fat."]},
+
+  /* Female products */
+  e2_patch:{name:"Estradiol transdermal patch", route:"Transdermal", brands:"Estradot, Evorel, Vivelle-Dot (twice weekly); Climara (weekly)", strength:"25, 37.5, 50, 75, 100 µg/24 h",
+    start:"POI / adult HH: 50 µg/24 h, increase to 75–100 µg/24 h", range:"Young women with POI often need 75–100 µg/24 h",
+    check:"Symptoms and bleeding pattern at 3 months. Serum oestradiol only if symptoms persist or absorption is in doubt.",
+    notes:"Preferred route: avoids first-pass liver effects, lower VTE risk, physiological oestradiol-to-oestrone ratio. First choice with migraine, raised BMI, VTE risk or GH therapy.",
+    flags:["Preferred"], titr:{text:"Step up one patch strength every 3 months by symptoms."},
+    counsel:["Apply below the waist on clean, dry skin; rotate sites.","Change on the same days each week; press firmly for 10 seconds."]},
+  e2_oral:{name:"Estradiol, oral", route:"Oral", brands:"Progynova, Estrace, Elleste Solo, generic estradiol (valerate)", strength:"1 mg, 2 mg",
+    start:"POI: 2 mg daily", range:"2–4 mg daily in POI; 1–2 mg in older women",
+    check:"Symptoms, bleeding pattern, BP at 3 months.",
+    notes:"First-pass effect raises SHBG, TBG and CBG and blunts IGF-1: women on levothyroxine or GH may need higher doses. Higher VTE risk than transdermal.",
+    flags:[], titr:{text:"Increase by 1 mg steps by symptoms."},
+    counsel:["Take at the same time each day.","Report calf pain, chest pain or new migraine with aura."]},
+  e2_gel:{name:"Estradiol gel", route:"Transdermal", brands:"Oestrogel / EstroGel 0.06% (0.75 mg per pump); Sandrena, Divigel (0.5 mg and 1 mg sachets)", strength:"0.75 mg per pump; 0.5 / 1 mg sachets",
+    start:"2 pumps (1.5 mg) or 1 mg sachet daily", range:"POI: often 3–4 pumps (2.25–3 mg) daily",
+    check:"Symptoms and bleeding pattern at 3 months.",
+    notes:"Transdermal benefits as for patches. Risk of transfer to children and pets.",
+    flags:[], titr:{text:"Adjust by 1 pump (0.75 mg) every 3 months."},
+    counsel:["Spread on arms, shoulders or inner thighs; let dry for 5 minutes.","Wash hands; avoid skin contact with children until dry."]},
+  e2_spray:{name:"Estradiol transdermal spray", route:"Transdermal", brands:"Lenzetto (EU, UK); Evamist (US)", strength:"1.53 mg per spray",
+    start:"1 spray daily to the inner forearm", range:"Maximum 3 sprays daily",
+    check:"Symptoms at 3 months.",
+    notes:"Ceiling dose may be too low for young women with POI.",
+    flags:[], titr:{text:"Increase by 1 spray (max 3)."},
+    counsel:["Spray on the inner forearm; let dry for 2 minutes; keep away from children and pets."]},
+  cee:{name:"Conjugated oestrogens", route:"Oral", brands:"Premarin", strength:"0.3, 0.625, 1.25 mg",
+    start:"0.625–1.25 mg daily", range:"Up to 1.25 mg daily",
+    check:"As for oral estradiol.",
+    notes:"Less preferred than 17β-estradiol for hypogonadism replacement.",
+    flags:["Second line"], titr:{text:"Prefer estradiol where available."}, counsel:["Take daily with or without food."]},
+  coc:{name:"Combined oral contraceptive", route:"Oral", brands:"Ethinylestradiol 20–30 µg with levonorgestrel or other progestogen", strength:"Monophasic",
+    start:"1 tablet daily, continuous or with a shortened hormone-free interval (4 days)", range:"—",
+    check:"BP at 3 months, then yearly.",
+    notes:"An option when contraception is needed (spontaneous pregnancy occurs in about 5–10% of POI). HRT gives better bone and BP outcomes (ESHRE 2024). Avoid for puberty induction.",
+    flags:["Contraceptive"], titr:{text:"Not titrated."},
+    counsel:["Explain that a standard 7-day break lets symptoms return."]},
+  mp:{name:"Micronised progesterone", route:"Oral", brands:"Utrogestan, Prometrium", strength:"100 mg, 200 mg capsules",
+    start:"Sequential: 200 mg at bedtime on days 1–12 (or 15–26) of each 28-day cycle. Continuous: 100 mg at bedtime daily.", range:"With high-dose oestrogen consider more progestogen (specialist advice)",
+    check:"Bleeding pattern. Investigate unscheduled bleeding lasting more than 3–6 months.",
+    notes:"Needed whenever the uterus is present. Most favourable breast and VTE profile among progestogens. Prometrium contains peanut oil.",
+    flags:["Endometrial protection"], titr:{text:"Fixed regimen; continuous suits women who want no bleeds."},
+    counsel:["Take at bedtime (can cause drowsiness).","Check for peanut or soya allergy."]},
+  dyd:{name:"Dydrogesterone", route:"Oral", brands:"Duphaston; Femoston (combined)", strength:"10 mg",
+    start:"Sequential: 10 mg daily for 14 days per cycle. Continuous: 5 mg daily.", range:"10–20 mg sequential",
+    check:"Bleeding pattern.", notes:"Not available in the US.", flags:["Endometrial protection","Not US"], titr:{text:"Fixed regimen."},
+    counsel:["Take on the same calendar days each cycle."]},
+  mpa:{name:"Medroxyprogesterone acetate", route:"Oral", brands:"Provera", strength:"2.5, 5, 10 mg",
+    start:"Sequential: 10 mg daily for 12–14 days per cycle. Continuous: 2.5–5 mg daily.", range:"—",
+    check:"Bleeding pattern.", notes:"Synthetic progestogen; less favourable breast-risk data than micronised progesterone.", flags:["Endometrial protection"], titr:{text:"Fixed regimen."},
+    counsel:["Take on the same calendar days each cycle."]},
+  lng:{name:"Levonorgestrel intrauterine system 52 mg", route:"Intrauterine", brands:"Mirena", strength:"52 mg (20 µg/24 h initially)",
+    start:"Inserted by a trained clinician", range:"Licensed for endometrial protection for 5 years in the UK (check local licence); 8 years for contraception",
+    check:"Thread check after 6 weeks.", notes:"Gives endometrial protection and contraception together. Good choice in POI.", flags:["Endometrial protection","Contraceptive","Procedure"], titr:{text:"Not titrated."},
+    counsel:["Light irregular bleeding is common in the first 3–6 months."]},
+  vag_e:{name:"Vaginal oestrogen", route:"Vaginal", brands:"Estradiol 10 µg tablets (Vagifem, Vagirux); estriol 0.1% cream; estradiol ring 7.5 µg/24 h (Estring)", strength:"Low dose",
+    start:"Tablets: 1 nightly for 2 weeks, then twice weekly. Ring: change every 90 days.", range:"Long-term as needed",
+    check:"Symptom review at 3 months.", notes:"For genitourinary symptoms in addition to systemic HRT. No progestogen needed.", flags:["Add-on"], titr:{text:"Not titrated."},
+    counsel:["Insert at bedtime with the applicator."]},
+  t_female:{name:"Testosterone for women (transdermal)", route:"Transdermal", brands:"AndroFeme 1% cream (Australia, female-licensed); off-label male gels at about one-tenth dose", strength:"Aim about 5 mg testosterone daily",
+    start:"AndroFeme 1%: 0.5 mL (5 mg) daily. Testogel 50 mg sachet: one sachet spread over 8–10 days. Tostran 2%: 10 mg (1 pump) on alternate days. Testogel 16.2 mg/g or AndroGel 1.62%: 1 pump (20.25 mg) every 4 days.", range:"Keep levels in the premenopausal female range",
+    check:"Total T at baseline, 3–6 weeks after starting, then every 6 months. Stop at 6 months if no benefit.",
+    notes:"Only evidence-based use is hypoactive sexual desire disorder (HSDD) after menopause. Do not use oral testosterone, implants, injections or compounded products. Optimise oestrogen first.",
+    flags:["Off-label (except AndroFeme)"], titr:{female:true},
+    counsel:["Apply to lower abdomen or upper thigh; rotate sites; wash hands.","Report acne, unwanted hair growth, scalp hair loss or voice change (can be permanent)."]},
+  gonad_f:{name:"Gonadotropins for ovulation induction", route:"Injection", brands:"hMG (Menopur) or FSH + recombinant LH (Pergoveris); hCG or rhCG trigger", strength:"75 IU vials/pens",
+    start:"75 IU SC daily; step up by 37.5 IU after 7–14 days if no follicle response", range:"Trigger with hCG 5,000–10,000 IU or rhCG 250 µg when lead follicle reaches 17–18 mm",
+    check:"Ultrasound follicle tracking ± serum oestradiol each cycle.",
+    notes:"In hypogonadotropic hypogonadism the regimen must contain LH activity (hMG or added LH). Risk of multiple pregnancy and OHSS. Clomiphene and letrozole usually fail without endogenous oestrogen.",
+    flags:["Specialist","Fertility"], titr:{text:"Specialist-titrated by ultrasound."},
+    counsel:["Cancel the trigger if more than 2–3 mature follicles; avoid intercourse that cycle."]},
+  e2_pub_patch:{name:"Estradiol patch — puberty induction", route:"Transdermal", brands:"Cut 25 µg matrix patches (Estradot, Vivelle-Dot)", strength:"25 µg/24 h cut to fractions",
+    start:"Age 11–12: about 3–7 µg/day (one-eighth to one-quarter of a 25 µg patch), or 0.08–0.12 µg/kg/day", range:"Increase every 6 months to the adult dose (75–100 µg/24 h) over 2–3 years",
+    check:"Tanner breast stage and height velocity every 6 months; bone age every 6–12 months; BP.",
+    notes:"Preferred route (Turner syndrome guideline 2024). Only matrix patches can be cut. Avoid ethinylestradiol.",
+    flags:["Paediatric endocrinology","Off-label fractions"], titr:{text:"Use the escalation schedule tool below."},
+    counsel:["Cut with clean scissors; apply to the buttock; store spare fractions in the sealed pouch."]},
+  e2_pub_oral:{name:"Estradiol oral — puberty induction", route:"Oral", brands:"Estradiol / estradiol valerate", strength:"0.5, 1, 2 mg (split or compounded for 0.25 mg)",
+    start:"0.25 mg daily (about 5 µg/kg/day)", range:"Increase every 6 months: 0.5 → 1 → 1.5 → 2 mg daily",
+    check:"As for the patch.", notes:"Acceptable when patches are unavailable or not tolerated.", flags:["Paediatric endocrinology"], titr:{text:"Use the escalation schedule tool below."},
+    counsel:["Take at the same time daily."]}
+};
+
+/* ---------- Pathways ---------- */
+const PATHS = {
+  m_adult:{sex:"M", chip:"Adult — testosterone replacement",
+    title:"Adult male hypogonadism: testosterone replacement",
+    summary:"Primary (testicular) or secondary (pituitary or hypothalamic) hypogonadism in men who do not want fertility in the near term. Goal: relieve symptoms with serum testosterone in the mid-normal range.",
+    diag:[
+      {h:"Clinical picture", items:["Symptoms or signs of testosterone deficiency: low libido, erectile dysfunction, fewer morning erections, reduced body hair, gynaecomastia, small testes, low-trauma fracture, unexplained anaemia, fatigue.","Exclude reversible causes first: opioids, glucocorticoids, anabolic steroid withdrawal, obesity, uncontrolled diabetes, sleep apnoea, acute illness."]},
+      {h:"Biochemistry", items:["Two morning (07:00–11:00), fasting total T samples on separate days.","Endocrine Society: total T below 264 ng/dL (9.2 nmol/L). AUA: below 300 ng/dL (10.4 nmol/L). EAU: below 12.1 nmol/L (350 ng/dL) with symptoms.","Free T (equilibrium dialysis or calculated) when total T is borderline or SHBG is altered (obesity, ageing, diabetes, HIV, liver disease, thyroid disease).","LH and FSH to separate primary from secondary disease."]},
+      {h:"If secondary hypogonadism", items:["Prolactin, ferritin and transferrin saturation, other pituitary hormones.","Pituitary MRI if total T is below 150 ng/dL (5.2 nmol/L), with hyperprolactinaemia, panhypopituitarism or mass symptoms (headache, visual field loss)."]},
+      {h:"Baseline before the first dispense", items:["Haematocrit, PSA (age 40–69 after shared decision), lipids and HbA1c, blood pressure, IPSS score, sleep apnoea screen (STOP-Bang), BMD if osteoporosis risk.","Ask about fertility plans: exogenous testosterone suppresses sperm production."]}
+    ],
+    stop:["Wants fertility in the near term (use the fertility pathway instead)","Breast cancer, or active prostate cancer","Palpable prostate nodule, or PSA above 4 ng/mL (above 3 ng/mL if high risk) without urology review","Haematocrit above 50% at baseline (investigate first)","Untreated severe obstructive sleep apnoea","Severe lower urinary tract symptoms (IPSS above 19)","Uncontrolled heart failure","Myocardial infarction or stroke in the last 6 months","Known thrombophilia or unexplained VTE"],
+    caution:["Treated low-risk prostate cancer (specialist decision only)","Uncontrolled hypertension (especially oral TU or SC autoinjector)","Polycythaemia risk: smoker, high altitude, COPD","Warfarin (INR rises), insulin or sulfonylurea (hypoglycaemia), corticosteroids (oedema)","Age over 65 with high CV risk: discuss TRAVERSE findings (no MACE increase, more AF, AKI and PE)","History of psychiatric illness or prior anabolic steroid misuse"],
+    products:["te_im","tc_im","te_sc","tu_im","tu_oral","tu_andriol","gel1","gel162","gel2","tsoln","patch","nasal","pellet"],
+    tools:["tLevel","safety"],
+    monitor:[
+      {w:"Baseline", t:"Two morning total T, LH/FSH, haematocrit, PSA, lipids, HbA1c, BP, IPSS, sleep apnoea screen, BMD if indicated."},
+      {w:"3–6 weeks", t:"Blood pressure for oral TU and SC autoinjector (boxed warning). First level for gels and patches at about 2 weeks."},
+      {w:"3–6 months", t:"Testosterone at the product-specific timing; haematocrit; PSA (3–12 months); symptom response; side effects (acne, breast tenderness, oedema, sleep apnoea)."},
+      {w:"6–12 months", t:"If symptoms have not improved despite target levels, stop treatment and reconsider the diagnosis."},
+      {w:"1–2 years", t:"BMD scan if the patient had osteoporosis or a low-trauma fracture."},
+      {w:"Every year", t:"Testosterone, haematocrit, PSA per screening guidance, BP, urinary symptoms, adherence and misuse check."}
+    ],
+    actions:[["Haematocrit above 54%","Hold therapy; check for sleep apnoea and hypoxia; consider venesection; restart at a lower dose or switch to a transdermal form."],["Haematocrit 50–54%","Reduce dose or lengthen the interval; repeat in 2–3 months."],["PSA rise above 1.4 ng/mL within 12 months of starting","Refer to urology."],["Confirmed PSA above 4 ng/mL or abnormal DRE","Refer to urology."],["New or worse sleep apnoea, oedema or heart failure","Hold therapy and review."],["Rising BP on oral TU or autoinjector","Treat hypertension or change formulation."]]},
+
+  m_pub:{sex:"M", chip:"Adolescent — puberty induction",
+    title:"Adolescent boys: puberty induction",
+    summary:"Constitutional delay of growth and puberty, or permanent hypogonadism (CHH / Kallmann syndrome, Klinefelter syndrome, post-cancer therapy). Goal: steady virilisation and growth over 2–3 years without compromising final height.",
+    diag:[
+      {h:"Clinical picture", items:["No testicular enlargement (volume under 4 mL) by age 14.","Growth chart, height velocity, family history of late puberty."]},
+      {h:"Investigations", items:["LH, FSH, morning T; inhibin B and AMH help separate CHH from constitutional delay.","Bone age (left hand X-ray).","Karyotype if small firm testes (Klinefelter).","Smell test and pituitary MRI if CHH is suspected; check other pituitary axes.","Exclude chronic illness: coeliac disease, IBD, hypothyroidism, eating disorder."]}
+    ],
+    stop:["Untreated pituitary tumour or raised intracranial pressure","Hypersensitivity to the product vehicle"],
+    caution:["Bone age already advanced (risk of losing final height)","Family may prefer gonadotropin induction for fertility potential (CHH)","Psychological readiness and parental supervision of gel use"],
+    products:["te_pub","tgel_pub","tu_pub","hcg","fsh_m"],
+    tools:["boySchedule"],
+    monitor:[
+      {w:"Baseline", t:"LH/FSH, T, bone age, height, weight, Tanner stage, testicular volume; karyotype and MRI where indicated."},
+      {w:"Every 3–6 months", t:"Height velocity, Tanner stage, testicular volume (growth suggests endogenous puberty), side effects."},
+      {w:"Every 6–12 months", t:"Bone age, trough T, haematocrit."},
+      {w:"Constitutional delay", t:"After a 3–6 month course, stop and reassess in 3–6 months for spontaneous progression."},
+      {w:"End of induction", t:"Move to adult dosing; plan future fertility (gonadotropins when conception is wanted)."}
+    ],
+    actions:[["Bone age advancing faster than height age","Slow the escalation."],["Testes enlarge on testosterone","Suggests endogenous puberty: pause and reassess."]]},
+
+  m_fert:{sex:"M", chip:"Fertility-preserving (secondary HH)",
+    title:"Men with secondary hypogonadism who want fertility",
+    summary:"Hypogonadotropic hypogonadism with current or near-future wish for children. Exogenous testosterone is stopped; gonadotropins or (off-label) SERMs raise intratesticular testosterone and sperm output.",
+    diag:[
+      {h:"Confirm the type", items:["Low T with low or inappropriately normal LH and FSH.","Prolactin, iron studies, other pituitary hormones, MRI as indicated."]},
+      {h:"Fertility baseline", items:["Two semen analyses; testicular volume; partner's fertility assessment.","If already on testosterone, stop it; sperm recovery can take 6–24 months."]}
+    ],
+    stop:["Primary testicular failure (high LH and FSH): gonadotropins will not work; refer for sperm retrieval","Hormone-sensitive tumours","Visual symptoms on clomiphene"],
+    caution:["Gynaecomastia history (hCG raises oestradiol)","VTE history with SERMs","Pituitary tumour needs its own treatment"],
+    products:["hcg","fsh_m","clom","gnrh"],
+    tools:["tLevel"],
+    monitor:[
+      {w:"Baseline", t:"Stop exogenous T; semen analysis x2, LH/FSH, T, oestradiol, prolactin, testicular volume."},
+      {w:"4–8 weeks", t:"T (target mid-normal), oestradiol if breast symptoms, haematocrit."},
+      {w:"Every 2–3 months", t:"Semen analysis. If still azoospermic after about 6 months of hCG, add FSH."},
+      {w:"After conception or sperm banking", t:"Return to testosterone replacement, or continue hCG."}
+    ],
+    actions:[["T stays low on hCG at 2,500 IU 3 times weekly","Recheck the diagnosis; consider primary failure."],["Azoospermia after 6 months of hCG","Add FSH 75–150 IU 3 times weekly."]]},
+
+  f_poi:{sex:"F", chip:"Premature ovarian insufficiency",
+    title:"Primary ovarian insufficiency / premature menopause",
+    summary:"Hypergonadotropic hypogonadism before age 40 (including Turner syndrome adults, surgical menopause, chemo- or radiotherapy). Goal: physiological oestrogen replacement until at least the average age of menopause (about 51) to protect bone, heart, brain and sexual health.",
+    diag:[
+      {h:"ESHRE 2024 criteria", items:["Age under 40 with oligo- or amenorrhoea for at least 4 months.","FSH above 25 IU/L on one occasion (repeat only if uncertain); AMH can support the diagnosis."]},
+      {h:"Work-up", items:["Karyotype, FMR1 premutation, 21-hydroxylase (adrenal) antibodies, TSH and TPO antibodies.","Baseline DEXA scan, BP, lipids, CV risk.","Discuss fertility, contraception (spontaneous pregnancy in about 5–10%) and psychological support."]}
+    ],
+    stop:["Current or past breast cancer, or other oestrogen-dependent cancer","Active VTE or arterial thromboembolism","Active liver disease with abnormal liver tests","Undiagnosed vaginal bleeding","Untreated endometrial hyperplasia","Pregnancy"],
+    caution:["VTE history or thrombophilia: transdermal estradiol only, specialist input","Migraine with aura, BMI over 30, smoker: prefer transdermal","Turner syndrome with aortic dilatation: cardiology review","Epilepsy on lamotrigine (oestrogen lowers lamotrigine levels)","Enzyme inducers (carbamazepine, rifampicin, St John's wort) reduce oral oestrogen","Levothyroxine or GH: oral oestrogen raises requirements"],
+    products:["e2_patch","e2_gel","e2_spray","e2_oral","cee","coc","mp","dyd","mpa","lng","vag_e"],
+    tools:["eEquiv"],
+    monitor:[
+      {w:"Baseline", t:"FSH, oestradiol, TSH/TPO, adrenal antibodies, karyotype, FMR1, DEXA, BP, lipids."},
+      {w:"3 months", t:"Symptoms, bleeding pattern, BP, adherence; adjust dose."},
+      {w:"Every year", t:"BP, weight, bleeding pattern, breast awareness, dose review. Mammography per national programme (not earlier because of HRT)."},
+      {w:"DEXA", t:"Repeat in about 5 years if normal on adequate HRT; in 1–2 years if low."},
+      {w:"Unscheduled bleeding beyond 3–6 months", t:"Pelvic ultrasound and endometrial assessment."},
+      {w:"Age about 51", t:"Review whether to continue, as for natural menopause."}
+    ],
+    actions:[["Persistent symptoms on standard dose","Increase oestrogen; check serum oestradiol on transdermal forms to confirm absorption."],["Unscheduled bleeding over 3–6 months","Ultrasound and endometrial sampling; review progestogen dose."],["New VTE, breast cancer or stroke","Stop and refer."]]},
+
+  f_hh:{sex:"F", chip:"Hypogonadotropic hypogonadism",
+    title:"Women with hypogonadotropic hypogonadism",
+    summary:"Functional hypothalamic amenorrhoea, congenital HH / Kallmann syndrome, pituitary disease or hyperprolactinaemia. Treat the cause, replace oestrogen and progestogen for bone health, and refer for ovulation induction when pregnancy is wanted.",
+    diag:[
+      {h:"Biochemistry", items:["Low or normal LH and FSH with low oestradiol.","Prolactin, TSH and free T4, morning cortisol, IGF-1, pregnancy test.","Pituitary MRI if prolactin is high, other axes are abnormal, or there are mass symptoms."]},
+      {h:"Functional hypothalamic amenorrhoea (Endocrine Society 2017)", items:["Assess energy availability, weight, exercise, stress and eating-disorder risk.","Baseline DEXA after 6 months of amenorrhoea.","First-line treatment is nutrition, weight restoration and CBT. If no recovery after 6–12 months, short-term transdermal estradiol with cyclic oral progestogen (not a COC) for bone."]}
+    ],
+    stop:["Current or past oestrogen-dependent cancer","Active VTE or arterial disease","Active liver disease","Undiagnosed vaginal bleeding","Pregnancy"],
+    caution:["Untreated prolactinoma: treat with a dopamine agonist first","Untreated adrenal insufficiency: replace cortisol first","GH or levothyroxine therapy: prefer transdermal oestrogen; recheck doses","Eating disorder: avoid using the withdrawal bleed as proof of recovery"],
+    products:["e2_patch","e2_gel","e2_spray","e2_oral","mp","dyd","mpa","lng","coc","gonad_f","gnrh"],
+    tools:["eEquiv"],
+    monitor:[
+      {w:"Baseline", t:"LH, FSH, oestradiol, prolactin, thyroid, cortisol, IGF-1, MRI if indicated; DEXA for FHA."},
+      {w:"3 months", t:"Symptoms, bleeding, BP; adjust levothyroxine or GH if needed."},
+      {w:"Every year", t:"As for POI; DEXA by risk. FHA: trial off HRT to check for spontaneous recovery once energy balance is restored."},
+      {w:"Fertility cycles", t:"Ultrasound follicle tracking each cycle under a fertility specialist."}
+    ],
+    actions:[["No menses after 6–12 months of FHA treatment","Start transdermal estradiol 100 µg with cyclic progestogen."],["More than 3 mature follicles","Cancel the trigger (multiple pregnancy and OHSS risk)."]]},
+
+  f_pub:{sex:"F", chip:"Adolescent — puberty induction",
+    title:"Adolescent girls: puberty induction (including Turner syndrome)",
+    summary:"Absent or arrested puberty from ovarian failure (Turner syndrome, cancer therapy) or HH. Goal: breast development, growth and uterine maturation that mimic normal puberty over 2–3 years, then adult HRT.",
+    diag:[
+      {h:"Clinical picture", items:["No breast development (Tanner B2) by age 13, or arrested puberty.","Turner syndrome: start by age 11–12 if FSH is raised and there is no spontaneous puberty."]},
+      {h:"Investigations", items:["LH, FSH, oestradiol, AMH; karyotype.","Bone age, height and growth velocity.","Turner syndrome: cardiac imaging, TSH, coeliac screen, liver tests, hearing.","MRI and smell testing if HH is suspected."]}
+    ],
+    stop:["Oestrogen-dependent tumour","Active VTE or liver disease"],
+    caution:["Still on growth hormone: coordinate timing with the endocrinologist","Turner syndrome with aortic dilatation or hypertension","Do not use ethinylestradiol or a COC for induction"],
+    products:["e2_pub_patch","e2_pub_oral","mp","mpa","dyd"],
+    tools:["girlSchedule"],
+    monitor:[
+      {w:"Baseline", t:"FSH/LH, oestradiol, karyotype, bone age, height, Tanner stage; cardiac assessment in Turner syndrome."},
+      {w:"Every 6 months", t:"Tanner breast stage, height velocity, BP; step up the dose."},
+      {w:"Every 6–12 months", t:"Bone age."},
+      {w:"About 24 months, or at first bleed", t:"Add a progestogen; pelvic ultrasound can check uterine maturity."},
+      {w:"2–3 years", t:"Adult dose reached; move to adult HRT and continue to about age 50."}
+    ],
+    actions:[["Breakthrough bleeding before 24 months","Start cyclic progestogen now."],["Rapid bone-age advance","Slow the dose escalation."]]},
+
+  f_t:{sex:"F", chip:"Testosterone for low desire (HSDD)",
+    title:"Testosterone therapy in postmenopausal women",
+    summary:"The only indication supported by the 2019 Global Consensus is hypoactive sexual desire disorder (HSDD) in postmenopausal women, natural or surgical (including POI on HRT). Not for wellbeing, energy, bone or cognition, and not to treat a low lab value.",
+    diag:[
+      {h:"Assessment", items:["Biopsychosocial assessment of low desire causing personal distress.","Address relationship, mood, medicines (SSRIs), genitourinary symptoms and oestrogen dose first."]},
+      {h:"Baseline labs", items:["Total T (and SHBG) to exclude a high baseline. The level does not diagnose HSDD.","Lipids and liver tests where clinically relevant."]}
+    ],
+    stop:["Pregnancy or breastfeeding","Hormone-sensitive breast cancer (insufficient safety data)","Active liver disease","Already high total T or androgenic features"],
+    caution:["Acne, hirsutism or androgenic alopecia","Partner uses testosterone gel (cross-exposure)","Request for implants, injections, pellets or compounded creams (not recommended)"],
+    products:["t_female","e2_patch","e2_gel","vag_e"],
+    tools:["fT"],
+    monitor:[
+      {w:"Baseline", t:"Total T and SHBG; documented HSDD assessment; estrogen optimised."},
+      {w:"3–6 weeks", t:"Total T must stay within the premenopausal female range."},
+      {w:"6 months", t:"Efficacy review. Stop if no benefit."},
+      {w:"Every 6 months", t:"Total T (to catch overuse) and check for androgenic side effects."}
+    ],
+    actions:[["Total T above the female range","Reduce the dose or frequency."],["Voice change or clitoromegaly","Stop permanently."],["No benefit at 6 months","Stop treatment."]]}
+};
+
+/* ---------- Common dispensing checklist ---------- */
+const CHECK_COMMON = [
+  "Prescription complete: patient ID, drug, strength, form, dose, frequency, route, quantity, prescriber signature and registration.",
+  "Indication and laboratory-confirmed diagnosis documented (Step 1).",
+  "Contraindication screen completed with no unresolved red flags (Step 2).",
+  "Interactions checked (anticoagulants, antidiabetics, enzyme inducers, lamotrigine, levothyroxine, GH, corticosteroids).",
+  "Latest monitoring results are within the due window (Step 6).",
+  "Patient counselled on technique, missed doses and side effects; leaflet given.",
+  "Storage, flammability (gels) and sharps disposal explained where relevant.",
+  "Batch number, quantity, next supply date and next monitoring date recorded."
+];
+const CHECK_MALE = [
+  "Controlled-drug rules applied (testosterone: US Schedule III, UK Schedule 4 Part 2, Australia S4 Appendix D, India Schedule H): records, refill limits and ID check.",
+  "Fertility plans asked and documented.",
+  "Secondary exposure warning given for gels, solutions and nasal products."
+];
+const CHECK_FEMALE = [
+  "Uterus present? If yes, a progestogen or LNG-IUS is supplied with the oestrogen.",
+  "Contraception needs discussed (HRT is not contraceptive).",
+  "Breast awareness and cervical screening reminders given."
+];
+const RED_FLAGS_M = "Report urgently: chest pain, breathlessness, leg swelling or pain, an erection lasting more than 4 hours, breathing pauses at night, yellow skin, severe mood change.";
+const RED_FLAGS_F = "Report urgently: calf pain or swelling, chest pain, breathlessness, a breast lump, sudden severe headache or migraine with aura, heavy or persistent unscheduled bleeding, yellow skin.";
+
+/* ---------- State ---------- */
+const state = {sex:"M", path:"m_adult", route:"All", product:null, contra:new Set(), checks:new Set()};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function setSex(sex){
+  state.sex = sex;
+  document.body.classList.toggle("female", sex === "F");
+  $("sexM").setAttribute("aria-pressed", sex === "M");
+  $("sexF").setAttribute("aria-pressed", sex === "F");
+  state.path = Object.keys(PATHS).find(k => PATHS[k].sex === sex);
+  resetPath(); render();
+}
+function resetPath(){ state.route="All"; state.product=null; state.contra=new Set(); state.checks=new Set(); }
+
+function renderChips(){
+  $("pathChips").innerHTML = Object.entries(PATHS).filter(([,p]) => p.sex === state.sex)
+    .map(([k,p]) => `<button class="chip" data-path="${k}" aria-pressed="${k===state.path}">${esc(p.chip)}</button>`).join("");
+}
+function renderSummary(){
+  const p = PATHS[state.path];
+  $("pathSum").innerHTML = `<div class="eyebrow">${state.sex==="M"?"Male":"Female"} pathway</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>`;
+}
+function renderDiag(){
+  $("diagBody").innerHTML = PATHS[state.path].diag.map(b =>
+    `<div class="panel"><h3>${esc(b.h)}</h3><ul class="clean">${b.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+}
+function renderScreen(){
+  const p = PATHS[state.path];
+  const box = (list, kind) => list.map((t,i) => {
+    const id = kind+i;
+    return `<label class="check" for="c_${id}"><input type="checkbox" id="c_${id}" data-contra="${id}" ${state.contra.has(id)?"checked":""}><span>${esc(t)}</span></label>`;
+  }).join("");
+  $("screenBody").innerHTML =
+    `<div class="panel"><h3 style="color:var(--stop)">Do not dispense — refer</h3>${box(p.stop,"s")}</div>
+     <div class="panel"><h3 style="color:var(--warn)">Caution — prescriber decision</h3>${box(p.caution,"c")}</div>`;
+  renderScreenStatus();
+}
+function screenResult(){
+  const s = [...state.contra].filter(x => x[0]==="s").length, c = [...state.contra].filter(x => x[0]==="c").length;
+  if (s) return {cls:"s-stop", pill:"Hold", text:`${s} absolute contraindication${s>1?"s":""} ticked. Do not dispense; contact the prescriber and refer.`};
+  if (c) return {cls:"s-warn", pill:"Caution", text:`${c} caution${c>1?"s":""} ticked. Dispense only with a documented prescriber decision and closer monitoring.`};
+  return {cls:"s-ok", pill:"Clear", text:"No contraindications ticked. Proceed to formulation choice."};
+}
+function renderScreenStatus(){
+  const r = screenResult();
+  $("screenStatus").innerHTML = `<div class="status ${r.cls}"><span class="pill">${r.pill}</span><span>${esc(r.text)}</span></div>`;
+  renderRecord();
+}
+function renderFormulary(){
+  const ids = PATHS[state.path].products;
+  const routes = ["All", ...new Set(ids.map(i => P[i].route))];
+  $("routeFilters").innerHTML = `<span class="eyebrow" style="margin-right:4px">Route</span>` + routes.map(r =>
+    `<button class="chip" data-route="${r}" aria-pressed="${r===state.route}">${r}</button>`).join("");
+  $("cards").innerHTML = ids.filter(i => state.route==="All" || P[i].route===state.route).map(i => {
+    const d = P[i], sel = state.product===i;
+    return `<article class="card ${sel?"sel":""}">
+      <div class="meta"><span class="tag route">${esc(d.route)}</span>${d.flags.map(f=>`<span class="tag flag">${esc(f)}</span>`).join("")}</div>
+      <h3>${esc(d.name)}</h3>
+      <dl class="kv">
+        <dt>Products</dt><dd>${esc(d.brands)}</dd>
+        <dt>Strength</dt><dd class="mono" style="white-space:normal">${esc(d.strength)}</dd>
+        <dt>Start</dt><dd><strong>${esc(d.start)}</strong></dd>
+        <dt>Range</dt><dd>${esc(d.range)}</dd>
+        <dt>Check level</dt><dd>${esc(d.check)}</dd>
+      </dl>
+      <p class="note">${esc(d.notes)}</p>
+      <button class="btn ${sel?"solid":""}" data-pick="${i}">${sel?"Selected":"Select for this patient"}</button>
+    </article>`;
+  }).join("");
+}
+
+/* ---------- Tools ---------- */
+const NG_PER_NMOL = 28.84;
+function toolTLevel(){
+  const ids = PATHS[state.path].products.filter(i => P[i].titr && P[i].titr.low);
+  const cur = ids.includes(state.product) ? state.product : ids[0];
+  return `<div class="panel"><h3>Testosterone level check</h3>
+    <p class="note">Enter a level drawn at the correct time for the product. Thresholds follow the product label where one exists, otherwise the Endocrine Society mid-normal target.</p>
+    <div class="form">
+      <label class="f" for="tProd">Product<select id="tProd">${ids.map(i=>`<option value="${i}" ${i===cur?"selected":""}>${esc(P[i].name)}</option>`).join("")}</select></label>
+      <label class="f" for="tVal">Measured total T<input id="tVal" type="number" inputmode="decimal" value="310" step="any"></label>
+      <label class="f" for="tUnit">Unit<select id="tUnit"><option value="ng">ng/dL</option><option value="nmol">nmol/L</option></select></label>
+    </div>
+    <div id="tOut"></div>
+    <p class="note">Example values are pre-filled. Products whose labels use their own titration tables (oral TU, 2% gels, solution, nasal) are listed in Step 3.</p></div>`;
+}
+function runTLevel(){
+  const id = $("tProd").value, t = P[id].titr, raw = parseFloat($("tVal").value), unit = $("tUnit").value;
+  if (isNaN(raw)) { $("tOut").innerHTML = `<div class="result r-info">Enter a number to see the recommendation.</div>`; return; }
+  const ng = unit==="nmol" ? raw*NG_PER_NMOL : raw;
+  const win = `${t.low}–${t.high} ng/dL (${(t.low/NG_PER_NMOL).toFixed(1)}–${(t.high/NG_PER_NMOL).toFixed(1)} nmol/L)`;
+  let cls, head, act;
+  if (ng < t.low){ cls="r-warn"; head="Below target"; act=t.up; }
+  else if (ng > t.high){ cls="r-warn"; head="Above target"; act=t.down; }
+  else { cls="r-ok"; head="Within target"; act="Continue the current dose. Recheck at the next scheduled review."; }
+  if (ng > 1500){ cls="r-stop"; head="Markedly high"; act="Check sample timing (drawn at peak or from the gel site?) and adherence before changing dose. "+t.down; }
+  $("tOut").innerHTML = `<div class="result ${cls}"><strong>${head}: <span class="mono">${Math.round(ng)} ng/dL · ${(ng/NG_PER_NMOL).toFixed(1)} nmol/L</span></strong>
+    <span>${esc(act)}</span><span class="note">Target window ${win}, sampled ${esc(t.timing)}. Recheck 2–3 months after a change (2 weeks for gels and patches).</span></div>`;
+}
+function toolSafety(){
+  return `<div class="panel"><h3>Haematocrit and PSA safety check</h3>
+    <div class="form">
+      <label class="f" for="hct">Haematocrit (%)<input id="hct" type="number" step="0.1" value="52.5"></label>
+      <label class="f" for="psa0">Baseline PSA (ng/mL)<input id="psa0" type="number" step="0.01" value="1.1"></label>
+      <label class="f" for="psa1">Current PSA (ng/mL)<input id="psa1" type="number" step="0.01" value="1.6"></label>
+      <label class="f" for="psaM">Months since starting<input id="psaM" type="number" step="1" value="6"></label>
+    </div><div id="safeOut" style="display:grid; gap:10px"></div></div>`;
+}
+function runSafety(){
+  const h = parseFloat($("hct").value), a = parseFloat($("psa0").value), b = parseFloat($("psa1").value), m = parseFloat($("psaM").value);
+  const out = [];
+  if (!isNaN(h)){
+    if (h > 54) out.push(["r-stop","Haematocrit "+h+"%: hold therapy","Withhold until normal; evaluate sleep apnoea and hypoxia; consider venesection; restart at a lower dose or switch to transdermal."]);
+    else if (h > 50) out.push(["r-warn","Haematocrit "+h+"%: caution","Reduce the dose or lengthen the injection interval; consider a transdermal form; repeat in 2–3 months."]);
+    else out.push(["r-ok","Haematocrit "+h+"%: acceptable","Continue routine monitoring."]);
+  }
+  if (!isNaN(b)){
+    const rise = !isNaN(a) ? b - a : null;
+    if (b > 4) out.push(["r-stop","PSA "+b+" ng/mL: refer","Confirmed PSA above 4 ng/mL needs urology review."]);
+    else if (rise !== null && rise > 1.4 && (isNaN(m) || m <= 12)) out.push(["r-stop","PSA rose by "+rise.toFixed(2)+" ng/mL within 12 months: refer","Endocrine Society threshold for urology referral is a rise above 1.4 ng/mL in the first 12 months."]);
+    else out.push(["r-ok","PSA "+b+" ng/mL"+(rise!==null?" (change "+(rise>=0?"+":"")+rise.toFixed(2)+")":"")+": no referral trigger","Continue monitoring per local prostate screening guidance."]);
+  }
+  $("safeOut").innerHTML = out.map(([c,h2,t]) => `<div class="result ${c}"><strong>${esc(h2)}</strong><span>${esc(t)}</span></div>`).join("");
+}
+function toolBoy(){
+  return `<div class="panel"><h3>Puberty induction schedule — testosterone injection</h3>
+    <div class="form">
+      <label class="f" for="bAge">Age at start (years)<input id="bAge" type="number" step="0.5" value="13.5"></label>
+      <label class="f" for="bStart">Starting dose (mg every 4 weeks)<select id="bStart"><option>25</option><option selected>50</option></select></label>
+      <label class="f" for="bStep">Increase every 6 months by (mg)<select id="bStep"><option>25</option><option selected>50</option></select></label>
+    </div><div class="tbl" id="bOut"></div>
+    <p class="note">Escalation per Endocrine Society and European CHH consensus. Slow down if bone age advances faster than height age. Constitutional delay usually needs only 3–6 months at 50–100 mg every 4 weeks.</p></div>`;
+}
+function runBoy(){
+  const age = parseFloat($("bAge").value) || 13, start = +$("bStart").value, step = +$("bStep").value;
+  const rows = []; let dose = start, mo = 0;
+  while (dose < 150 && rows.length < 8){ rows.push([mo, dose+" mg IM every 4 weeks"]); dose += step; mo += 6; }
+  rows.push([mo, "150 mg IM every 4 weeks"]);
+  rows.push([mo+6, "Adult dose: 100 mg weekly or 200 mg every 2 weeks (or adult gel / long-acting TU)"]);
+  $("bOut").innerHTML = `<table><thead><tr><th class="mono">Month</th><th class="mono">Age</th><th>Dose</th><th>Checks</th></tr></thead><tbody>${rows.map(([m,d]) =>
+    `<tr><td class="mono">${m}</td><td class="mono">${(age+m/12).toFixed(1)}</td><td>${esc(d)}</td><td>${m%12===0?"Bone age, trough T, Hct, Tanner":"Height velocity, Tanner"}</td></tr>`).join("")}</tbody></table>`;
+}
+function toolGirl(){
+  return `<div class="panel"><h3>Puberty induction schedule — estradiol</h3>
+    <div class="form">
+      <label class="f" for="gAge">Age at start (years)<input id="gAge" type="number" step="0.5" value="11.5"></label>
+      <label class="f" for="gRoute">Route<select id="gRoute"><option value="patch">Transdermal patch (preferred)</option><option value="oral">Oral estradiol</option></select></label>
+    </div><div class="tbl" id="gOut"></div>
+    <p class="note">Based on the 2024 Turner syndrome guideline and ESPE practice. Patch fractions are cut from 25 µg matrix patches. Add a progestogen at about 24 months or at the first breakthrough bleed.</p></div>`;
+}
+function runGirl(){
+  const age = parseFloat($("gAge").value) || 11, r = $("gRoute").value;
+  const steps = r==="patch"
+    ? ["6.25 µg/24 h (¼ of a 25 µg patch)","12.5 µg/24 h (½ patch)","25 µg/24 h","37.5 µg/24 h","50 µg/24 h","75 µg/24 h","100 µg/24 h (adult)"]
+    : ["0.25 mg daily","0.5 mg daily","0.75 mg daily","1 mg daily","1.5 mg daily","2 mg daily (adult)"];
+  $("gOut").innerHTML = `<table><thead><tr><th class="mono">Month</th><th class="mono">Age</th><th>Estradiol</th><th>Progestogen</th></tr></thead><tbody>${steps.map((s,i) => {
+    const m = i*6, prog = m >= 24 ? "Micronised progesterone 200 mg days 1–12 each month (or MPA 10 mg / dydrogesterone 10 mg for 12–14 days)" : "Not yet (start early if bleeding occurs)";
+    return `<tr><td class="mono">${m}</td><td class="mono">${(age+m/12).toFixed(1)}</td><td>${esc(s)}</td><td>${esc(prog)}</td></tr>`;}).join("")}</tbody></table>`;
+}
+const EQ = {
+  low:{label:"Low", patch:"25 µg/24 h", oral:"1 mg", gel:"1 pump Oestrogel (0.75 mg) or 0.5 mg sachet", spray:"1 spray", cee:"0.3–0.45 mg"},
+  std:{label:"Standard", patch:"50 µg/24 h", oral:"2 mg", gel:"2 pumps (1.5 mg) or 1 mg sachet", spray:"2 sprays", cee:"0.625 mg"},
+  mod:{label:"Moderate", patch:"75 µg/24 h", oral:"3 mg", gel:"3 pumps (2.25 mg) or 1.5 mg sachet", spray:"3 sprays", cee:"0.9 mg"},
+  high:{label:"High (common in POI)", patch:"100 µg/24 h", oral:"4 mg", gel:"4 pumps (3 mg) or 2 mg sachet", spray:"Ceiling is 3 sprays — switch route", cee:"1.25 mg"}
+};
+function toolEquiv(){
+  return `<div class="panel"><h3>Oestrogen dose equivalence and progestogen pairing</h3>
+    <div class="form">
+      <label class="f" for="eqLvl">Oestrogen dose level<select id="eqLvl">${Object.entries(EQ).map(([k,v])=>`<option value="${k}" ${k==="high"?"selected":""}>${esc(v.label)}</option>`).join("")}</select></label>
+      <label class="f" for="eqUt">Uterus<select id="eqUt"><option value="y">Present</option><option value="n">Absent (hysterectomy)</option></select></label>
+      <label class="f" for="eqBl">Bleeding preference<select id="eqBl"><option value="seq">Monthly bleed (sequential)</option><option value="con">No bleeds (continuous)</option></select></label>
+    </div><div id="eqOut" style="display:grid; gap:10px"></div>
+    <p class="note">Equivalences are approximate (British Menopause Society practical prescribing). Young women with POI usually need the moderate or high level. Sequential regimens are usual in POI until about age 51.</p></div>`;
+}
+function runEquiv(){
+  const e = EQ[$("eqLvl").value], ut = $("eqUt").value, bl = $("eqBl").value;
+  let prog;
+  if (ut === "n") prog = "No progestogen needed (oestrogen alone).";
+  else if (bl === "seq") prog = "Micronised progesterone 200 mg at bedtime days 1–12 of each 28-day cycle; or dydrogesterone 10 mg for 14 days; or MPA 10 mg for 12–14 days. Or LNG-IUS 52 mg.";
+  else prog = "Micronised progesterone 100 mg at bedtime daily; or dydrogesterone 5 mg daily; or MPA 2.5–5 mg daily. Or LNG-IUS 52 mg.";
+  const highNote = ($("eqLvl").value==="high" && ut==="y") ? `<div class="result r-warn"><strong>High-dose oestrogen</strong><span>Confirm endometrial protection is adequate (LNG-IUS or a higher progestogen dose on specialist advice) and investigate unscheduled bleeding.</span></div>` : "";
+  $("eqOut").innerHTML = `<div class="tbl"><table><thead><tr><th>Form</th><th>Equivalent dose (${esc(e.label)})</th></tr></thead><tbody>
+    <tr><td>Estradiol patch</td><td class="mono" style="white-space:normal">${e.patch}</td></tr>
+    <tr><td>Oral estradiol</td><td class="mono" style="white-space:normal">${e.oral} daily</td></tr>
+    <tr><td>Estradiol gel</td><td class="mono" style="white-space:normal">${e.gel} daily</td></tr>
+    <tr><td>Estradiol spray</td><td class="mono" style="white-space:normal">${e.spray}</td></tr>
+    <tr><td>Conjugated oestrogens</td><td class="mono" style="white-space:normal">${e.cee} daily</td></tr>
+  </tbody></table></div><div class="result r-info"><strong>Progestogen</strong><span>${esc(prog)}</span></div>${highNote}`;
+}
+function toolFT(){
+  return `<div class="panel"><h3>Testosterone level check — women</h3>
+    <div class="form">
+      <label class="f" for="fVal">Measured total T<input id="fVal" type="number" step="any" value="1.2"></label>
+      <label class="f" for="fUnit">Unit<select id="fUnit"><option value="nmol">nmol/L</option><option value="ng">ng/dL</option></select></label>
+      <label class="f" for="fUp">Lab upper limit, premenopausal female (nmol/L)<input id="fUp" type="number" step="0.1" value="1.7"></label>
+      <label class="f" for="fWk">Weeks on treatment<input id="fWk" type="number" step="1" value="6"></label>
+    </div><div id="fOut" style="display:grid; gap:10px"></div></div>`;
+}
+function runFT(){
+  const raw = parseFloat($("fVal").value), up = parseFloat($("fUp").value) || 1.7, wk = parseFloat($("fWk").value);
+  if (isNaN(raw)) { $("fOut").innerHTML = ""; return; }
+  const n = $("fUnit").value==="ng" ? raw/NG_PER_NMOL : raw;
+  const r = [];
+  if (n > up) r.push(["r-warn","Above the female range ("+n.toFixed(2)+" nmol/L)","Reduce the dose or frequency; check application technique and partner cross-exposure. Recheck in 3–6 weeks."]);
+  else r.push(["r-ok","Within the female range ("+n.toFixed(2)+" nmol/L)","Continue. Recheck every 6 months to detect overuse."]);
+  if (!isNaN(wk) && wk >= 24) r.push(["r-info","6-month efficacy review due","Stop if there is no meaningful improvement in sexual desire and distress (Global Consensus 2019)."]);
+  $("fOut").innerHTML = r.map(([c,h,t]) => `<div class="result ${c}"><strong>${esc(h)}</strong><span>${esc(t)}</span></div>`).join("");
+}
+const TOOLS = {tLevel:[toolTLevel, runTLevel], safety:[toolSafety, runSafety], boySchedule:[toolBoy, runBoy], girlSchedule:[toolGirl, runGirl], eEquiv:[toolEquiv, runEquiv], fT:[toolFT, runFT]};
+function renderTools(){
+  const keys = PATHS[state.path].tools;
+  $("tools").innerHTML = keys.map(k => TOOLS[k][0]()).join("");
+  keys.forEach(k => TOOLS[k][1]());
+}
+
+/* ---------- Dispense ---------- */
+function checklistItems(){
+  const extra = state.sex==="M" ? CHECK_MALE : CHECK_FEMALE;
+  const prodCounsel = state.product ? P[state.product].counsel.map(c => "Counselling — "+P[state.product].name+": "+c) : [];
+  return [...CHECK_COMMON, ...extra, ...prodCounsel];
+}
+function renderDispense(){
+  const items = checklistItems();
+  const half = Math.ceil(items.length/2);
+  const col = (arr, off) => arr.map((t,i) => {
+    const id = "k"+(i+off);
+    return `<label class="check" for="d_${id}"><input type="checkbox" id="d_${id}" data-chk="${id}" ${state.checks.has(id)?"checked":""}><span>${esc(t)}</span></label>`;
+  }).join("");
+  const sel = state.product ? `<p><strong>Selected:</strong> ${esc(P[state.product].name)} — ${esc(P[state.product].start)}</p>` : `<p class="note">No product selected yet. Select one in Step 3 to add its counselling points here.</p>`;
+  $("dispBody").innerHTML = `<div class="panel"><h3>Pharmacist checklist</h3>${sel}${col(items.slice(0,half),0)}</div>
+    <div class="panel"><h3>&nbsp;</h3>${col(items.slice(half),half)}
+    <div class="result r-stop" style="margin-top:6px"><strong>Red flags to explain</strong><span>${esc(state.sex==="M"?RED_FLAGS_M:RED_FLAGS_F)}</span></div></div>`;
+  updateProgress();
+}
+function updateProgress(){
+  const n = checklistItems().length, done = [...state.checks].filter(id => +id.slice(1) < n).length;
+  $("progBar").style.width = (100*done/n)+"%";
+  renderRecord();
+}
+function renderRecord(){
+  const p = PATHS[state.path], r = screenResult(), items = checklistItems();
+  const done = items.filter((_,i) => state.checks.has("k"+i)).length;
+  const ticked = [...state.contra].map(id => (id[0]==="s"?"STOP: "+p.stop[+id.slice(1)]:"CAUTION: "+p.caution[+id.slice(1)]));
+  const prod = state.product ? P[state.product] : null;
+  const today = new Date().toISOString().slice(0,10);
+  $("record").textContent =
+`HYPOGONADISM DISPENSING RECORD — ${today}
+Pathway: ${p.title}
+Screen result: ${r.pill.toUpperCase()} — ${r.text}
+${ticked.length ? ticked.map(t=>"  • "+t).join("\n")+"\n" : ""}Product: ${prod ? prod.name+" ("+prod.brands+")" : "not selected"}
+Starting regimen: ${prod ? prod.start : "—"}
+Level check: ${prod ? prod.check : "—"}
+Checklist: ${done}/${items.length} items complete
+Next monitoring: ${p.monitor.find(m=>m.w!=="Baseline")?.w || "—"} — ${p.monitor.find(m=>m.w!=="Baseline")?.t || ""}
+Pharmacist: ____________   Batch: ________   Qty: ______`;
+}
+
+/* ---------- Monitor ---------- */
+function renderMonitor(){
+  const p = PATHS[state.path];
+  $("timeline").innerHTML = p.monitor.map(m => `<div class="tl"><div class="when">${esc(m.w)}</div><div>${esc(m.t)}</div></div>`).join("");
+  $("actionTbl").innerHTML = `<div class="tbl"><table><thead><tr><th>Finding</th><th>Action</th></tr></thead><tbody>${p.actions.map(([a,b]) => `<tr><td><strong>${esc(a)}</strong></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function render(){ renderChips(); renderSummary(); renderDiag(); renderScreen(); renderFormulary(); renderTools(); renderDispense(); renderMonitor(); }
+
+/* ---------- Events ---------- */
+$("sexM").addEventListener("click", () => setSex("M"));
+$("sexF").addEventListener("click", () => setSex("F"));
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-path]"); if (c){ state.path = c.dataset.path; resetPath(); render(); return; }
+  const r = e.target.closest("[data-route]"); if (r){ state.route = r.dataset.route; renderFormulary(); return; }
+  const k = e.target.closest("[data-pick]"); if (k){ state.product = state.product===k.dataset.pick ? null : k.dataset.pick; renderFormulary(); renderDispense();
+    const tp = $("tProd"); if (tp && [...tp.options].some(o=>o.value===state.product)){ tp.value = state.product; runTLevel(); } return; }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.contra){ t.checked ? state.contra.add(t.dataset.contra) : state.contra.delete(t.dataset.contra); renderScreenStatus(); return; }
+  if (t.dataset.chk){ t.checked ? state.checks.add(t.dataset.chk) : state.checks.delete(t.dataset.chk); updateProgress(); return; }
+});
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if (["tProd","tVal","tUnit"].includes(id)) runTLevel();
+  else if (["hct","psa0","psa1","psaM"].includes(id)) runSafety();
+  else if (["bAge","bStart","bStep"].includes(id)) runBoy();
+  else if (["gAge","gRoute"].includes(id)) runGirl();
+  else if (["eqLvl","eqUt","eqBl"].includes(id)) runEquiv();
+  else if (["fVal","fUnit","fUp","fWk"].includes(id)) runFT();
+});
+$("copyRec").addEventListener("click", () => {
+  const txt = $("record").textContent, btn = $("copyRec");
+  const fallback = () => { const rng = document.createRange(); rng.selectNodeContents($("record")); const s = getSelection(); s.removeAllRanges(); s.addRange(rng); btn.textContent = "Selected — press Ctrl+C"; };
+  try { navigator.clipboard.writeText(txt).then(() => { btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy record", 1800); }, fallback); } catch(_) { fallback(); }
+});
+
+state.product = "gel162";
+render();
+</script>

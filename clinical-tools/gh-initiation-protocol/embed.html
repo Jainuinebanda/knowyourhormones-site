@@ -1,0 +1,887 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>GH Initiation Protocol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a clinic growth-chart sheet. Centile curves sit behind the masthead, a sticky tab strip carries the five working stages. */
+:root{
+  --bg:#0c1319; --surface:#141d26; --surface2:#1a2631; --line:#26343f; --fg:#e7eef3; --muted:#92a3b0;
+  --accent:#7db4ff; --accent-ink:#06223f; --ok:#5ec79a; --warn:#f0b24d; --crit:#f07a74;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f3f6f9; --surface:#ffffff; --surface2:#eaf0f5; --line:#d3dde6; --fg:#14212b; --muted:#566774;
+    --accent:#1b5fc4; --accent-ink:#ffffff; --ok:#1f8a5f; --warn:#a96a00; --crit:#c2362f; color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f3f6f9; --surface:#ffffff; --surface2:#eaf0f5; --line:#d3dde6; --fg:#14212b; --muted:#566774;
+  --accent:#1b5fc4; --accent-ink:#ffffff; --ok:#1f8a5f; --warn:#a96a00; --crit:#c2362f; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+.mast{position:relative;padding:28px 0 18px;overflow:hidden}
+.mast svg{position:absolute;right:-20px;top:0;width:360px;max-width:70%;height:100%;opacity:.55;pointer-events:none}
+.mast svg path{fill:none;stroke:var(--line);stroke-width:1.5}
+.mast svg path.me{stroke:var(--accent);stroke-width:2.5}
+.mast svg circle{fill:var(--accent)}
+.brand{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(28px,6vw,46px);font-weight:800;line-height:1.05;margin:8px 0 8px;max-width:620px;position:relative}
+.sub{color:var(--muted);max-width:560px;margin:0;position:relative}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{flex:0 0 auto;background:none;border:1px solid transparent;color:var(--muted);font:600 15px var(--f-body);
+  padding:8px 14px;border-radius:6px;cursor:pointer}
+nav button[aria-selected="true"]{color:var(--accent-ink);background:var(--accent)}
+nav button:hover:not([aria-selected="true"]){border-color:var(--line);color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.tab{padding:22px 0}
+section.tab h2{font-size:24px;margin-bottom:4px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:680px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.card h3{font-size:17px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.card p{margin:6px 0}
+.small{font-size:14px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:16px}
+.steps>li::before{content:counter(s);font:500 22px var(--f-mono);color:var(--accent);border:1px solid var(--line);
+  border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.steps h3{font-size:18px;margin-bottom:4px}
+.steps ul{margin:6px 0 0;padding-left:18px}
+.tag{display:inline-block;font:500 12px var(--f-mono);padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+input[type=number],select{width:100%;background:var(--surface2);color:var(--fg);border:1px solid var(--line);border-radius:6px;
+  padding:9px 10px;font:500 16px var(--f-mono);min-height:40px}
+select{font-family:var(--f-body);font-weight:600}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.checks{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:6px}
+.checks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0;padding:6px 8px;border-radius:6px;cursor:pointer}
+.checks label:hover{background:var(--surface2)}
+.checks input{margin-top:4px;accent-color:var(--accent)}
+.panel{display:grid;gap:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:minmax(0,1fr)}}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.pill{display:inline-block;font:700 13px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.pill.high{background:var(--accent);color:var(--accent-ink)}
+.pill.mid{background:var(--warn);color:#1c1300}
+.pill.low{background:var(--surface2);color:var(--fg);border:1px solid var(--line)}
+.pill.pend{background:none;color:var(--muted);border:1px dashed var(--muted)}
+.big{font:500 30px var(--f-mono);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:10px 0}
+.kv div:nth-child(odd){color:var(--muted)}
+.kv div:nth-child(even){font:500 16px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.alert{border-left:3px solid var(--warn);background:var(--surface2);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.alert.crit{border-color:var(--crit)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:500 13px var(--f-mono);background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+button.act{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;font:700 15px var(--f-body);padding:10px 16px;cursor:pointer}
+button.act.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+.refs li{margin:8px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pills button{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;font:600 14px var(--f-body);padding:7px 14px;cursor:pointer}
+.pills button:hover{border-color:var(--accent)}
+.pills button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.chip{cursor:pointer;color:var(--fg)}
+button.chip:hover{border-color:var(--accent)}
+button.act.ghost{margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--muted);font-size:14px}
+footer b{color:var(--fg)}
+@media(prefers-reduced-motion:no-preference){section.tab{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="wrap">
+<header class="mast">
+  <svg viewBox="0 0 360 200" aria-hidden="true">
+    <path d="M0 170 C80 150 180 110 360 40"/><path d="M0 182 C80 168 180 134 360 74"/><path d="M0 192 C80 184 180 160 360 112"/>
+    <path class="me" d="M0 186 C70 178 120 150 200 118 S300 96 330 70"/><circle cx="330" cy="70" r="5"/>
+  </svg>
+  <div class="brand">Dr. Rohil Jain · @thesugardoc · knowyourhormones.in · AIMS Kochi</div>
+  <h1>Starting growth hormone in children</h1>
+  <p class="sub">Work-up pathway, treatment-eligibility check, dose calculator, monitoring and stop rules for paediatric rhGH.</p>
+</header>
+
+<nav role="tablist" id="tabs">
+  <button role="tab" data-tab="pathway">Pathway</button>
+  <button role="tab" data-tab="screen">Eligibility check</button>
+  <button role="tab" data-tab="dose">Dose calculator</button>
+  <button role="tab" data-tab="products">Products and pens</button>
+  <button role="tab" data-tab="special">Special conditions</button>
+  <button role="tab" data-tab="monitor">Monitoring</button>
+  <button role="tab" data-tab="safety">Safety and stopping</button>
+  <button role="tab" data-tab="sources">Sources</button>
+</nav>
+
+<!-- PATHWAY -->
+<section class="tab" id="t-pathway">
+  <h2>Diagnostic pathway before the first injection</h2>
+  <p class="lead">Six steps in order. Genetic, structural and multiple pituitary hormone deficiency (MPHD) cases can shorten steps 3 and 4.</p>
+  <ol class="steps">
+    <li><div>
+      <h3>Recognise who needs evaluation</h3>
+      <p class="small">Classic auxological triggers from the GH Research Society consensus:</p>
+      <ul>
+        <li>Height more than 3 SD below the mean</li>
+        <li>Height more than 1.5 SD below mid-parental height SDS</li>
+        <li>Height more than 2 SD below the mean with height velocity (HV) more than 1 SD below the mean over 1 year</li>
+        <li>HV more than 2 SD below the mean over 1 year, even without short stature</li>
+        <li>Neonatal hypoglycaemia with prolonged jaundice, micropenis, midline defects, optic nerve hypoplasia, cranial irradiation or CNS tumour</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>Exclude other causes of poor growth</h3>
+      <ul>
+        <li>Accurate serial heights (stadiometer, same method), HV over at least 6 to 12 months, mid-parental height</li>
+        <li>Hypothyroidism, coeliac disease, chronic kidney disease, chronic illness, malnutrition, psychosocial deprivation</li>
+        <li>Turner syndrome (karyotype in every short girl), SGA history, skeletal dysplasia, SHOX deficiency</li>
+        <li>Bone age, CBC, ESR, renal and liver panel with bicarbonate, TSH and free T4</li>
+        <li>Correct hypothyroidism and glucocorticoid status before any GH stimulation test</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>Biochemical screen: IGF-1 (with or without IGFBP-3)</h3>
+      <ul>
+        <li>Interpret against age, sex and pubertal-stage references</li>
+        <li>A low value raises the likelihood of GHD; a normal value does not exclude it</li>
+        <li>The IGF-1 cut-off for proceeding to stimulation testing is better set by pre-test likelihood, anywhere between 0 and −2 SDS (Wit 2020)</li>
+        <li>In children with panhypopituitarism, a subnormal IGF-1 is considered diagnostic (GRS Delphi 2025)</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>GH stimulation testing</h3>
+      <ul>
+        <li>Two tests with different agents for isolated short stature; one is usually enough with MPHD, structural pituitary lesion or confirmed genetic cause</li>
+        <li>Arginine and glucagon tests had panel consensus for children in 2025; clonidine is widely used; the insulin tolerance test belongs in experienced units</li>
+        <li>Sex-steroid priming is often used in prepubertal children approaching puberty. Practice varies by centre</li>
+        <li>A stimulated peak under 5 µg/L is consistent with severe GHD in children. Intermediate peaks are assay-dependent and need the whole clinical picture</li>
+        <li>A stimulation result alone should not decide the diagnosis (Pediatric Endocrine Society)</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>MRI and genetics</h3>
+      <ul>
+        <li>MRI hypothalamic-pituitary region in confirmed GHD: ectopic posterior pituitary, hypoplastic anterior pituitary, stalk interruption, mass lesions</li>
+        <li>Genetic testing when GHD is severe, familial, syndromic or combined with other pituitary deficits (for example GH1, GHRHR, PROP1, POU1F1, HESX1, SOX3)</li>
+        <li>Assess the other pituitary axes, especially ACTH, TSH and gonadotropins</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>Decide, counsel, record baseline</h3>
+      <ul>
+        <li>Goals: normalise height during childhood and reach an adult height in the target range</li>
+        <li>Baseline: height, weight, sitting height, pubertal stage, bone age, IGF-1, fasting glucose or HbA1c, free T4, a spine and hip examination</li>
+        <li>Teach injection technique and site rotation; agree who gives the injection and how adherence will be tracked</li>
+        <li>Earlier start and more severe deficiency are linked to larger height gains. Adherence is the main modifiable factor</li>
+      </ul>
+      <p class="small">Long-acting weekly GH preparations exist and national consensus statements support individualised choice based on treatment burden. The dose calculator includes daily somatropin pens and the weekly products Skytrofa, Sogroya and Ngenla, each with its own label dose. See the Products and pens tab.</p>
+    </div></li>
+  </ol>
+</section>
+
+<!-- SCREEN -->
+<section class="tab" id="t-screen" hidden>
+  <h2>Eligibility check</h2>
+  <p class="lead">Enter what you have. The result updates as you type and shows which rule produced it. Values shown are an example case, not a patient.</p>
+  <div class="panel">
+    <div class="card">
+      <div class="fields">
+        <div><label for="hSDS">Height SDS</label><input id="hSDS" type="number" step="0.1" value="-3.2"></div>
+        <div><label for="hvSDS">HV SDS (1 year)</label><input id="hvSDS" type="number" step="0.1" value="-1.8"></div>
+        <div><label for="mphSDS">Mid-parental height SDS</label><input id="mphSDS" type="number" step="0.1" value="-0.6"></div>
+        <div><label for="igfSDS">IGF-1 SDS</label><input id="igfSDS" type="number" step="0.1" value="-2.4"></div>
+        <div><label for="gh1">GH peak, test 1 (µg/L)</label><input id="gh1" type="number" step="0.1" placeholder="not done"></div>
+        <div><label for="gh2">GH peak, test 2 (µg/L)</label><input id="gh2" type="number" step="0.1" placeholder="not done"></div>
+      </div>
+      <div class="checks">
+        <label for="fExcl"><input id="fExcl" type="checkbox" checked> Other causes excluded (thyroid, coeliac, renal, Turner karyotype, nutrition)</label>
+        <label for="fGen"><input id="fGen" type="checkbox"> Confirmed pathogenic variant in a GH-axis gene</label>
+        <label for="fMri"><input id="fMri" type="checkbox"> MRI: ectopic posterior pituitary, hypoplasia or stalk defect</label>
+        <label for="fMid"><input id="fMid" type="checkbox"> Midline defect or optic nerve hypoplasia</label>
+        <label for="fMphd"><input id="fMphd" type="checkbox"> One or more other pituitary hormone deficiencies</label>
+        <label for="fCns"><input id="fCns" type="checkbox"> Cranial irradiation or CNS tumour</label>
+        <label for="fNeo"><input id="fNeo" type="checkbox"> Neonatal hypoglycaemia, prolonged jaundice or micropenis</label>
+      </div>
+    </div>
+    <div class="result" id="res" aria-live="polite"></div>
+  </div>
+  <p class="small" style="margin-top:12px">Decision support only. It follows the criteria on the Pathway tab and does not replace clinical judgement or your local protocol.</p>
+</section>
+
+<!-- DOSE -->
+<section class="tab" id="t-dose" hidden>
+  <h2>Dose calculator</h2>
+  <p class="lead">Pick the product and indication. The calculator converts mg/kg/week to a dose per injection, rounds to the pen's dial step where that step is published, and checks pen limits and in-use life. Example inputs are preloaded.</p>
+  <div class="panel">
+    <div class="card">
+      <div class="fields">
+        <div style="grid-column:1/-1"><label for="prod">Product and pen</label><select id="prod"></select></div>
+        <div><label for="ind">Indication</label><select id="ind"></select></div>
+        <div><label for="wt">Weight (kg)</label><input id="wt" type="number" step="0.1" value="18"></div>
+        <div><label for="dpk">Dose (mg/kg/week)</label><input id="dpk" type="number" step="0.01"></div>
+        <div id="daysWrap"><label for="days">Injections per week</label><select id="days"><option value="7">7 (daily)</option><option value="6">6</option></select></div>
+        <div class="dev"><label for="cmg">Cartridge strength (mg)</label><input id="cmg" type="number" step="0.1"></div>
+        <div class="dev"><label for="cml">Volume (mL)</label><input id="cml" type="number" step="0.1" placeholder="from leaflet"></div>
+        <div class="dev"><label for="cstep">Dial step (mg)</label><input id="cstep" type="number" step="0.005" placeholder="from leaflet"></div>
+      </div>
+      <div class="chips" id="rangeChips"></div>
+      <div id="doseNote" class="small"></div>
+      <div id="prodNote" class="alert"></div>
+      <h3 style="margin-top:16px;font-size:16px">Counselling points</h3>
+      <ul class="small" style="margin:6px 0 0;padding-left:18px">
+        <li>Subcutaneous, same time each day (daily products) or same day each week (weekly products); rotate sites to avoid lipoatrophy</li>
+        <li>Store and use each device exactly as its label states</li>
+        <li>Re-calculate against current weight at every visit</li>
+        <li>Report headache with vomiting, limp or hip or knee pain, severe abdominal pain</li>
+      </ul>
+    </div>
+    <div class="result" id="doseRes" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Dose by weight for the current selection</h3>
+    <div class="tablewrap" id="wtTable" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="tab" id="t-products" hidden>
+  <h2>Products and pens</h2>
+  <p class="lead">What is on the market, how each device doses, and what each label says. Strengths and pen limits are from manufacturer or regulator documents. Where a figure was not available to me, the cell says so.</p>
+
+  <h3 style="margin:8px 0">Daily somatropin</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Product</th><th>Presentation and pen</th><th>Dial step and limits</th><th>In-use life</th><th>Labelled paediatric dose</th></tr></thead>
+    <tbody>
+      <tr><td><b>Norditropin FlexPro</b><br><span class="small">Novo Nordisk</span></td>
+        <td>5 mg/1.5 mL (3.3 mg/mL, orange), 10 mg/1.5 mL (6.7 mg/mL, blue), 15 mg/1.5 mL (10 mg/mL, green). US also lists 30 mg/3 mL (purple). Prefilled multi-dose pen, NovoFine or NovoTwist needles up to 8 mm</td>
+        <td>5 mg pen: 0.025 mg steps, max 2 mg. 10 mg pen: 0.05 mg, max 4 mg. 15 mg pen: 0.1 mg, max 8 mg</td>
+        <td>4 weeks at 2 to 8°C, or 3 weeks up to 25°C (EU SmPC)</td>
+        <td>US per week: GHD 0.17 to 0.24, PWS 0.24, Noonan up to 0.46, Turner, SGA and ISS up to 0.47. EU per day: GHD 0.025 to 0.035 mg/kg, Turner 0.045 to 0.067, SGA 0.035, CKD 0.050, Noonan 0.066</td></tr>
+      <tr><td><b>Omnitrope</b><br><span class="small">Sandoz</span></td>
+        <td>Cartridges 5 and 10 mg/1.5 mL for Omnitrope Pen 5 and Pen 10; a later EU document adds 15 mg/1.5 mL and SurePal 5, 10 and 15</td>
+        <td>Dial step not stated in the SmPC I read. See the pen leaflet</td>
+        <td>Up to 28 days at 2 to 8°C, cartridge stays in the pen</td>
+        <td>EU per day: GHD 0.025 to 0.035 mg/kg, PWS 0.035 (not above 2.7 mg/day), Turner 0.045 to 0.050, CKD 0.045 to 0.050, SGA 0.035. US per week: GHD 0.16 to 0.24, PWS 0.24, SGA up to 0.48, Turner 0.33, ISS up to 0.47</td></tr>
+      <tr><td><b>Genotropin</b><br><span class="small">Pfizer</span></td>
+        <td>Two-chamber cartridge 5 mg (green tip, Pen 5) and 12 mg (purple tip, Pen 12). GoQuick prefilled pen 5.3 mg (blue) and 12 mg (purple). MiniQuick single-dose devices 0.2 to 2 mg (US label)</td>
+        <td>GoQuick 5.3 mg pen delivers 0.10 to 1.5 mg; 12 mg pen delivers 0.30 to 4.5 mg. Full dial table is in the leaflet</td>
+        <td>See the leaflet for your presentation</td>
+        <td>US per week: GHD 0.16 to 0.24, PWS 0.24, SGA up to 0.48, Turner 0.33, ISS up to 0.47</td></tr>
+      <tr><td><b>Humatrope</b><br><span class="small">Lilly</span></td>
+        <td>Cartridges 6, 12 and 24 mg with the HumatroPen</td>
+        <td>Not found in the page I read. See the pen leaflet</td>
+        <td>Refrigerate cartridges and diluent at 2 to 8°C</td>
+        <td>Weekly dose is divided into equal doses given 6 or 7 days a week. Indications: GHD, Turner, ISS, SHOX, SGA</td></tr>
+      <tr><td><b>Eutropin</b><br><span class="small">LG Chem, listed on Indian pharmacy sites</span></td>
+        <td>4 IU vial listed on an Indian pharmacy site</td>
+        <td>Vial. Draw the dose with a syringe</td>
+        <td>Per leaflet</td>
+        <td>Per leaflet. Convert IU to mg at about 3 IU per mg. Indian availability, strengths and licensed indications change, so check your formulary</td></tr>
+      <tr><td><b>Others</b></td>
+        <td>Saizen, Zomacton, Nutropin AQ and other brands exist</td>
+        <td colspan="3">Not detailed here. Use the Custom option in the calculator and type in strength, volume and step from the leaflet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:22px 0 8px">Once-weekly long-acting products</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Product</th><th>Age and dose</th><th>Device</th><th>Switching and missed doses</th><th>Storage</th></tr></thead>
+    <tbody>
+      <tr><td><b>Skytrofa</b> (lonapegsomatropin)<br><span class="small">Ascendis</span></td>
+        <td>Age 1 year or older and 11.5 kg or more. 0.24 mg/kg once weekly, chosen from a weight-band table</td>
+        <td>Cartridges of 0.7 to 13.3 mg, with a reusable rechargeable auto-injector prescribed separately. Weights of 60.5 kg and above use two cartridges</td>
+        <td>First weekly dose at least 8 hours after the last daily dose. From another weekly product, wait at least 7 days. Missed dose: give within 2 days of the scheduled day, otherwise skip. Keep at least 5 days between doses</td>
+        <td>2 to 8°C. Up to 30°C for up to 6 months, record the date on the carton</td></tr>
+      <tr><td><b>Sogroya</b> (somapacitan)<br><span class="small">Novo Nordisk</span></td>
+        <td>Age 2.5 years or older. GHD 0.16 mg/kg once weekly. SGA, Noonan syndrome and ISS 0.24 mg/kg once weekly (added by the FDA in February 2026 according to a drug reference; check local approval)</td>
+        <td>Pens 5 mg/1.5 mL (teal, 0.025 mg steps, up to 2 mg), 10 mg/1.5 mL (yellow, 0.05 mg, up to 4 mg), 15 mg/1.5 mL (red, 0.1 mg, up to 8 mg)</td>
+        <td>Last daily dose at least 8 hours before the first weekly dose. From another weekly product, continue the weekly schedule. Missed dose: give within 3 days, otherwise skip</td>
+        <td>Per label. Fundoscopy before starting. Not recommended in children with moderate or severe hepatic impairment</td></tr>
+      <tr><td><b>Ngenla</b> (somatrogon)<br><span class="small">Pfizer</span></td>
+        <td>Age 3 years or older. 0.66 mg/kg once weekly on actual body weight</td>
+        <td>Pens 24 mg/1.2 mL (lilac, 0.2 mg steps, up to 12 mg) and 60 mg/1.2 mL (blue, 0.5 mg steps, up to 30 mg). Larger doses are split across injection sites</td>
+        <td>Can start the day after the last daily injection. Change the weekly day only when at least 3 days have passed. Missed dose: give within 3 days, otherwise skip</td>
+        <td>2 to 8°C. Discard 28 days after first use</td></tr>
+      <tr><td><b>Others</b></td>
+        <td colspan="4">Depot and PEGylated weekly products (for example Eutropin Plus, Jintrolong) have been studied. No dosing is added here. Follow the local label</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:8px">There is no published formula for converting a daily dose to a weekly one. Each weekly product has its own mg/kg dose and its own molecule, so IU and mg figures are not interchangeable between them. Doses on weekly labels are adjusted by growth response and IGF-1.</p>
+</section>
+
+<!-- SPECIAL -->
+<section class="tab" id="t-special" hidden>
+  <h2>Special conditions</h2>
+  <p class="lead">Condition-specific start criteria, doses, monitoring and stop rules. Each card names its source. Where the sources I read were silent, the card says so.</p>
+  <div class="pills" id="condPills" role="group" aria-label="Condition"></div>
+  <div id="condOut"></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Body-surface-area dosing</h3>
+    <p class="small" style="margin:0 0 10px">Used for Prader-Willi syndrome (0.5 to 1.0 mg/m²/day) and for Turner syndrome (1.3 to 2.0 mg/m²/day). BSA by the Mosteller formula. Example values are preloaded.</p>
+    <div class="fields">
+      <div><label for="bh">Height (cm)</label><input id="bh" type="number" step="0.1" value="105"></div>
+      <div><label for="bw">Weight (kg)</label><input id="bw" type="number" step="0.1" value="18"></div>
+      <div><label for="bd">Dose (mg/m²/day)</label><input id="bd" type="number" step="0.05" value="0.5"></div>
+    </div>
+    <div class="chips" id="bsaQuick">
+      <button class="chip" type="button" data-bd="0.5">PWS start 0.5</button>
+      <button class="chip" type="button" data-bd="1">PWS target 1.0</button>
+      <button class="chip" type="button" data-bd="1.3">Turner 1.3</button>
+      <button class="chip" type="button" data-bd="1.5">Turner 1.5</button>
+      <button class="chip" type="button" data-bd="2">Turner high 2.0</button>
+    </div>
+    <div id="bsaOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- MONITOR -->
+<section class="tab" id="t-monitor" hidden>
+  <h2>Monitoring and titration</h2>
+  <p class="lead">Start at guideline dose, then individualise using growth response, IGF-1, pubertal status and adherence.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td>Height, weight, sitting height, Tanner stage, bone age, IGF-1, fasting glucose or HbA1c, free T4, other pituitary axes, spine and hip examination, MRI result on file</td></tr>
+      <tr><td>4 to 8 weeks</td><td>Injection technique, site reactions, tolerability, adherence call or visit</td></tr>
+      <tr><td>About 3 months</td><td>Height, weight, dose re-calculated for weight, IGF-1 to individualise the dose, free T4 (central hypothyroidism can be unmasked)</td></tr>
+      <tr><td>Every 3 to 6 months</td><td>Height, HV, weight, pubertal stage, adherence record, scoliosis check, ask about headache and limp</td></tr>
+      <tr><td>Yearly</td><td>Bone age, HbA1c or fasting glucose, free T4, IGF-1, review of other pituitary axes, review of the continuing need for treatment</td></tr>
+      <tr><td>If symptoms</td><td>Headache with vomiting or visual change: fundoscopy. Limp or hip or knee pain: examine the hip and image for slipped capital femoral epiphysis. Persistent severe abdominal pain: consider pancreatitis</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:8px">The visit schedule reflects common practice and consensus statements. Individual units vary.</p>
+
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <h3>Titration rules</h3>
+      <ul>
+        <li>Adjust the dose to weight at each visit so mg/kg stays on target</li>
+        <li>IGF-1 above +2 SDS: reduce the dose and recheck</li>
+        <li>Do not routinely raise the dose to 0.7 mg/kg/week in every child during puberty (Pediatric Endocrine Society)</li>
+        <li>Poor response: check adherence and injection technique first, then thyroid status, nutrition and the original diagnosis</li>
+        <li>On weekly products, IGF-1 changes across the dosing week. Sample on the day the product label specifies</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Growth response check</h3>
+      <div class="fields">
+        <div><label for="h1">Height at start (cm)</label><input id="h1" type="number" step="0.1" value="102.0"></div>
+        <div><label for="h2">Height now (cm)</label><input id="h2" type="number" step="0.1" value="110.4"></div>
+        <div><label for="mo">Months between</label><input id="mo" type="number" step="0.5" value="12"></div>
+      </div>
+      <div id="hvOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="tab" id="t-safety" hidden>
+  <h2>Safety and stopping</h2>
+  <p class="lead">Contraindications and warnings are taken from the somatropin prescribing information. Stop rules follow the Pediatric Endocrine Society and BSPED standards.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Do not start</h3>
+      <ul>
+        <li>Active malignancy</li>
+        <li>Hypersensitivity to somatropin or excipients</li>
+        <li>Prader-Willi syndrome with severe obesity or severe respiratory impairment</li>
+        <li>Closed epiphyses when treating for growth</li>
+        <li>Acute critical illness: weigh benefit against risk</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Before and during treatment</h3>
+      <ul>
+        <li><b>Intracranial hypertension:</b> headache, vomiting, visual change. Fundoscopy, stop if confirmed</li>
+        <li><b>Slipped capital femoral epiphysis:</b> limp, hip or knee pain</li>
+        <li><b>Scoliosis:</b> may progress with fast growth</li>
+        <li><b>Glucose:</b> higher risk with obesity, family history of diabetes, Turner syndrome, Prader-Willi syndrome</li>
+        <li><b>Hypothyroidism and hypoadrenalism</b> can appear once GH starts</li>
+        <li><b>Pancreatitis:</b> persistent severe abdominal pain</li>
+        <li><b>Neoplasm:</b> childhood cancer survivors, meningioma after cranial irradiation</li>
+        <li><b>Prader-Willi syndrome:</b> assess for airway obstruction and sleep apnoea before starting</li>
+        <li><b>Turner syndrome:</b> otitis media and cardiovascular review</li>
+        <li>Fluid retention, lipoatrophy, injection-site reactions, headache</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>When to stop paediatric dosing</h3>
+      <ul>
+        <li>Growth velocity under 2.0 to 2.5 cm/year, or epiphyses fused</li>
+        <li>Individualise whether to stop earlier</li>
+        <li>No response despite confirmed adherence and a reviewed diagnosis</li>
+        <li>Serious adverse event, or malignancy</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Retest at the end of growth</h3>
+      <p class="small">BSPED standard for childhood-onset isolated GHD: when puberty is mature and HV has been under 2 cm/year for 6 months, repeat IGF-1 and a GH provocation test.</p>
+      <ul>
+        <li>High likelihood of persistent GHD (genetic, structural, MPHD): measure IGF-1. At −2 SDS or lower, restart rhGH</li>
+        <li>IGF-1 above −2 SDS: provocation test after at least 6 weeks off rhGH</li>
+        <li>Plan transition to adult services</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="tab" id="t-sources" hidden>
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>Arlien-Søborg MC, Radovick S, Boguszewski MCS, et al. Consensus and controversies about diagnosing GH deficiency: a Delphi survey by the GH Research Society. <i>Pituitary</i> 2025;28(3):57. <a href="https://pubmed.ncbi.nlm.nih.gov/40335774/" target="_blank" rel="noopener">PubMed</a></li>
+    <li>Pediatric Endocrine Society guideline summary on GH treatment in children (starting dose, puberty, stopping criteria). <a href="https://www.consultant360.com/exclusive/consultant360/pghd/guidelines-pediatric-endocrine-society-publish-guidelines-growth" target="_blank" rel="noopener">Consultant360</a></li>
+    <li>BSPED Growth Disorders SIG. Clinical standards for GH treatment of GHD in childhood and adolescence, revised August 2022. <a href="https://www.bsped.org.uk/media/iczlv32f/clinical-standards-for-gh-treatment-of-ghd-in-childhood-and-adolescence-v1.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li>Genotropin (somatropin) prescribing information, revised 7/2026: indications, doses, contraindications, warnings. <a href="https://labeling.pfizer.com/showlabeling.aspx?id=577" target="_blank" rel="noopener">Pfizer labeling</a></li>
+    <li>Wit JM, Bidlingmaier M, de Bruin C, Oostdijk W. A proposal for the interpretation of serum IGF-I concentration as part of laboratory screening in children with growth failure. <i>J Clin Res Pediatr Endocrinol</i> 2020;12(2):130-139. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7291410/" target="_blank" rel="noopener">PMC</a></li>
+    <li>GH Research Society. Consensus guidelines for the diagnosis and treatment of GH deficiency in childhood and adolescence. <i>J Clin Endocrinol Metab</i> 2000;85:3990-3993. <a href="https://core.ac.uk/download/210590698.pdf" target="_blank" rel="noopener">Full text</a></li>
+    <li>Castro-Feijóo L, et al. Delphi-based Spanish consensus on long-acting growth hormone in paediatric GHD. <i>Front Endocrinol</i> 2025;16:1718161. <a href="https://www.frontiersin.org/articles/10.3389/fendo.2025.1718161/full" target="_blank" rel="noopener">Frontiers</a></li>
+    <li>Product pages used for strengths, pens and doses: <a href="https://docetp.mpa.se/LMF/Norditropin%20Flexpro%20solution%20for%20injection%20in%20pre-filled%20pen,%20SmPC_09001bee84cd7ebb.pdf" target="_blank" rel="noopener">Norditropin FlexPro SmPC</a>, <a href="https://www.drugs.com/pro/norditropin.html" target="_blank" rel="noopener">Norditropin US label</a>, <a href="https://www.ema.europa.eu/documents/product-information/omnitrope-epar-product-information_cs.pdf" target="_blank" rel="noopener">Omnitrope EMA product information</a>, <a href="https://www.pfizerpro.co.uk/medicine/genotropin/devices/goquick" target="_blank" rel="noopener">Genotropin GoQuick</a>, <a href="https://www.drugs.com/humatrope.html" target="_blank" rel="noopener">Humatrope</a>, <a href="https://www.drugs.com/skytrofa.html" target="_blank" rel="noopener">Skytrofa</a>, <a href="https://www.drugs.com/sogroya.html" target="_blank" rel="noopener">Sogroya</a>, <a href="https://www.drugs.com/dosage/sogroya.html" target="_blank" rel="noopener">Sogroya dosage</a>, <a href="https://www.drugs.com/ngenla.html" target="_blank" rel="noopener">Ngenla</a></li>
+    <li>Long-acting GH trial doses: <a href="https://www.frontiersin.org/articles/10.3389/fendo.2022.980979" target="_blank" rel="noopener">Frontiers in Endocrinology mini review, 2022</a>. Eutropin 4 IU vial listing: <a href="https://mercury.1mg.com/medicines/eutropin-50538" target="_blank" rel="noopener">1mg</a></li>
+    <li>Condition-specific protocols: <a href="https://www.fpwr.org/wp-content/uploads/2014/02/GHguidelinesJCEM2013.pdf" target="_blank" rel="noopener">Prader-Willi GH consensus, Deal et al., JCEM 2013</a>; <a href="https://kinder-jugendheilkunde.meduniwien.ac.at/fileadmin/content/OE/kinderklinik/dokumente/spezialambulanzen/endokrinologie/turnersyndrom/Guidelines_Gravholt_et_al.pdf" target="_blank" rel="noopener">Turner syndrome guideline, Gravholt et al.</a>; <a href="https://read.qxmd.com/read/36635911/international-consensus-guideline-on-small-for-gestational-age-sga-etiology-and-management-from-infancy-to-early-adulthood" target="_blank" rel="noopener">International SGA consensus guideline</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/18782877/" target="_blank" rel="noopener">ISS consensus statement 2008</a>; <a href="https://link.springer.com/content/pdf/10.1038/s41581-019-0161-4.pdf" target="_blank" rel="noopener">ESPN CKD recommendations, Nat Rev Nephrol 2019</a>; <a href="https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2024.1371424/pdf" target="_blank" rel="noopener">Frontiers 2024 commentary on craniopharyngioma and cancer survivors</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7887459" target="_blank" rel="noopener">Noonan syndrome retrospective series</a>; <a href="https://discovery-pp.ucl.ac.uk/id/eprint/10141066/1/Kaski_%5B20493614%20-%20Endocrine%20Connections%5D%20Cardiovascular%20safety%20of%20growth%20hormone%20treatment%20in%20Noonan%20syndrome_%20real-world%20evidence.pdf" target="_blank" rel="noopener">Kaski et al., cardiovascular safety in Noonan syndrome</a></li>
+  </ol>
+  <p class="small">Dose figures in the calculator come from the somatropin label (GHD 0.16 to 0.24, Prader-Willi 0.24, Turner 0.33, SGA up to 0.48, idiopathic short stature up to 0.47 mg/kg/week) and the SHOX deficiency figure on a drug reference. Pen strengths, dial steps, in-use life and weekly-product doses come from the manufacturer or regulator pages above and from drug-reference summaries of the US labels. Licensed indications and approved products differ between countries. Check yours.</p>
+</section>
+
+<footer>
+  <b>Dr. Rohil Jain, Endocrinology</b> · @thesugardoc · knowyourhormones.in · AIMS Kochi<br>
+  For use by clinicians as decision support. Confirm doses against the product label and your local protocol before prescribing.
+</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var num=function(id){var x=$(id).value;return x===''?null:parseFloat(x)};
+  var chk=function(id){return $(id).checked};
+
+  /* tabs, routed on the hash */
+  var names=['pathway','screen','dose','products','special','monitor','safety','sources'];
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(names.indexOf(h)<0)h='pathway';
+    names.forEach(function(n){
+      $('t-'+n).hidden=(n!==h);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-tab')===h?'true':'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.addEventListener('click',function(){location.hash=b.getAttribute('data-tab');});
+  });
+  window.addEventListener('hashchange',show);
+
+  /* eligibility */
+  function li(arr){return '<ul style="margin:6px 0 0;padding-left:18px">'+arr.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+  function assess(){
+    var hs=num('hSDS'),hv=num('hvSDS'),mph=num('mphSDS'),igf=num('igfSDS'),p1=num('gh1'),p2=num('gh2');
+    var tests=[p1,p2].filter(function(x){return x!==null&&!isNaN(x)});
+    var why=[],next=[],level='pend',title='',lead='';
+    var met=[];
+    if(hs!==null&&hs<=-3)met.push('Height SDS −3 or lower');
+    if(hs!==null&&mph!==null&&(mph-hs)>=1.5)met.push('Height '+(mph-hs).toFixed(1)+' SD below mid-parental height');
+    if(hs!==null&&hs<=-2&&hv!==null&&hv<=-1)met.push('Height SDS −2 or lower with HV SDS −1 or lower');
+    if(hv!==null&&hv<=-2)met.push('HV SDS −2 or lower');
+    var gen=chk('fGen'),struct=chk('fMri')||chk('fMid'),mphd=chk('fMphd'),cns=chk('fCns'),neo=chk('fNeo'),excl=chk('fExcl');
+    met.forEach(function(m){why.push('Auxology: '+m)});
+    if(gen)why.push('Confirmed genetic cause');
+    if(struct)why.push('Structural or midline pituitary finding');
+    if(mphd)why.push('Another pituitary hormone deficiency present');
+    if(cns)why.push('Cranial irradiation or CNS tumour');
+    if(neo)why.push('Neonatal features of GH deficiency');
+    if(igf!==null)why.push('IGF-1 SDS '+igf.toFixed(1));
+    tests.forEach(function(t,i){why.push('GH peak '+t.toFixed(1)+' µg/L')});
+
+    if(gen){
+      level='high';title='GHD supported by genetic diagnosis';
+      lead='A confirmed genetic cause can support the diagnosis without a provocation test (BSPED).';
+      next=['Image the pituitary','Assess the other pituitary axes and replace what is deficient','Baseline measurements, counselling, then start'];
+    }else if(mphd&&igf!==null&&igf<=-2){
+      level='high';title='GHD supported: panhypopituitarism with low IGF-1';
+      lead='A subnormal IGF-1 is considered diagnostic in children with panhypopituitarism (GRS Delphi 2025).';
+      next=['Correct thyroid and cortisol deficiency first','MRI if not already done','Baseline measurements, counselling, then start'];
+    }else if(struct||mphd||cns){
+      if(tests.length&&tests.every(function(t){return t<5})){
+        level='high';title='GHD supported: failed stimulation with a high-risk background';
+        lead='Peak under 5 µg/L is consistent with severe GHD. A single test is usually enough in this setting.';
+        next=['Correct thyroid and cortisol deficiency','MRI and genetic work-up as indicated','Baseline measurements, counselling, then start'];
+      }else if(tests.some(function(t){return t>=10})){
+        level='mid';title='High-risk background but a normal stimulated peak';
+        lead='A peak of 10 µg/L or more argues against severe GHD today. Late-evolving deficiency is possible after radiotherapy or with evolving MPHD.';
+        next=['Repeat growth and IGF-1 over 6 months','Retest if growth falters or other axes fail'];
+      }else{
+        level='mid';title='High pre-test likelihood. Test to confirm';
+        lead=(met.length||(igf!==null&&igf<=-2))?'The background and growth pattern justify a stimulation test. One test is often enough here.':'Background raises risk but growth criteria are not yet met. Track growth and IGF-1.';
+        next=['Check IGF-1 if not available','One stimulation test (arginine or glucagon), with other axes reviewed first','MRI if not already done'];
+      }
+    }else if(!met.length&&!neo){
+      level='low';title='Classic criteria not met';
+      lead='Hold off on stimulation testing. Short stature with normal growth velocity is usually familial or constitutional.';
+      next=['Re-measure accurately in 6 months and recalculate HV','Review mid-parental height and bone age','Re-enter values at that visit'];
+    }else if(!excl){
+      level='pend';title='Complete the exclusion work-up first';
+      lead='Auxology meets the evaluation criteria. Rule out other causes before biochemical testing.';
+      next=['TSH and free T4, coeliac serology, renal and liver panel, CBC, ESR','Karyotype in girls, bone age','Return here and tick the exclusion box'];
+    }else{
+      var pre;
+      if(igf===null)pre='unknown';else if(igf<=-2)pre='high';else if(igf<-1)pre='mid';else pre='low';
+      if(!tests.length){
+        if(pre==='unknown'){level='pend';title='Measure IGF-1 next';lead='Auxology meets the criteria and other causes are excluded. IGF-1 sets the pre-test likelihood.';next=['IGF-1 with age, sex and pubertal-stage reference ranges, with or without IGFBP-3']}
+        else if(pre==='low'){level='low';title='IGF-1 not low: GHD less likely';lead='A normal IGF-1 does not exclude GHD, but testing is rarely informative without other features.';next=['Review for other causes of poor growth','Observe growth over 6 months, then re-evaluate']}
+        else{level=pre==='high'?'high':'mid';title=pre==='high'?'High pre-test likelihood. Proceed to stimulation testing':'Intermediate likelihood. Stimulation testing is reasonable';
+          lead='Two tests with different agents are needed for isolated short stature.';
+          next=['Consider sex-steroid priming if prepubertal and approaching puberty (practice varies)','Arginine, glucagon or clonidine; use assay-specific cut-offs','Do not rely on the stimulation result alone']}
+      }else{
+        var anyNorm=tests.some(function(t){return t>=10});
+        var allSev=tests.every(function(t){return t<5});
+        if(anyNorm){
+          level='low';title='GH sufficient on stimulation';
+          lead='At least one peak is 10 µg/L or more. Many centres now use a lower, assay-specific threshold, so check yours.';
+          next=['Reconsider other causes','If IGF-1 is very low with a typical growth pattern, consider GH neurosecretory dysfunction, an IGF-1 generation test or genetics (Wit 2020)'];
+        }else if(allSev&&tests.length>=2){
+          level='high';title='GHD supported: both peaks under 5 µg/L';
+          lead='Consistent with severe GHD (GRS Delphi 2025). Confirm the clinical picture fits.';
+          next=['MRI hypothalamic-pituitary region','Genetic testing if severe, familial or syndromic','Assess other axes, baseline measurements, counselling, then start'];
+        }else if(allSev){
+          level='mid';title='One test under 5 µg/L. Second test needed';
+          lead='Isolated short stature needs failure on two tests.';next=['Second stimulation test with a different agent'];
+        }else{
+          level='mid';title='Intermediate peak. Individualise';
+          lead='Peaks between 5 and 10 µg/L are assay-dependent. Weigh IGF-1, HV, bone age and the pre-test picture.';
+          next=['Consider a second test or retest after priming','Decide jointly with growth trajectory; the Pediatric Endocrine Society advises against using the stimulation result alone'];
+        }
+      }
+    }
+    var lbl={high:'GHD supported',mid:'Intermediate',low:'Unlikely or not yet indicated',pend:'More information needed'}[level];
+    $('res').innerHTML='<span class="pill '+level+'">'+lbl+'</span><h3 style="margin:10px 0 4px;font-size:19px">'+title+'</h3><p style="margin:0 0 8px">'+lead+'</p>'+
+      '<b>Next</b>'+li(next)+(why.length?'<p class="small" style="margin:12px 0 2px"><b>Inputs used</b></p><div class="chips">'+why.map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</div>':'');
+  }
+  ['hSDS','hvSDS','mphSDS','igfSDS','gh1','gh2','fExcl','fGen','fMri','fMid','fMphd','fCns','fNeo'].forEach(function(id){
+    $(id).addEventListener('input',assess);$(id).addEventListener('change',assess);
+  });
+
+  /* dose */
+  var IND_D={
+    ghd:{label:'Paediatric GHD',start:0.2,max:0.24,range:'0.16 to 0.24',note:'Starting range per label and Pediatric Endocrine Society. Individualise after the first review. Do not routinely escalate in puberty.'},
+    pws:{label:'Prader-Willi syndrome',start:0.24,max:0.24,range:'0.24',note:'Check airway and sleep apnoea before starting. Avoid in severe obesity or respiratory impairment. The consensus protocol doses by body surface area: see Special conditions.'},
+    sga:{label:'Small for gestational age',start:0.35,max:0.48,range:'up to 0.48',note:'Higher doses are used in very short or older children. In younger children with milder short stature, a lower start near 0.24 with titration is described on the Genotropin label.'},
+    turner:{label:'Turner syndrome',start:0.33,max:0.47,range:'0.33 to 0.47',note:'0.33 on the Genotropin and Omnitrope US labels, up to 0.47 on the Norditropin US label. EU labels give 0.045 to 0.067 mg/kg/day.'},
+    iss:{label:'Idiopathic short stature',start:0.37,max:0.47,range:'up to 0.47',note:'Licensed in some countries only. Check local approval.'},
+    noonan:{label:'Noonan syndrome',start:0.46,max:0.46,range:'up to 0.46',note:'Norditropin label: 0.066 mg/kg/day, and 0.033 mg/kg/day may be enough in some children.'},
+    ckd:{label:'Chronic kidney disease',start:0.35,max:0.35,range:'up to 0.35',note:'Given as equal daily doses until transplant. Norditropin EU label 0.050 mg/kg/day.'},
+    shox:{label:'SHOX deficiency',start:0.35,max:0.35,range:'0.35',note:'Figure from a drug reference. Check the label of your product.'}
+  };
+  var SOG={
+    ghd:{label:'Paediatric GHD',start:0.16,max:0.16,range:'0.16',note:'Same dose for treatment-naive children and those switching from daily somatropin.'},
+    sga:{label:'SGA (weekly)',start:0.24,max:0.24,range:'0.24',note:'Indication added by the FDA in February 2026 per a drug reference. Check local approval.'},
+    noonan:{label:'Noonan syndrome (weekly)',start:0.24,max:0.24,range:'0.24',note:'Indication added by the FDA in February 2026 per a drug reference. Check local approval.'},
+    iss:{label:'Idiopathic short stature (weekly)',start:0.24,max:0.24,range:'0.24',note:'Indication added by the FDA in February 2026 per a drug reference. Check local approval.'}
+  };
+  var SKY={ghd:{label:'Paediatric GHD',start:0.24,max:0.24,range:'0.24',note:'Age 1 year or older and 11.5 kg or more. The cartridge is chosen from the label weight bands.'}};
+  var NGN={ghd:{label:'Paediatric GHD',start:0.66,max:0.66,range:'0.66',note:'Age 3 years or older, actual body weight. Individualise by growth response.'}};
+  var BANDS=[[11.5,13.9,3,''],[14,16.4,3.6,''],[16.5,19.9,4.3,''],[20,23.9,5.2,''],[24,28.9,6.3,''],[29,34.9,7.6,''],[35,41.9,9.1,''],[42,50.9,11,''],[51,60.4,13.3,''],[60.5,69.9,15.2,'two 7.6 mg'],[70,84.9,18.2,'two 9.1 mg'],[85,100,22,'two 11 mg']];
+  var PROD=[
+    {id:'n5',g:'Daily somatropin',t:'d',label:'Norditropin FlexPro 5 mg/1.5 mL (orange)',mg:5,ml:1.5,step:0.025,max:2,inuse:28,note:'Prefilled pen. In use: 4 weeks at 2 to 8°C or 3 weeks up to 25°C (EU SmPC).'},
+    {id:'n10',g:'Daily somatropin',t:'d',label:'Norditropin FlexPro 10 mg/1.5 mL (blue)',mg:10,ml:1.5,step:0.05,max:4,inuse:28,note:'Prefilled pen. In use: 4 weeks at 2 to 8°C or 3 weeks up to 25°C (EU SmPC).'},
+    {id:'n15',g:'Daily somatropin',t:'d',label:'Norditropin FlexPro 15 mg/1.5 mL (green)',mg:15,ml:1.5,step:0.1,max:8,inuse:28,note:'Prefilled pen. In use: 4 weeks at 2 to 8°C or 3 weeks up to 25°C (EU SmPC).'},
+    {id:'o5',g:'Daily somatropin',t:'d',label:'Omnitrope 5 mg/1.5 mL cartridge (Pen 5)',mg:5,ml:1.5,step:null,inuse:28,note:'Cartridge stays in the pen, 2 to 8°C, up to 28 days after first use. Dial step: see the pen leaflet.'},
+    {id:'o10',g:'Daily somatropin',t:'d',label:'Omnitrope 10 mg/1.5 mL cartridge (Pen 10)',mg:10,ml:1.5,step:null,inuse:28,note:'Cartridge stays in the pen, 2 to 8°C, up to 28 days after first use. Dial step: see the pen leaflet.'},
+    {id:'o15',g:'Daily somatropin',t:'d',label:'Omnitrope 15 mg/1.5 mL cartridge (SurePal 15)',mg:15,ml:1.5,step:null,inuse:28,note:'15 mg strength appears in a later EU document. Dial step: see the pen leaflet.'},
+    {id:'g5',g:'Daily somatropin',t:'d',label:'Genotropin 5 mg cartridge (Pen 5, green tip)',mg:5,ml:null,step:null,note:'Enter the reconstituted volume and dial step from the leaflet.'},
+    {id:'g12',g:'Daily somatropin',t:'d',label:'Genotropin 12 mg cartridge (Pen 12, purple tip)',mg:12,ml:null,step:null,note:'Enter the reconstituted volume and dial step from the leaflet.'},
+    {id:'gq5',g:'Daily somatropin',t:'d',label:'Genotropin GoQuick 5.3 mg (blue)',mg:5.3,ml:null,step:null,min:0.1,max:1.5,note:'Delivers 0.10 to 1.5 mg. The manufacturer dose table is illustrative, so read the dial settings in the leaflet.'},
+    {id:'gq12',g:'Daily somatropin',t:'d',label:'Genotropin GoQuick 12 mg (purple)',mg:12,ml:null,step:null,min:0.3,max:4.5,note:'Delivers 0.30 to 4.5 mg. The manufacturer dose table is illustrative, so read the dial settings in the leaflet.'},
+    {id:'gmq',g:'Daily somatropin',t:'d',label:'Genotropin MiniQuick single-dose device',mg:null,ml:null,step:null,fixed:[0.2,0.4,0.6,0.8,1,1.2,1.4,1.6,1.8,2],note:'Single-dose devices of 0.2 to 2 mg (US label). The calculator suggests the nearest device strength.'},
+    {id:'hum',g:'Daily somatropin',t:'d',label:'Humatrope cartridge with HumatroPen (6, 12 or 24 mg)',mg:12,ml:null,step:null,note:'Enter the strength you dispense, the reconstituted volume and the dial step from the leaflet.'},
+    {id:'eut',g:'Daily somatropin',t:'d',label:'Eutropin 4 IU vial (about 1.33 mg)',mg:1.33,ml:null,step:null,note:'Vial presentation listed on an Indian pharmacy site. 4 IU is about 1.33 mg at 3 IU per mg. Draw the dose from the vial per the leaflet.'},
+    {id:'cus',g:'Daily somatropin',t:'d',label:'Custom daily product',mg:null,ml:null,step:null,note:'Type in the strength, volume and dial step from the leaflet.'},
+    {id:'sky',g:'Weekly long-acting',t:'w',sky:true,inds:SKY,label:'Skytrofa (lonapegsomatropin) cartridge',note:'Reusable auto-injector. First dose at least 8 hours after the last daily dose. Missed dose: within 2 days of the scheduled day, otherwise skip; keep at least 5 days between doses.'},
+    {id:'s5',g:'Weekly long-acting',t:'w',inds:SOG,label:'Sogroya (somapacitan) 5 mg/1.5 mL (teal)',mg:5,ml:1.5,step:0.025,max:2,note:'Missed dose: within 3 days, otherwise skip. Last daily dose at least 8 hours before the first weekly dose. Fundoscopy before starting.'},
+    {id:'s10',g:'Weekly long-acting',t:'w',inds:SOG,label:'Sogroya (somapacitan) 10 mg/1.5 mL (yellow)',mg:10,ml:1.5,step:0.05,max:4,note:'Missed dose: within 3 days, otherwise skip. Last daily dose at least 8 hours before the first weekly dose. Fundoscopy before starting.'},
+    {id:'s15',g:'Weekly long-acting',t:'w',inds:SOG,label:'Sogroya (somapacitan) 15 mg/1.5 mL (red)',mg:15,ml:1.5,step:0.1,max:8,note:'Missed dose: within 3 days, otherwise skip. Last daily dose at least 8 hours before the first weekly dose. Fundoscopy before starting.'},
+    {id:'ng24',g:'Weekly long-acting',t:'w',inds:NGN,label:'Ngenla (somatrogon) 24 mg/1.2 mL (lilac)',mg:24,ml:1.2,step:0.2,max:12,inuse:28,note:'Doses above 12 mg are split across injection sites. Start the day after the last daily dose. Discard 28 days after first use.'},
+    {id:'ng60',g:'Weekly long-acting',t:'w',inds:NGN,label:'Ngenla (somatrogon) 60 mg/1.2 mL (blue)',mg:60,ml:1.2,step:0.5,max:30,inuse:28,note:'Doses above 30 mg are split across injection sites. Start the day after the last daily dose. Discard 28 days after first use.'}
+  ];
+  var PM={};PROD.forEach(function(p){PM[p.id]=p});
+  function g(x){return String(Math.round(x*1000)/1000)}
+  function f(x,n){return x.toFixed(n)}
+  function curProd(){return PM[$('prod').value]}
+  function curSet(){var p=curProd();return p.inds||IND_D}
+  function curInd(){var s=curSet();return s[$('ind').value]||s[Object.keys(s)[0]]}
+  function fillInd(){
+    var s=$('ind'),set=curSet(),old=s.value;s.innerHTML='';
+    Object.keys(set).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=set[k].label;s.appendChild(o)});
+    if(set[old])s.value=old;
+  }
+  function rnd(p,x,step){
+    if(p.fixed){var b=p.fixed[0];p.fixed.forEach(function(v){if(Math.abs(v-x)<Math.abs(b-x))b=v});return b}
+    if(step&&step>0){var r=Math.round(x/step)*step;if(r<step)r=step;return Math.round(r*1000)/1000}
+    return null;
+  }
+  function onProd(){
+    var p=curProd();
+    $('cmg').value=p.mg==null?'':p.mg;$('cml').value=p.ml==null?'':p.ml;$('cstep').value=p.step==null?'':p.step;
+    fillInd();
+    $('dpk').value=curInd().start;
+    $('daysWrap').hidden=(p.t==='w');
+    Array.prototype.forEach.call(document.querySelectorAll('.dev'),function(e){e.hidden=!!p.sky||!!p.fixed});
+    $('dpk').disabled=!!p.sky;
+    calc();
+  }
+  function onInd(){$('dpk').value=curInd().start;calc()}
+  function initProd(){
+    var sel=$('prod'),groups={};
+    PROD.forEach(function(p){
+      if(!groups[p.g]){var og=document.createElement('optgroup');og.label=p.g;sel.appendChild(og);groups[p.g]=og}
+      var o=document.createElement('option');o.value=p.id;o.textContent=p.label;groups[p.g].appendChild(o);
+    });
+    sel.value='n10';
+    sel.addEventListener('change',onProd);
+    $('ind').addEventListener('change',onInd);
+    ['wt','dpk','days','cmg','cml','cstep'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+    onProd();
+  }
+  var lastText='';
+  function bandFor(w){
+    for(var i=0;i<BANDS.length;i++){if(w<=BANDS[i][1]&&w>=BANDS[i][0])return BANDS[i]}
+    if(w<11.5)return null;
+    for(var j=0;j<BANDS.length;j++){if(w<BANDS[j][1])return BANDS[j]}
+    return BANDS[BANDS.length-1];
+  }
+  function weightTable(p,d,days,step){
+    var dpk=num('dpk');
+    if(!dpk||dpk<=0)return '';
+    var ws=[10,15,20,25,30,40,50,60],rows='',head;
+    if(p.sky){
+      head='<th>Weight</th><th>Cartridge dose</th>';
+      ws=[12,15,18,22,26,32,38,46,55,65];
+      ws.forEach(function(w){var b=bandFor(w);rows+='<tr><td>'+w+' kg</td><td>'+(b?(g(b[2])+' mg'+(b[3]?' ('+b[3]+')':'')):'below 11.5 kg')+'</td></tr>'});
+    }else if(p.t==='w'){
+      head='<th>Weight</th><th>Weekly dose</th><th>Dial to</th>';
+      ws.forEach(function(w){var x=w*dpk,r=rnd(p,x,step);rows+='<tr><td>'+w+' kg</td><td>'+f(x,2)+' mg</td><td>'+(r===null?'see leaflet':g(r)+' mg')+'</td></tr>'});
+    }else{
+      head='<th>Weight</th><th>Weekly total</th><th>Per injection ('+days+'/week)</th><th>Dial to</th>';
+      ws.forEach(function(w){var x=w*dpk,per=x/days,r=rnd(p,per,step);rows+='<tr><td>'+w+' kg</td><td>'+f(x,2)+' mg</td><td>'+f(per,2)+' mg</td><td>'+(r===null?'see leaflet':g(r)+' mg')+'</td></tr>'});
+    }
+    return '<table style="min-width:420px"><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function calc(){
+    var p=curProd(),d=curInd(),w=num('wt'),dpk=num('dpk'),days=parseInt($('days').value,10),mg=num('cmg'),ml=num('cml'),step=num('cstep');
+    $('rangeChips').innerHTML='<span class="chip">Reference: '+d.range+' mg/kg/week</span>';
+    $('doseNote').textContent=d.note;
+    $('prodNote').textContent=p.note;
+    $('wtTable').innerHTML=weightTable(p,d,days,step);
+    if(!w||!dpk||w<=0||dpk<=0){$('doseRes').innerHTML='<p class="small">Enter weight and dose to see the schedule.</p>';return}
+    var h='',n=(p.t==='w')?1:days;
+
+    if(p.sky){
+      var b=bandFor(w);
+      if(!b){$('doseRes').innerHTML='<div class="alert crit">Skytrofa is labelled for children weighing 11.5 kg or more.</div>';return}
+      h+='<div class="small">Cartridge dose once weekly</div><div class="big">'+g(b[2])+' mg</div>';
+      h+='<div class="kv"><div>Label weight band</div><div>'+b[0]+' to '+b[1]+' kg</div><div>Weekly dose per kg</div><div>'+f(b[2]/w,3)+' mg/kg</div>'+(b[3]?'<div>Cartridges</div><div>'+b[3]+'</div>':'')+'</div>';
+      h+='<div class="alert">Dose comes from the label weight-band table at 0.24 mg/kg/week. Re-check the band when the child changes weight band.</div>';
+      lastText='Skytrofa (lonapegsomatropin) '+g(b[2])+' mg SC once weekly on a fixed day (label weight band for '+f(w,1)+' kg).';
+    }else{
+      var weekly=w*dpk,per=weekly/n,r=rnd(p,per,step),shown=(r===null?per:r);
+      h+='<div class="small">'+(p.t==='w'?'Dose once weekly':'Dose per injection')+'</div><div class="big">'+f(per,2)+' mg</div>';
+      h+='<div class="kv">';
+      if(p.t==='d')h+='<div>Weekly total</div><div>'+f(weekly,2)+' mg</div>';
+      if(r!==null)h+='<div>Dial to</div><div>'+g(r)+' mg</div><div>Delivers (mg/kg/week)</div><div>'+f(r*n/w,3)+'</div>';
+      if(p.t==='d'){h+='<div>Per injection in IU (1 mg ≈ 3 IU)</div><div>'+f(shown*3,1)+' IU</div><div>Per kg per injection</div><div>'+f(shown/w*1000,0)+' µg</div>'}
+      h+='</div>';
+      if(p.fixed)h+='<div class="alert">Nearest single-dose device: '+g(r)+' mg. Check the weekly delivered dose above.</div>';
+      if(mg&&ml&&mg>0&&ml>0){
+        var conc=mg/ml,vol=shown/conc,inj=Math.floor(mg/shown+1e-9),lim=p.inuse?Math.floor(p.inuse*n/7):null;
+        h+='<div class="kv"><div>Concentration</div><div>'+f(conc,2)+' mg/mL</div><div>Volume per injection</div><div>'+f(vol,2)+' mL</div><div>Injections available in cartridge</div><div>'+inj+'</div>';
+        if(lim!==null&&lim<inj){h+='<div>Injections within the in-use limit</div><div>'+lim+'</div><div>Drug left at the limit</div><div>'+f(mg-lim*shown,1)+' mg</div>'}
+        h+='</div>';
+        if(lim!==null&&lim<inj)h+='<div class="alert">This cartridge outlasts its '+p.inuse+'-day in-use life at this dose. A smaller strength wastes less drug.</div>';
+      }else if(mg&&mg>0){
+        h+='<div class="kv"><div>Injections available in cartridge</div><div>'+Math.floor(mg/shown+1e-9)+'</div></div><div class="alert">Enter the reconstituted volume to see mL per injection.</div>';
+      }
+      if(p.max&&shown>p.max+1e-9)h+='<div class="alert crit">Above the '+g(p.max)+' mg per-injection maximum of this device. Use a higher-strength pen'+(p.t==='w'&&p.id.indexOf('ng')===0?' or split the dose across injection sites':'')+'.</div>';
+      if(p.min&&shown<p.min-1e-9)h+='<div class="alert crit">Below the '+g(p.min)+' mg minimum this device delivers.</div>';
+      if(p.t==='d'&&r===null&&!p.fixed)h+='<div class="alert">The dial step for this device is not listed here. Round to the nearest setting on your pen and note the rounded dose.</div>';
+      if(dpk>d.max+1e-9)h+='<div class="alert crit">Above the reference maximum of '+d.max+' mg/kg/week for this indication. Confirm intent.</div>';
+      if(p.t==='d'&&$('ind').value==='ghd'&&dpk<0.16-1e-9)h+='<div class="alert">Below the usual starting range of 0.16 to 0.24 mg/kg/week.</div>';
+      if(p.t==='w')h+='<div class="alert">Weekly products have their own mg/kg dose. There is no published formula for converting a daily dose to a weekly dose.</div>';
+      lastText=p.label+': '+g(shown)+' mg SC '+(p.t==='w'?'once weekly on a fixed day':'at bedtime, '+days+' days/week')+' ('+f(dpk,2)+' mg/kg/week, weight '+f(w,1)+' kg, '+d.label+'). Reassess dose for weight at each visit.';
+    }
+    h+='<button class="act" id="cp" type="button">Copy dose line</button> <span class="small" id="cpmsg"></span>';
+    $('doseRes').innerHTML=h;
+    $('cp').addEventListener('click',function(){
+      var m=$('cpmsg');
+      function fb(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');m.textContent='Copied'}catch(e){m.textContent='Select and copy: '+lastText}document.body.removeChild(t)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){m.textContent='Copied'},fb)}else fb();
+    });
+  }
+
+  /* special conditions */
+  var CONDS=[
+    {id:'pws',name:'Prader-Willi syndrome',ind:'pws',
+     chips:['Start 0.5 mg/m²/day','Titrate toward 1.0 mg/m²/day','Label 0.24 mg/kg/week','IGF-1 +1 to +2 SDS'],
+     blocks:[
+      ['When to start',['After genetic confirmation, ideally before obesity develops, which often begins by age 2.','Benefit is shown when started at 4 to 6 months of age and some experts start at 3 months. There is no consensus on one age.','No GH stimulation test is needed in infants and children. A baseline IGF-1 is required.']],
+      ['Before starting',['Sleep oximetry for every child, polysomnography preferred. ENT review if snoring, sleep-disordered breathing or enlarged tonsils or adenoids.','Spine examination, X-ray and orthopaedic referral if scoliosis is suspected. Scoliosis is not a contraindication.','HbA1c, fasting glucose and insulin at 12 years or older or with obesity; consider an OGTT with a family history of diabetes or acanthosis nigricans.','Thyroid tests, lipids, AST and ALT, bone age, and adrenal assessment on an individual basis.','Dietitian input. GH goes with diet and lifestyle measures, not instead of them.']],
+      ['Dose',['Start 0.5 mg/m²/day subcutaneously and titrate toward 1.0 mg/m²/day every 3 to 6 months using response and IGF-1. BSA dosing is preferred.','If BSA is not used, calculate on non-obese weight-for-height in overweight or obese children.','Label dose for comparison: 0.24 mg/kg/week split over 6 or 7 days.','Aim for IGF-1 in the upper normal range, +1 to +2 SDS in children.']],
+      ['Monitoring',['Every 3 to 6 months: height, weight, BMI, puberty, scoliosis, IGF-1 and side effects.','IGF-1 and body composition every 6 to 12 months.','Repeat oximetry or polysomnography and ENT assessment within 3 to 6 months of starting.','Yearly: bone age (especially in puberty), thyroid tests, and glucose screening at 12 years or older.','Any change in breathing, especially in sleep, needs prompt evaluation. Consider stress-dose steroids in acute illness.']],
+      ['Do not start, or stop if',['Severe obesity, uncontrolled diabetes, untreated severe obstructive sleep apnoea, active cancer, active psychosis.','Breathing difficulty until ENT surgery and obesity treatment are complete. Do not start during an acute respiratory infection.','The label reports sudden death in children with PWS who were severely obese or had severe respiratory impairment. Stop if signs of airway obstruction or sleep apnoea appear.']],
+      ['Response',['Success markers: height SDS gain of 0.3 or more, first-year HV rise of 3 cm/year or more, or HV SDS of 1 or more. The panel called a fixed non-response cut-off arbitrary.','Continue to adult or near-adult height while body composition and growth are improving or stable.']]
+     ],
+     src:'Deal et al. 2013 PWS consensus (JCEM); Genotropin label'},
+
+    {id:'turner',name:'Turner syndrome',ind:'turner',
+     chips:['45 to 50 µg/kg/day (1.3 to 1.5 mg/m²/day)','Up to 68 µg/kg/day if height potential is compromised','IGF-1 at or below +2 SDS','Stop at bone age 14 years and HV under 2 cm/year'],
+     blocks:[
+      ['When to start',['Around age 4 to 6 years, preferably before 12 to 13 years, when there is growth failure (HV below the 50th centile over 6 months with no other treatable cause) or the girl is already short.','Echocardiography at diagnosis in infants and children. The guideline does not make a cardiac scan a prerequisite for GH.']],
+      ['Dose',['45 to 50 µg/kg/day, or 1.3 to 1.5 mg/m²/day. That is 0.315 to 0.35 mg/kg/week.','Up to 68 µg/kg/day (2.0 mg/m²/day), about 0.48 mg/kg/week, when adult-height potential is substantially compromised.','Label doses: Genotropin 0.33 mg/kg/week, Norditropin up to 0.47 mg/kg/week.','Oral oestrogen raises somatropin dose requirements (label). Transdermal oestradiol is preferred.']],
+      ['Monitoring',['Height every 4 to 6 months in the first year, then at least every 6 months.','IGF-1 at least yearly. Aim for +2 SDS or lower. Reduce the dose above +3 SDS and use judgement between +2 and +3.','Scoliosis examination every 6 months while on GH.','Watch glucose, signs of raised intracranial pressure, and ear disease (label).']],
+      ['Oestrogen induction',['Start low-dose oestradiol at 11 to 12 years and reach adult dosing over 2 to 3 years. Transdermal is preferred.','Approximate starting doses: transdermal E2 3 to 7 µg/day, oral micronised E2 0.25 mg/day, ethinyl estradiol 2 µg/day.','Add progesterone after breakthrough bleeding or after 2 years of oestrogen.','Ethinyl estradiol 3 µg/day or more before age 14 may blunt the growth response.','Do not routinely add prepubertal oestrogen to promote growth.']],
+      ['Adjunct',['Oxandrolone can be considered from age 10 if diagnosis or GH start is late or adult height is likely unsatisfactory: 0.03 mg/kg/day, kept below 0.05. Watch for virilisation and delayed breast development.']],
+      ['Stop',['Bone age 14 years or more with HV under 2 cm/year, or when the girl is satisfied with her height.','There is no physiological reason to continue GH into transition once puberty is complete.']]
+     ],
+     src:'Gravholt et al. international Turner syndrome guideline; Genotropin and Norditropin labels'},
+
+    {id:'sga',name:'Small for gestational age',ind:'sga',
+     chips:['0.033 to 0.067 mg/kg/day','Label up to 0.48 mg/kg/week','Start at 3 to 4 years'],
+     blocks:[
+      ['When to start',['Refer for work-up if height is below −2.5 SDS at 2 years or below −2 SDS at 3 to 4 years.','The international consensus recommends GH for persistent short stature at 3 to 4 years.','The US label indication is no catch-up growth by age 2 years.']],
+      ['Dose',['Consensus range 0.033 to 0.067 mg/kg/day, which is 0.23 to 0.47 mg/kg/week.','Label: up to 0.48 mg/kg/week. Larger doses are suggested for very short children (height SDS below −3) and older or pubertal children.','In younger SGA children with milder short stature, the Genotropin label describes starting near 0.24 mg/kg/week and titrating.','One cohort started at 0.035 mg/kg/day with a ceiling of 0.050 mg/kg/day.']],
+      ['Monitoring',['A height SDS gain under 0.3 after the first year was used as non-response in a cohort.','IGF-1 and glucose or insulin during treatment. The sources I read give no targets or schedule.','The consensus advises avoiding excessive postnatal weight gain.']],
+      ['Stop',['Growth under 2 cm/year, taken as adult height in the cohort.','Non-response, adverse effects, early bone-age advance and hip pathology such as Perthes disease led to stops in the cohort.']]
+     ],
+     src:'International SGA consensus guideline (abstract); Genotropin label; single-centre Omnitrope cohort'},
+
+    {id:'iss',name:'Idiopathic short stature',ind:'iss',
+     chips:['Up to 53 µg/kg/day (0.37 mg/kg/week)','Labels up to 0.37 to 0.47 mg/kg/week','First-year height SDS gain over 0.3 to 0.5'],
+     blocks:[
+      ['When to start',['Height below −2 SDS with no disease found on a full evaluation that includes a normal stimulated GH. MRI is not needed.','The US label uses height SDS of −2.25 or lower with growth unlikely to reach a normal adult height. Other countries use other cut-offs and approval varies.','Counsel early: average adult-height gain is about 3.5 to 7.5 cm after 4 to 7 years, with wide variation.']],
+      ['Dose',['Consensus ceiling of 53 µg/kg/day, which is 0.37 mg/kg/week. Labels allow up to 0.37 to 0.47 mg/kg/week.','Pediatric Endocrine Society: initial 0.24 mg/kg/week, with some children needing up to 0.47 (drug reference summary).']],
+      ['Response',['A good first-year response is a height SDS rise of more than 0.3 to 0.5.','IGF-1 helps judge adherence and sensitivity. Consistent values above +2.5 SDS should prompt a dose reduction.']],
+      ['Stop',['Growth under 2.0 to 2.5 cm/year or fused epiphyses. Reassess if the first-year response is poor.']]
+     ],
+     src:'ISS consensus statement 2008 (abstract); Pediatric Endocrine Society summary; labels'},
+
+    {id:'noonan',name:'Noonan syndrome',ind:'noonan',
+     chips:['0.066 mg/kg/day (up to 0.46 mg/kg/week)','0.033 mg/kg/day may suffice','Cardiac review first'],
+     blocks:[
+      ['Before starting',['Baseline cardiac assessment with echocardiography and cardiology review. A real-world series found no cardiovascular safety events, but its data do not guide treatment of children with hypertrophic cardiomyopathy.','A retrospective report advised a baseline brain MRI: Noonan syndrome carries a higher risk of leukaemia and solid tumours (mainly PTPN11 carriers), and two case reports describe brain tumours on GH.','Approval varies. The FDA approved GH for Noonan syndrome. A 2020 report says the EMA had not.']],
+      ['Dose',['Norditropin label: 0.066 mg/kg/day, up to 0.46 mg/kg/week. 0.033 mg/kg/day may be enough in some children.','Weekly Sogroya: 0.24 mg/kg once weekly (FDA, February 2026 per a drug reference).','Real-world mean doses were 0.044 to 0.047 mg/kg/day.']],
+      ['Monitoring',['Growth, IGF-1 and cardiology follow-up per local practice. The sources give no echocardiogram interval.','In one retrospective series of 12 children, HV rose from 5.2 to 7.8 cm/year in year one and fell to 4.9 cm/year by year three.']]
+     ],
+     src:'Norditropin label; retrospective Noonan series (PMC7887459); Kaski et al. cardiovascular safety series'},
+
+    {id:'shox',name:'SHOX deficiency',ind:'shox',
+     chips:['0.35 mg/kg/week (0.05 mg/kg/day)'],
+     blocks:[
+      ['When to start',['Genetically confirmed SHOX deficiency with open growth plates.']],
+      ['Dose',['0.35 mg/kg/week, given over 3, 6 or 7 days, per a drug reference. Humatrope lists SHOX deficiency as an indication. Confirm against the label of your product.']],
+      ['Monitoring and stopping',['No condition-specific rules were found in the sources I read. Use the general monitoring and stop rules on the Monitoring and Safety tabs.']]
+     ],
+     src:'Drug reference summary; Humatrope indications'},
+
+    {id:'ckd',name:'Chronic kidney disease',ind:'ckd',
+     chips:['0.045 to 0.05 mg/kg/day (0.315 to 0.35 mg/kg/week)','Start CKD stage 3 to 5 or dialysis','Not in the first year after transplant'],
+     blocks:[
+      ['When to start',['CKD stage 3 to 5 or dialysis, age over 6 months. Stage 1 to 2 only when a condition such as cystinosis predisposes to poor growth.','Height below the 3rd centile (SDS below −1.88), or HV below the 25th centile for over 3 months in infants and 6 months in children.','Growth potential present: open epiphyses on a left-wrist film and a genetic target height.','After transplant: start 1 year later if there is no spontaneous catch-up and steroid-free immunosuppression is not possible.']],
+      ['Correct first',['Nutrition, by gastrostomy or nasogastric tube if needed.','Metabolic acidosis to a bicarbonate of 22 mEq/L or more.','Dehydration and sodium loss.','PTH within the CKD-stage target. PTH above 500 pg/mL is a contraindication.','25(OH)D above 30 ng/mL, and haemoglobin at KDIGO targets.']],
+      ['Baseline tests',['Creatinine or eGFR, urea, calcium, phosphate, alkaline phosphatase, bicarbonate, PTH, 25(OH)D, albumin, fasting glucose, HbA1c, TSH, free T3, IGF-1, fundoscopy, left-wrist X-ray, Tanner stage.']],
+      ['Dose',['0.045 to 0.05 mg/kg/day given subcutaneously, preferably in the evening. Adjust to weight at regular intervals.','Lower doses were less effective, and a doubled dose added no benefit. Higher doses are not recommended in non-responders.']],
+      ['Monitoring',['Every 3 to 6 months, more often in young children and advanced CKD. Renal function every 3 months in stage 3 to 4.','Height and HV, yearly wrist X-ray and Tanner staging after age 10, with calcium, phosphate, bicarbonate, PTH, glucose, TSH and free T3.','Fundoscopy at baseline and urgent work-up for persistent headache or vomiting. Hip or knee symptoms need a bone X-ray.','Adequate response: first-year HV more than 2 cm/year above baseline. If lower, check adherence, IGF-1, weight-adjusted dose, nutrition and metabolic control.']],
+      ['Stop or hold',['Epiphyseal closure. Renal transplantation. Persistent PTH above 500 pg/mL, restarted when PTH returns to target.','Intracranial hypertension, slipped capital femoral epiphysis, accelerated bone maturation, unexplained eGFR decline.','No response after at least 6 months despite optimal nutrition and metabolic control.','Consider stopping at the genetic target height and restarting if catch-down growth occurs. Dialysis alone is not a stop criterion.']],
+      ['Contraindications',['Active malignancy, uncontrolled diabetes, proliferative or severe non-proliferative retinopathy, acute critical illness, closed epiphyses, hypersensitivity (including m-cresol), unwilling patient or family.']]
+     ],
+     src:'ESPN clinical practice recommendations, Drube et al. 2019 (Nat Rev Nephrol)'},
+
+    {id:'tumour',name:'Brain tumour and cancer survivors',ind:'ghd',
+     chips:['Standard GHD range, no separate dose in sources','At least 1 year stable disease, as little as 3 months for stable craniopharyngioma'],
+     blocks:[
+      ['When to start',['Oncology or neurosurgery clearance and MRI showing stable disease.','Traditionally at least 1 year of stable disease for malignant lesions. Recent evidence suggests as little as 3 months for radiologically stable craniopharyngioma with marked growth failure or metabolic disturbance (childhood cancer survivors consensus, as described in a 2024 commentary).']],
+      ['Safety',['The label lists active malignancy as a contraindication and warns of a higher second-neoplasm risk in childhood cancer survivors, especially meningioma after cranial radiation.','The data cited in the commentary found no link between GH and recurrence or progression of pituitary adenoma or other benign tumours.']],
+      ['Dose',['The sources I read give no separate dose. The calculator uses the standard GHD range.']],
+      ['Other pituitary axes',['Check and replace the other axes. Central hypothyroidism shows as low free T4 with low or inappropriately normal TSH, so TSH alone can mislead.','GH can unmask hypothyroidism or hypoadrenalism (label). Replace glucocorticoid first.']],
+      ['Follow-up',['Tumour surveillance imaging as set by the oncology plan, early weight-control measures and multidisciplinary follow-up.']]
+     ],
+     src:'Frontiers in Endocrinology 2024 commentary; somatropin label'},
+
+    {id:'mphd',name:'Multiple pituitary deficiencies',ind:'ghd',
+     chips:['Low IGF-1 can be diagnostic','Replace cortisol and thyroid hormone first','Retest at end of growth'],
+     blocks:[
+      ['Diagnosis',['A subnormal IGF-1 is considered diagnostic in children with panhypopituitarism (GRS Delphi 2025). One stimulation test is usually enough in this setting.']],
+      ['Before and after starting',['Replace glucocorticoid and thyroid hormone before GH. GH can unmask central hypothyroidism and hypoadrenalism (label).','Recheck free T4 about 3 months after starting.','Oral oestrogen raises somatropin dose needs, so prefer a transdermal route.']],
+      ['End of growth',['Repeat IGF-1 when puberty is mature and HV has been under 2 cm/year for 6 months (BSPED).','IGF-1 at −2 SDS or lower: restart rhGH. IGF-1 above −2 SDS: provocation test after at least 6 weeks off rhGH.']]
+     ],
+     src:'GRS Delphi 2025; BSPED standards; somatropin label'}
+  ];
+  var CM={};CONDS.forEach(function(c){CM[c.id]=c});
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function renderCond(id){
+    var c=CM[id],h='<div class="card"><h3 style="font-size:20px">'+esc(c.name)+'</h3><div class="chips">'+c.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>';
+    if(c.ind)h+='<button class="act ghost" type="button" data-open="'+c.id+'">Open in dose calculator</button>';
+    h+='</div><div class="grid" style="margin-top:14px">';
+    c.blocks.forEach(function(b){h+='<div class="card"><h3>'+esc(b[0])+'</h3><ul>'+b[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'});
+    h+='</div><p class="small" style="margin-top:10px">Sources: '+esc(c.src)+'. Decision support only; follow your local protocol.</p>';
+    $('condOut').innerHTML=h;
+    Array.prototype.forEach.call($('condPills').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===id?'true':'false')});
+  }
+  (function(){
+    var box=$('condPills');
+    CONDS.forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.setAttribute('data-c',c.id);b.textContent=c.name;
+      b.addEventListener('click',function(){renderCond(c.id)});box.appendChild(b);
+    });
+    $('condOut').addEventListener('click',function(e){
+      var t=e.target;if(!t||!t.getAttribute)return;var id=t.getAttribute('data-open');if(!id)return;
+      var c=CM[id],p=curProd();
+      if(p.t==='w'){$('prod').value='n10';onProd()}
+      $('ind').value=c.ind;onInd();location.hash='dose';
+    });
+    $('bsaQuick').addEventListener('click',function(e){var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-bd');if(v){$('bd').value=v;bsa()}});
+  })();
+  function bsa(){
+    var h=num('bh'),w=num('bw'),d=num('bd');
+    if(!h||!w||!d||h<=0||w<=0||d<=0){$('bsaOut').innerHTML='';return}
+    var a=Math.sqrt(h*w/3600),day=a*d,wk=day*7;
+    $('bsaOut').innerHTML='<div class="small">Daily dose</div><div class="big">'+f(day,2)+' mg</div>'+
+      '<div class="kv"><div>Body surface area</div><div>'+f(a,2)+' m²</div><div>Weekly total (7 injections)</div><div>'+f(wk,2)+' mg</div><div>Equivalent weekly dose</div><div>'+f(wk/w,3)+' mg/kg</div><div>Per kg per day</div><div>'+f(day/w*1000,0)+' µg</div></div>'+
+      '<div class="alert">In obese children with PWS, use the non-obese weight-for-height. Round to your pen\'s dial step on the Dose calculator tab.</div>';
+  }
+  ['bh','bw','bd'].forEach(function(id){$(id).addEventListener('input',bsa)});
+
+  /* growth response */
+  function hvCalc(){
+    var a=num('h1'),b=num('h2'),m=num('mo');
+    if(a===null||b===null||!m||m<=0){$('hvOut').innerHTML='';return}
+    var v=(b-a)/m*12;
+    var msg;
+    if(m<6)msg='Interval under 6 months is too short to judge HV reliably.';
+    else if(v<2.5)msg='At or below the 2.0 to 2.5 cm/year level used to stop paediatric dosing. Check epiphyseal status and bone age.';
+    else if(v<6)msg='Below the gain often seen in the first year of treatment for prepubertal severe GHD (roughly 8 to 12 cm/year). Check adherence and technique, thyroid status, nutrition and the original diagnosis.';
+    else msg='Compare with age- and sex-specific HV references and with pre-treatment HV.';
+    $('hvOut').innerHTML='<div class="small">Annualised height velocity</div><div class="big">'+v.toFixed(1)+' cm/yr</div><p class="small" style="margin:6px 0 0">'+msg+'</p>';
+  }
+  ['h1','h2','mo'].forEach(function(id){$(id).addEventListener('input',hvCalc)});
+
+  show();assess();initProd();hvCalc();renderCond('pws');bsa();
+})();
+</script>
+
+</body></html>

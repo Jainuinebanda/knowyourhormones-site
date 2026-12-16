@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>780G Pump Simulator</title><style>
+:root{--bg:#eef4f5;--card:#fff;--ink:#0b1f2a;--mute:#4d6672;--line:#c9dadd;--teal:#0e7480;--amber:#a85f00;--red:#c23a3a;--green:#1e7a45;--pump:#0b1f2a;--pumpink:#e6f4f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a171e;--card:#102a35;--ink:#e6f4f5;--mute:#9db8c0;--line:#1f4452;--teal:#3cc3cf;--amber:#f0a649;--red:#ef6b6b;--green:#4fc47f;--pump:#06111a;--pumpink:#e6f4f5}}
+:root[data-theme="dark"]{--bg:#0a171e;--card:#102a35;--ink:#e6f4f5;--mute:#9db8c0;--line:#1f4452;--teal:#3cc3cf;--amber:#f0a649;--red:#ef6b6b;--green:#4fc47f;--pump:#06111a;--pumpink:#e6f4f5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 26px/1.2 Cambria,Georgia,serif;margin:0 0 4px}
+h2{font:700 17px Cambria,Georgia,serif;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:14px}
+.case{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.case b{display:block}.case span{color:var(--mute);font-size:13px}
+.case[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pump{background:var(--pump);color:var(--pumpink);border-radius:14px;padding:14px;border:1px solid var(--line)}
+.top{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.sg{font:700 64px/1 ui-monospace,Menlo,Consolas,monospace}
+.sg small{font-size:18px;font-weight:400;opacity:.8}
+.arr{font-size:40px;line-height:1}
+.meta{display:grid;grid-template-columns:repeat(2,auto);gap:2px 18px;font-size:14px;opacity:.95}
+.meta b{font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--teal);color:#fff}
+svg{width:100%;height:auto;display:block;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+button.b{font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;border:1.5px solid var(--teal);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+button.b.p{background:var(--teal);color:#fff}
+button.b.w{border-color:var(--amber)}
+button.b:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+select{font:inherit;padding:7px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.coach{border-left:4px solid var(--amber);padding:8px 12px;background:var(--bg);border-radius:6px;margin-bottom:10px}
+.log{max-height:170px;overflow:auto;font-size:14px;margin:0;padding:0;list-style:none}
+.log li{padding:3px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--mute);font:12px ui-monospace,Menlo,monospace;margin-right:6px}
+.ok{color:var(--green)}.no{color:var(--red)}
+.chk{list-style:none;padding:0;margin:8px 0}.chk li{padding:6px 0;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.stats div{min-width:90px}.stats b{font-size:22px;display:block}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+.hint{display:flex;gap:6px;align-items:center;font-size:14px;margin-bottom:10px}
+[hidden]{display:none!important}
+
+.stage{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.pumpwrap{margin:0 auto}}
+.pumpwrap{width:340px;max-width:100%}
+.body{background:linear-gradient(160deg,#3a3e44,#16181b 70%);border-radius:30px;padding:16px 16px 20px;border:2px solid #4a4f56;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.brand{color:#c9d2d8;font:600 12px Cambria,Georgia,serif;letter-spacing:.04em;display:flex;justify-content:space-between;margin-bottom:8px}
+.screen{background:#000;color:#fff;border-radius:10px;border:3px solid #0d0e10;height:340px;padding:8px 10px;display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+.sbar{display:flex;justify-content:space-between;font-size:12px;color:#cfd8dc;margin-bottom:4px}
+.stitle{font-weight:700;font-size:15px;margin:2px 0 8px;display:flex;gap:6px;align-items:center}
+.srow{display:flex;justify-content:space-between;gap:8px;padding:9px 8px;margin-bottom:6px;border-radius:4px;background:#2b2e31;border:2px solid transparent;cursor:pointer}
+.srow.sel{border-color:#e5322d}
+.srow.btn{justify-content:center;background:#2b2e31;color:#fff;font-weight:700}
+.srow.dis{opacity:.5}
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.home .tt{color:#53d37c;font-size:13px;margin-top:2px}
+.home .ai{position:absolute;right:2px;bottom:2px;text-align:right;font-size:12px;color:#cfd8dc}
+.home .ai b{display:block;font-size:15px;color:#fff}
+.low{background:#c8201c;color:#fff;font-weight:700;padding:4px 8px;border-radius:4px;font-size:13px;margin-bottom:4px;text-align:center}
+.soft{display:flex;gap:8px;margin-top:6px}.soft .srow{flex:1;margin:0;justify-content:center;font-weight:700;font-size:13px}
+.keys{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:0 6px}
+.kb{width:54px;height:54px;border-radius:16px;border:2px solid #555b63;background:#22252a;color:#e6eaed;font-size:22px;cursor:pointer}
+.dpad{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#2e3237,#1b1e22);border:2px solid #555b63}
+.dpad button{position:absolute;width:44px;height:44px;border:0;background:transparent;color:#d7dde1;font-size:20px;cursor:pointer;border-radius:50%}
+.dpad .u{left:53px;top:6px}.dpad .d{left:53px;bottom:6px}.dpad .l{left:6px;top:53px}.dpad .r{right:6px;top:53px}
+.dpad .c{left:48px;top:48px;width:54px;height:54px;background:#e8ecee;border:3px solid #9aa3aa}
+.kb:focus-visible,.dpad button:focus-visible{outline:3px solid #f0a649}
+.how{color:var(--mute);font-size:13px;margin:10px 4px 0;text-align:center}
+.mini{height:auto}
+</style></head>
+<body><div class="wrap">
+<h1>MiniMed 780G pump simulator</h1>
+<p class="sub">Use the pump keys like the real device: Options, SmartGuard, Temp Target. The panel on the right is the real world: eating carbs, starting the activity and moving time.</p>
+<div class="cases" id="cases" role="group" aria-label="Cases"></div>
+<div class="stage">
+ <div class="pumpwrap">
+  <div class="body">
+   <div class="brand"><span>Medtronic</span><span>MiniMed 780G</span></div>
+   <div class="screen" id="scr" aria-live="polite"></div>
+   <div class="keys">
+    <button class="kb" id="kBack" aria-label="Back">↶</button>
+    <div class="dpad">
+     <button class="u" id="kU" aria-label="Up">▲</button><button class="l" id="kL" aria-label="Left">◀</button>
+     <button class="r" id="kR" aria-label="Right">▶</button><button class="d" id="kD" aria-label="Down">▼</button>
+     <button class="c" id="kC" aria-label="Select"></button>
+    </div>
+   </div>
+  </div>
+  <p class="how">Tap a row, or use the arrow keys and the centre button. Back returns one screen.</p>
+ </div>
+ <div>
+  <div class="card">
+   <h2 id="ctitle">Case</h2>
+   <p id="cdesc" style="margin:0 0 10px;color:var(--mute)"></p>
+   <label>Real world: fast-acting carbohydrate</label>
+   <div class="btns" id="cho"></div>
+   <label>Activity and time</label>
+   <div class="btns">
+    <button class="b p" id="start">Start activity</button>
+    <button class="b" id="s5">+5 min</button><button class="b" id="s15">+15 min</button><button class="b" id="play">Play</button>
+    <button class="b" id="ket" hidden>Check ketones</button><button class="b w" id="delay" hidden>Delay and treat</button>
+   </div>
+   <label class="hint"><input type="checkbox" id="hints" checked> Show coach hints (turn off for exam mode)</label>
+   <div class="coach" id="coach" hidden></div>
+  </div>
+  <div class="pump" style="margin-top:14px"><b style="font-family:Cambria,Georgia,serif">Sensor trace</b><svg id="chart" viewBox="0 0 640 250" role="img" aria-label="Sensor glucose trace"></svg></div>
+  <div class="card" style="margin-top:14px" id="reportCard" hidden></div>
+  <div class="card" style="margin-top:14px"><h2>Event log</h2><ul class="log" id="log"></ul></div>
+ </div>
+</div>
+<p class="foot">Teaching model with simplified physiology and fixed parameters. The pump screens imitate the 780G layout for practice and are not the device software. Not a dosing tool. Dr. Rohil Jain</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const SC=[
+{id:'A',n:'Planned run after lunch',d:'Lunch bolus is on board and a 45 min run starts in 90 min. Sensor glucose 155 mg/dL, stable. A fall is expected.',G:8.6,iob:3.0,lead:90,dur:45,type:'aerobic',bolus:true,exp:'fall'},
+{id:'B',n:'Unplanned football',d:'Friends call you to play now. Sensor glucose 115 mg/dL and falling, IOB 2.0, no Temp Target set. 60 min of play.',G:6.4,iob:2.0,lead:0,dur:60,type:'aerobic',exp:'fall',unp:true},
+{id:'C',n:'Fasted sprint session',d:'Morning, fasted, glucose 130 mg/dL, IOB low. 30 min of high-intensity sprints, which usually raises glucose.',G:7.2,iob:0.4,lead:30,dur:30,type:'hiit',exp:'rise'},
+{id:'D',n:'High glucose and ketones',d:'You plan to train but glucose is 295 mg/dL and the ketone strip is not yet checked.',G:16.4,iob:1.0,type:'aerobic',stat:true}
+];
+const mg=x=>Math.round(x*18),mgT=x=>({8.3:150,7.8:140,8.9:160,5.5:100}[x]||mg(x));
+let sc,S,timer=null,nav=['home'],sel=0,ti=0,di=1;const TG=[8.3,7.8,8.9,5.5],DU=[60,120,180];
+const fmt=m=>'T+'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function init(id){
+ clearInterval(timer);timer=null;$('play').textContent='Play';
+ sc=SC.find(c=>c.id===id);
+ S={t:0,G:sc.G,iob:sc.iob,h:[{t:0,G:sc.G}],temp:null,tts:[],pend:[],phase:'prep',aS:null,aE:null,log:[],cho:[],cut:null,warn:false,ket:false,endTemp:null,min:sc.G,max:sc.G,hx:0,done:false};
+ document.querySelectorAll('.case').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('ctitle').textContent=sc.n;$('cdesc').textContent=sc.d;
+ nav=['home'];sel=0;$('ket').hidden=!sc.stat;$('delay').hidden=!sc.stat;
+ $('s5').hidden=$('s15').hidden=$('play').hidden=!!sc.stat;
+ $('reportCard').hidden=true;
+ if(sc.lead===0)startAct();
+ add('Case loaded: '+sc.n);
+ render();
+}
+function add(m){S.log.unshift([S.t,m])}
+function arrow(){
+ const p=S.h[Math.max(0,S.h.length-4)].G,c=S.G-p;
+ if(c<=-1.8)return['↓',12,20,'falling fast'];
+ if(c<=-0.7)return['↘',6,12,'falling'];
+ if(c<0.7)return['→',3,6,'stable'];
+ if(c<1.8)return['↗',0,0,'rising'];
+ return['↑',0,0,'rising fast'];
+}
+function startAct(){
+ if(sc.stat){
+  S.warn=true;add('Warning: activity blocked. Glucose above 270 mg/dL with ketone risk.');render();return}
+ S.phase='act';S.aS=S.t;S.aE=S.t+sc.dur;add('Activity started ('+sc.dur+' min)');
+}
+function step(){
+ if(S.phase==='done'||sc.stat)return;
+ S.t+=5;
+ if(S.temp&&S.t>=S.temp.end){S.temp=null;add('Temp Target ended')}
+ const T=S.temp?S.temp.target:6.1;
+ let u=Math.max(0,Math.min(0.5,(S.G-T)*0.05));
+ if(S.temp)u=Math.min(u,0.08);
+ S.iob+=u;
+ let dG=0.04-0.025*S.iob;
+ S.iob*=0.982;
+ if(S.phase==='act'){dG-= sc.type==='aerobic'?0.23*(0.6+0.3*S.iob):-0.12; if(sc.type==='hiit')S.hx=6}
+ else if(S.hx>0){dG+=0.1;S.hx--}
+ S.pend=S.pend.filter(p=>{dG+=p.g/4*0.18;p.n--;return p.n>0});
+ S.G=Math.max(2.2,Math.min(25,S.G+dG));
+ S.h.push({t:S.t,G:S.G});S.min=Math.min(S.min,S.G);S.max=Math.max(S.max,S.G);
+ if(S.phase==='prep'&&S.t>=sc.lead)startAct();
+ if(S.phase==='act'&&S.t>=S.aE){S.phase='after';add('Activity finished. Recovery period.')}
+ if(S.phase==='after'&&S.endTemp===null&&S.t>=S.aE+15)S.endTemp=!!S.temp;
+ if(S.phase==='after'&&S.t>=S.aE+60)finish();
+ render();
+}
+function adv(n){for(let i=0;i<n&&!S.done;i++)step()}
+function setTemp(){
+ if(S.done||sc.stat)return;
+ const target=TG[ti],dur=DU[di];
+ S.temp={target,end:S.t+dur};S.tts.push({target,start:S.t});
+ add('Temp Target '+mgT(target)+' mg/dL for '+dur/60+' h');render();
+}
+function giveCho(g){
+ if(S.done||sc.stat)return;
+ const a=arrow();let flag=null;
+ if(sc.exp==='rise'&&S.phase!=='after')flag='Glucose is expected to rise, so CHO is not needed';
+ else if(S.G>=7.0)flag='Sensor glucose was 126 mg/dL or above';
+ else if(!(g>=a[1]&&g<=a[2])&&!(sc.unp&&S.t<=10&&g>=10&&g<=20))flag='Amount outside the '+(a[2]?a[1]+'–'+a[2]+' g':'0 g')+' band for a '+a[3]+' trend';
+ S.cho.push({g,flag});S.pend.push({g,n:4});
+ add(g+' g CHO at '+mg(S.G)+' mg/dL '+a[0]+(flag?' (flagged)':''));render();
+}
+function coachText(){
+ const a=arrow(),G=S.G;
+ if(sc.stat)return'Check ketones first. Avoid activity if glucose is above 270 mg/dL and blood ketones are above 1.5 mmol/L; check the infusion site for kinks.';
+ if(S.phase==='prep'){
+  if(sc.bolus&&S.t===0&&S.cut===null)return'Meal within 2 h of activity: set the higher target first (Options, SmartGuard, Temp Target), then reduce the meal bolus by 25–33% (Bolus key).';
+  if(sc.exp==='fall'&&!S.temp)return'A fall is expected. Set a Temp Target 1–2 h before: Options, SmartGuard, Temp Target.';
+  if(sc.exp==='rise')return'A rise is expected. Keep the regular target or lower it (100–120 mg/dL). No higher target and no extra CHO.';
+  return'Temp Target is running. Start the activity when ready, or wait.';
+ }
+ if(S.phase==='act'){
+  if(sc.exp==='fall'&&!S.temp)return'Set a Temp Target now and keep it to the end of the activity.';
+  if(sc.exp==='rise')return'Rising glucose: lower target to 100–120 mg/dL and give no or little CHO.';
+  if(G<7.0&&a[2])return'Below 126 mg/dL and '+a[3]+': take '+a[1]+'–'+a[2]+' g CHO, then recheck in 20–30 min.';
+  if(G<7.0)return'Below 126 mg/dL: a small amount of CHO may be needed (3–6 g if stable).';
+  return'Glucose is above 126 mg/dL. Keep monitoring the arrow.';
+ }
+ if(S.temp)return'Activity is over. The higher target should stop at the end of PA, so cancel the Temp Target.';
+ if(G<5.0)return'Below 90 mg/dL after PA: take 3–20 g CHO and keep a higher target for up to 2 h.';
+ return'Resume usual settings and consider a 25–33% bolus cut at the next meal.';
+}
+function chart(){
+ const W=640,H=250,L=34,R=10,Tp=10,B=22,tot=sc.stat?60:(sc.lead+sc.dur+60);
+ const ymax=Math.max(14,Math.ceil(S.max+1)),ymin=2;
+ const x=t=>L+(W-L-R)*t/tot,y=g=>H-B-(H-B-Tp)*(g-ymin)/(ymax-ymin);
+ let s=`<rect x="${L}" y="${y(10)}" width="${W-L-R}" height="${y(3.9)-y(10)}" fill="var(--green)" opacity=".12"/>`;
+ s+=`<rect x="${L}" y="${y(3.9)}" width="${W-L-R}" height="${y(ymin)-y(3.9)}" fill="var(--red)" opacity=".16"/>`;
+ if(S.aS!==null){const e=S.aE!==null?S.aE:S.t;s+=`<rect x="${x(S.aS)}" y="${Tp}" width="${Math.max(2,x(Math.min(e,tot))-x(S.aS))}" height="${H-B-Tp}" fill="var(--teal)" opacity=".18"/>`}
+ [3.9,7,10,13,16].filter(v=>v<ymax).forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--pumpink)" opacity=".15"/><text x="2" y="${y(v)+4}" fill="var(--pumpink)" font-size="11">${mg(v)}</text>`);
+ for(let m=0;m<=tot;m+=30)s+=`<text x="${x(m)-8}" y="${H-6}" fill="var(--pumpink)" font-size="11">${m/60}h</text>`.replace(`${m/60}h`,m%60?'':`${m/60}h`);
+ S.tts.forEach((q,i)=>{const nx=S.tts[i+1];const end=(i===S.tts.length-1)?(S.temp?S.t:Math.min(S.t,q.start+120)):nx.start;s+=`<line x1="${x(q.start)}" x2="${x(Math.max(end,q.start+1))}" y1="${y(q.target)}" y2="${y(q.target)}" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 4"/>`});
+ const pts=S.h.map(p=>x(p.t).toFixed(1)+','+y(Math.min(p.G,ymax)).toFixed(1)).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>`;
+ const l=S.h[S.h.length-1];s+=`<circle cx="${x(l.t)}" cy="${y(Math.min(l.G,ymax))}" r="5" fill="${l.G<3.9?'var(--red)':'var(--teal)'}"/>`;
+ $('chart').innerHTML=s;
+}
+const hm=m=>{const x=11*60+30+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const dh=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' hr';
+function go(n){nav.push(n);sel=0;render()}
+function back(){if(nav.length>1){nav.pop();sel=0;render()}}
+function model(){
+ const c=nav[nav.length-1];
+ if(c==='menu')return{t:'Options',rows:[{l:'SmartGuard',act:()=>go('sg')},{l:'Sensor Graph',act:()=>go('graph')},{l:'History',act:()=>go('hist')}]};
+ if(c==='sg')return{t:'🛡 SmartGuard',rows:[{l:'Temp Target',v:S.temp?'On':'',act:()=>go(S.temp?'ttactive':'tt')},{l:'Auto Mode',v:'On',dis:1}]};
+ if(c==='tt')return{t:'Temp Target',rows:[
+  {l:'Duration',v:dh(DU[di]),cyc:d=>{di=(di+d+3)%3;render()},act:()=>{di=(di+1)%3;render()}},
+  {l:'Set target to',v:mgT(TG[ti])+' mg/dL',cyc:d=>{ti=(ti+d+4)%4;render()},act:()=>{ti=(ti+1)%4;render()}},
+  {l:'Start',btn:1,act:()=>{setTemp();nav=['home'];sel=0;render()}}]};
+ if(c==='ttactive')return{t:'Temp Target',rows:[{l:'Target',v:S.temp?mgT(S.temp.target)+' mg/dL':'',dis:1},{l:'Remaining',v:S.temp?dh(S.temp.end-S.t):'',dis:1},
+  {l:'Cancel Temp Target',btn:1,act:()=>{S.temp=null;add('Temp Target cancelled');nav=['home'];sel=0;render()}}]};
+ if(c==='bolus'){
+  if(sc.bolus&&S.t===0&&S.cut===null)return{t:'Meal Bolus',rows:[
+   {l:'Usual dose',v:'3.0 U',act:()=>{S.cut=false;add('Usual lunch bolus 3.0 U');nav=['home'];sel=0;render()}},
+   {l:'Reduced 30%',v:'2.1 U',act:()=>{S.cut=true;S.iob=2.1;add('Lunch bolus reduced 30% (2.1 U)');nav=['home'];sel=0;render()}}]};
+  return{t:'Bolus',rows:[{l:S.cut===null?'No meal bolus due':'Bolus delivered',dis:1}]};}
+ if(c==='hist')return{t:'History',rows:S.log.slice(0,6).map(e=>({l:fmtc(e[0])+' '+e[1].slice(0,26),dis:1}))};
+ return{t:'',rows:[{l:'OPTIONS',act:()=>go('menu')},{l:'BOLUS',act:()=>go('bolus')}]};
+}
+const fmtc=m=>hm(m);
+function scrHTML(){
+ const c=nav[nav.length-1],a=arrow(),m=model();
+ const bar=`<div class="sbar"><span>▮▮▮▯  ◉ 1.1 U</span><span>${hm(S.t)}</span></div>`;
+ if(c==='home'){
+  const low=S.G<3.9?`<div class="low">Low SG ${mg(S.G)} mg/dL. Treat with fast-acting carbs.</div>`:'';
+  const shield=`<svg viewBox="0 0 120 140" width="150" height="170" aria-label="SmartGuard sensor glucose"><path d="M60 6 L112 24 V70 C112 104 88 126 60 136 C32 126 8 104 8 70 V24 Z" fill="#0a2a45" stroke="${S.G<3.9?'#ef4b45':'#3aa0e0'}" stroke-width="5"/><text x="60" y="76" text-anchor="middle" fill="#fff" font-size="38" font-weight="700" font-family="system-ui">${mg(S.G)}</text><text x="60" y="98" text-anchor="middle" fill="#9fc3dc" font-size="13" font-family="system-ui">mg/dL</text>${S.temp?'<text x="60" y="124" text-anchor="middle" font-size="18">🏃</text>':''}</svg>`;
+  return bar+low+`<div class="home">${shield}<div style="position:absolute;left:4px;top:60px;font-size:30px">${a[0]}</div>${S.temp?`<div class="tt">Temp Target ${mgT(S.temp.target)} · ${dh(S.temp.end-S.t)}</div>`:''}<div class="ai">Act. Insulin<b>${S.iob.toFixed(1)} U</b></div></div><div class="soft">${m.rows.map((r,i)=>`<div class="srow ${i===sel?'sel':''}" data-i="${i}">${r.l}</div>`).join('')}</div>`;
+ }
+ if(c==='graph'){
+  const pts=S.h.slice(-36);const x0=pts[0].t,x1=Math.max(S.t,x0+30);
+  const X=t=>10+300*(t-x0)/(x1-x0),Y=g=>200-(g-2)*(190/14);
+  return bar+`<div class="stitle">Sensor Graph</div><svg viewBox="0 0 320 210" width="100%"><rect x="10" y="${Y(10)}" width="300" height="${Y(3.9)-Y(10)}" fill="#2e7d4f" opacity=".3"/><line x1="10" x2="310" y1="${Y(3.9)}" y2="${Y(3.9)}" stroke="#e5322d" stroke-dasharray="4 3"/><polyline fill="none" stroke="#5ec9ff" stroke-width="3" points="${pts.map(p=>X(p.t).toFixed(1)+','+Y(Math.min(p.G,16)).toFixed(1)).join(' ')}"/></svg><div style="font-size:13px;color:#cfd8dc">Last ${Math.min(180,S.t)} min · now ${mg(S.G)} mg/dL ${a[0]}</div>`;
+ }
+ return bar+`<div class="stitle">${m.t}</div>`+m.rows.map((r,i)=>`<div class="srow ${r.btn?'btn':''} ${r.dis?'dis':''} ${i===sel?'sel':''}" data-i="${i}"><span>${r.l}</span><b>${r.v||''}</b></div>`).join('');
+}
+function press(k){
+ const m=model(),n=m.rows.length,c=nav[nav.length-1];
+ if(k==='U')sel=(sel-1+n)%n;
+ else if(k==='D')sel=(sel+1)%n;
+ else if(k==='L'||k==='R'){const r=m.rows[sel];if(c==='home')sel=(sel+1)%n;else if(r&&r.cyc){r.cyc(k==='R'?1:-1);return}}
+ else if(k==='C'){const r=m.rows[sel];if(r&&r.act&&!r.dis){r.act();return}}
+ render();
+}
+function render(){
+ if(nav[nav.length-1]==='ttactive'&&!S.temp){nav=['home'];sel=0}
+ if(!model().rows[sel])sel=0;
+ $('scr').innerHTML=scrHTML();
+ const ctl=S.done;
+ $('start').disabled=ctl||S.phase!=='prep';
+ ['s5','s15','play'].forEach(i=>$(i).disabled=ctl);
+ document.querySelectorAll('#cho button').forEach(b=>b.disabled=ctl);
+ $('ket').disabled=S.ket||ctl;$('delay').disabled=ctl;
+ const c=$('coach');c.hidden=!$('hints').checked||S.done;c.textContent=coachText();
+ $('log').innerHTML=S.log.map(e=>`<li><time>${fmt(e[0])}</time>${e[1]}</li>`).join('');
+ chart();
+}
+$('scr').onclick=e=>{const r=e.target.closest('[data-i]');if(r){sel=+r.dataset.i;press('C')}};
+[['kU','U'],['kD','D'],['kL','L'],['kR','R'],['kC','C']].forEach(([i,k])=>$(i).onclick=()=>press(k));
+$('kBack').onclick=back;
+function finish(){
+ S.done=true;S.phase='done';clearInterval(timer);timer=null;$('play').textContent='Play';
+ const ck=[],ok=(v,l,dt)=>ck.push([v,l,dt||'']);
+ const n=S.h.length,tir=S.h.filter(p=>p.G>=3.9&&p.G<=10).length/n*100,tbr=S.h.filter(p=>p.G<3.9).length/n*100;
+ if(sc.stat){
+  ok(!S.warn,'Did not start activity with glucose above 270 mg/dL with ketone risk','Activity should be avoided when glucose is above 270 mg/dL and ketones are above 1.5 mmol/L.');
+  ok(S.ket,'Checked ketones','Ketones were '+(S.ket?'1.8 mmol/L, so activity must wait.':'not checked.'));
+ }else{
+  ok(S.min>=3.9,'Avoided hypoglycaemia','Lowest glucose '+mg(S.min)+' mg/dL.');
+  const hi=S.tts.filter(q=>q.target>=7.8);
+  if(sc.id==='A'){
+   ok(hi.some(q=>q.start<=S.aS-45),'Higher target set well before the run','Aim for 1–2 h before; later setting is less effective.');
+   ok(S.cut===true,'Cut the lunch bolus by 25–33%','Meal within 2 h of activity with a fall expected.');
+  }
+  if(sc.id==='B')ok(hi.some(q=>q.start<=10),'Set the Temp Target immediately at onset','Unplanned activity: set the higher target right away.');
+  if(sc.id==='C')ok(!hi.some(q=>q.start<S.aE),'Did not raise the target when a rise was expected','A rise is expected: keep regular or lower the target.');
+  const fl=S.cho.filter(c=>c.flag);
+  ok(fl.length===0,'CHO matched glucose and trend',fl.length?fl.map(f=>f.flag).join('; ')+'.':'Amounts followed the trend-arrow bands.');
+  ok(S.max<=10.0,'No rebound above 180 mg/dL','Peak '+mg(S.max)+' mg/dL.');
+  if(sc.id!=='C')ok(S.endTemp===false,'Higher target stopped after activity','Cancel the higher target at the end of PA.');
+ }
+ const sc2=ck.filter(c=>c[0]).length;
+ $('reportCard').hidden=false;
+ $('reportCard').innerHTML=`<h2>Case report: ${sc2} of ${ck.length}</h2>`+(sc.stat?'':`<div class="stats"><div><b>${tir.toFixed(0)}%</b>in 70–180</div><div><b>${tbr.toFixed(0)}%</b>below 70</div><div><b>${mg(S.min)}</b>lowest</div><div><b>${mg(S.max)}</b>highest</div></div>`)
+  +'<ul class="chk">'+ck.map(c=>`<li><b class="${c[0]?'ok':'no'}">${c[0]?'Met':'Missed'}</b> ${c[1]}<br><span style="color:var(--mute);font-size:14px">${c[2]}</span></li>`).join('')+'</ul>'
+  +`<div class="btns"><button class="b p" id="again">Replay case</button><button class="b" id="next">Next case</button></div>`;
+ $('again').onclick=()=>init(sc.id);
+ $('next').onclick=()=>init(SC[(SC.indexOf(sc)+1)%SC.length].id);
+ $('reportCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+ render();
+}
+SC.forEach(c=>{const b=document.createElement('button');b.className='case';b.dataset.id=c.id;b.innerHTML=`<b>${c.n}</b><span>${c.d.split('. ')[0]}</span>`;b.onclick=()=>init(c.id);$('cases').appendChild(b)});
+[3,6,12,20].forEach(g=>{const b=document.createElement('button');b.className='b';b.textContent=g+' g';b.onclick=()=>giveCho(g);$('cho').appendChild(b)});
+$('start').onclick=()=>{startAct();render()};
+$('s5').onclick=()=>adv(1);$('s15').onclick=()=>adv(3);
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Play'}else{timer=setInterval(step,450);$('play').textContent='Pause'}};
+$('ket').onclick=()=>{S.ket=true;add('Blood ketones 1.8 mmol/L. Check the infusion site, treat, and delay activity.');render()};
+$('delay').onclick=()=>{add('Activity delayed');finish()};
+$('hints').onchange=render;
+init('A');
+
+</script></body></html>

@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Metabolic Index Panel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: OPD bench. Inputs and the paste-ready note on the left, live indices on the right, a how-to poster below. */
+:root{
+  --bg:#0d1824; --surface:#142335; --surface-2:#1b2f45; --line:#2a4460;
+  --fg:#e7eef5; --muted:#94a9be;
+  --accent:#41c4b2; --accent-ink:#05231f;
+  --warn:#f2b55c; --high:#f37d70; --ok:#72d19a;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f2f5f8; --surface:#ffffff; --surface-2:#e8eef4; --line:#cbd7e2;
+    --fg:#12212f; --muted:#52677c;
+    --accent:#0b7a6e; --accent-ink:#ffffff;
+    --warn:#8f5400; --high:#b3261e; --ok:#1a7743;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f2f5f8; --surface:#ffffff; --surface-2:#e8eef4; --line:#cbd7e2;
+  --fg:#12212f; --muted:#52677c;
+  --accent:#0b7a6e; --accent-ink:#ffffff;
+  --warn:#8f5400; --high:#b3261e; --ok:#1a7743;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+.eyebrow{font:600 11px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+header.top{display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px}
+header.top .by{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+header.top .by b{color:var(--fg);font-weight:600}
+
+.bench{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:940px){
+  .bench{grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:"in res" "rep res";grid-template-rows:auto 1fr;align-items:start}
+  #inputs{grid-area:in} #results{grid-area:res} #report{grid-area:rep}
+}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.banner{background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.banner b{color:var(--warn)}
+
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+legend{font:600 11px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.f{display:grid;gap:4px;min-width:0}
+.f label,.lab{font-size:12.5px;color:var(--muted);font-weight:500}
+.box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+.box:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.box input,.box select{flex:1;min-width:0;width:100%;background:transparent;border:0;color:var(--fg);padding:9px 10px;font:500 16px var(--mono);outline:0}
+.box input[type=text]{font-family:var(--body)}
+.box select{flex:0 0 auto;width:auto;font:500 12px var(--body);color:var(--muted);padding:9px 6px}
+.box .u{padding-right:10px;color:var(--muted);font-size:12px;white-space:nowrap}
+.box input[aria-invalid="true"]{color:var(--warn)}
+.hint{font-size:11.5px;color:var(--warn);min-height:0}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg label{flex:1;text-align:center;padding:9px 8px;font:600 13px var(--body);color:var(--muted);cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked + label{background:var(--accent);color:var(--accent-ink)}
+.seg input:focus-visible + label{outline:2px solid var(--fg);outline-offset:-2px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:1px;accent-color:var(--accent);flex:none}
+button{font:600 13px var(--body);border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+.glance{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.glance li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.chip{display:inline-block;font:600 10.5px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;color:var(--muted)}
+.lvl-high .chip{color:var(--high)} .lvl-warn .chip{color:var(--warn)} .lvl-ok .chip{color:var(--ok)}
+.grp{display:grid;gap:0}
+.grp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:6px}
+.grp-head span{font-size:12px;color:var(--muted)}
+.row{display:grid;grid-template-columns:minmax(0,170px) 84px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.grp .row:last-child{border-bottom:0}
+.nm b{font:700 15px var(--display);display:block}
+.nm span{font:500 11px/1.35 var(--mono);color:var(--muted);display:block;overflow-wrap:anywhere}
+.val{font:700 20px/1.2 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.lvl-high .val{color:var(--high)} .lvl-warn .val{color:var(--warn)} .lvl-na .val{color:var(--muted);font-weight:500}
+.rd{display:grid;gap:4px;justify-items:start;min-width:0}
+.rd p{font-size:13.5px}
+.rd .src{font-size:12px;color:var(--muted)}
+@media (max-width:620px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .rd{grid-column:1 / -1}
+}
+textarea{width:100%;min-height:300px;resize:vertical;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;font:500 12.5px/1.55 var(--mono)}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toast{font-size:12.5px;color:var(--ok);min-height:18px}
+
+/* poster */
+.poster{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.poster-head{background:var(--surface-2);padding:18px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.poster-body{padding:18px;display:grid;gap:22px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start;background:var(--bg)}
+.steps .n{display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+.steps .n::before{content:counter(s);font:700 30px/1 var(--display)}
+.steps svg{width:30px;height:30px}
+.steps .need{font-size:12.5px;color:var(--muted)}
+.steps .get{font:500 12.5px/1.5 var(--mono)}
+.steps .cost{font:600 10.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pat article{display:grid;gap:6px;align-content:start;border-top:3px solid var(--accent);padding-top:10px}
+.pat .sig{font:500 12.5px/1.5 var(--mono);color:var(--accent)}
+.pat ul,.pick ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.pick div{background:var(--surface-2);border-radius:10px;padding:12px;display:grid;gap:4px;align-content:start}
+.pick .if{font-size:12.5px;color:var(--muted)}
+.pick .use{font:700 17px var(--display)}
+.caution{border:1px solid var(--high);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:13.5px}
+.caution h3{color:var(--high)}
+.caution ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.credit{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+summary{cursor:pointer;font:700 15px var(--display)}
+details ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:4px}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">OPD calculator · type 2 diabetes and insulin resistance</p>
+    <h1>Metabolic Index Panel</h1>
+    <p class="muted">Type the clinic numbers. Nineteen indices update as you type and the note is ready to paste into the patient file.</p>
+    <p class="by"><b>Dr Rohil Jain</b><span>@thesugardoc</span><span>knowyourhormones.in</span><span>Amrita Institute of Medical Sciences (AIMS), Kochi</span></p>
+  </header>
+
+  <div class="bench">
+    <section class="panel" id="inputs" aria-labelledby="h-in">
+      <div class="panel-head">
+        <h2 id="h-in">Patient values</h2>
+        <div class="btns"><button type="button" id="btn-example">Load example</button><button type="button" id="btn-clear">Clear all</button></div>
+      </div>
+      <p class="banner" id="example-banner"><b>Example values shown.</b> Press Clear all, then enter your patient. Nothing is saved or sent anywhere.</p>
+
+      <fieldset>
+        <legend>Clinic</legend>
+        <div class="f"><label for="pt">Patient label for the note (optional)</label><div class="box"><input type="text" id="pt" autocomplete="off" placeholder="Name or MRD number"></div></div>
+        <div class="grid2">
+          <div class="f"><label for="age">Age</label><div class="box"><input type="number" inputmode="decimal" step="any" id="age"><span class="u">years</span></div><span class="hint" id="h-age"></span></div>
+          <div class="f"><span class="lab" id="sexlab">Sex</span><div class="seg" role="radiogroup" aria-labelledby="sexlab"><input type="radio" name="sex" id="sexM" value="M"><label for="sexM">Male</label><input type="radio" name="sex" id="sexF" value="F"><label for="sexF">Female</label></div></div>
+          <div class="f"><label for="wt">Weight</label><div class="box"><input type="number" inputmode="decimal" step="any" id="wt"><span class="u">kg</span></div><span class="hint" id="h-wt"></span></div>
+          <div class="f"><label for="ht">Height</label><div class="box"><input type="number" inputmode="decimal" step="any" id="ht"><span class="u">cm</span></div><span class="hint" id="h-ht"></span></div>
+          <div class="f"><label for="wc">Waist circumference</label><div class="box"><input type="number" inputmode="decimal" step="any" id="wc"><span class="u">cm</span></div><span class="hint" id="h-wc"></span></div>
+        </div>
+        <label class="check" for="htn"><input type="checkbox" id="htn"><span>Hypertension: BP 140/90 or above, or on antihypertensives</span></label>
+        <label class="check" for="onins"><input type="checkbox" id="onins"><span>On insulin therapy</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Bloods</legend>
+        <div class="grid2">
+          <div class="f"><label for="fpg">Fasting glucose</label><div class="box"><input type="number" inputmode="decimal" step="any" id="fpg"><span class="u">mg/dL</span></div><span class="hint" id="h-fpg"></span></div>
+          <div class="f"><label for="a1c">HbA1c</label><div class="box"><input type="number" inputmode="decimal" step="any" id="a1c"><span class="u">%</span></div><span class="hint" id="h-a1c"></span></div>
+          <div class="f"><label for="tg">Triglycerides (fasting)</label><div class="box"><input type="number" inputmode="decimal" step="any" id="tg"><span class="u">mg/dL</span></div><span class="hint" id="h-tg"></span></div>
+          <div class="f"><label for="hdl">HDL cholesterol</label><div class="box"><input type="number" inputmode="decimal" step="any" id="hdl"><span class="u">mg/dL</span></div><span class="hint" id="h-hdl"></span></div>
+          <div class="f"><label for="ast">AST (SGOT)</label><div class="box"><input type="number" inputmode="decimal" step="any" id="ast"><span class="u">U/L</span></div><span class="hint" id="h-ast"></span></div>
+          <div class="f"><label for="alt">ALT (SGPT)</label><div class="box"><input type="number" inputmode="decimal" step="any" id="alt"><span class="u">U/L</span></div><span class="hint" id="h-alt"></span></div>
+          <div class="f"><label for="plt">Platelets</label><div class="box"><input type="number" inputmode="decimal" step="any" id="plt"><select id="pltu" aria-label="Platelet unit"><option value="k">×10³/µL</option><option value="lakh">lakh/µL</option></select></div><span class="hint" id="h-plt"></span></div>
+          <div class="f"><label for="ins">Fasting insulin (optional)</label><div class="box"><input type="number" inputmode="decimal" step="any" id="ins"><span class="u">µU/mL</span></div><span class="hint" id="h-ins"></span></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="h-res">
+      <div class="panel-head"><h2 id="h-res">Pattern at a glance</h2><span class="small muted" id="bmi-out"></span></div>
+      <ul class="glance" id="glance" aria-live="polite"></ul>
+      <div id="groups" style="display:grid;gap:14px"></div>
+    </section>
+
+    <section class="panel" id="report" aria-labelledby="h-rep">
+      <div class="panel-head">
+        <h2 id="h-rep">Note for the patient file</h2>
+        <div class="seg" role="radiogroup" aria-label="Note length" style="min-width:170px"><input type="radio" name="mode" id="modeD" value="d" checked><label for="modeD">Detailed</label><input type="radio" name="mode" id="modeB" value="b"><label for="modeB">Brief</label></div>
+      </div>
+      <textarea id="note" readonly aria-label="Generated note" spellcheck="false"></textarea>
+      <div class="btns" style="align-items:center"><button type="button" class="primary" id="btn-copy">Copy note</button><span class="toast" id="toast" role="status"></span></div>
+      <p class="small muted">Plain text with no special symbols, so it pastes cleanly into any EMR or discharge summary.</p>
+    </section>
+  </div>
+
+  <section class="poster" aria-labelledby="h-how">
+    <div class="poster-head">
+      <p class="eyebrow">How to approach and use</p>
+      <h2 id="h-how" style="font-size:24px">Beyond TyG: reading the metabolic ratio family</h2>
+      <p class="muted">Work down the ladder by what each step costs the patient. Stop when you have the answer you need.</p>
+    </div>
+    <div class="poster-body">
+      <ol class="steps">
+        <li>
+          <div class="n"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="2.5" fill="currentColor"/><path d="M12 22h17v5h-9" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="cost">No blood test</span>
+          <h3>Tape and weighing scale</h3>
+          <p class="need">Waist, height, weight</p>
+          <p class="get">WHtR · BRI · ABSI</p>
+          <p class="small">WHtR above 0.5 is the quickest bedside flag for central fat. ABSI needs the weight too.</p>
+        </li>
+        <li>
+          <div class="n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 20a4 4 0 0 0 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="cost">No lipid profile</span>
+          <h3>Add HbA1c and BP status</h3>
+          <p class="need">Waist, hypertension yes or no, HbA1c</p>
+          <p class="get">eGDR</p>
+          <p class="small">Lower means more insulin-resistant. Bands: below 4, 4 to 6, 6 to 8, above 8. Best outcome data in type 2 diabetes.</p>
+        </li>
+        <li>
+          <div class="n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4v19a3 3 0 0 0 6 0V4M4 4h10M15 4v19a3 3 0 0 0 6 0V4M13 4h10M6 15h6M15 12h6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 6v18" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="cost">Already in the file</span>
+          <h3>Add lipid profile and glucose</h3>
+          <p class="need">TG, HDL, fasting glucose</p>
+          <p class="get">TBR · TyG · TyA1c · TyG-BMI · TyG-WC · TyG-WHtR · METS-IR · TG/HDL · AIP · SPISE · VAI · LAP</p>
+          <p class="small">All twelve come from the same routine report. None of them needs an extra sample.</p>
+        </li>
+        <li>
+          <div class="n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c0-4 5-6 12-6s12 2 12 7c0 4-4 5-8 6s-6 5-10 5-6-6-6-12z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="cost">Already in the file</span>
+          <h3>Add LFT and platelets</h3>
+          <p class="need">Age, AST, ALT, platelet count</p>
+          <p class="get">FIB-4</p>
+          <p class="small">Below 1.3 low. 1.3 to 2.67 needs elastography or ELF. Above 2.67 needs fibrosis work-up. Use 2.0 as the lower cut-off from age 65.</p>
+        </li>
+        <li>
+          <div class="n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4l8 8M24 8L10 22l-4 4M10 22l-2-2M13 13l6 6M16 10l6 6M6 26l-2 2" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="cost">Extra cost</span>
+          <h3>Fasting insulin, only if needed</h3>
+          <p class="need">Fasting insulin with fasting glucose</p>
+          <p class="get">HOMA-IR · QUICKI</p>
+          <p class="small">Never interpret these in a patient on insulin. Results vary with the assay.</p>
+        </li>
+      </ol>
+
+      <div style="display:grid;gap:10px">
+        <h3 style="font-size:17px">Then read the pattern, not the single number</h3>
+        <div class="pat">
+          <article>
+            <h3>Lean but lipotoxic</h3>
+            <p class="sig">TBR 2.25 or above, BMI modest</p>
+            <ul><li>Triglycerides are high for the body size.</li><li>Look for thin limbs and buttocks with central fat, acanthosis, fatty liver, family history.</li><li>Think of partial lipodystrophy when the picture fits.</li></ul>
+          </article>
+          <article>
+            <h3>Central insulin resistance</h3>
+            <p class="sig">WHtR above 0.5, eGDR below 6, TyG above 8.95</p>
+            <ul><li>The common obese or centrally obese pattern.</li><li>TyG-BMI and METS-IR rise with BMI, so they track this group and miss the lean one.</li></ul>
+          </article>
+          <article>
+            <h3>Liver at risk</h3>
+            <p class="sig">FIB-4 1.3 or above</p>
+            <ul><li>Screen every patient with type 2 diabetes.</li><li>FIB-4 also tracked cardiovascular events and death in UK primary care.</li></ul>
+          </article>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px">
+        <h3 style="font-size:17px">Pick one per question, not six</h3>
+        <div class="pick">
+          <div><span class="if">No lipid report in hand</span><span class="use">eGDR</span><span class="small">Registry and trial outcome data in type 2 diabetes.</span></div>
+          <div><span class="if">Lipid report in hand</span><span class="use">TyG</span><span class="small">The benchmark. Largest pool of cohort data.</span></div>
+          <div><span class="if">Thin patient, high triglycerides</span><span class="use">TBR</span><span class="small">The only index built to catch this pattern.</span></div>
+          <div><span class="if">Any patient with type 2 diabetes</span><span class="use">FIB-4</span><span class="small">Guidelines already ask for it.</span></div>
+        </div>
+      </div>
+
+      <div class="caution">
+        <h3>Before you act on a number</h3>
+        <ul>
+          <li>Several indices are U- or J-shaped: TyG, TyG-BMI, METS-IR, BRI and ABSI. A low value is not proof of safety.</li>
+          <li>Hazard ratios compare the extremes of a cohort. They are not this patient's absolute risk.</li>
+          <li>Cut-offs come from Italian, US, Swedish and Chinese cohorts. None is validated against hard outcomes in Indian patients.</li>
+          <li>TyA1c was used, not invented, by the TBR authors. Its edge over TyG rests on one retrospective cohort.</li>
+          <li>SGLT2 inhibitors, GLP-1 agonists, fibrates and statins change TG, weight and HbA1c, and so change every index.</li>
+        </ul>
+      </div>
+      <p class="credit">Dr Rohil Jain · @thesugardoc · knowyourhormones.in · AIMS, Kochi. For clinicians. Supports, and does not replace, clinical judgement.</p>
+    </div>
+  </section>
+
+  <details>
+    <summary>Sources behind the formulae and cut-offs</summary>
+    <ul>
+      <li>TBR and TyA1c reference values: Di Paola R et al. J Endocr Soc 2026;10:bvag238 (aGMS, PMS and ACCORD cohorts).</li>
+      <li>TyG: Zhang et al. Cardiovasc Diabetol 2025;24:42; NHANES type 2 diabetes analyses for the 8.95 and 279.67 thresholds.</li>
+      <li>eGDR: Zabala et al. Cardiovasc Diabetol 2021;20:202 (Swedish National Diabetes Register); ADVANCE cohort analysis.</li>
+      <li>METS-IR: Bello-Chavolla et al. 2018. SPISE: Paulmichl et al. 2016. VAI: Amato et al. 2010. LAP: Kahn 2005.</li>
+      <li>BRI: Thomas et al. 2013. ABSI: Krakauer and Krakauer 2012. AIP categories: Dobiasova 2001. TG/HDL 3.0: McLaughlin et al. 2003.</li>
+      <li>FIB-4: Sterling et al. 2006. HOMA-IR: Matthews et al. 1985. QUICKI: Katz et al. 2000.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+/*CALC-START*/
+const NEED={age:'age',sex:'sex',wt:'weight',ht:'height',wc:'waist',a1c:'HbA1c',fpg:'fasting glucose',tg:'triglycerides',hdl:'HDL',ast:'AST',alt:'ALT',plt:'platelets',ins:'fasting insulin'};
+const ln=Math.log, lg=Math.log10;
+const GROUPS=[
+ ['tape','Tape and weighing scale','No blood test'],
+ ['egdr','Add HbA1c and BP status','No lipid profile needed'],
+ ['lipid','Add lipid profile and glucose','Already in most OPD files'],
+ ['liver','Add LFT and platelets','Fibrosis screen'],
+ ['ins','Extra test: fasting insulin','The only tier that costs more']
+];
+const IDX=[
+ {id:'whtr',g:'tape',name:'WHtR',f:'waist / height',needs:['wc','ht'],d:2,
+  calc:v=>v.wc/v.ht,
+  read:x=>x>0.5?['warn','Above 0.5: central adiposity.']:['ok','At or below 0.5.'],
+  src:'Simplest bedside flag.'},
+ {id:'bri',g:'tape',name:'BRI',f:'364.2 - 365.5 x sqrt(1 - (WC/2pi)^2 / (0.5 x Ht)^2)',needs:['wc','ht'],d:2,
+  calc:v=>364.2-365.5*Math.sqrt(1-Math.pow(v.wc/(2*Math.PI),2)/Math.pow(0.5*v.ht,2)),
+  read:x=>x<3.4?['warn','Below 3.4: low end of a U-shaped curve (all-cause HR 1.25). Think weight loss or frailty.']:x>=6.9?['high','6.9 or above: upper end of the curve (all-cause HR 1.49).']:['info','Between the extremes. Lowest risk sat near 4.79 in Asian cohorts.'],
+  src:'US adults (NHANES); Asian nadir from a 17-cohort meta-analysis.'},
+ {id:'absi',g:'tape',name:'ABSI',f:'WC(m) / (BMI^2/3 x Ht(m)^1/2)',needs:['wc','wt','ht'],d:4,
+  calc:v=>(v.wc/100)/(Math.pow(v.bmi,2/3)*Math.sqrt(v.ht/100)),
+  read:x=>['info','No validated cut-off. Higher is worse; J-shaped in an Asian cohort.'],
+  src:'Reference only.'},
+ {id:'egdr',g:'egdr',name:'eGDR',f:'21.158 - 0.09 x WC - 3.407 x HTN - 0.551 x HbA1c',unit:'mg/kg/min',needs:['wc','a1c'],d:2,
+  calc:v=>21.158-0.09*v.wc-3.407*(v.htn?1:0)-0.551*v.a1c,
+  read:x=>x<4?['high','Below 4: most insulin-resistant band.']:x<6?['warn','4 to 6: insulin-resistant band.']:x<=8?['info','6 to 8: intermediate band.']:['ok','Above 8: most insulin-sensitive band.'],
+  src:'Type 2 diabetes, Swedish register: above 8 vs below 4 had 32% lower all-cause mortality.'},
+ {id:'tbr',g:'lipid',name:'TBR',f:'ln(TG / BMI)',needs:['tg','wt','ht'],d:2,
+  calc:v=>ln(v.tg/v.bmi),
+  read:x=>x>=2.25?['high','2.25 or above: inside the top-decile range (2.25 to 2.57). That decile had all-cause HR 1.46.']:x>1.77?['warn','Above the cohort upper quartile (1.77): TG on the high side for this BMI.']:['info','Within or below the cohort middle range (median 1.43, IQR 1.10 to 1.77).'],
+  src:'Type 2 diabetes, Italian aGMS cohort. The exact decile boundary was not published.'},
+ {id:'tyg',g:'lipid',name:'TyG',f:'ln(TG x FPG / 2)',needs:['tg','fpg'],d:2,
+  calc:v=>ln(v.tg*v.fpg/2),
+  read:x=>x>8.95?['warn','Above 8.95: each further unit carried 33% higher all-cause mortality.']:['info','At or below 8.95. The curve is U-shaped, so low is not proven protective.'],
+  src:'Type 2 diabetes, US adults (NHANES).'},
+ {id:'tya1c',g:'lipid',name:'TyA1c',f:'ln(HbA1c x TG / 2)',needs:['tg','a1c'],d:2,
+  calc:v=>ln(v.a1c*v.tg/2),
+  read:x=>x>=7.4?['warn','At or above 7.4, the mean of the high-TBR decile.']:['info','Cohort means: 6.2 in the lower deciles, 7.4 in the top TBR decile.'],
+  src:'Type 2 diabetes, Italian aGMS cohort. Not a validated cut-off.'},
+ {id:'tygbmi',g:'lipid',name:'TyG-BMI',f:'TyG x BMI',needs:['tg','fpg','wt','ht'],d:1,
+  calc:v=>ln(v.tg*v.fpg/2)*v.bmi,
+  read:x=>x>279.67?['warn','Above 279.67: all-cause HR 1.26, CVD HR 1.33.']:['info','At or below 279.67. U-shaped curve.'],
+  src:'Diabetes, US adults (NHANES).'},
+ {id:'tygwc',g:'lipid',name:'TyG-WC',f:'TyG x waist (cm)',needs:['tg','fpg','wc'],d:0,
+  calc:v=>ln(v.tg*v.fpg/2)*v.wc,
+  read:x=>['info','No cut-off. Each SD higher: all-cause RR 1.16.'],
+  src:'Cardio-kidney-metabolic stages 0 to 3, not specific to diabetes.'},
+ {id:'tygwhtr',g:'lipid',name:'TyG-WHtR',f:'TyG x WHtR',needs:['tg','fpg','wc','ht'],d:2,
+  calc:v=>ln(v.tg*v.fpg/2)*v.wc/v.ht,
+  read:x=>['info','No cut-off. Each SD higher: all-cause RR 1.15.'],
+  src:'Cardio-kidney-metabolic stages 0 to 3, not specific to diabetes.'},
+ {id:'metsir',g:'lipid',name:'METS-IR',f:'ln(2 x FPG + TG) x BMI / ln(HDL)',needs:['tg','fpg','hdl','wt','ht'],d:1,
+  calc:v=>ln(2*v.fpg+v.tg)*v.bmi/ln(v.hdl),
+  read:x=>['info',(x>41.3?'Above':'At or below')+' 41.3, the lowest-risk point of a U-shaped mortality curve.'],
+  src:'US adults (NHANES). Clamp-validated index.'},
+ {id:'tghdl',g:'lipid',name:'TG/HDL',f:'TG / HDL (mg/dL)',needs:['tg','hdl'],d:2,
+  calc:v=>v.tg/v.hdl,
+  read:x=>x>=3?['warn','3.0 or above: commonly used marker of insulin resistance.']:['info','Below 3.0.'],
+  src:'Cut-off from mostly White adults; not validated in Indians.'},
+ {id:'aip',g:'lipid',name:'AIP',f:'log10(TG / HDL), both in mmol/L',needs:['tg','hdl'],d:2,
+  calc:v=>lg((v.tg/88.57)/(v.hdl/38.67)),
+  read:x=>x>0.21?['high','Above 0.21: high-risk category.']:x>=0.11?['warn','0.11 to 0.21: intermediate category.']:['ok','Below 0.11: low-risk category.'],
+  src:'Conventional categories. In ACCORD, high AIP: MACE HR 1.38 unadjusted.'},
+ {id:'spise',g:'lipid',name:'SPISE',f:'600 x HDL^0.185 / (TG^0.2 x BMI^1.338)',needs:['tg','hdl','wt','ht'],d:2,
+  calc:v=>600*Math.pow(v.hdl,0.185)/(Math.pow(v.tg,0.2)*Math.pow(v.bmi,1.338)),
+  read:x=>['info','Lower means less insulin-sensitive. No adult outcome cut-off.'],
+  src:'Clamp correlation about 0.6 in elderly Swedish men.'},
+ {id:'vai',g:'lipid',name:'VAI',f:'sex-specific: WC, BMI, TG, HDL',needs:['sex','wc','wt','ht','tg','hdl'],d:2,
+  calc:v=>{const t=v.tg/88.57,h=v.hdl/38.67;return v.sex==='M'?(v.wc/(39.68+1.88*v.bmi))*(t/1.03)*(1.31/h):(v.wc/(36.58+1.89*v.bmi))*(t/0.81)*(1.52/h);},
+  read:x=>['info','About 1 in a lean, healthy adult. Higher suggests visceral fat dysfunction.'],
+  src:'Mortality data inconsistent; BMI did better in the Isfahan cohort.'},
+ {id:'lap',g:'lipid',name:'LAP',f:'(WC - 65 men / 58 women) x TG (mmol/L)',needs:['sex','wc','tg'],d:1,
+  calc:v=>(v.wc-(v.sex==='M'?65:58))*(v.tg/88.57),
+  read:x=>['info','No agreed cut-off. Higher means more lipid accumulation.'],
+  src:'Mortality data inconsistent.'},
+ {id:'fib4',g:'liver',name:'FIB-4',f:'age x AST / (platelets x sqrt(ALT))',needs:['age','ast','alt','plt'],d:2,
+  calc:v=>v.age*v.ast/(v.plt*Math.sqrt(v.alt)),
+  read:(x,v)=>{const lo=v.age>=65?2.0:1.3;return x>2.67?['high','Above 2.67: high probability of advanced fibrosis. Needs fibrosis work-up.']:x>=lo?['warn','Indeterminate ('+lo.toFixed(1)+' to 2.67): do elastography or ELF.']:['ok','Below '+lo.toFixed(1)+': advanced fibrosis unlikely.'];},
+  src:'In UK primary care, high vs low: CV events HR 1.34, death HR 1.56.'},
+ {id:'homa',g:'ins',name:'HOMA-IR',f:'FPG (mg/dL) x insulin / 405',needs:['fpg','ins'],d:2,noIns:true,
+  calc:v=>v.fpg*v.ins/405,
+  read:x=>x>=2.5?['warn','2.5 or above: commonly used cut-off for insulin resistance.']:['info','Below 2.5.'],
+  src:'Cut-off depends on the assay and the population.'},
+ {id:'quicki',g:'ins',name:'QUICKI',f:'1 / (log10 insulin + log10 FPG)',needs:['fpg','ins'],d:3,noIns:true,
+  calc:v=>1/(lg(v.ins)+lg(v.fpg)),
+  read:x=>['info','Lower means more insulin-resistant.'],
+  src:'Reference only.'}
+];
+function runAll(v){
+  const bmi=(v.wt!=null&&v.ht!=null)?v.wt/Math.pow(v.ht/100,2):null;
+  const x=Object.assign({},v,{bmi:bmi});
+  const out={bmi:bmi,v:x};
+  for(const i of IDX){
+    const miss=i.needs.filter(k=>x[k]==null);
+    if(i.noIns&&v.onIns){out[i.id]={val:null,lvl:'na',chip:'Not valid',text:'Not interpretable on insulin therapy.'};continue;}
+    if(miss.length){out[i.id]={val:null,lvl:'na',chip:'Waiting',text:'Needs '+miss.map(k=>NEED[k]).join(', ')+'.'};continue;}
+    const val=i.calc(x);
+    if(!isFinite(val)){out[i.id]={val:null,lvl:'na',chip:'Check',text:'Cannot be computed from these values. Check the entries.'};continue;}
+    const r=i.read(val,x);
+    out[i.id]={val:val,str:val.toFixed(i.d),lvl:r[0],text:r[1],chip:{high:'High',warn:'Flag',ok:'In range',info:'Reference'}[r[0]]};
+  }
+  return out;
+}
+function impression(r){
+  const L=[],g=id=>r[id]&&r[id].val!=null?r[id]:null;
+  const tbr=g('tbr');
+  if(tbr&&tbr.val>=2.25)L.push(['high','TG is high for the BMI (TBR '+tbr.str+', BMI '+r.bmi.toFixed(1)+'): lipodystrophy-like pattern. Examine limb and gluteal fat, acanthosis, family history and liver.']);
+  else if(tbr&&tbr.val>1.77)L.push(['warn','TBR '+tbr.str+' is above the reference-cohort upper quartile: TG on the high side for this BMI.']);
+  const ir=[];
+  if(g('egdr')&&g('egdr').val<6)ir.push('eGDR '+g('egdr').str);
+  if(g('tyg')&&g('tyg').val>8.95)ir.push('TyG '+g('tyg').str);
+  if(g('whtr')&&g('whtr').val>0.5)ir.push('WHtR '+g('whtr').str);
+  if(g('aip')&&g('aip').val>0.21)ir.push('AIP '+g('aip').str);
+  if(g('homa')&&g('homa').val>=2.5)ir.push('HOMA-IR '+g('homa').str);
+  if(ir.length)L.push([g('egdr')&&g('egdr').val<4?'high':'warn','Insulin-resistance and central-adiposity markers flagged: '+ir.join(', ')+'.']);
+  const f=g('fib4');
+  if(f){
+    if(f.lvl==='high')L.push(['high','FIB-4 '+f.str+' is high: assess for advanced liver fibrosis.']);
+    else if(f.lvl==='warn')L.push(['warn','FIB-4 '+f.str+' is indeterminate: elastography or ELF advised.']);
+    else L.push(['ok','FIB-4 '+f.str+': advanced liver fibrosis unlikely.']);
+  }
+  const b=g('bri');
+  if(b&&b.val<3.4)L.push(['warn','BRI '+b.str+' sits at the low end of a U-shaped curve: consider unintended weight loss or frailty.']);
+  const any=IDX.some(i=>g(i.id));
+  if(!any)L.push(['na','Enter values to see the pattern.']);
+  else if(!L.some(l=>l[0]==='high'||l[0]==='warn'))L.push(['ok','No index crosses a published threshold.']);
+  return L;
+}
+function buildNote(r,o){
+  const v=r.v,n=(x,u)=>x==null?'--':(+x.toFixed(1))+(u||'');
+  const T=[];
+  if(o.example)T.push('[EXAMPLE DATA - NOT A REAL PATIENT]');
+  T.push('METABOLIC INDEX PANEL | '+o.date);
+  if(o.pt)T.push('Patient: '+o.pt);
+  if(o.mode==='d'){
+    T.push('Age/Sex: '+n(v.age,' y')+' / '+(v.sex||'--')+' | HTN: '+(v.htn?'Yes':'No')+' | On insulin: '+(v.onIns?'Yes':'No'));
+    T.push('Anthropometry: Wt '+n(v.wt,' kg')+', Ht '+n(v.ht,' cm')+', BMI '+(r.bmi==null?'--':r.bmi.toFixed(1)+' kg/m2')+', WC '+n(v.wc,' cm'));
+    T.push('Labs: FPG '+n(v.fpg)+', HbA1c '+n(v.a1c,'%')+', TG '+n(v.tg)+', HDL '+n(v.hdl)+' mg/dL; AST '+n(v.ast)+', ALT '+n(v.alt)+' U/L; Plt '+n(v.plt)+' x10^9/L'+(v.ins!=null?'; fasting insulin '+n(v.ins)+' uU/mL':''));
+  }
+  T.push('');
+  T.push(o.mode==='d'?'INDICES':'FLAGGED INDICES');
+  let c=0;
+  for(const i of IDX){
+    const x=r[i.id];
+    if(x.val==null)continue;
+    const fl=x.lvl==='high'?' [HIGH]':x.lvl==='warn'?' [FLAG]':'';
+    if(o.mode==='b'&&!fl)continue;
+    c++;
+    T.push('- '+i.name+' '+x.str+(i.unit?' '+i.unit:'')+fl+(o.mode==='d'?' - '+x.text:''));
+  }
+  if(!c)T.push(o.mode==='b'?'- None':'- No index could be calculated yet');
+  T.push('');
+  T.push('IMPRESSION');
+  impression(r).forEach((l,k)=>T.push((k+1)+'. '+l[1]));
+  T.push('');
+  T.push('Note: surrogate indices describe metabolic phenotype, not absolute risk. Cut-offs are from non-Indian cohorts.');
+  return T.join('\n');
+}
+/*CALC-END*/
+
+const $=id=>document.getElementById(id);
+const NUMS=['age','wt','ht','wc','fpg','a1c','tg','hdl','ast','alt','plt','ins'];
+const RANGE={age:[18,100],wt:[25,250],ht:[120,215],wc:[40,200],fpg:[40,600],a1c:[3.5,20],tg:[20,5000],hdl:[5,150],ast:[3,2000],alt:[3,2000],plt:[10,1000],ins:[0.5,300]};
+const EXAMPLE={age:52,wt:68,ht:165,wc:94,fpg:156,a1c:8.6,tg:310,hdl:36,ast:42,alt:58,plt:210,ins:''};
+let isExample=true;
+
+function readInputs(){
+  const v={};
+  for(const k of NUMS){
+    const s=$(k).value.trim();let x=s===''?null:parseFloat(s);
+    if(x!=null&&(!isFinite(x)||x<=0))x=null;
+    if(k==='plt'&&x!=null&&$('pltu').value==='lakh')x=x*100;
+    v[k]=x;
+    const h=$('h-'+k);let msg='';
+    if(x!=null){const R=RANGE[k];if(x<R[0]||x>R[1])msg=k==='age'&&x<18?'Adult indices only':'Check the value or unit';}
+    h.textContent=msg;$(k).setAttribute('aria-invalid',msg?'true':'false');
+  }
+  v.sex=$('sexM').checked?'M':$('sexF').checked?'F':null;
+  v.htn=$('htn').checked;v.onIns=$('onins').checked;
+  return v;
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(){
+  const r=runAll(readInputs());
+  $('bmi-out').textContent=r.bmi==null?'':'BMI '+r.bmi.toFixed(1)+' kg/m²';
+  const gl=$('glance');gl.textContent='';
+  impression(r).forEach(l=>{
+    const li=el('li','lvl-'+l[0]);
+    li.appendChild(el('span','chip',{high:'High',warn:'Flag',ok:'Clear',na:'Waiting'}[l[0]]));
+    li.appendChild(el('span',null,l[1]));gl.appendChild(li);
+  });
+  const box=$('groups');box.textContent='';
+  for(const G of GROUPS){
+    const sec=el('div','grp');
+    const hd=el('div','grp-head');hd.appendChild(el('h3',null,G[1]));hd.appendChild(el('span',null,G[2]));sec.appendChild(hd);
+    for(const i of IDX.filter(i=>i.g===G[0])){
+      const x=r[i.id];
+      const row=el('div','row lvl-'+x.lvl);
+      const nm=el('div','nm');nm.appendChild(el('b',null,i.name));nm.appendChild(el('span',null,i.f));row.appendChild(nm);
+      row.appendChild(el('div','val',x.val==null?'–':x.str));
+      const rd=el('div','rd');rd.appendChild(el('span','chip',x.chip));rd.appendChild(el('p',null,x.text));
+      if(x.val!=null)rd.appendChild(el('p','src',i.src));
+      row.appendChild(rd);sec.appendChild(row);
+    }
+    box.appendChild(sec);
+  }
+  const d=new Date();
+  $('note').value=buildNote(r,{
+    example:isExample,pt:$('pt').value.trim(),mode:$('modeB').checked?'b':'d',
+    date:d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()
+  });
+  $('example-banner').hidden=!isExample;
+}
+function setAll(o){
+  for(const k of NUMS)$(k).value=o?o[k]:'';
+  $('pltu').value='k';$('pt').value='';
+  $('sexM').checked=!!o;$('sexF').checked=false;$('htn').checked=!!o;$('onins').checked=false;
+}
+$('btn-example').addEventListener('click',()=>{isExample=true;setAll(EXAMPLE);render();});
+$('btn-clear').addEventListener('click',()=>{isExample=false;setAll(null);render();$('age').focus();});
+document.querySelectorAll('#inputs input, #inputs select').forEach(e=>{
+  e.addEventListener('input',()=>{isExample=false;render();});
+  e.addEventListener('change',()=>{isExample=false;render();});
+});
+document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',render));
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('note'),say=m=>{$('toast').textContent=m;setTimeout(()=>{$('toast').textContent='';},2500);};
+  const fallback=()=>{t.focus();t.select();say('Text selected. Press Ctrl+C or Cmd+C to copy.');};
+  try{navigator.clipboard.writeText(t.value).then(()=>say('Copied.'),fallback);}catch(e){fallback();}
+});
+const untouched=NUMS.every(k=>$(k).value==='')&&!$('sexM').checked&&!$('sexF').checked;
+if(untouched){setAll(EXAMPLE);}else{isExample=false;}
+render();
+</script>
+
+</body></html>
