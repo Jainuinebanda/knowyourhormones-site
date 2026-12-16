@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick access · Know Your Hormones</title>
+<meta name="description" content="Quick access to Know Your Hormones clinical tools in OPD, research, student or full access mode.">
+<link rel="canonical" href="https://www.knowyourhormones.in/clinical-tools/quick-access">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+<style>
+.qa-bar{position:sticky;top:64px;z-index:3;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.qa-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.qa-tabs button{font:600 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.qa-tabs button[aria-selected=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.qa-desc{margin:10px 0 8px;color:var(--mute)}
+.qa-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+#qa-q{flex:1 1 280px;min-height:46px;font:16px Inter,system-ui,sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.qa-new{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
+.qa-new input{width:20px;height:20px}
+body.m-opd .qa{padding:20px}
+body.m-opd .qa b{font-size:18px}
+.qa[hidden],section[hidden]{display:none}
+.qa-none{color:var(--mute)}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a class="mark" href="../../" aria-label="Know Your Hormones home"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#0c4a6e"/><path d="M11 15c0-4 3-6 7-6s7 2 7 6-3 5-7 5-7-1-7-5z" fill="#3cc4c4"/><path d="M12 24c2-3 4-2 6 0 2-2 4-3 6 0-1 3-4 4-6 3-2 1-5 0-6-3z" fill="#c79bea"/></svg><b>Know Your Hormones</b></a>
+ <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav" aria-label="Main"><a href="../../notes/">Notes</a><a href="../../clinical-tools/" class="on" aria-current="page">Clinical tools</a><a href="../../labs/">Lab guide</a><a href="../../pathways/">Pathways</a><a href="../../exam-corner/">DM residents</a><a href="../../media/">Media</a><a href="../../about/">About</a></nav>
+</div></header>
+<div class="band"><div class="wrap"><div class="crumb"><a href="../../">Home</a> / <a href="../../clinical-tools/">Clinical tools</a></div><h1>Quick access</h1><p>Pick a mode to see the tools you need. Your choice is remembered on this device.</p></div></div>
+<main id="main" class="wrap"><div class="qa-bar">
+<div class="qa-tabs" role="tablist" aria-label="Mode"><button type="button" role="tab" data-m="opd" aria-selected="false">OPD mode</button><button type="button" role="tab" data-m="research" aria-selected="false">Research mode</button><button type="button" role="tab" data-m="student" aria-selected="false">Student mode</button><button type="button" role="tab" data-m="full" aria-selected="false">Full access</button></div>
+<p class="qa-desc" id="qa-desc"></p>
+<div class="qa-row"><input type="search" id="qa-q" placeholder="Search tools, for example sodium or thyroid" aria-label="Search tools">
+<label class="qa-new"><input type="checkbox" id="qa-new"> Open tools in a new tab</label></div>
+<p class="qa-none" id="qa-none" hidden>No tool matches that search in this mode.</p>
+</div><section data-g><h2>Thyroid</h2><div class="grid"><a class="card qa" data-m="opd full" data-n="thyroid quick opd form" href="../../clinical-tools/thyroid-quick-opd/"><b>Thyroid quick OPD form</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="thyroid workup form" href="../../clinical-tools/thyroid-evaluation/"><b>Thyroid workup form</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="ata thyroid workup form" href="../../clinical-tools/ata-thyroid-workup/"><b>ATA thyroid workup form</b><i>Clinical tool</i></a><a class="card qa" data-m="opd research full" data-n="ata 2026 thyroid algorithms" href="../../clinical-tools/ata-2026-thyroid-pregnancy/"><b>ATA 2026 thyroid algorithms</b><i>Clinical tool</i></a><a class="card qa" data-m="research full" data-n="thyroid cancer risk assessment" href="../../clinical-tools/dtc-risk-tool/"><b>Thyroid cancer risk assessment</b><i>Clinical tool</i></a><a class="card qa" data-m="research full" data-n="ata risk stratification for ptc" href="../../clinical-tools/ptc-risk-stratification/"><b>ATA risk stratification for PTC</b><i>Clinical tool</i></a><a class="card qa" data-m="research student full" data-n="graves orbitopathy (eugogo 2021)" href="../../notes/thyroid/graves-orbitopathy-tool/"><b>Graves orbitopathy (EUGOGO 2021)</b><i>In Notes</i></a><a class="card qa" data-m="opd student full" data-n="thyroid emergencies and hyperthyroidism" href="../../notes/thyroid/thyroid-emergency-and-tool/"><b>Thyroid emergencies and hyperthyroidism</b><i>In Notes</i></a></div></section>
+<section data-g><h2>Diabetes and metabolism</h2><div class="grid"><a class="card qa" data-m="opd full" data-n="diabetic eow workup" href="../../clinical-tools/diabetic-eow/"><b>Diabetic EOW workup</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="obesity opd quick form" href="../../clinical-tools/obesity-evaluation/"><b>Obesity OPD quick form</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="glp-1 health check and consent" href="../../clinical-tools/semaglutide-health-check/"><b>GLP-1 health check and consent</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="dka calculator" href="../../clinical-tools/dka-cal/"><b>DKA calculator</b><i>Clinical tool</i></a><a class="card qa" data-m="opd student full" data-n="dka algorithm" href="../../pathways/diabetes/dka-algorithim/"><b>DKA algorithm</b><i>In Pathways</i></a><a class="card qa" data-m="opd full" data-n="dyslipidemia clinical tool" href="../../clinical-tools/dlp-clinical-tool/"><b>Dyslipidemia clinical tool</b><i>Clinical tool</i></a><a class="card qa" data-m="research full" data-n="dyslipidemia 2026 algorithm" href="../../notes/guideline/dyslipidemia-2026-guideline/"><b>Dyslipidemia 2026 algorithm</b><i>In Notes</i></a><a class="card qa" data-m="opd full" data-n="endocrine decision-support suite" href="../../clinical-tools/decision-support-suite/"><b>Endocrine decision-support suite</b><i>Clinical tool</i></a><a class="card qa" data-m="student full" data-n="the incretin axis: interactive teaching" href="../../notes/diabetes/glp1-era/"><b>The incretin axis: interactive teaching</b><i>In Notes</i></a></div></section>
+<section data-g><h2>Electrolytes, calcium and bone</h2><div class="grid"><a class="card qa" data-m="opd full" data-n="hyponatremia calculator" href="../../clinical-tools/electrolytes/hyponatremia-cal/"><b>Hyponatremia calculator</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="hypernatremia tool" href="../../clinical-tools/electrolytes/hypernatremia/"><b>Hypernatremia tool</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="hypokalemia tool" href="../../clinical-tools/electrolytes/hypokalemia/"><b>Hypokalemia tool</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="hyperkalemia tool" href="../../clinical-tools/electrolytes/hyperkalemia/"><b>Hyperkalemia tool</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="calcium metabolism tool" href="../../clinical-tools/electrolytes/calcium-metab/"><b>Calcium metabolism tool</b><i>Clinical tool</i></a><a class="card qa" data-m="opd student full" data-n="calcium disorders: combined algorithm" href="../../pathways/electrolytes/abnormal-calcium-guide/"><b>Calcium disorders: combined algorithm</b><i>In Pathways</i></a><a class="card qa" data-m="student full" data-n="hypocalcaemia approach" href="../../pathways/electrolytes/hypocalciemia-approach/"><b>Hypocalcaemia approach</b><i>In Pathways</i></a><a class="card qa" data-m="student full" data-n="phosphorus pathway" href="../../pathways/electrolytes/phosphorus/"><b>Phosphorus pathway</b><i>In Pathways</i></a><a class="card qa" data-m="research student full" data-n="genetic causes of hypocalcemia" href="../../pathways/syndrome-suggester/hypocalcaemia/"><b>Genetic causes of hypocalcemia</b><i>In Pathways</i></a><a class="card qa" data-m="research student full" data-n="genetic causes of hypercalcemia" href="../../pathways/syndrome-suggester/hypercalcaemia/"><b>Genetic causes of hypercalcemia</b><i>In Pathways</i></a><a class="card qa" data-m="opd full" data-n="giop calculator" href="../../clinical-tools/giop-cal/"><b>GIOP calculator</b><i>Clinical tool</i></a></div></section>
+<section data-g><h2>Paediatric endocrinology</h2><div class="grid"><a class="card qa" data-m="opd full" data-n="bone age calculator" href="../../clinical-tools/bone-age-calculator/"><b>Bone age calculator</b><i>Clinical tool</i></a><a class="card qa" data-m="opd full" data-n="short stature calculator" href="../../clinical-tools/short-stature-calculator/"><b>Short stature calculator</b><i>Clinical tool</i></a><a class="card qa" data-m="student full" data-n="short stature diagnostic algorithm" href="../../pathways/pediatric-approach/short-stature/"><b>Short stature diagnostic algorithm</b><i>In Pathways</i></a><a class="card qa" data-m="student full" data-n="growth monitoring" href="../../pathways/pediatric-approach/growth-monitoring/"><b>Growth monitoring</b><i>In Pathways</i></a><a class="card qa" data-m="opd full" data-n="precocious puberty calculator" href="../../clinical-tools/precocious-puberty-calculator/"><b>Precocious puberty calculator</b><i>Clinical tool</i></a><a class="card qa" data-m="student full" data-n="precocious puberty diagnostic engine" href="../../pathways/pediatric-approach/precocious-puberty/"><b>Precocious puberty diagnostic engine</b><i>In Pathways</i></a><a class="card qa" data-m="research student full" data-n="dsd and micropenis diagnostic engine" href="../../pathways/pediatric-approach/dsd/"><b>DSD and micropenis diagnostic engine</b><i>In Pathways</i></a><a class="card qa" data-m="student full" data-n="bone age estimation notes" href="../../notes/pediatrics/bone-age-estimation/"><b>Bone age estimation notes</b><i>In Notes</i></a></div></section>
+<section data-g><h2>Adrenal and pituitary</h2><div class="grid"><a class="card qa" data-m="research full" data-n="ipss protocol" href="../../clinical-tools/dynamic-protocols/ipss-protocol/"><b>IPSS protocol</b><i>Clinical tool</i></a><a class="card qa" data-m="opd student full" data-n="primary hyperaldosteronism" href="../../pathways/adrenal/primary-hyperaldosteronism/"><b>Primary hyperaldosteronism</b><i>In Pathways</i></a></div></section>
+<section data-g><h2>Labs and genetics</h2><div class="grid"><a class="card qa" data-m="opd research full" data-n="lab interpreter" href="../../lab-interpreter/"><b>Lab interpreter</b><i>In Lab guide</i></a><a class="card qa" data-m="research student full" data-n="endocrine lab guide" href="../../lab-guide/"><b>Endocrine lab guide</b><i>In Lab guide</i></a><a class="card qa" data-m="research full" data-n="gene engine" href="../../gene-engine/"><b>Gene engine</b><i>In Lab guide</i></a><a class="card qa" data-m="research student full" data-n="approach to genetic testing" href="../../pathways/genetics-assay/"><b>Approach to genetic testing</b><i>In Pathways</i></a></div></section>
+<section data-g><h2>Exam corner</h2><div class="grid"><a class="card qa" data-m="student full" data-n="young-onset diabetes workbook" href="../../exam-corner/young-onset-diabetes/"><b>Young-onset diabetes workbook</b><i>In Exam corner</i></a><a class="card qa" data-m="student full" data-n="diabetic foot viva notes" href="../../exam-corner/diabetic-foot-case/"><b>Diabetic foot viva notes</b><i>In Exam corner</i></a><a class="card qa" data-m="student full" data-n="infographics gallery" href="../../infographics/"><b>Infographics gallery</b><i>In Media</i></a></div></section>
+</main>
+<script>
+(function(){
+var D={"opd": "The forms and calculators you reach for in clinic.", "research": "Risk scores, genetics, lab references and guideline algorithms.", "student": "Step-by-step pathways, teaching tools, exam cases and infographics.", "full": "Every tool and pathway on the site, by system."},b=document.body,tabs=[].slice.call(document.querySelectorAll('.qa-tabs button')),q=document.getElementById('qa-q'),nw=document.getElementById('qa-new'),cards=[].slice.call(document.querySelectorAll('.qa')),secs=[].slice.call(document.querySelectorAll('section[data-g]')),m;
+function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function apply(){var t=q.value.trim().toLowerCase(),any=false;
+ cards.forEach(function(c){var ok=c.dataset.m.split(' ').indexOf(m)>-1&&(!t||c.dataset.n.indexOf(t)>-1);c.hidden=!ok;if(ok)any=true;
+  if(nw.checked){c.target='_blank';c.rel='noopener'}else{c.removeAttribute('target');c.removeAttribute('rel')}});
+ secs.forEach(function(s){s.hidden=!s.querySelector('.qa:not([hidden])')});
+ document.getElementById('qa-none').hidden=any;}
+function mode(k,save){m=k;b.className=b.className.replace(/\bm-\w+/g,'')+' m-'+k;
+ tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.m===k)});
+ document.getElementById('qa-desc').textContent=D[k];
+ if(save){set('kyh-qa-mode',k);try{history.replaceState(null,'','#'+k)}catch(e){}}apply();}
+tabs.forEach(function(t){t.addEventListener('click',function(){mode(t.dataset.m,true)})});
+q.addEventListener('input',apply);
+nw.checked=get('kyh-qa-new','0')==='1';nw.addEventListener('change',function(){set('kyh-qa-new',nw.checked?'1':'0');apply()});
+var h=location.hash.slice(1);mode(D[h]?h:get('kyh-qa-mode','opd'),false);
+})();
+</script>
+<footer><div class="wrap">
+ <div><b>Know Your Hormones</b><br>Evidence-based endocrinology for students, residents and consultants.</div>
+ <div><b>Dr Rohil Jain</b> · Endocrinology · @thesugardoc<br><a href="https://www.youtube.com/@TheSugarDr">YouTube @TheSugarDr</a></div>
+ <div>Educational notes only. Verify against your own formulary and specialist advice before acting.</div>
+</div></footer>
+</body>
+</html>
