@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semaglutide Health Check & Consent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5282 0%, #2d3748 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .brands {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .brand {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Form Body */
+        .form-body {
+            padding: 25px 30px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header.blue { background: #3182ce; }
+        .section-header.green { background: #38a169; }
+        .section-header.red { background: #e53e3e; }
+        .section-header.orange { background: #d69e2e; }
+        .section-header.purple { background: #805ad5; }
+
+        .section-body {
+            padding: 18px;
+            background: #fafbfc;
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+        .span-2 { grid-column: span 2; }
+        .span-3 { grid-column: span 3; }
+
+        /* Form Fields */
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .required { color: #e53e3e; }
+
+        .field input,
+        .field select,
+        .field textarea {
+            border: 1.5px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49,130,206,0.1);
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* Safety Table */
+        .safety-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .safety-table th {
+            background: #edf2f7;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            text-transform: uppercase;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .safety-table th:first-child {
+            text-align: left;
+            width: 70%;
+        }
+
+        .safety-table td {
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .safety-table td:not(:first-child) {
+            text-align: center;
+            width: 80px;
+        }
+
+        .safety-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .safety-table input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #3182ce;
+            cursor: pointer;
+        }
+
+        .warning-flag {
+            display: block;
+            font-size: 10px;
+            color: #e53e3e;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 12px;
+            color: #2c5282;
+            margin-bottom: 15px;
+        }
+
+        /* Consent Section */
+        .consent-container {
+            background: #f0fff4;
+            border: 1.5px solid #68d391;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .consent-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .consent-text h4 {
+            color: #2c5282;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .consent-text ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .consent-text li {
+            margin-bottom: 5px;
+        }
+
+        .consent-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .consent-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #38a169;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .consent-checkbox label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #22543d;
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        /* Signature Section */
+        .signature-section {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border: 2px solid #3182ce;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .sig-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2c5282;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #e2e8f0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(49,130,206,0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(49,130,206,0.4);
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2c5282, #2d3748);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-print {
+            background: #38a169;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-close {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* PDF Preview Styles */
+        .pdf-content {
+            padding: 25px;
+            font-size: 12px;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        .pdf-header {
+            text-align: center;
+            border-bottom: 2px solid #2c5282;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .pdf-header h2 {
+            font-size: 16px;
+            color: #2c5282;
+            margin-bottom: 5px;
+        }
+
+        .pdf-section-title {
+            background: #2c5282;
+            color: white;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 4px;
+            margin: 12px 0 8px;
+            text-transform: uppercase;
+        }
+
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .pdf-field {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+
+        .pdf-field .label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #718096;
+            text-transform: uppercase;
+        }
+
+        .pdf-field .value {
+            font-size: 12px;
+            color: #2d3748;
+            font-weight: 500;
+            min-height: 16px;
+        }
+
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .pdf-table th {
+            background: #edf2f7;
+            padding: 5px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .pdf-table th:first-child {
+            text-align: left;
+        }
+
+        .pdf-table td {
+            padding: 4px 8px;
+            border: 1px solid #e2e8f0;
+            font-size: 11px;
+        }
+
+        .pdf-table td:not(:first-child) {
+            text-align: center;
+        }
+
+        .answer-yes { color: #e53e3e; font-weight: 700; }
+        .answer-no { color: #38a169; font-weight: 700; }
+
+        /* Print Styles */
+        @media print {
+            body * { visibility: hidden; }
+            .print-area, .print-area * { visibility: visible; }
+            .print-area {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 210mm;
+                min-height: 297mm;
+                padding: 12mm;
+                background: white;
+                font-size: 11px;
+            }
+            .modal-header { display: none; }
+            .modal-overlay { 
+                display: block !important; 
+                position: static; 
+                background: white; 
+            }
+            .modal-content { 
+                box-shadow: none; 
+                border-radius: 0; 
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+    </style>
+<script>/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+</script>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>GLP-1 Health Check & Consent</h1>
+        <p>A simple health assessment to help your doctor determine if this medication is right for you</p>
+        <div class="brands">
+            <span class="brand">tirzepatide®</span>
+            <span class="brand">semaglutide®</span>
+            <span class="brand">liraglutide®</span>
+        </div>
+    </div>
+
+    <div class="form-body">
+        <form id="semaglutideForm" onsubmit="handleSubmit(event)">
+
+            <!-- Section 1: Patient Details -->
+            <div class="section">
+                <div class="section-header blue">
+                    <span>👤</span>
+                    <span>Your Details</span>
+                </div>
+                <div class="section-body">
+                    <div class="grid-3">
+                        <div class="field span-2">
+                            <label>Full Name <span class="text">*</span></label>
+                            <input type="text" id="fullName" placeholder="First and Last Name" required>
+                    
+                        <div class="field">
+                            <label>Phone Number <span class="text">*</span></label>
+                            <input type="tel" id="phone" placeholder="0400 000 000" required>
+                        </div>
+                        <div class="field">
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="your@email.com">
+                        </div>
+                        <div class="field">
+                            <label>Emergency Contact </label>
+                            <input type="text" id="emergency" placeholder="Name & Phone" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Measurements -->
+            <div class="section">
+                <div class="section-header green">
+                    <span>📏</span>
+                    <span>Your Measurements</span>
+                </div>
+                <div class="section-body">
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>Height <span class="required">*</span></label>
+                            <input type="text" id="height" placeholder="e.g. 170 cm or 5'6&quot;" required>
+                        </div>
+                        <div class="field">
+                            <label>Weight <span class="required">*</span></label>
+                            <input type="text" id="weight" placeholder="e.g. 85 kg or 187 lbs" required>
+                        </div>
+                        <div class="field">
+                            <label>Main Reason for Treatment <span class="required">*</span></label>
+                            <select id="reason" required>
+                                <option value="">Select reason...</option>
+                                <option value="weight_loss">Weight loss</option>
+                                <option value="diabetes">Type 2 diabetes</option>
+                                <option value="both">Both weight and diabetes</option>
+                                <option value="heart_risk">Heart disease prevention</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Safety Check -->
+            <div class="section">
+                <div class="section-header red">
+                    <span>⚠️</span>
+                    <span>Safety Check</span>
+                </div>
+                <div class="section-body">
+                    <div class="info-box">
+                        ℹ️ Please answer <strong>Yes</strong> or <strong>No</strong> for each question. If you're unsure, select "Yes" so your doctor can discuss it with you.
+                    </div>
+                    
+                    <table class="safety-table">
+                        <thead>
+                            <tr>
+                                <th>Do you have or have you ever had...</th>
+                                <th>Yes</th>
+                                <th>No</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Thyroid cancer</strong> in yourself or your family (especially medullary thyroid cancer or MEN2 syndrome)?
+                                    <span class="warning-flag">⛔ Cannot use if Yes</span>
+                                </td>
+                                <td><input type="radio" name="q_thyroid" value="Yes" required></td>
+                                <td><input type="radio" name="q_thyroid" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Are you currently <strong>pregnant, breastfeeding, or planning pregnancy</strong> in the next 3 months?
+                                    <span class="warning-flag">⛔ Cannot use if Yes</span>
+                                </td>
+                                <td><input type="radio" name="q_pregnancy" value="Yes" required></td>
+                                <td><input type="radio" name="q_pregnancy" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Allergic reaction</strong> to semaglutide, Ozempic, Wegovy, or similar medications?
+                                    <span class="warning-flag">⛔ Cannot use if Yes</span>
+                                </td>
+                                <td><input type="radio" name="q_allergy" value="Yes" required></td>
+                                <td><input type="radio" name="q_allergy" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pancreatitis</strong> (inflammation of the pancreas)?</td>
+                                <td><input type="radio" name="q_pancreatitis" value="Yes" required></td>
+                                <td><input type="radio" name="q_pancreatitis" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Type 1 diabetes</strong> or diabetic ketoacidosis (DKA)?</td>
+                                <td><input type="radio" name="q_type1" value="Yes" required></td>
+                                <td><input type="radio" name="q_type1" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Severe kidney disease</strong> or currently on dialysis?</td>
+                                <td><input type="radio" name="q_kidney" value="Yes" required></td>
+                                <td><input type="radio" name="q_kidney" value="No"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gallbladder problems</strong> or gallstones?</td>
+                                <td><input type="radio" name="q_gallbladder" value="Yes" required></td>
+                                <td><input type="radio" name="q_gallbladder" value="No"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 4: Medications -->
+            <div class="section">
+                <div class="section-header orange">
+                    <span>💊</span>
+                    <span>Your Medications</span>
+                </div>
+                <div class="section-body">
+                    <div class="field">
+                        <label>List all your current medications (or write "None") <span class="required">*</span></label>
+                        <textarea id="medications" placeholder="Include name, dose, and how often you take them. Example: Metformin 500mg twice daily, Panadol as needed. Write 'None' if you don't take any medications." required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Consent -->
+            <div class="section">
+                <div class="section-header purple">
+                    <span>📋</span>
+                    <span>Understanding & Consent</span>
+                </div>
+                <div class="section-body">
+                    <div class="consent-container">
+                        <div class="consent-text">
+                            <h4>Please read this important information about semaglutide:</h4>
+                            <ul>
+                                <li><strong>How it works:</strong> This medication helps with weight loss and blood sugar control, and works best with healthy eating and exercise</li>
+                                <li><strong>Common side effects:</strong> Nausea, vomiting, diarrhea, constipation, and stomach discomfort (especially when starting)</li>
+                                <li><strong>Serious but rare risks:</strong> Inflammation of the pancreas, gallbladder problems, kidney issues, and potential thyroid tumors (seen in animal studies)</li>
+                                <li><strong>Pregnancy:</strong> Must not be used during pregnancy or breastfeeding - stop at least 2 months before trying to conceive</li>
+                                <li><strong>When to get help:</strong> Contact your doctor immediately for severe stomach pain, repeated vomiting, or allergic reactions</li>
+                                <li><strong>Follow-up:</strong> You'll need regular check-ups and blood tests, and you can stop treatment anytime</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="consent-checkbox">
+                            <input type="checkbox" id="consent" required>
+                            <label for="consent">
+                                ✅ I have read and understood the information above. I confirm my answers are truthful and complete, and I consent to being assessed for semaglutide treatment.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature -->
+            <div class="signature-section">
+                <div class="sig-title">✍️ Digital Signature</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Type Your Full Name <span class="required">*</span></label>
+                        <input type="text" id="signature" placeholder="Type your complete legal name" style="font-style: italic; font-weight: 600;" required>
+                    </div>
+                    <div class="field">
+                        <label>Date <span class="required">*</span></label>
+                        <input type="date" id="signDate" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-section">
+                <button type="submit" class="btn-submit">✅ Submit & Generate PDF</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Modal Popup -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📄 Form Complete - Ready for Print</h3>
+            <div class="modal-actions">
+                <button class="btn-print" onclick="printPDF()">🖨️ Print / Save PDF</button>
+                <button class="btn-close" onclick="closeModal()">✕ Close</button>
+            </div>
+        </div>
+
+        <div class="pdf-content print-area" id="pdfContent">
+            <!-- PDF Header -->
+            <div class="pdf-header">
+                <h2>Semaglutide Pre-Treatment Assessment & Informed Consent</h2>
+                <p>Confidential Medical Document</p>
+            </div>
+
+            <!-- Patient Details -->
+            <div class="pdf-section-title">Patient Information</div>
+            <div class="pdf-grid">
+                <div class="pdf-field">
+                    <div class="label">Full Name</div>
+                    <div class="value" id="pdf_name">—</div>
+                <div class="pdf-field">
+                    <div class="label">Phone</div>
+                    <div class="value" id="pdf_phone">—</div>
+                </div>
+                <div class="pdf-field">
+                    <div class="label">Email</div>
+                    <div class="value" id="pdf_email">—</div>
+                </div>
+                <div class="pdf-field">
+                    <div class="label">Emergency Contact</div>
+                    <div class="value" id="pdf_emergency">—</div>
+                </div>
+                <div class="pdf-field">
+                    <div class="label">Treatment Reason</div>
+                    <div class="value" id="pdf_reason">—</div>
+                </div>
+            </div>
+
+            <!-- Measurements -->
+            <div class="pdf-section-title">Measurements</div>
+            <div class="pdf-grid">
+                <div class="pdf-field">
+                    <div class="label">Height</div>
+                    <div class="value" id="pdf_height">—</div>
+                </div>
+                <div class="pdf-field">
+                    <div class="label">Weight</div>
+                    <div class="value" id="pdf_weight">—</div>
+                </div>
+            </div>
+
+            <!-- Safety Screening -->
+            <div class="pdf-section-title">Safety Screening Results</div>
+            <table class="pdf-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; width:75%">Question</th>
+                        <th>Answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Thyroid cancer (self/family history)</td><td id="pdf_q_thyroid">—</td></tr>
+                    <tr><td>Currently pregnant/breastfeeding/planning pregnancy</td><td id="pdf_q_pregnancy">—</td></tr>
+                    <tr><td>Allergic to semaglutide or similar medications</td><td id="pdf_q_allergy">—</td></tr>
+                    <tr><td>History of pancreatitis</td><td id="pdf_q_pancreatitis">—</td></tr>
+                    <tr><td>Type 1 diabetes or DKA</td><td id="pdf_q_type1">—</td></tr>
+                    <tr><td>Severe kidney disease/dialysis</td><td id="pdf_q_kidney">—</td></tr>
+                    <tr><td>Gallbladder problems/gallstones</td><td id="pdf_q_gallbladder">—</td></tr>
+                </tbody>
+            </table>
+
+            <!-- Medications -->
+            <div class="pdf-section-title">Current Medications</div>
+            <div class="pdf-field">
+                <div class="label">Patient's Current Medications</div>
+                <div class="value" id="pdf_medications">—</div>
+            </div>
+
+            <!-- Consent -->
+            <div class="pdf-section-title">Informed Consent</div>
+            <div style="background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: 11px;">
+                ✅ Patient has read, understood, and consented to all information regarding semaglutide treatment including mechanism of action, common side effects, serious risks, pregnancy contraindication, emergency reporting requirements, and follow-up obligations.
+            </div>
+
+            <!-- Signature -->
+            <div class="pdf-section-title">Patient Declaration & Signature</div>
+            <div class="pdf-grid">
+                <div class="pdf-field">
+                    <div class="label">Digital Signature</div>
+                    <div class="value" id="pdf_signature" style="font-style: italic; font-size: 13px;">—</div>
+                </div>
+                <div class="pdf-field">
+                    <div class="label">Date Signed</div>
+                    <div class="value" id="pdf_sign_date">—</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div style="text-align: center; font-size: 9px; color: #a0aec0; border-top: 1px solid #e2e8f0; padding-top: 8px; margin-top: 15px;">
+                🔒 Confidential Medical Record - This assessment is a screening tool and does not constitute medical advice
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today's date
+    document.getElementById('signDate').valueAsDate = new Date();
+
+    // Get radio button value
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : null;
+    }
+
+    // Handle form submission
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        // Validate all radio questions are answered
+        const radioQuestions = ['q_thyroid', 'q_pregnancy', 'q_allergy', 'q_pancreatitis', 'q_type1', 'q_kidney', 'q_gallbladder'];
+        let allAnswered = true;
+
+        radioQuestions.forEach(q => {
+            if (!getRadioValue(q)) {
+                allAnswered = false;
+                // Highlight unanswered questions
+                const radios = document.querySelectorAll(`input[name="${q}"]`);
+                if (radios.length) {
+                    radios[0].closest('tr').style.backgroundColor = '#fff5f5';
+                }
+            }
+        });
+
+        if (!allAnswered) {
+            alert('⚠️ Please answer ALL safety screening questions before submitting.');
+            document.querySelector('.safety-table').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        // Check for absolute contraindications
+        const contraindications = ['q_thyroid', 'q_pregnancy', 'q_allergy'];
+        const hasContraindication = contraindications.some(q => getRadioValue(q) === 'Yes');
+
+        if (hasContraindication) {
+            alert('⛔ IMPORTANT SAFETY NOTICE\n\nYou have answered "Yes" to one or more critical safety questions. Please discuss these findings with your healthcare provider before proceeding with semaglutide treatment.\n\nYour safety is our priority.');
+            return;
+        }
+
+        // Populate PDF preview
+        populatePDF();
+        
+        // Show modal
+        document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    // Populate PDF with form data
+    function populatePDF() {
+        document.getElementById('pdf_name').textContent = document.getElementById('fullName').value || '—';
+        document.getElementById('pdf_phone').textContent = document.getElementById('phone').value || '—';
+        document.getElementById('pdf_email').textContent = document.getElementById('email').value || 'Not provided';
+        document.getElementById('pdf_emergency').textContent = document.getElementById('emergency').value || '—';
+        document.getElementById('pdf_height').textContent = document.getElementById('height').value || '—';
+        document.getElementById('pdf_weight').textContent = document.getElementById('weight').value || '—';
+        document.getElementById('pdf_reason').textContent = document.getElementById('reason').value || '—';
+        document.getElementById('pdf_medications').textContent = document.getElementById('medications').value || '—';
+        document.getElementById('pdf_signature').textContent = document.getElementById('signature').value || '—';
+        document.getElementById('pdf_sign_date').textContent = document.getElementById('signDate').value || '—';
+
+        // Populate screening answers with color coding
+        const questions = ['q_thyroid', 'q_pregnancy', 'q_allergy', 'q_pancreatitis', 'q_type1', 'q_kidney', 'q_gallbladder'];
+        questions.forEach(q => {
+            const answer = getRadioValue(q) || '—';
+            const element = document.getElementById(`pdf_${q}`);
+            element.textContent = answer;
+            element.className = answer === 'Yes' ? 'answer-yes' : answer === 'No' ? 'answer-no' : '';
+        });
+    }
+
+    // Print function
+    function printPDF() {
+        window.print();
+    }
+
+    // Close modal
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    // Clear highlighting when radio button is selected
+    document.addEventListener('change', function(e) {
+        if (e.target.type === 'radio') {
+            const row = e.target.closest('tr');
+            if (row) row.style.backgroundColor = '';
+        }
+    });
+</script>
+
+</body>
+</html>
