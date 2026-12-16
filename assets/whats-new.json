@@ -1,0 +1,100 @@
+{
+ "updated": "2026-12-16T19:08:19+00:00",
+ "items": [
+  {
+   "u": "clinical-tools/quick-access/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Quick access",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/semaglutide-health-check/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "GLP-1 health check and consent",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "infographics/thyroid/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 10,
+   "t": "Thyroid infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/female-reproductive/",
+   "d": "2026-12-16",
+   "k": "new",
+   "n": 29,
+   "t": "Female reproductive infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/bone-mineral-and-metabolism/",
+   "d": "2026-12-16",
+   "k": "images",
+   "n": 9,
+   "t": "Bone mineral and metabolism infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/adrenal/",
+   "d": "2026-12-16",
+   "k": "new",
+   "n": 1,
+   "t": "Adrenal infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "clinical-tools/thyroid-quick-opd/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Thyroid quick OPD form",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/short-stature-calculator/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Short stature calculator",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ptc-risk-stratification/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA risk stratification for PTC",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/precocious-puberty-calculator/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Precocious puberty calculator",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/decision-support-suite/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "Endocrine decision-support suite",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ata-thyroid-workup/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA thyroid workup form",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/ata-2026-thyroid-pregnancy/",
+   "d": "2026-12-16",
+   "k": "new",
+   "t": "ATA 2026 thyroid in pregnancy",
+   "s": "Clinical tools"
+  }
+ ]
+}

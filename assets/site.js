@@ -68,3 +68,50 @@
   if(role){fill(role);btn.hidden=false;}
   else setTimeout(function(){wel.hidden=false},1500);
 })();
+
+/* What's new: reads assets/whats-new.json (rebuilt by a GitHub Action on every push),
+   fills any .wn-list on the page and puts a small badge on cards that link to something new. */
+(function(){
+  if(window.top!==window.self)return;
+  var css=document.querySelector('link[href$="assets/site.css"]');if(!css||!window.fetch)return;
+  var root=css.getAttribute('href').replace(/assets\/site\.css$/,'');
+  var base=new URL(root||'./',location.href);
+  var DAY=864e5,FRESH=21;
+  var label={'new':'New','updated':'Updated','images':'New pictures'};
+  function when(d){
+    var t=Date.parse(d+'T12:00:00Z');if(isNaN(t))return d;
+    var days=Math.floor((Date.now()-t)/DAY);
+    if(days<=0)return 'Today';if(days==1)return 'Yesterday';if(days<7)return days+' days ago';
+    return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  fetch(root+'assets/whats-new.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    var items=(d&&d.items)||[];
+    document.querySelectorAll('.wn-list').forEach(function(list){
+      var max=+list.getAttribute('data-max')||items.length;
+      var sec=list.closest('[data-wn]');
+      if(!items.length){if(sec&&sec.hasAttribute('hidden'))return;list.appendChild(el('p','wn-empty','Nothing new yet.'));return;}
+      items.slice(0,max).forEach(function(e){
+        var a=el('a','card wn-item');a.href=root+e.u;
+        a.appendChild(el('em','wn-tag '+e.k,label[e.k]||'New'));
+        a.appendChild(el('b',null,e.t));
+        var bits=[e.s];if(e.n)bits.push(e.n+(e.n==1?' infographic':' infographics'));bits.push(when(e.d));
+        a.appendChild(el('span',null,bits.join(' · ')));
+        a.addEventListener('click',function(){if(window.gtag)gtag('event','whats_new_click',{item:e.u});});
+        list.appendChild(a);
+      });
+      if(sec)sec.hidden=false;
+    });
+    var fresh={};
+    items.forEach(function(e){if(Date.now()-Date.parse(e.d+'T12:00:00Z')<FRESH*DAY&&!fresh[e.u])fresh[e.u]=e.k;});
+    document.querySelectorAll('a.card[href]').forEach(function(a){
+      if(a.closest('.wn-list')||a.querySelector('.wn-badge'))return;
+      var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(x){return;}
+      if(u.origin!==base.origin||u.pathname.indexOf(base.pathname)!==0)return;
+      var p=u.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+      if(p&&p.slice(-1)!='/')p+='/';
+      var k=fresh[p];if(!k)return;
+      a.appendChild(el('em','wn-badge '+k,label[k]));
+    });
+  }).catch(function(){});
+})();
