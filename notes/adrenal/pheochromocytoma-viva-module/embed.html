@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pheochromocytoma: clinical and viva module</title>
+<meta name="claude:search" content="A DM Endocrinology exam-prep module on pheochromocytoma and paraganglioma. It covers the clinical approach, a step-by-step examination with eponymous signs, differential diagnoses, biochemistry, genetics, CT, MRI and PET imaging, perioperative care and a bank of viva questions you can open one by one. Dark-themed study notes with tables and an anatomical figure of paraganglion sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a0d;--bg2:#1d1015;--card:#24141a;--line:#3d2730;--ink:#f3e9ec;--mute:#bba4ac;--acc:#ff6b5a;--teal:#5fd4c4;--gold:#f2c46d}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf6f4;--bg2:#f2e7e4;--card:#fff;--line:#e0cdd0;--ink:#24121a;--mute:#6b5058;--acc:#c0352a;--teal:#0e7f73;--gold:#9a6b0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px);color:var(--ink)}h3{font-size:21px;margin-top:1.4em;color:var(--gold)}
+a{color:var(--teal)}p{max-width:72ch}strong{color:var(--ink)}.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0 24px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:var(--bg2);font-weight:600;color:var(--gold)}td:first-child{font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}.key{border-left:4px solid var(--acc)}.tip{border-left:4px solid var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}ul{padding-left:1.2em}li{margin:.25em 0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,#2a0f16 0%,#120a0d 70%);color:#f3e9ec;padding:40px 0 30px}
+:root[data-theme=light] .hero{background:linear-gradient(160deg,#5a1622,#2a0f16);}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px);color:#fff}.hero p{color:#e2c9cf;font-size:17px}
+.by{font-size:14px;color:#d9b9c1;margin-top:18px;line-height:1.5}.by b{color:#fff}
+.pill{display:inline-block;background:rgba(255,107,90,.16);color:#ffb2a8;border:1px solid rgba(255,107,90,.4);padding:3px 10px;border-radius:99px;font-size:13px;margin:3px 4px 3px 0}
+.fig svg{width:100%;height:auto;max-height:520px}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div>
+   <h1>Pheochromocytoma &amp; paraganglioma: approach, examination, viva and imaging</h1>
+   <p>Bottom line: suspect it in paroxysms, resistant or young hypertension, any adrenal mass above 10 HU, and every hereditary syndrome. Confirm with plasma free or urinary fractionated metanephrines, localise with CT/MRI, choose PET by genotype and location, test every patient genetically, and block α-receptors before the knife.</p>
+   <div><span class="pill">Endotext (Pacak)</span><span class="pill">Endocrine Society 2014</span><span class="pill">ESE 2016 follow-up</span><span class="pill">WHO 2022</span><span class="pill">Endocr Rev 2024 imaging</span><span class="pill">JES 2025 Delphi</span><span class="pill">NEJM 2025 belzutifan</span><span class="pill">EXPeRT 2025 paediatric</span></div>
+   <p class="by"><b>Dr. Rohil Jain</b>, DM Endocrinology, AIMS Kochi · @thesugardoc · knowyourhormones.in</p>
+  </div>
+  <div class="fig">
+   <svg viewBox="0 0 420 500" role="img" aria-label="Sites of paraganglia and paraganglioma">
+    <g fill="none" stroke="#7a4a56" stroke-width="2">
+     <circle cx="150" cy="58" r="38"/>
+     <path d="M135 94 L135 118 M165 94 L165 118"/>
+     <path d="M135 118 Q80 124 70 150 L60 300 M165 118 Q220 124 230 150 L240 300"/>
+     <path d="M85 160 L95 440 Q150 460 205 440 L215 160"/>
+    </g>
+    <g fill="none" stroke="#5a3440" stroke-width="1.5" stroke-dasharray="3 4">
+     <path d="M150 120 L150 420"/>
+    </g>
+    <ellipse cx="126" cy="262" rx="13" ry="8" fill="#ff6b5a"/><ellipse cx="174" cy="262" rx="13" ry="8" fill="#ff6b5a"/>
+    <path d="M118 284 Q126 300 122 318 M182 284 Q174 300 178 318" stroke="#ff6b5a" stroke-width="5" fill="none" opacity=".35"/>
+    <g fill="#5fd4c4"><circle cx="140" cy="108" r="5"/><circle cx="117" cy="62" r="5"/><circle cx="144" cy="128" r="4"/></g>
+    <g fill="#f2c46d"><circle cx="150" cy="190" r="5"/><circle cx="150" cy="352" r="6"/><circle cx="150" cy="424" r="6"/><circle cx="162" cy="300" r="4"/></g>
+    <g stroke="#bba4ac" stroke-width="1" fill="none">
+     <path d="M117 62 L30 40"/><path d="M140 108 L30 106"/><path d="M144 128 L250 120"/><path d="M150 190 L270 186"/><path d="M174 262 L290 250"/><path d="M162 300 L290 306"/><path d="M150 352 L290 362"/><path d="M150 424 L290 430"/>
+    </g>
+    <g font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#f3e9ec">
+     <text x="8" y="30">Jugulotympanic</text><text x="8" y="44" fill="#bba4ac" font-size="11">pulsatile tinnitus</text>
+     <text x="8" y="98">Carotid body</text><text x="8" y="112" fill="#bba4ac" font-size="11">commonest HN PGL</text>
+     <text x="254" y="116">Vagal</text>
+     <text x="274" y="182">Mediastinal / cardiac</text>
+     <text x="294" y="246">Adrenal = PCC</text><text x="294" y="260" fill="#bba4ac" font-size="11">~80–85% of PPGL</text>
+     <text x="294" y="302">Para-aortic</text>
+     <text x="294" y="358">Organ of Zuckerkandl</text><text x="294" y="372" fill="#bba4ac" font-size="11">IMA origin</text>
+     <text x="294" y="426">Bladder</text><text x="294" y="440" fill="#bba4ac" font-size="11">micturition attacks</text>
+    </g>
+    <g font-family="Hanken Grotesk,sans-serif" font-size="11.5">
+     <circle cx="20" cy="472" r="5" fill="#5fd4c4"/><text x="30" y="476" fill="#e2c9cf">Parasympathetic: usually silent</text>
+     <circle cx="226" cy="472" r="5" fill="#f2c46d"/><text x="236" y="476" fill="#e2c9cf">Sympathetic: secretory</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.toc{position:static;background:var(--bg2);border-bottom:1px solid var(--line);z-index:5}
+nav.toc .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--acc);color:var(--acc)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+</style>
+<nav class="toc"><div class="scroll">
+ <a href="#approach">Approach</a><a href="#history">History</a><a href="#exam">Examination</a><a href="#signs">Eponymous signs</a><a href="#ddx">Differentials</a><a href="#biochem">Biochemistry</a><a href="#genetics">Genetics</a><a href="#imaging">Imaging</a><a href="#mgmt">Management</a><a href="#special">Special situations</a><a href="#viva">Viva bank</a><a href="#refs">Sources</a>
+</div></nav>
+
+<section id="approach"><div class="w">
+ <h2>Approach: a four-step pathway, in this order</h2>
+ <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:18px 0}.st{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:14px 16px}.st b{display:block;font-family:Literata,serif;font-size:19px;margin-bottom:6px}.st:nth-child(2){border-top-color:var(--gold)}.st:nth-child(3){border-top-color:var(--teal)}.st:nth-child(4){border-top-color:#b48cff}</style>
+ <div class="steps">
+  <div class="st"><b>1 · Suspect</b>Paroxysms, resistant or young HTN, drug-provoked crisis, adrenal mass &gt;10 HU, hereditary syndrome, prior PPGL, unexplained cardiomyopathy.</div>
+  <div class="st"><b>2 · Prove biochemically</b>Plasma free metanephrines (supine, 30 min rest) or 24-h urine fractionated metanephrines, by LC-MS/MS. Add methoxytyramine.</div>
+  <div class="st"><b>3 · Localise</b>CT (or MRI) neck-to-pelvis guided by phenotype; then functional PET chosen by location and genotype.</div>
+  <div class="st"><b>4 · Genotype and treat</b>Germline panel for all. α-blockade, volume, then surgery. Lifelong follow-up for high-risk.</div>
+ </div>
+ <div class="g2">
+  <div class="box key"><h3 style="margin-top:0">Whom to test (ES 2014, still the working standard)</h3>
+   <ul><li>Symptoms or signs of catecholamine excess, especially paroxysmal.</li><li>Paroxysms provoked by drugs: dopamine D2 antagonists (metoclopramide, sulpiride), β-blockers, sympathomimetics, opioids, glucocorticoids, TCAs, MAOIs, neuromuscular blockers, peptides (glucagon, ACTH).</li><li>Adrenal incidentaloma, with or without hypertension. ESE 2023: an unenhanced CT attenuation ≤10 HU makes testing unnecessary.</li><li>Hereditary predisposition (MEN2, VHL, NF1, SDHx and others) or syndromic features.</li><li>Previous PPGL.</li><li>Young-onset or resistant hypertension; hypertension with unexplained hyperglycaemia or cardiomyopathy (Takotsubo-like).</li></ul></div>
+  <div class="box tip"><h3 style="margin-top:0">Myths to retire in the viva</h3>
+   <ul><li><b>Rule of 10s is obsolete.</b> Germline variants are found in about 35–40%; extra-adrenal disease and metastasis are commoner than 10% in some genotypes.</li><li><b>No "benign" PPGL.</b> Since WHO 2017, and again in WHO 2022, every PPGL is treated as having metastatic potential. Report a metastatic risk instead.</li><li><b>WHO 2022 terminology:</b> a pheochromocytoma is an intra-adrenal (sympathetic) paraganglioma.</li><li><b>The classic triad</b> of headache, sweating and palpitations is present in a minority. Many tumours now present as incidentalomas or are found on genetic surveillance.</li></ul></div>
+ </div>
+ <h3>Clinical expression depends on biochemical phenotype</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Phenotype</th><th>Secretes</th><th>Clinical pattern</th><th>Typical genes and sites</th></tr></thead>
+  <tbody>
+   <tr><td>Adrenergic</td><td>Adrenaline → metanephrine (plus noradrenaline)</td><td>Paroxysmal; palpitations, anxiety, tremor, hyperglycaemia; can swing to hypotension or shock (β2 vasodilation)</td><td>RET (MEN2), NF1, TMEM127, MAX; almost always adrenal (PNMT needs high local cortisol)</td></tr>
+   <tr><td>Noradrenergic</td><td>Noradrenaline → normetanephrine</td><td>Sustained hypertension, sweating, headache; fewer palpitations</td><td>VHL, SDHx, EPAS1; adrenal or extra-adrenal</td></tr>
+   <tr><td>Dopaminergic</td><td>Dopamine → methoxytyramine</td><td>Often normotensive or silent; nausea, weight loss; may present as a mass</td><td>SDHB, SDHD; head-and-neck and abdominal PGL; marker of metastatic risk</td></tr>
+   <tr><td>Silent</td><td>Negligible</td><td>Mass effect, cranial nerve palsies, incidental</td><td>Parasympathetic HN PGL; some SDHx tumours (dedifferentiated)</td></tr>
+  </tbody></table></div>
+ <h3>Systemic manifestations: a quick map</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>System</th><th>Manifestations</th></tr></thead>
+  <tbody>
+   <tr><td>Cardiovascular</td><td>Sustained or paroxysmal HTN, orthostatic hypotension, tachyarrhythmias, catecholamine cardiomyopathy (dilated, hypertrophic, Takotsubo including the inverted pattern), myocarditis, MI with normal coronaries, shock</td></tr>
+   <tr><td>Metabolic</td><td>Hyperglycaemia or new diabetes (α2 suppression of insulin, β-driven glycogenolysis, insulin resistance), weight loss, hypermetabolism, lactic acidosis, fever</td></tr>
+   <tr><td>Neurological</td><td>Headache, anxiety, tremor, stroke or haemorrhage, posterior reversible encephalopathy, seizures</td></tr>
+   <tr><td>Gastrointestinal</td><td>Constipation, pseudo-obstruction and megacolon, ischaemic bowel, nausea</td></tr>
+   <tr><td>Renal and urinary</td><td>AKI, rhabdomyolysis, micturition-induced attacks with haematuria (bladder PGL)</td></tr>
+   <tr><td>Haematological</td><td>Leukocytosis, erythrocytosis from haemoconcentration or EPO secretion (and in EPAS1, Pacak–Zhuang syndrome)</td></tr>
+   <tr><td>Ectopic hormones</td><td>ACTH (Cushing syndrome), PTHrP (hypercalcaemia), VIP (watery diarrhoea), GHRH, IL-6 (fever, raised CRP)</td></tr>
+  </tbody></table></div>
+ <div class="box key"><b>PPGL crisis (multisystem crisis):</b> severe hypertension, hypotension or alternating swings, hyperthermia above 40 °C, encephalopathy, ARDS or pulmonary oedema, multi-organ failure, lactic acidosis. Triggers are tumour manipulation or haemorrhage, steroids, metoclopramide, anaesthesia, β-blockade without α-blockade, or pregnancy and labour. Management: ICU, IV phentolamine, nitroprusside, nicardipine or clevidipine, magnesium, cautious fluids, and mechanical circulatory support (ECMO) for refractory shock. Defer surgery until the patient is stable unless the tumour is haemorrhaging.</div>
+</div></section>
+
+<section id="history"><div class="w">
+ <h2>History taking: what an examiner expects you to ask</h2>
+ <div class="g2">
+  <div class="box"><h3 style="margin-top:0">The spell</h3><ul>
+   <li>Onset abrupt; lasts minutes to under an hour; frequency from monthly to many times a day.</li>
+   <li>Pounding headache, drenching sweats, palpitations, pallor rather than flushing, tremor, sense of doom, chest or abdominal pain, nausea.</li>
+   <li>Afterwards: exhaustion; polyuria.</li>
+   <li>Triggers: posture change, exertion, bending, abdominal pressure (defecation, palpation, tight belts), micturition, food (tyramine), anaesthesia, drugs (list above), pregnancy.</li>
+  </ul></div>
+  <div class="box"><h3 style="margin-top:0">Background</h3><ul>
+   <li>Age at onset of hypertension, number of drugs, paradoxical rise in BP on β-blocker.</li>
+   <li>Weight loss despite good appetite; new diabetes in a lean person.</li>
+   <li>Family history of PPGL, early HTN, sudden death, medullary thyroid cancer, renal cancer, CNS haemangioblastoma, GIST, neurofibromas, pituitary adenoma.</li>
+   <li>Personal history of MTC, PHPT, renal cell cancer, GIST, retinal lesions.</li>
+   <li>Drug history including interfering drugs: TCAs, SNRIs, MAOIs, levodopa, sympathomimetics, cocaine, amphetamines.</li>
+   <li>Head and neck: pulsatile tinnitus, hearing loss, hoarseness, dysphagia, neck lump.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="exam"><div class="w">
+ <h2>Examination module: head to toe, with what each finding means</h2>
+ <p>Sequence suited to a long-case or short-case station. Warn the examiner before abdominal palpation: deep palpation of a known PPGL can precipitate a paroxysm, so palpate gently and only once.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Step</th><th>Look for</th><th>Interpretation</th></tr></thead>
+  <tbody>
+   <tr><td>General appearance</td><td>Thin habitus, anxious, pallor, sweating, tremor; marfanoid habitus</td><td>Hypermetabolic state. Marfanoid habitus without lens dislocation points to MEN2B.</td></tr>
+   <tr><td>Pulse</td><td>Tachycardia, irregularity, rate during a spell</td><td>Catecholamine tachyarrhythmia, AF, cardiomyopathy. Reflex bradycardia can occur with pure α-surge.</td></tr>
+   <tr><td>Blood pressure</td><td>Both arms; supine and standing at 1 and 3 min</td><td>Hypertension with <b>orthostatic hypotension</b> is characteristic: contracted plasma volume plus desensitised adrenoceptors and impaired baroreflex. Also seen in adrenaline-secreting tumours.</td></tr>
+   <tr><td>Temperature</td><td>Low-grade fever</td><td>Hypermetabolism or IL-6 secretion; high fever in crisis.</td></tr>
+   <tr><td>Skin</td><td>≥6 café-au-lait macules, axillary or inguinal freckling (Crowe sign), cutaneous and plexiform neurofibromas</td><td>NF1</td></tr>
+   <tr><td></td><td>Pruritic pigmented papules in the interscapular area (cutaneous lichen amyloidosis)</td><td>MEN2A, especially codon 634</td></tr>
+   <tr><td></td><td>Cushingoid features: thin skin, bruising, proximal myopathy</td><td>Ectopic ACTH from the PPGL</td></tr>
+   <tr><td>Eyes</td><td>Lisch nodules (iris hamartomas, slit lamp)</td><td>NF1</td></tr>
+   <tr><td></td><td>Retinal haemangioblastoma</td><td>VHL</td></tr>
+   <tr><td></td><td>Thickened corneal nerves; everted eyelids</td><td>MEN2B</td></tr>
+   <tr><td></td><td>Hypertensive retinopathy; papilloedema</td><td>Severity or chronicity of hypertension; crisis</td></tr>
+   <tr><td>Lips and tongue</td><td>Bumpy lips, mucosal neuromas on tongue tip and lips</td><td>MEN2B (RET M918T)</td></tr>
+   <tr><td>Neck</td><td>Thyroid nodule, cervical nodes</td><td>MTC in MEN2</td></tr>
+   <tr><td></td><td>Lateral neck mass at the carotid bifurcation, pulsatile, with a bruit; moves sideways but not up and down</td><td>Carotid body PGL (Fontaine sign). Look for bilateral and multifocal tumours (SDHD).</td></tr>
+   <tr><td>Cranial nerves</td><td>IX, X, XI, XII palsies; hoarseness; palatal deviation; tongue wasting</td><td>Jugular foramen (Vernet) or hypoglossal involvement from jugular or vagal PGL</td></tr>
+   <tr><td>Ears</td><td>Red pulsatile retrotympanic mass; conductive hearing loss</td><td>Tympanic or jugular PGL (Brown and Aquino signs)</td></tr>
+   <tr><td>Cardiovascular</td><td>Signs of heart failure, S3, displaced apex, murmurs</td><td>Catecholamine cardiomyopathy</td></tr>
+   <tr><td>Abdomen</td><td>Flank or para-aortic mass (gentle), hepatomegaly, renal mass, abdominal bruit</td><td>Large PCC or PGL, liver metastasis, renal cell cancer (VHL), renal artery stenosis (NF1 vasculopathy, or a mimic)</td></tr>
+   <tr><td>Neurological</td><td>Cerebellar signs; spinal cord signs; focal deficit</td><td>VHL haemangioblastoma; spinal metastasis; stroke</td></tr>
+   <tr><td>Skeleton</td><td>Bone tenderness, kyphoscoliosis</td><td>Bone metastasis (SDHB); NF1 skeletal dysplasia</td></tr>
+   <tr><td>Bedside tests</td><td>Capillary glucose; urine dipstick for blood</td><td>Hyperglycaemia; haematuria with bladder PGL</td></tr>
+  </tbody></table></div>
+ <div class="box tip"><b>Model one-line summary for the examiner:</b> "A 28-year-old man with paroxysmal headache, sweating and palpitations, hypertension of 170/100 mmHg supine falling to 120/80 mmHg on standing, a resting tachycardia, and no syndromic stigmata. The most likely diagnosis is a catecholamine-secreting PPGL, probably noradrenergic. I would confirm it with plasma free metanephrines, localise with contrast CT, and offer germline testing."</div>
+</div></section>
+
+<section id="signs"><div class="w">
+ <h2>Eponymous and differential signs: rapid-fire</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Sign</th><th>What it is</th><th>Points to</th></tr></thead>
+  <tbody>
+   <tr><td>Fontaine sign</td><td>Neck mass mobile horizontally, fixed vertically</td><td>Carotid body tumour (adherent to bifurcation)</td></tr>
+   <tr><td>Brown sign</td><td>Red retrotympanic mass blanches or stops pulsating with positive pressure on pneumatic otoscopy</td><td>Tympanic or jugulotympanic PGL</td></tr>
+   <tr><td>Aquino sign</td><td>Retrotympanic mass blanches on ipsilateral carotid compression</td><td>Glomus tumour</td></tr>
+   <tr><td>Phelps sign (CT)</td><td>Loss of the caroticojugular spine</td><td>Jugular PGL rather than schwannoma</td></tr>
+   <tr><td>Lyre sign (imaging)</td><td>Splaying of the ICA and ECA at the bifurcation</td><td>Carotid body PGL. A vagal PGL pushes the ICA forward without splaying.</td></tr>
+   <tr><td>Salt-and-pepper (MRI)</td><td>Flow voids (pepper) with haemorrhage or slow flow (salt), on T1/T2 in lesions above about 2 cm</td><td>Head-and-neck PGL</td></tr>
+   <tr><td>Light-bulb sign (MRI)</td><td>Markedly bright on T2</td><td>Classic for PCC but seen in only about a third; not reliable</td></tr>
+   <tr><td>Crowe sign</td><td>Axillary freckling</td><td>NF1</td></tr>
+   <tr><td>Micturition syncope or spell</td><td>Paroxysm during or after voiding</td><td>Bladder-wall PGL</td></tr>
+   <tr><td>Paradoxical BP rise</td><td>BP rises after β-blocker alone</td><td>Unopposed α-vasoconstriction</td></tr>
+   <tr><td>Hypertension with orthostatic drop</td><td>Supine high, standing low</td><td>PPGL; also autonomic failure with supine hypertension (a mimic)</td></tr>
+  </tbody></table></div>
+ <h3>Shamblin classification of carotid body tumours</h3>
+ <p>Group I: small, easily dissected off the vessels. Group II: partially surrounds the vessels. Group III: encases the carotids, usually needing vascular reconstruction. The higher the group, the greater the risk of cranial nerve injury and stroke. Jugulotympanic tumours are staged by Fisch (A–D) or Glasscock–Jackson.</p>
+</div></section>
+
+<section id="ddx"><div class="w">
+ <h2>Differential diagnosis: separating mimics from the real thing</h2>
+ <h3>A. Mimics of catecholamine spells</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Condition</th><th>Discriminating clue</th><th>Test</th></tr></thead>
+  <tbody>
+   <tr><td>Panic disorder</td><td>Fear precedes symptoms; hyperventilation, paraesthesiae; BP rise modest</td><td>Normal metanephrines; psychiatric assessment</td></tr>
+   <tr><td>Labile or essential HTN, white-coat effect</td><td>No true spells; ambulatory BP variability only</td><td>ABPM; metanephrines below 2× ULN that normalise on repeat</td></tr>
+   <tr><td>Thyrotoxicosis</td><td>Persistent rather than episodic; goitre, eye signs; wide pulse pressure</td><td>TSH, FT4</td></tr>
+   <tr><td>Hypoglycaemia or insulinoma</td><td>Spells relieved by food; neuroglycopenia</td><td>Glucose during spell; 72-h fast</td></tr>
+   <tr><td>Carcinoid syndrome</td><td>Flushing (red rather than pale), diarrhoea, wheeze, right heart valve lesions</td><td>Urinary 5-HIAA</td></tr>
+   <tr><td>Mastocytosis or mast cell activation</td><td>Flushing, urticaria, hypotension rather than HTN</td><td>Serum tryptase, urinary N-methylhistamine</td></tr>
+   <tr><td>Menopausal flushes</td><td>Age, cycle irregularity, no HTN spike</td><td>FSH</td></tr>
+   <tr><td>Drugs and withdrawal</td><td>Cocaine, amphetamines, MAOI with tyramine, clonidine or β-blocker withdrawal, alcohol withdrawal</td><td>History; urine toxicology</td></tr>
+   <tr><td>Baroreflex failure</td><td>Prior neck irradiation or surgery; extreme lability with emotion</td><td>Autonomic testing</td></tr>
+   <tr><td>Autonomic dysfunction (POTS, Guillain–Barré, porphyria)</td><td>Neurological signs; abdominal pain and neuropathy in porphyria</td><td>Tilt test; nerve conduction; urine PBG</td></tr>
+   <tr><td>Intracranial lesion or raised ICP</td><td>Cushing reflex with bradycardia; focal signs</td><td>Neuroimaging</td></tr>
+   <tr><td>Renovascular HTN</td><td>Abdominal bruit, flash pulmonary oedema, AKI with ACE inhibitors</td><td>Doppler, CTA; renin</td></tr>
+   <tr><td>Pre-eclampsia</td><td>After 20 weeks, proteinuria, sustained rather than paroxysmal</td><td>Metanephrines are not raised by pre-eclampsia</td></tr>
+   <tr><td>Obstructive sleep apnoea</td><td>Nocturnal symptoms; can mildly raise normetanephrine</td><td>Polysomnography</td></tr>
+   <tr><td>Factitious</td><td>Bizarre pattern; healthcare worker</td><td>Raised catecholamines without metanephrines (exogenous adrenaline is not metabolised inside a tumour)</td></tr>
+  </tbody></table></div>
+ <h3>B. Differential of an adrenal mass (imaging)</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Lesion</th><th>Unenhanced CT</th><th>MRI and other clues</th></tr></thead>
+  <tbody>
+   <tr><td>Lipid-rich adenoma</td><td>≤10 HU, homogeneous, &lt;4 cm</td><td>Signal drop on chemical-shift (opposed-phase) imaging</td></tr>
+   <tr><td>Pheochromocytoma</td><td>&gt;10 HU (typically above 20–30), heterogeneous, cystic or necrotic change, haemorrhage</td><td>Avid enhancement; no chemical-shift drop; T2 bright in some</td></tr>
+   <tr><td>Adrenocortical carcinoma</td><td>Large (often &gt;4–6 cm), heterogeneous, calcification, invasion</td><td>Co-secretion of androgens or cortisol; IVC thrombus</td></tr>
+   <tr><td>Metastasis</td><td>&gt;10 HU, often bilateral</td><td>Known primary; FDG-avid</td></tr>
+   <tr><td>Myelolipoma</td><td>Macroscopic fat (negative HU)</td><td>Benign; diagnostic on CT</td></tr>
+   <tr><td>Cyst or pseudocyst</td><td>Water attenuation, no enhancement</td><td>Thin wall; may calcify</td></tr>
+   <tr><td>Haemorrhage</td><td>High HU acutely, no enhancement</td><td>Anticoagulation, sepsis, APS. A bleeding PCC can mimic it: check metanephrines.</td></tr>
+   <tr><td>Ganglioneuroma</td><td>Low-attenuation, homogeneous, delayed enhancement</td><td>Whorled appearance on T2</td></tr>
+   <tr><td>Lymphoma</td><td>Bilateral, homogeneous</td><td>Adrenal insufficiency; very FDG-avid</td></tr>
+  </tbody></table></div>
+ <h3>C. Differential of a lateral neck mass at the bifurcation</h3>
+ <p>Carotid body PGL (splays ICA and ECA), vagal PGL (pushes ICA forward and inward, no splaying), vagal or sympathetic chain schwannoma (no flow voids, less vascular, target sign on T2), lymph node metastasis, branchial cyst, carotid aneurysm, and a tortuous carotid. Never biopsy a suspected neck PGL.</p>
+</div></section>
+
+<section id="biochem"><div class="w">
+ <h2>Biochemistry: metanephrines first, and collected properly</h2>
+ <div class="g2">
+  <div class="box key"><h3 style="margin-top:0">Why metanephrines, not catecholamines</h3><p>Tumour cells contain COMT and metabolise catecholamines to metanephrines continuously, independent of episodic secretion. Plasma free metanephrines therefore reflect tumour mass rather than the timing of a spell. Sensitivity is above 95% for both plasma free and urinary fractionated metanephrines measured by LC-MS/MS.</p></div>
+  <div class="box"><h3 style="margin-top:0">Sampling rules</h3><ul>
+   <li>Supine for at least 30 minutes before the plasma draw, with an indwelling cannula; compare against supine reference intervals. Seated sampling with upright reference limits raises false positives.</li>
+   <li>Overnight fast; avoid caffeine, nicotine and strenuous exercise.</li>
+   <li>Use age-adjusted reference limits: normetanephrine upper limits rise with age.</li>
+   <li>24-h urine: collect with creatinine; acidified container depending on the lab.</li>
+  </ul></div>
+ </div>
+ <h3>Interpreting the result</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Result</th><th>Meaning</th><th>Next step</th></tr></thead>
+  <tbody>
+   <tr><td>Normal both metabolites</td><td>PPGL excluded for practical purposes (except silent HN or SDHx tumours, and very small ones)</td><td>Stop, unless a high-risk genotype or mass needs imaging</td></tr>
+   <tr><td>Above 3–4× ULN, or both metabolites raised</td><td>Near-diagnostic</td><td>Go straight to imaging</td></tr>
+   <tr><td>1–3× ULN, single metabolite</td><td>Grey zone; often false positive</td><td>Repeat with proper supine sampling; withdraw interfering drugs; clonidine suppression test</td></tr>
+   <tr><td>Raised methoxytyramine</td><td>Dopaminergic tumour</td><td>Suspect SDHx, extra-adrenal, larger or metastatic disease</td></tr>
+  </tbody></table></div>
+ <div class="g2">
+  <div class="box"><h3 style="margin-top:0">Clonidine suppression test</h3><p>Clonidine 300 µg orally (4.3 µg/kg); plasma normetanephrine at 0 and 3 hours. Normal: suppression by at least 40% and into the reference range. Failure to suppress supports PPGL. Useful only for raised normetanephrine; risk of hypotension and bradycardia. The glucagon stimulation test is obsolete and dangerous.</p></div>
+  <div class="box"><h3 style="margin-top:0">Interfering drugs</h3><ul>
+   <li>Pharmacodynamic (truly raise catecholamines): TCAs, SNRIs, MAOIs, phenoxybenzamine, levodopa, sympathomimetics, cocaine, amphetamines, buspirone, withdrawal of clonidine or alcohol.</li>
+   <li>Analytical (HPLC-ECD era): paracetamol, sulfasalazine (mesalazine), labetalol, sotalol, α-methyldopa. LC-MS/MS largely removes these.</li>
+   <li>Physiological stress: critical illness, OSA, heart failure, stroke. Avoid testing during acute illness.</li>
+  </ul></div>
+ </div>
+ <div class="box tip"><b>Other markers:</b> chromogranin A is non-specific (raised by PPIs, renal failure, atrophic gastritis) and adds little for diagnosis, but it is useful for silent or metastatic disease. In CKD, plasma free metanephrines remain reliable while urinary tests are not. In children, use paediatric reference limits; the EXPeRT 2025 consensus makes plasma free metanephrines plus normetanephrine the first-line test.</div>
+</div></section>
+
+<section id="genetics"><div class="w">
+ <h2>Genetics: test everyone, then think in clusters</h2>
+ <p>PPGLs are the tumours with the highest heritability: about 35–40% carry a germline pathogenic variant and a further 30–40% a somatic driver. Offer germline testing (multigene panel) to every patient. SDHB immunohistochemistry on the resected tumour flags SDH-deficiency and helps classify variants of uncertain significance.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Cluster</th><th>Genes</th><th>Biochemistry</th><th>Location and behaviour</th><th>Best PET</th></tr></thead>
+  <tbody>
+   <tr><td>1A: Krebs cycle (pseudohypoxia)</td><td>SDHA, SDHB, SDHC, SDHD, SDHAF2, FH, MDH2</td><td>Noradrenergic and/or dopaminergic</td><td>Extra-adrenal, multifocal; SDHB highest metastatic risk; SDHD multifocal HN (paternal transmission due to imprinting)</td><td>68Ga-DOTATATE</td></tr>
+   <tr><td>1B: VHL/EPAS1 (pseudohypoxia)</td><td>VHL, EPAS1 (HIF2A), EGLN1/2</td><td>Noradrenergic</td><td>Adrenal, often bilateral; VHL type 2; EPAS1 with polycythaemia</td><td>18F-FDOPA</td></tr>
+   <tr><td>2: Kinase signalling</td><td>RET, NF1, TMEM127, MAX, HRAS</td><td>Adrenergic</td><td>Adrenal, bilateral in MEN2; low metastatic risk (MAX higher)</td><td>18F-FDOPA</td></tr>
+   <tr><td>3: Wnt signalling</td><td>CSDE1, MAML3 fusions (somatic)</td><td>Mixed</td><td>Sporadic, may be aggressive</td><td>Guided by phenotype</td></tr>
+  </tbody></table></div>
+ <h3>Syndromes to know cold</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Syndrome</th><th>Gene</th><th>PPGL features</th><th>Other features</th></tr></thead>
+  <tbody>
+   <tr><td>MEN2A</td><td>RET (codon 634 highest risk)</td><td>Bilateral adrenergic PCC in about 50%</td><td>MTC (nearly all), PHPT, cutaneous lichen amyloidosis, Hirschsprung disease</td></tr>
+   <tr><td>MEN2B</td><td>RET M918T</td><td>PCC in about 50%</td><td>Aggressive early MTC, mucosal neuromas, marfanoid habitus, ganglioneuromatosis; no PHPT</td></tr>
+   <tr><td>VHL type 2</td><td>VHL</td><td>Noradrenergic PCC, bilateral; 2A low RCC risk, 2B high RCC risk, 2C PCC only</td><td>Retinal and CNS haemangioblastomas, clear-cell RCC, pancreatic NETs and cysts, endolymphatic sac tumours</td></tr>
+   <tr><td>NF1</td><td>NF1</td><td>PCC in about 1–5%, adrenergic</td><td>Café-au-lait spots, neurofibromas, Lisch nodules, GIST</td></tr>
+   <tr><td>PGL1–5</td><td>SDHD, SDHAF2, SDHC, SDHB, SDHA</td><td>HN and thoraco-abdominal PGL</td><td>GIST, RCC, pituitary adenoma (3PAs)</td></tr>
+   <tr><td>Carney triad</td><td>SDHC epimutation (not inherited)</td><td>PGL</td><td>Gastric GIST, pulmonary chondroma; young women</td></tr>
+   <tr><td>Carney–Stratakis dyad</td><td>Germline SDHx</td><td>PGL</td><td>GIST; autosomal dominant</td></tr>
+   <tr><td>Pacak–Zhuang</td><td>EPAS1 (postzygotic mosaic)</td><td>Multiple PGL</td><td>Polycythaemia, duodenal somatostatinoma, ocular abnormalities</td></tr>
+   <tr><td>HLRCC</td><td>FH</td><td>PPGL, may be metastatic</td><td>Leiomyomas of skin and uterus, aggressive papillary RCC</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="imaging"><div class="w">
+ <h2>Imaging and radiology: anatomy first, then function chosen by genotype</h2>
+ <div class="g2">
+  <div class="box key"><h3 style="margin-top:0">CT (first-line anatomical test)</h3><ul>
+   <li>Unenhanced attenuation ≤10 HU practically rules out PPGL; most PCCs measure 20–30 HU or more.</li>
+   <li>Avid enhancement; values above 130 HU in the portal-venous phase favour PCC.</li>
+   <li>Heterogeneous: cystic or necrotic centres, haemorrhage, fluid levels, calcification.</li>
+   <li>Washout is unreliable: some PCCs show adenoma-like absolute washout above 60%.</li>
+   <li>Modern non-ionic iodinated contrast is safe without α-blockade or premedication.</li>
+   <li>Scan chest, abdomen and pelvis; extend to the neck for SDHx carriers, HN symptoms or raised methoxytyramine.</li>
+  </ul></div>
+  <div class="box"><h3 style="margin-top:0">MRI (preferred in specific cases)</h3><ul>
+   <li>Use in pregnancy (no gadolinium), children, contrast allergy, HN and skull-base tumours, surgical clips, and lifelong surveillance of carriers (no radiation).</li>
+   <li>T1: iso- to hypointense; T2: hyperintense, light-bulb pattern in about a third.</li>
+   <li>No signal loss on chemical-shift imaging (lipid-poor).</li>
+   <li>HN PGL: salt-and-pepper appearance and flow voids above about 2 cm; intense early enhancement; MR angiography for vessel relationships.</li>
+   <li>Whole-body MRI is used for surveillance of SDHx carriers.</li>
+  </ul></div>
+ </div>
+ <h3>Functional imaging: which tracer for which patient</h3>
+ <p>Based on the EANM/SNMMI 2019 practice guideline and the 2024 Endocrine Reviews imaging review. Functional imaging is indicated for extra-adrenal PGL, large PCC (above about 5 cm, higher metastatic risk), raised methoxytyramine, a hereditary syndrome, suspected recurrence, staging of metastatic disease, and selection for radionuclide therapy.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Scenario</th><th>First choice</th><th>Second choice</th></tr></thead>
+  <tbody>
+   <tr><td>Sporadic pheochromocytoma</td><td>18F-FDOPA PET/CT</td><td>123I-MIBG SPECT/CT or 68Ga-DOTATATE</td></tr>
+   <tr><td>Sporadic extra-adrenal sympathetic PGL</td><td>68Ga-DOTATATE PET/CT</td><td>18F-FDOPA</td></tr>
+   <tr><td>Head-and-neck PGL</td><td>68Ga-DOTATATE PET/CT</td><td>18F-FDOPA</td></tr>
+   <tr><td>SDHx carriers (cluster 1A)</td><td>68Ga-DOTATATE PET/CT</td><td>18F-FDG (SDHB), 18F-FDOPA</td></tr>
+   <tr><td>VHL or EPAS1 (cluster 1B)</td><td>18F-FDOPA PET/CT</td><td>68Ga-DOTATATE</td></tr>
+   <tr><td>RET, NF1, MAX, TMEM127 (cluster 2)</td><td>18F-FDOPA PET/CT</td><td>123I-MIBG</td></tr>
+   <tr><td>Metastatic disease, any genotype</td><td>68Ga-DOTATATE PET/CT</td><td>18F-FDG (aggressive, SDHB), 18F-FDOPA</td></tr>
+   <tr><td>Selection for 131I-MIBG therapy</td><td>123I-MIBG scintigraphy</td><td>—</td></tr>
+   <tr><td>Selection for 177Lu-DOTATATE PRRT</td><td>68Ga-DOTATATE PET/CT</td><td>—</td></tr>
+  </tbody></table></div>
+ <div class="g2">
+  <div class="box"><h3 style="margin-top:0">Tracer biology in one line each</h3><ul>
+   <li><b>68Ga-DOTATATE / DOTATOC:</b> binds SSTR2; highest sensitivity for SDHx, HN and metastatic PGL; also the theranostic pair for 177Lu.</li>
+   <li><b>18F-FDOPA:</b> taken up by LAT1 and decarboxylated; best for PCC and cluster 1B/2. Normal adrenal uptake can confound; carbidopa premedication is debated.</li>
+   <li><b>18F-FDG:</b> glucose metabolism; very avid in SDHB (pseudohypoxic Warburg effect); prognostic.</li>
+   <li><b>123I-MIBG:</b> taken up by the noradrenaline transporter (NET); now mainly to qualify for 131I-MIBG. Block the thyroid with potassium iodide.</li>
+  </ul></div>
+  <div class="box"><h3 style="margin-top:0">Drugs that reduce MIBG uptake</h3><p>Stop before scanning where safe: labetalol, TCAs, SNRIs, reserpine, calcium-channel blockers (variable), cocaine, sympathomimetics including decongestants, antipsychotics (phenothiazines), and tramadol. Phenoxybenzamine and doxazosin do not interfere meaningfully.</p></div>
+ </div>
+ <div class="box key"><b>Never biopsy</b> a suspected PPGL, adrenal or neck: it can provoke a hypertensive crisis and haemorrhage, and the cytology is rarely decisive. Always exclude PPGL biochemically before any adrenal biopsy.</div>
+ <h3>Radiology viva phrases</h3>
+ <ul>
+  <li>"A heterogeneous, avidly enhancing left adrenal mass of 4.5 cm with an unenhanced attenuation of 38 HU and central necrosis, with no loss of signal on chemical-shift MRI. Most consistent with pheochromocytoma in this biochemical context."</li>
+  <li>"A hypervascular mass at the right carotid bifurcation splaying the ICA and ECA (lyre sign), with flow voids on T2. Carotid body paraganglioma, Shamblin II."</li>
+  <li>"Multifocal DOTATATE-avid lesions in the neck and para-aortic region in a young patient: suspect SDHD or SDHB; distinguish multifocal primaries from metastases. Metastasis means chromaffin tissue where it is normally absent, such as bone, liver, lung or nodes."</li>
+ </ul>
+</div></section>
+
+<section id="mgmt"><div class="w">
+ <h2>Management: preparation decides the outcome</h2>
+ <h3>Preoperative preparation (ES 2014 framework, with current evidence)</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Element</th><th>Practice</th></tr></thead>
+  <tbody>
+   <tr><td>α-blockade</td><td>7–14 days before surgery. Phenoxybenzamine (non-selective, irreversible; start 10 mg twice daily and titrate) or a selective α1 blocker: doxazosin, prazosin or terazosin.</td></tr>
+   <tr><td>Targets</td><td>Seated BP below 130/80 mmHg; standing systolic above 90 mmHg; heart rate 60–70 seated and 70–80 standing. Mild orthostasis and nasal stuffiness show adequate blockade.</td></tr>
+   <tr><td>Volume</td><td>High-sodium diet and fluids (about 2.5 L a day) from day 2–3 of α-blockade; some centres give IV saline the night before surgery.</td></tr>
+   <tr><td>β-blockade</td><td>Only after adequate α-blockade (at least 3–4 days), for tachycardia. Never first: unopposed α-vasoconstriction can cause a crisis or pulmonary oedema.</td></tr>
+   <tr><td>Calcium-channel blockers</td><td>Add-on for persistent HTN, or as an alternative in mild or normotensive cases (nifedipine or amlodipine).</td></tr>
+   <tr><td>Metyrosine</td><td>Inhibits tyrosine hydroxylase, the rate-limiting step of catecholamine synthesis. Use for large tumours, extensive metastatic disease or before ablation; sedation and extrapyramidal effects; limited availability in India.</td></tr>
+  </tbody></table></div>
+ <div class="g2">
+  <div class="box"><h3 style="margin-top:0">PRESCRIPT trial (JCEM 2020)</h3><p>A randomised trial at 9 Dutch centres in 134 patients, comparing phenoxybenzamine with doxazosin. Time outside the BP target during surgery did not differ (11.1% vs 12.2%). Phenoxybenzamine gave a lower haemodynamic instability score, but 30-day cardiovascular complications were similar. Conclusion: either drug is acceptable. Doxazosin causes less postoperative hypotension and reflex tachycardia, and is cheaper and easier to obtain.</p></div>
+  <div class="box"><h3 style="margin-top:0">Is α-blockade still mandatory?</h3><p>An updated meta-analysis found that routine blockade gave neither more stable intraoperative haemodynamics nor better outcomes than no blockade. A 2025 Delphi survey of 46 experts (Journal of the Endocrine Society) showed wide variation: about 20% block everyone, about half block only symptomatic patients, and about a third have stopped routine blockade. Most still use phenoxybenzamine. <b>Exam answer:</b> guidelines still recommend blockade for all functional tumours; an individualised approach is emerging in expert centres with modern anaesthesia.</p></div>
+ </div>
+ <h3>Surgery and after</h3>
+ <ul>
+  <li>Laparoscopic (transperitoneal or retroperitoneoscopic) adrenalectomy for most PCC; open surgery for large invasive tumours. PGL: open or laparoscopic depending on site.</li>
+  <li>Cortical-sparing (partial) adrenalectomy for bilateral or hereditary PCC (MEN2, VHL) to avoid lifelong steroid dependence, at the cost of a small recurrence risk.</li>
+  <li>Intraoperative: arterial line; nitroprusside, phentolamine, nicardipine or clevidipine, magnesium sulphate for hypertension; esmolol for tachycardia; vasopressors and fluids after the vein is ligated.</li>
+  <li>Postoperative: hypotension (sudden fall in catecholamines plus residual blockade), rebound hypoglycaemia (release of insulin suppression; check glucose for 24–48 h), and adrenal insufficiency after bilateral surgery.</li>
+  <li>Measure plasma metanephrines 2–6 weeks after surgery to confirm cure.</li>
+  <li>ESE 2016 guideline: annual metanephrines for at least 10 years in all patients; lifelong for high-risk patients (young age, genetic disease, large tumour, PGL).</li>
+ </ul>
+ <h3>Metastatic and advanced PPGL</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Option</th><th>Key points</th></tr></thead>
+  <tbody>
+   <tr><td>Watchful waiting</td><td>Many metastatic PPGLs are indolent; image every 3–6 months initially.</td></tr>
+   <tr><td>Debulking and local therapy</td><td>Surgery of the primary, radiofrequency or cryoablation, radiotherapy for bone disease, bone-protective agents.</td></tr>
+   <tr><td>Belzutifan (HIF-2α inhibitor)</td><td>FDA-approved 14 May 2025 for locally advanced, unresectable or metastatic PPGL in patients aged 12 and older, at 120 mg daily for adults. LITESPARK-015 (n=72, NEJM 2025): objective response 26%, median duration of response 20.4 months; about a third reduced antihypertensives. Adverse effects: anaemia, fatigue, hypoxia; teratogenic.</td></tr>
+   <tr><td>131I-MIBG</td><td>For MIBG-avid disease; high-specific-activity product (Azedra) has been discontinued in the US.</td></tr>
+   <tr><td>177Lu-DOTATATE PRRT</td><td>For SSTR-avid disease; phase 2 data, off-label; useful in SDHx.</td></tr>
+   <tr><td>Sunitinib</td><td>FIRSTMAPPP, a randomised phase 2 trial, showed improved progression-free survival over placebo.</td></tr>
+   <tr><td>Chemotherapy</td><td>CVD (cyclophosphamide, vincristine, dacarbazine) for rapid progression; temozolomide, especially in SDHB with MGMT promoter methylation.</td></tr>
+  </tbody></table></div>
+ <h3>Pathology and metastatic risk</h3>
+ <p>No single score is validated. PASS (score above 4 implies higher risk) and GAPP (well, moderately and poorly differentiated, 0–2, 3–6 and 7–10 points) are used, alongside COPP. Adverse features: size above 5–6 cm, extra-adrenal site, SDHB loss on immunohistochemistry, high Ki-67, necrosis, dopaminergic phenotype and raised methoxytyramine. Tumour cells are GATA3, tyrosine hydroxylase and chromogranin positive, keratin negative, with S100 and SOX10 sustentacular cells.</p>
+</div></section>
+
+<section id="special"><div class="w">
+ <h2>Special situations</h2>
+ <div class="g2">
+  <div class="box"><h3 style="margin-top:0">Pregnancy</h3><p>Rare but lethal for mother and fetus if missed. Think of it in hypertension before 20 weeks, paroxysms, orthostatic hypotension, or hypertension without proteinuria. Metanephrines are not raised by normal pregnancy or pre-eclampsia. Localise with MRI without gadolinium. α-block (phenoxybenzamine or doxazosin). Laparoscopic resection in the second trimester (before 24 weeks); otherwise block until fetal maturity and remove at or after caesarean section. Vaginal delivery is generally avoided.</p></div>
+  <div class="box"><h3 style="margin-top:0">Children and adolescents</h3><p>A higher proportion are hereditary (VHL, SDHx), extra-adrenal, multifocal and noradrenergic, with sustained rather than paroxysmal hypertension. The EXPeRT 2025 European consensus advises plasma free metanephrines first-line, with appropriate anatomical and functional imaging, and germline testing for all.</p></div>
+  <div class="box"><h3 style="margin-top:0">Catecholamine cardiomyopathy</h3><p>Due to direct myocyte toxicity, calcium overload and microvascular spasm. Can present as Takotsubo (apical or inverted), dilated cardiomyopathy or acute heart failure. Usually reversible after tumour removal. Avoid inotropes that worsen the surge; consider mechanical support.</p></div>
+  <div class="box"><h3 style="margin-top:0">Incidentaloma context (ESE 2023)</h3><p>No pheochromocytoma testing is needed for a homogeneous adrenal mass with unenhanced attenuation of 10 HU or less. Any mass above 10 HU needs metanephrines before surgery or biopsy, even if the patient is normotensive.</p></div>
+ </div>
+</div></section>
+
+<style>
+.vb{display:grid;gap:10px}.vb details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.vb summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;gap:10px}.vb summary::-webkit-details-marker{display:none}
+.vb summary::before{content:"+";color:var(--acc);font-weight:700;width:14px;flex:none}.vb details[open] summary::before{content:"−"}
+.vb details div{padding:0 0 14px 24px;color:var(--ink)}.vb details div p{margin:.3em 0}
+.vbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.vbar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}.vbar button:focus-visible,.vb summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.vbar input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px}
+.cat{font-size:12.5px;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:auto;flex:none;font-weight:500}
+</style>
+<section id="viva"><div class="w">
+ <h2>Viva bank: 46 questions with model answers</h2>
+ <p>Open one at a time to test yourself.</p>
+ <div class="vbar"><input id="vq" type="search" placeholder="Filter questions, e.g. MIBG, SDHB, pregnancy" aria-label="Filter viva questions"><button id="vo" type="button">Open all</button><button id="vc" type="button">Close all</button></div>
+ <div class="vb" id="vb"></div>
+</div></section>
+
+<section id="refs"><div class="w">
+ <h2>Sources</h2>
+ <ul>
+  <li>Pacak K et al. Pheochromocytoma and paraganglioma. Endotext (MDText.com). <a href="https://www.endotext.org/wp-content/uploads/pdfs/pheochromocytoma-and-paraganglioma.pdf">Endotext PDF</a>; Emergencies related to PPGL, <a href="https://ncbi.nlm.nih.gov/books/NBK279138">Endotext</a></li>
+  <li>Lenders JWM et al. Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. JCEM 2014;99:1915–42. <a href="https://pubmed.ncbi.nlm.nih.gov/24893135/">PubMed</a></li>
+  <li>Plouin PF et al. ESE clinical practice guideline for long-term follow-up of patients operated on for a PPGL. Eur J Endocrinol 2016. <a href="https://ese-hormones.org/publications/directory/ese-clinical-practice-guideline-for-long-term-follow-up-of-patients-operated-on-for-a-phaeochromocytoma-or-a-paraganglioma">ESE</a></li>
+  <li>Fassnacht M et al. ESE–ENSAT guideline on adrenal incidentalomas. Eur J Endocrinol 2023.</li>
+  <li>Mete O et al. Overview of the 2022 WHO classification of paragangliomas and pheochromocytomas. Endocr Pathol 2022;33:90–114. <a href="https://pubmed.ncbi.nlm.nih.gov/35285002/">PubMed</a></li>
+  <li>Taïeb D et al. Current and future trends in the anatomical and functional imaging of PPGL. Endocr Rev 2024;45:414. <a href="https://academic.oup.com/edrv/article/45/3/414/7516259">Endocrine Reviews</a></li>
+  <li>Taïeb D et al. EANM 2019 / SNMMI practice guideline for radionuclide imaging of PPGL. Eur J Nucl Med Mol Imaging 2019.</li>
+  <li>Carrasquillo JA et al. Imaging of pheochromocytoma and paraganglioma. J Nucl Med 2021;62:1033. <a href="https://jnm.snmjournals.org/content/62/8/1033">JNM</a></li>
+  <li>Buitenwerf E et al. PRESCRIPT: α-blockers and haemodynamic control during PPGL resection. JCEM 2020;105:2381. <a href="https://www.pubmed.gov/31714582/">PubMed</a></li>
+  <li>Preoperative α-blockade versus no blockade: updated meta-analysis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10389437">PMC</a></li>
+  <li>Preoperative management of catecholamine-producing PPGL: results from a Delphi process. J Endocr Soc 2025;9:bvaf024. <a href="https://www.endocrine.org/journals/journal-of-the-endocrine-society/preoperative-management-of-ppgls">Endocrine Society</a></li>
+  <li>Belzutifan for advanced pheochromocytoma or paraganglioma (LITESPARK-015). N Engl J Med 2025;393:2012–22. <a href="https://pubmed.ncbi.nlm.nih.gov/41124218/">PubMed</a>; <a href="https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-belzutifan-pheochromocytoma-or-paraganglioma">FDA approval</a></li>
+  <li>Kuhlen M et al. European clinical guidance for paediatric PGL: EXPeRT consensus. Eur J Endocrinol 2025;193:G113–26.</li>
+ </ul>
+ <p style="color:var(--mute);font-size:14px">Prepared for exam revision by Dr. Rohil Jain, DM Endocrinology, AIMS Kochi · @thesugardoc · knowyourhormones.in. Check doses and local reference intervals against current guidelines and your laboratory before clinical use.</p>
+</div></section>
+
+<script>
+{
+const Q=[
+["Basics","How does WHO 2022 classify pheochromocytoma?","As an intra-adrenal sympathetic paraganglioma. PPGLs are non-epithelial neuroendocrine neoplasms divided into sympathetic (mostly secretory, thoraco-abdominal-pelvic) and parasympathetic (mostly silent, head and neck) types."],
+["Basics","Why is there no 'benign' pheochromocytoma any more?","Any PPGL can metastasise and no histological feature reliably predicts behaviour, so since WHO 2017 all are regarded as malignant with variable metastatic potential. Metastasis is defined as chromaffin tissue at sites where it is normally absent (bone, liver, lung, lymph nodes). Risk is reported using tools such as PASS, GAPP and COPP plus SDHB immunohistochemistry."],
+["Basics","Is the 'rule of 10s' still valid?","No. About 35–40% carry a germline variant, extra-adrenal disease is about 15–20%, and metastatic rates exceed 10% in PGL and in SDHB carriers. Bilateral disease is common in MEN2 and VHL."],
+["Basics","Why are adrenaline-secreting tumours almost always adrenal?","PNMT, which converts noradrenaline to adrenaline, is induced by the very high cortisol concentration reaching the medulla through the intra-adrenal portal circulation. Extra-adrenal tumours lack this, so they secrete noradrenaline or dopamine."],
+["Clinical","What is the classic triad and how useful is it?","Headache, sweating and palpitations. All three occur in a minority; their combined presence with hypertension is highly specific, but the absence of the triad does not exclude PPGL, especially incidentally found or surveillance-detected tumours."],
+["Clinical","Why do patients have orthostatic hypotension despite hypertension?","Chronic vasoconstriction and pressure natriuresis shrink plasma volume; chronic catecholamine exposure desensitises adrenoceptors and blunts the baroreflex. Adrenaline-predominant tumours also vasodilate through β2 receptors."],
+["Clinical","List drugs that can precipitate a PPGL crisis.","Metoclopramide and other D2 antagonists, glucocorticoids (including dexamethasone), β-blockers given without α-blockade, TCAs, MAOIs, sympathomimetics, opioids, neuromuscular blockers such as succinylcholine, glucagon, ACTH, and tyramine-rich food with MAOIs."],
+["Clinical","How do you recognise and treat a PPGL multisystem crisis?","Labile or extreme hypertension or shock, fever above 40 °C, encephalopathy, ARDS, multi-organ failure, lactic acidosis. ICU care, IV phentolamine, nitroprusside or nicardipine, magnesium, careful fluids, vasopressors or ECMO for cardiogenic shock. Delay surgery until stable unless there is tumour haemorrhage."],
+["Clinical","Why does hyperglycaemia occur?","α2-mediated suppression of insulin secretion, β-driven glycogenolysis and gluconeogenesis, lipolysis, and peripheral insulin resistance. It often reverses after surgery, and hypoglycaemia can follow it postoperatively."],
+["Clinical","Name ectopic hormones secreted by PPGL.","ACTH (Cushing syndrome), PTHrP (hypercalcaemia), VIP (watery diarrhoea and hypokalaemia), GHRH (acromegaly), IL-6 (fever, raised CRP), and EPO (erythrocytosis)."],
+["Examination","What is the Fontaine sign?","A carotid body tumour moves from side to side but not up and down, because it is tethered to the carotid bifurcation."],
+["Examination","Distinguish the Brown and Aquino signs.","Brown sign: a retrotympanic PGL blanches or stops pulsating with positive pressure on pneumatic otoscopy. Aquino sign: the mass blanches on ipsilateral carotid compression."],
+["Examination","Which syndromic stigmata would you look for at the bedside?","NF1: café-au-lait spots, freckling, neurofibromas, Lisch nodules. MEN2B: mucosal neuromas, bumpy lips, marfanoid habitus, thickened corneal nerves. MEN2A: thyroid nodule, cutaneous lichen amyloidosis. VHL: retinal haemangioblastoma, cerebellar signs. Also Cushingoid features (ectopic ACTH) and polycythaemia (EPAS1)."],
+["Biochemistry","Why measure metanephrines instead of catecholamines?","Tumour cells contain COMT and metabolise catecholamines continuously and independently of episodic release, so metanephrines stay raised between spells. Sensitivity exceeds 95%."],
+["Biochemistry","How should plasma free metanephrines be drawn?","After 30 minutes supine with an indwelling cannula, fasting, and compared with supine and age-adjusted reference intervals, preferably by LC-MS/MS."],
+["Biochemistry","Which drugs cause false-positive results?","Pharmacodynamic: TCAs, SNRIs, MAOIs, phenoxybenzamine, levodopa, sympathomimetics, cocaine, buspirone, clonidine withdrawal. Analytical (older HPLC-ECD methods): paracetamol, sulfasalazine, labetalol, methyldopa."],
+["Biochemistry","How do you approach a normetanephrine 1.6× ULN?","Recheck sampling conditions, stop interfering drugs, repeat supine with age-specific limits, and if still raised do a clonidine suppression test. Results more than 3–4× ULN, or two raised metabolites, are near-diagnostic."],
+["Biochemistry","Describe the clonidine suppression test.","Clonidine 300 µg orally; plasma normetanephrine at 0 and 3 hours. In patients without PPGL it falls by at least 40% and into the normal range. Failure to suppress indicates autonomous secretion."],
+["Biochemistry","What is the significance of methoxytyramine?","It is the O-methylated metabolite of dopamine. A raised level indicates a dopaminergic tumour: think SDHx, head-and-neck or extra-adrenal tumours, larger size and higher metastatic risk. It is also a useful marker in follow-up."],
+["Biochemistry","Is chromogranin A useful?","Of limited diagnostic value: it is raised by PPIs, renal failure and atrophic gastritis. It helps in silent tumours, metastatic disease and monitoring."],
+["Biochemistry","Which test is preferred in CKD?","Plasma free metanephrines. Urinary tests are unreliable when renal clearance is reduced, and plasma normetanephrine rises modestly only in advanced CKD."],
+["Genetics","Who should have genetic testing?","Every patient with PPGL, using a multigene panel, because about 35–40% are germline even without a family history. Results guide surgery, imaging, metastatic risk and family screening."],
+["Genetics","Describe the molecular clusters.","Cluster 1A: Krebs cycle (SDHx, FH, MDH2), pseudohypoxic, noradrenergic or dopaminergic, extra-adrenal, higher metastatic risk. Cluster 1B: VHL, EPAS1, EGLN, noradrenergic adrenal. Cluster 2: kinase signalling (RET, NF1, TMEM127, MAX, HRAS), adrenergic adrenal. Cluster 3: Wnt (CSDE1, MAML3 fusions)."],
+["Genetics","What is special about SDHD inheritance?","Maternal imprinting: disease appears almost only when the variant is inherited from the father. Carriers often have multifocal head-and-neck PGL."],
+["Genetics","Why is SDHB the most feared gene?","It carries the highest metastatic risk among PPGL genes, with frequently extra-adrenal, noradrenergic or dopaminergic tumours that are FDG-avid. Lifelong whole-body surveillance is required."],
+["Genetics","Distinguish Carney triad from Carney–Stratakis dyad.","Carney triad: gastric GIST, pulmonary chondroma and PGL, usually in young women, due to SDHC promoter epimutation; not inherited. Carney–Stratakis dyad: GIST and PGL, autosomal dominant germline SDHx."],
+["Genetics","What is 3PAs?","The association of pituitary adenoma with PPGL, mostly in SDHx and MAX carriers."],
+["Genetics","Summarise PPGL in MEN2.","Bilateral adrenergic PCC in about half (highest with codon 634 and M918T), rarely metastatic. Always exclude PCC before thyroidectomy for MTC and before pregnancy. Cortical-sparing adrenalectomy is preferred."],
+["Imaging","What CT attenuation excludes pheochromocytoma?","An unenhanced attenuation of 10 HU or less practically excludes it. Most PCCs are above 20–30 HU, and high post-contrast values (above about 130 HU) favour PCC."],
+["Imaging","Can washout characteristics separate PCC from adenoma?","No. Some PCCs show adenoma-like absolute washout above 60%, so washout should not be used to exclude PCC; biochemistry decides."],
+["Imaging","Is iodinated contrast dangerous?","Modern non-ionic contrast does not provoke catecholamine release, so CT can be done without α-blockade."],
+["Imaging","Describe the MRI features of PCC.","Hypointense on T1, hyperintense on T2 (light-bulb sign in about a third), no signal loss on chemical-shift imaging, avid enhancement, and cystic or haemorrhagic areas."],
+["Imaging","When do you prefer MRI over CT?","Pregnancy, children, contrast allergy, head-and-neck or skull-base disease, surgical clips, and repeated surveillance of mutation carriers, to avoid radiation."],
+["Imaging","Which PET tracer would you choose for an SDHB carrier?","68Ga-DOTATATE PET/CT first; 18F-FDG as second choice, since SDHB tumours are highly FDG-avid and the uptake has prognostic value."],
+["Imaging","Which tracer is best for a sporadic adrenal pheochromocytoma or a VHL patient?","18F-FDOPA PET/CT, which performs best in cluster 1B and cluster 2 adrenal tumours."],
+["Imaging","What is the role of MIBG today?","Mainly to assess eligibility for 131I-MIBG therapy. It needs thyroid blockade with potassium iodide and withdrawal of drugs that inhibit NET uptake, such as labetalol and TCAs."],
+["Imaging","Distinguish a carotid body PGL from a vagal PGL on imaging.","Carotid body: at the bifurcation, splays the ICA and ECA (lyre sign). Vagal: higher in the carotid space, displaces the ICA forward and inward without splaying, and often causes a vagal palsy."],
+["Imaging","Should an adrenal mass suspected to be PCC be biopsied?","No. There is a risk of hypertensive crisis and bleeding, and cytology rarely helps. Always exclude PCC biochemically before any adrenal biopsy."],
+["Management","How do you prepare a patient for surgery?","α-blockade for 7–14 days (phenoxybenzamine or doxazosin), aiming for seated BP below 130/80 and standing systolic above 90 mmHg with a heart rate of 60–70 seated. High-salt diet and fluids. β-blocker only after α-blockade for tachycardia. CCB as add-on. Metyrosine for selected cases."],
+["Management","Why must α-blockade precede β-blockade?","β-blockade alone removes β2-mediated vasodilation, leaving α-mediated vasoconstriction unopposed; this can precipitate a hypertensive crisis and acute heart failure."],
+["Management","What did the PRESCRIPT trial show?","In 134 patients there was no difference in time outside the BP target (11.1% with phenoxybenzamine vs 12.2% with doxazosin). Phenoxybenzamine gave a lower instability score, but complication rates were similar. Both are acceptable."],
+["Management","Is preoperative α-blockade still mandatory?","Guidelines still recommend it for all functional PPGL. However, a meta-analysis found no outcome benefit over no blockade, and a 2025 expert Delphi showed about a third of experts no longer block routinely. An individualised approach is emerging, particularly in normotensive patients managed by experienced teams."],
+["Management","List postoperative complications to watch for.","Hypotension, rebound hypoglycaemia for 24–48 hours, adrenal insufficiency after bilateral or cortical-sparing surgery, bleeding, and persistent hypertension (residual tumour or essential hypertension)."],
+["Management","How do you follow up after surgery?","Metanephrines 2–6 weeks after surgery, then annually for at least 10 years for everyone, and lifelong for high-risk patients (young age, genetic disease, large tumour, PGL), per ESE 2016. Imaging if biochemistry rises or in silent and SDHx disease."],
+["Management","What are the treatment options for metastatic PPGL?","Active surveillance for indolent disease; surgical debulking; local ablation or radiotherapy; belzutifan (FDA 2025, LITESPARK-015 response rate 26%); 131I-MIBG or 177Lu-DOTATATE for avid disease; sunitinib (FIRSTMAPPP); CVD chemotherapy; temozolomide for SDHB."],
+["Special","How do you manage PCC in pregnancy?","Use MRI without gadolinium for localisation and α-block. Resect laparoscopically in the second trimester (before 24 weeks); otherwise continue blockade and remove the tumour at or after caesarean section. Avoid vaginal delivery and metoclopramide."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vb=document.getElementById('vb');
+vb.innerHTML=Q.map((q,i)=>`<details data-t="${esc((q[0]+' '+q[1]+' '+q[2]).toLowerCase())}"><summary><span>${i+1}. ${esc(q[1])}</span><span class="cat">${esc(q[0])}</span></summary><div><p>${esc(q[2])}</p></div></details>`).join('');
+const all=()=>vb.querySelectorAll('details');
+document.getElementById('vo').addEventListener('click',()=>all().forEach(d=>{if(!d.hidden)d.open=true}));
+document.getElementById('vc').addEventListener('click',()=>all().forEach(d=>d.open=false));
+document.getElementById('vq').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();all().forEach(d=>d.hidden=!!v&&!d.dataset.t.includes(v))});
+}
+</script>
+</body>
+</html>
