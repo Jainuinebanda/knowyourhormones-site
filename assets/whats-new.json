@@ -1,6 +1,46 @@
 {
- "updated": "2026-12-16T21:47:08Z",
+ "updated": "2026-12-17T03:19:18Z",
  "items": [
+  {
+   "u": "infographics/thyroid/",
+   "d": "2026-12-17",
+   "k": "images",
+   "n": 1,
+   "t": "Thyroid infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/female-reproductive/",
+   "d": "2026-12-17",
+   "k": "images",
+   "n": 2,
+   "t": "Female reproductive infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/diabetes/",
+   "d": "2026-12-17",
+   "k": "images",
+   "n": 9,
+   "t": "Diabetes infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/bone-mineral-and-metabolism/",
+   "d": "2026-12-17",
+   "k": "images",
+   "n": 1,
+   "t": "Bone mineral and metabolism infographics",
+   "s": "Infographics"
+  },
+  {
+   "u": "infographics/adrenal/",
+   "d": "2026-12-17",
+   "k": "images",
+   "n": 3,
+   "t": "Adrenal infographics",
+   "s": "Infographics"
+  },
   {
    "u": "exam-corner/primary-amenorrhoea-approach/",
    "d": "2026-12-17",
@@ -178,38 +218,6 @@
    "s": "Infographics"
   },
   {
-   "u": "infographics/female-reproductive/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 42,
-   "t": "Female reproductive infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/diabetes/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 2,
-   "t": "Diabetes infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/bone-mineral-and-metabolism/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 19,
-   "t": "Bone mineral and metabolism infographics",
-   "s": "Infographics"
-  },
-  {
-   "u": "infographics/adrenal/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 5,
-   "t": "Adrenal infographics",
-   "s": "Infographics"
-  },
-  {
    "u": "clinical-tools/quick-access/",
    "d": "2026-12-16",
    "k": "new",
@@ -222,14 +230,6 @@
    "k": "new",
    "t": "GLP-1 health check and consent",
    "s": "Clinical tools"
-  },
-  {
-   "u": "infographics/thyroid/",
-   "d": "2026-12-16",
-   "k": "images",
-   "n": 10,
-   "t": "Thyroid infographics",
-   "s": "Infographics"
   },
   {
    "u": "clinical-tools/thyroid-quick-opd/",
