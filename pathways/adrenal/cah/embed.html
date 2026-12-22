@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>CAH Decision Maker</title>
+<style>
+:root{
+  --bg:#0a1120;--panel:#111c33;--panel2:#182741;--line:#2a3b5c;--txt:#e9eefc;
+  --mut:#8ea3c7;--cyan:#38bdf8;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--vio:#a78bfa;--pink:#f472b6;--dim:#0d1526;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);
+  background:radial-gradient(1000px 500px at 15% -10%,#15233f,transparent),var(--bg);min-height:100vh}
+.top{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h1{margin:0;font-size:1.15rem;color:var(--cyan)}
+.top .sub{font-size:.76rem;color:var(--mut);max-width:760px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.75rem}
+.reset:hover{border-color:var(--cyan);color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 22px 60px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:940px){.wrap{grid-template-columns:1fr}}
+.rail{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.rail .seg{height:6px;flex:1;min-width:24px;border-radius:6px;background:var(--panel2)}
+.rail .seg.done{background:var(--cyan)} .rail .seg.cur{background:var(--vio);box-shadow:0 0 8px var(--vio)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qtag{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--vio);font-weight:700}
+.qtitle{font-size:1.15rem;margin:6px 0 4px;font-weight:700}
+.qhint{font-size:.8rem;color:var(--mut);margin-bottom:16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:11px;background:var(--dim);border:1.5px solid var(--line);cursor:pointer;transition:.15s;font-size:.9rem}
+.opt:hover{border-color:var(--cyan);transform:translateX(3px)}
+.opt.sel{border-color:var(--cyan);background:rgba(56,189,248,.14)}
+.opt .rb{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opt.sel .rb{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opt .sub{display:block;font-size:.72rem;color:var(--mut);margin-top:2px}
+.opt .ol{display:flex;flex-direction:column}
+.numrow{display:flex;gap:10px;margin-top:6px}
+.numrow input{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--dim);color:var(--txt);font-size:.9rem}
+.numrow input:focus{outline:none;border-color:var(--cyan)}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn.next{background:var(--cyan);color:#04263a} .btn.next:disabled{opacity:.4;cursor:not-allowed}
+.btn.back{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start;position:sticky;top:16px}
+.side h3{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--cyan)}
+.trail{list-style:none;margin:0;padding:0}
+.trail li{font-size:.78rem;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--mut)}
+.trail li b{color:var(--txt);display:block}
+.trail .ans{color:var(--cyan);font-weight:600}
+.empty{color:var(--mut);font-size:.8rem;font-style:italic}
+.dx{background:linear-gradient(135deg,#0f2136,#16294a);border:1px solid var(--cyan);border-radius:16px;padding:24px;animation:pop .3s ease}
+.dx .lead{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--grn)}
+.dx .name{font-size:1.5rem;font-weight:800;color:var(--cyan);margin:6px 0}
+.dx .cat{display:inline-block;font-size:.72rem;padding:3px 12px;border-radius:20px;border:1px solid var(--vio);color:var(--vio);margin-bottom:14px}
+.dx h4{margin:16px 0 6px;font-size:.82rem;color:var(--amb);text-transform:uppercase;letter-spacing:.5px}
+.dx p,.dx li{font-size:.85rem;line-height:1.55;color:var(--txt)}
+.dx ul{margin:4px 0;padding-left:18px;color:var(--mut)}
+.confirm{background:rgba(34,197,94,.1);border:1px solid var(--grn);border-radius:10px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.ddx{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.disc{grid-column:1/-1;font-size:.68rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.badge{display:inline-block;font-size:.62rem;padding:2px 8px;border-radius:20px;margin-left:6px}
+.b-xy{background:#0e2c46;color:#7dd3fc} .b-xx{background:#3a1830;color:#f9a8d4} .b-chr{background:#3a2e10;color:#fde68a}
+
+/* additions for this page */
+body{min-height:0}
+.wrap{grid-template-columns:minmax(0,1fr) 320px}
+@media(max-width:940px){.wrap{grid-template-columns:minmax(0,1fr);padding:14px 16px 40px}.side{position:static}}
+.top .sub{line-height:1.5}
+button{font-family:inherit}
+.reset{min-height:40px}
+button.opt{width:100%;text-align:left;color:var(--txt);font-family:inherit;min-height:48px}
+.opt:hover{transform:none}
+.opt.danger{border-color:#7f2a2a}
+.opt.danger.sel{background:rgba(239,68,68,.16);border-color:var(--red)}
+.opt.danger.sel .rb{background:var(--red);border-color:var(--red);box-shadow:none}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.qhint,.dx p,.dx li{font-size:.9rem}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 14px}
+.f label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:5px}
+.f .in{display:flex;gap:6px}
+.f input,.f select{width:100%;min-width:0;min-height:46px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--dim);color:var(--txt);font:inherit;font-size:16px}
+.f .in select{flex:0 0 96px}
+.f .conv{font-size:.76rem;color:var(--cyan);min-height:1.2em;margin-top:4px}
+.f .err,.formerr{font-size:.8rem;color:#fca5a5}
+.f.bad input{border-color:var(--red)}
+.btn{min-height:46px}
+.dx.red{border-color:var(--red);background:linear-gradient(135deg,#2a1220,#1a1a30)}
+.dx.red .name{color:#fca5a5}.dx.red .lead{color:#fca5a5}
+.dx .name{font-size:1.35rem;line-height:1.25;overflow-wrap:anywhere}
+.flag{background:rgba(245,158,11,.1);border:1px solid var(--amb);border-radius:10px;padding:10px 12px;font-size:.86rem;margin-top:10px;line-height:1.5}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.tw table{width:100%;border-collapse:collapse;font-size:.85rem}
+.tw th,.tw td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);line-height:1.45}
+.tw th{background:var(--panel2);font-weight:600}
+.tw tr:last-child td{border-bottom:0}
+.tw td b{color:var(--cyan)}
+.src{color:var(--mut);font-size:.78rem}
+.disc{font-size:.78rem;line-height:1.6}
+.disc a{color:var(--cyan)}
+.brand{font-size:.78rem;color:var(--mut)}
+.brand b{color:var(--txt)}
+@media(max-width:560px){.tw.stack thead{display:none}.tw.stack tr{display:block;padding:8px 10px;border-bottom:1px solid var(--line)}.tw.stack td{display:block;border:0;padding:2px 0}.tw.stack td:first-child{font-weight:700}.nav{flex-wrap:wrap}.nav .btn{flex:1 1 130px;padding:11px 12px}}
+@media print{body{background:#fff;color:#000}.nav,.reset,.side,.rail{display:none}.dx,.tw th{background:#fff;color:#000}.dx p,.dx li,.dx .name,.tw td b{color:#000}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Know Your Hormones: open site links in the main window, load analytics only when opened on its own */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(javascript|mailto|tel):/i.test(h))return;a.target='_top';},true);
+if(window.top===window){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-XQJ1GRNYVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XQJ1GRNYVY');}
+
+</script>
+</head>
+<body>
+<div class="top">
+  <div><h1>CAH Decision Maker</h1>
+  <div class="sub">From presentation and 17-OHP to the likely type of congenital adrenal hyperplasia, the confirming test and the steroid doses. Crisis is asked first.</div>
+  <div class="brand"><b>Dr. Rohil Jain</b> (@thesugardoc)</div></div>
+  <button class="reset" id="reset" type="button">Start over</button>
+</div>
+<div class="wrap">
+  <div><div class="rail" id="rail" aria-hidden="true"></div><div id="stage" aria-live="polite"></div></div>
+  <aside class="side"><h3>Decision trail</h3>
+    <ul class="trail" id="trail"><li class="empty">Your answers will appear here.</li></ul></aside>
+  <div class="disc">
+    <b>For education; verify doses and cut-offs against the source guideline.</b> Enter no patient identifiers. Nothing you type is stored or sent.<br>
+    <b>Formulas:</b> BSA (Mosteller) = √(height cm × weight kg ÷ 3600). 17-OHP: 1 ng/mL = 100 ng/dL; 1 ng/dL = 0.0303 nmol/L. Cortisol: 1 µg/dL = 27.59 nmol/L.<br>
+    <b>Accepted ranges:</b> age 0–100 y; weight 0.5–250 kg; height 25–220 cm; sodium 90–180 and potassium 1.5–10 mmol/L; 17-OHP 0–100,000 ng/dL; cortisol 0–200 µg/dL.<br>
+    <b>Sources:</b>
+    <b>ES 2018</b> Speiser et al., JCEM 2018;103:4043 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6456929" target="_blank" rel="noopener">full text</a>).
+    <b>Nokoff 2025</b> JCEM 110(S1):S13.
+    <b>Yang &amp; White 2025</b> JCEM 110(S1):S1.
+    <b>Engberg 2025</b> JCEM 110(S1):S37.
+    <b>Claahsen 2025</b> JCEM 110(S1):S25.
+    <b>Balagamage 2024</b> Clin Endocrinol 101:332.
+    <b>Turkish WG 2025</b> J Clin Res Pediatr Endocrinol 17(S1):12.
+    <b>Tizianel 2026</b> Front Adolesc Med 4:1919128.
+    <b>Vats 2020</b> Indian Pediatr 57:49 (<a href="https://indianpediatrics.net/jan2020/jan-49-55.htm" target="_blank" rel="noopener">full text</a>).
+    <b>Canadian table 2018</b> Int J Pediatr Endocrinol, s13633-018-0063-4, Table 3.
+    Items marked “verify” are general knowledge, not taken from these papers.<br>
+    @thesugardoc · knowyourhormones.in
+  </div>
+</div>
+<script>
+/*CORE-START*/
+const NG_TO_NMOL=0.03026, CORT=27.59;
+const LIM={age:[0,100],wt:[0.5,250],ht:[25,220],na:[90,180],k:[1.5,10],ohp:[0,100000],cort:[0,200]};
+function num(x){ if(x===undefined||x===null)return null; const s=String(x).trim().replace(/,/g,''); if(s==='')return null; return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN; }
+function toNgdl(v,u){ return u==='ngml'?v*100:u==='nmol'?v/NG_TO_NMOL:v; }
+function toUgdl(v,u){ return u==='nmol'?v/CORT:v; }
+function ageYears(v,u){ return u==='d'?v/365.25:u==='m'?v/12:v; }
+function bsa(ht,wt){ return Math.sqrt(ht*wt/3600); }
+function rng(v,k){ return v>=LIM[k][0]&&v<=LIM[k][1]; }
+function r1(x){ return Math.round(x*10)/10; }
+function band(lo,hi,unit){ const a=r1(lo),b=r1(hi); return (a===b?a:a+'–'+b)+' '+unit; }
+
+/* returns {ok,err:{field:msg},d:{...}} */
+function checkBasics(f){
+  const err={},d={};
+  const a=num(f.age); if(a===null)err.age='Enter the age.'; else if(isNaN(a))err.age='Use numbers only.';
+  else { d.age=ageYears(a,f.ageU); if(!rng(d.age,'age'))err.age='Age must be 0 to 100 years.'; }
+  const w=num(f.wt),h=num(f.ht);
+  if(w!==null){ if(isNaN(w))err.wt='Use numbers only.'; else if(!rng(w,'wt'))err.wt='Weight must be 0.5 to 250 kg.'; else d.wt=w; }
+  if(h!==null){ if(isNaN(h))err.ht='Use numbers only.'; else if(!rng(h,'ht'))err.ht='Height must be 25 to 220 cm. Enter centimetres, not metres.'; else d.ht=h; }
+  if(d.age!==undefined&&!err.age){
+    if(d.wt!==undefined){ if(d.age<28/365.25&&d.wt>7)err.wt='Over 7 kg is not plausible for a newborn. Check age and weight units.';
+      else if(d.age<1&&d.wt>16)err.wt='Over 16 kg is not plausible under 1 year. Check age and weight units.';
+      else if(d.age>=6&&d.wt<8)err.wt='Under 8 kg is not plausible at this age. Check the units.'; }
+    if(d.ht!==undefined){ if(d.age<1&&d.ht>95)err.ht='Over 95 cm is not plausible under 1 year. Check age and height units.';
+      else if(d.age>=6&&d.ht<75)err.ht='Under 75 cm is not plausible at this age. Check the units.'; }
+  }
+  d.grown = f.grown==='yes' || (d.age>=18 && f.grown!=='no');
+  if(f.grown==='yes'&&d.age<10)err.grown='Growth cannot be complete under 10 years.';
+  if(d.wt&&d.ht&&!err.wt&&!err.ht)d.bsa=bsa(d.ht,d.wt);
+  return {ok:!Object.keys(err).length,err,d};
+}
+function checkLabs(f){
+  const err={},d={};
+  const g=(k,lbl)=>{ const v=num(f[k]); if(v===null)return; if(isNaN(v)){err[k]='Use numbers only.';return;} if(!rng(v,k)){err[k]=lbl;return;} d[k]=v; };
+  g('na','Sodium must be 90 to 180 mmol/L.'); g('k','Potassium must be 1.5 to 10 mmol/L.');
+  [['b','basal'],['s','stim']].forEach(([k,n])=>{ const v=num(f[k]); if(v===null)return; if(isNaN(v)){err[k]='Use numbers only.';return;}
+    const x=toNgdl(v,f.ohpU); if(!rng(x,'ohp')){err[k]='Outside 0 to 100,000 ng/dL (0 to 3,026 nmol/L). Check the unit.';return;} d[n]=x; });
+  const c=num(f.cort); if(c!==null){ if(isNaN(c))err.cort='Use numbers only.'; else { const x=toUgdl(c,f.cortU); if(!rng(x,'cort'))err.cort='Outside 0 to 200 µg/dL. Check the unit.'; else d.cort=x; } }
+  if(d.basal!==undefined&&d.stim!==undefined&&d.stim<d.basal*0.8)err.s='The stimulated value is well below the basal one. Check that the two were not swapped.';
+  if(d.cort!==undefined&&d.stim===undefined)err.cort='This box is for cortisol 60 min after cosyntropin. Enter the stimulated 17-OHP as well.';
+  d.bp=f.bp||'unk'; d.steroid=f.steroid==='yes';
+  return {ok:!Object.keys(err).length,err,d};
+}
+const NEO=28/365.25;
+function salt(d){ /* general laboratory limits, marked verify on the page */
+  const kHi=d.age<NEO?6.0:5.5; const lowNa=d.na!==undefined&&d.na<135, hiK=d.k!==undefined&&d.k>kHi;
+  return {known:d.na!==undefined||d.k!==undefined,lowNa,hiK,any:lowNa||hiK}; }
+/* returns result key */
+function classify(d){
+  const s=salt(d), has=d.basal!==undefined||d.stim!==undefined;
+  const peak=Math.max(d.basal===undefined?-1:d.basal,d.stim===undefined?-1:d.stim);
+  const infant=d.age<1;
+  if(!has) return (infant&&(s.any||d.pres==='salt'||d.pres==='genital'||d.pres==='screen'))?'treat_pending':'send_ohp';
+  if(d.pres==='genital'&&d.gen==='xy'&&peak>=1000&&d.bp!=='high')return 'xy_high';
+  if(peak>10000){ if(d.bp==='high'||(d.k!==undefined&&d.k<3.5))return 'classic_htn'; if(s.any)return 'classic_sw'; if(d.age<21/365.25+1e-9||(infant&&!s.known))return 'classic_undeclared'; return 'classic_sv'; }
+  if(d.bp==='high'||(d.k!==undefined&&d.k<3.5)){
+    if(d.pres==='htn')return d.vir==='yes'?'oh11':'oh17';
+    if(d.pres==='genital')return d.gen==='xy'?'oh17':d.gen==='xx'?'oh11':'rare'; if(d.pres==='pubarche'||d.pres==='woman')return 'oh11'; }
+  if(d.pres==='htn')return peak>=1000?'nc_htn':(d.vir==='yes'?'oh11':'oh17');
+  if(infant){
+    if(peak>=1000)return 'infant_grey';
+    if(d.pres==='genital')return 'rare';
+    if(s.any||d.pres==='salt')return 'salt_other';
+    if(d.basal!==undefined&&d.stim===undefined&&peak>=200)return 'infant_grey';
+    return 'screen_neg';
+  }
+  if(d.pres==='genital'&&peak<1000)return 'rare';
+  if(d.pres==='salt'&&peak<1000)return 'salt_other';
+  if(peak>=1000)return s.any?'nc_salt':'nc';
+  if(d.stim!==undefined)return 'nc_out';
+  if(peak>200)return 'acth';
+  return 'nc_unlikely';
+}
+/* parenteral stress dose: ES 2018 Table 4 names the groups; the age limits are this tool's mapping */
+function parenteral(age){ return age<6?25:age<12?50:100; }
+function doses(d,ctx){
+  const R=[],m=d.bsa,neo=d.age<NEO,inf=d.age<1,g=!d.grown;
+  if(ctx!=='nc'){
+   if(g){
+    if(neo)R.push(['Hydrocortisone, starting','20–30 mg/m²/day in 3–4 doses (15–20 if no symptoms), then reduce quickly',m?band(15*m,20*m,'mg/day')+' if no symptoms; '+band(20*m,30*m,'mg/day')+' if symptomatic':null,'Turkish WG 2025']);
+    R.push(['Hydrocortisone, maintenance','10–15 mg/m²/day in 3 doses'+(inf?'; avoid staying above 20 mg/m²/day':d.age>=10?'; avoid going above 15–17 mg/m²/day':''),m?band(10*m,15*m,'mg/day')+', about '+band(10*m/3,5*m,'mg per dose'):null,'ES 2018 Table 2']);
+   } else R.push(['Hydrocortisone, maintenance','15–25 mg/day in 2–3 doses (fixed dose, growth complete)','15–25 mg/day','ES 2018 Table 3'],['Alternatives when growth is complete','Prednisolone 4–6 mg/day in 2 doses; prednisone 5–7.5 mg/day in 2 doses; dexamethasone 0.25–0.5 mg once daily (never when pregnant or trying to conceive)','As stated','ES 2018 Table 3; Engberg 2025']);
+   if(ctx!=='htn'){
+    R.push(['Fludrocortisone',(neo?'0.1–0.2 mg/day (Turkish WG) within the ES range of ':'')+'0.05–0.2 mg/day in 1–2 doses'+(inf?'; give to every infant with classic CAH':'; when mineralocorticoid is needed, titrate to BP and renin'),neo?'0.1–0.2 mg/day':'0.05–0.2 mg/day','ES 2018 Tables 2 and 3'+(neo?'; Turkish WG 2025':'')]);
+    if(inf)R.push(['Sodium chloride','1–2 g/day (17–34 mmol/day) divided across feeds, until on table food','1–2 g/day','ES 2018 Table 2']);
+   }
+   if(g)R.push(['Sick day, oral','30–50 mg/m²/day divided every 6 h',m?band(30*m,50*m,'mg/day')+', about '+band(30*m/4,50*m/4,'mg every 6 h'):null,'Nokoff 2025 Table 1']);
+   else R.push(['Sick day, oral','Fever above 38 °C: double the daily dose. Above 39 °C, vomiting or diarrhoea: triple','Double or triple usual dose','Engberg 2025 Table 2']);
+   const p=parenteral(d.age);
+   R.push(['Emergency injection (IM or IV)','25 mg infant or preschool; 50 mg school age; 100 mg adult. Later IV doses: one quarter of the first dose every 6 h',p+' mg now, then '+(p/4)+' mg IV every 6 h','ES 2018 Table 4']);
+  }
+  return R;
+}
+/*CORE-END*/
+
+/* ---------- questions ---------- */
+const A={f:{ageU:'y',ohpU:'ngdl',cortU:'ug'},p:{}}; let path=[],cur='q_crisis';
+const merged=()=>Object.assign({},checkBasics(A.f).d,checkLabs(A.f).d,{pres:A.p.q_pres,vir:A.p.q_vir,gen:A.p.q_gen});
+const Q={
+ q_crisis:{tag:'Step 1: safety',type:'choice',read:'Unstable now?',title:'Is the patient unwell right now?',hint:'Vomiting, drowsiness, shock, low glucose, or low sodium with high potassium. In a baby, think of salt-wasting crisis from day 7 to about day 20 of life (Nokoff 2025).',
+  opts:[{v:'yes',t:'Yes, possible adrenal crisis',s:'Go straight to emergency treatment',c:'danger'},{v:'no',t:'No, stable'}],next:()=>A.p.q_crisis==='yes'?'R:crisis':'q_basic'},
+ q_basic:{tag:'Step 2: patient',type:'basic',read:'Patient',title:'Age and size',hint:'Weight and height are needed only for doses per m². Leave them blank to see the diagnosis alone.',next:()=>'q_pres'},
+ q_pres:{tag:'Step 3: presentation',type:'choice',read:'Presentation',title:'Why are you thinking of CAH?',
+  opts:()=>{const a=checkBasics(A.f).d.age; const o=[];
+   if(a<1)o.push({v:'screen',t:'Positive newborn screen'});
+   o.push({v:'genital',t:'Atypical genitalia'},{v:'salt',t:'Salt loss, now stable',s:'Low sodium, high potassium, poor weight gain or previous crisis'});
+   if(a>=1&&a<12)o.push({v:'pubarche',t:'Early pubic hair, fast growth or virilisation'});
+   if(a>=10)o.push({v:'woman',t:'Hirsutism, irregular periods or infertility in a female'},{v:'man',t:'Testicular mass or infertility in a male'});
+   o.push({v:'htn',t:'High BP or low potassium with abnormal virilisation or puberty'},{v:'known',t:'Known 21-hydroxylase deficiency',s:'Doses, sick day, surgery or pregnancy'}); return o;},
+  next:()=>({known:'q_known',genital:'q_gen',htn:'q_vir'})[A.p.q_pres]||'q_labs'},
+ q_gen:{tag:'Step 4: genitalia',type:'choice',read:'Genitalia',title:'Which pattern?',hint:'Non-palpable gonads in a baby who looks male means 46,XX CAH until proved otherwise. Send a karyotype and pelvic ultrasound.',
+  opts:[{v:'xx',t:'Virilised, 46,XX or gonads not palpable'},{v:'xy',t:'Under-virilised, 46,XY'},{v:'unk',t:'Karyotype awaited, gonads palpable or uncertain'}],next:()=>'q_labs'},
+ q_vir:{tag:'Step 4: androgen effect',type:'choice',read:'Androgens',title:'Is there virilisation?',hint:'This separates the two hypertensive forms of CAH (Yang & White 2025, Table 1).',
+  opts:[{v:'yes',t:'Yes: virilised, early pubarche or hirsutism'},{v:'no',t:'No: absent puberty, sparse body hair or under-virilised 46,XY'}],next:()=>'q_labs'},
+ q_labs:{tag:'Step 5: results',type:'labs',read:'Results',title:'Laboratory results',hint:'Draw 17-OHP before 8 AM, by LC-MS/MS if possible (ES 2018, rec 3.2), and in the follicular phase in women (Balagamage 2024). Leave blank what you do not have.',next:()=>'R:'+classify(merged())},
+ q_known:{tag:'Step 4: what do you need?',type:'choice',read:'Need',title:'What do you need today?',
+  opts:[{v:'dose',t:'Usual doses and monitoring'},{v:'sick',t:'Fever, vomiting or other illness'},{v:'surgery',t:'Surgery or anaesthesia'},{v:'preg',t:'Pregnancy or trying to conceive'}],next:()=>'R:k_'+A.p.q_known},
+};
+const SRC=t=>`<span class="src"> (${t})</span>`;
+const CLASSIC_NEXT=(sw)=>['Start hydrocortisone and fludrocortisone; do not wait for genotype.','In a baby add oral salt; check weight, sodium, potassium and glucose often.'+SRC('ES 2018 Table 2'),'46,XX with atypical genitalia: multidisciplinary team, Prader stage and pelvic ultrasound. Discuss surgery without hurry.','CYP21A2 genotyping with copy-number testing if results are equivocal or for counselling; test both parents.'+SRC('ES 2018 rec 3.4; Nokoff 2025'),'Teach sick-day rules, give an emergency injection kit and a steroid card before discharge.'+SRC('ES 2018 recs 4.9–4.11')];
+const R={
+ crisis:{red:1,name:'Treat as adrenal crisis now',cat:'Emergency',because:'Give hydrocortisone without waiting for results. If it causes no delay, first draw glucose, sodium, potassium, 17-OHP, cortisol, ACTH and renin.',confirm:'Clinical response. Confirm the cause once stable.',
+  next:['<b>Child, hydrocortisone:</b> 50–100 mg/m² IV or IM at once, then 50–100 mg/m²/day divided every 6 h.'+SRC('Canadian table 2018'),'<b>No height or BSA?</b> 25 mg infant or preschool, 50 mg school age, 100 mg adult; then one quarter of that dose IV every 6 h.'+SRC('ES 2018 Table 4'),'<b>Child, fluid:</b> 0.9% saline 20 mL/kg fast; repeat up to 60 mL/kg in the first hour for shock.'+SRC('Canadian table 2018'),'<b>Child, low glucose:</b> dextrose 0.5–1 g/kg, which is 5–10 mL/kg of 10% dextrose.'+SRC('Canadian table 2018'),'<b>Adult, fluid:</b> 1 litre 0.9% saline in the first hour, then by haemodynamics.'+SRC('verify: from general adrenal crisis guidance'),'<b>High potassium:</b> ECG and cardiac monitor. Saline and hydrocortisone usually correct it; treat ECG changes by your hyperkalaemia protocol.'+SRC('verify'),'Look for the trigger: infection, vomiting, missed doses, surgery.'],
+  ddx:'Sepsis, pyloric stenosis (low potassium and alkalosis, not high potassium), congenital heart disease, inborn error of metabolism, pseudohypoaldosteronism, adrenal hypoplasia or haemorrhage (verify).',calc:'crisis'},
+ treat_pending:{name:'Probable classic CAH: treat while 17-OHP is pending',cat:'Infant, result awaited',because:'An infant with this presentation can decompensate within days. Blood should be drawn first, then treatment should not wait.',confirm:'Serum 17-OHP (LC-MS/MS) with sodium, potassium, glucose, cortisol, renin. A value above 10,000 ng/dL (300 nmol/L) is diagnostic.',next:['Take the 17-OHP sample before the first steroid dose.'+SRC('Vats 2020'),'Start hydrocortisone, fludrocortisone and salt at the doses below if the baby is unwell, has abnormal electrolytes or is virilised.','Recheck electrolytes and weight daily until stable.','Karyotype and pelvic ultrasound if genitalia are atypical or gonads are not palpable.'],ddx:'Sepsis, renal tract disease with secondary pseudohypoaldosteronism, adrenal hypoplasia, StAR or 3β-HSD deficiency.',dose:'full'},
+ send_ohp:{name:'Send a 17-OHP to decide',cat:'More information needed',because:'17-OHP is the pivot of this pathway and no value was entered.',confirm:'17-OHP before 8 AM, LC-MS/MS, follicular phase in women, off glucocorticoids.',next:['Add androstenedione, testosterone, sodium, potassium and renin.','Above 200 ng/dL (6 nmol/L): cosyntropin test. Above 1,000 ng/dL (30 nmol/L): 21-hydroxylase deficiency likely.'+SRC('Balagamage 2024')],ddx:'PCOS, premature adrenarche, androgen-secreting tumour, Cushing syndrome.'},
+ classic_sw:{name:'Classic 21-hydroxylase deficiency, salt-wasting',cat:'CYP21A2 · autosomal recessive',because:'17-OHP is above 10,000 ng/dL (300 nmol/L), with low sodium or high potassium showing aldosterone deficiency.'+SRC('Nokoff 2025; Yang & White 2025'),confirm:'Repeat 17-OHP by LC-MS/MS with renin. Genotype for counselling.',next:CLASSIC_NEXT(1),ddx:'11β-hydroxylase deficiency (high 11-deoxycortisol, high BP); 3β-HSD or POR deficiency (17-OHP usually lower).',dose:'full'},
+ classic_undeclared:{name:'Classic 21-hydroxylase deficiency, salt status not yet clear',cat:'Treat as salt-wasting',because:'17-OHP is above 10,000 ng/dL (300 nmol/L). Normal or missing electrolytes this early do not exclude salt-wasting, because crisis typically appears from day 7 to about day 20.'+SRC('Nokoff 2025'),confirm:'Sodium, potassium and renin now and repeatedly over the first weeks.',next:CLASSIC_NEXT(1),ddx:'Simple virilising form; false rise from prematurity or illness if the sample was not LC-MS/MS.',dose:'full'},
+ classic_sv:{name:'Classic 21-hydroxylase deficiency, probably simple virilising',cat:'CYP21A2 · autosomal recessive',because:'17-OHP is above 10,000 ng/dL (300 nmol/L) without evident salt loss.'+SRC('Nokoff 2025; Balagamage 2024'),confirm:'Renin (a raised value shows hidden mineralocorticoid need), then genotype.',next:['Start hydrocortisone; add fludrocortisone if renin is raised or in any infant.','Bone age, height velocity and pubertal stage. Look for central precocious puberty.','Males: examine testes and plan ultrasound for adrenal rest tumours.','Genotype for counselling; screen siblings.','Teach sick-day rules, injection kit and steroid card.'+SRC('ES 2018 recs 4.7–4.11')],ddx:'11β-hydroxylase deficiency; virilising adrenal tumour.',dose:'full'},
+ classic_htn:{name:'17-OHP in the classic range, but BP or potassium does not fit',cat:'Resolve before labelling',because:'17-OHP above 10,000 ng/dL points to 21-hydroxylase deficiency, but untreated disease does not cause high BP or low potassium. 11β-hydroxylase deficiency can raise 17-OHP and be mistaken for it.'+SRC('Yang & White 2025, Table 1'),confirm:'11-deoxycortisol, DOC, renin and aldosterone by LC-MS/MS; CYP11B1 and CYP21A2 genotype.',next:['If already on fludrocortisone, over-treatment is the likely cause: check renin and reduce the dose.'+SRC('Nokoff 2025, Table 2'),'If untreated, hold fludrocortisone until 11-deoxycortisol is back, unless there is salt loss.','Give hydrocortisone cover meanwhile.'],ddx:'11β-hydroxylase deficiency; over-treated 21-hydroxylase deficiency.',dose:'htn'},
+ oh11:{name:'Suspect 11β-hydroxylase deficiency',cat:'CYP11B1 · hypertensive, virilising',because:'Virilisation with high BP or low potassium. DOC accumulates and acts as a mineralocorticoid.'+SRC('Yang & White 2025, Table 1'),confirm:'Very high 11-deoxycortisol and DOC, low renin; CYP11B1 genotype.',next:['Full adrenocortical profile, basal and 60 min after cosyntropin.'+SRC('ES 2018 rec 3.3'),'Hydrocortisone lowers ACTH, DOC and androgens. Do not give fludrocortisone.','Treat residual hypertension and check for end-organ damage.','Boys: screen for testicular adrenal rest tumours, reported in up to 40%.'+SRC('Tizianel 2026')],ddx:'Virilising adrenal tumour, Cushing syndrome with androgen excess, primary aldosteronism plus PCOS.',dose:'htn'},
+ oh17:{name:'Suspect 17α-hydroxylase / 17,20-lyase deficiency',cat:'CYP17A1 · hypertensive, sex-steroid deficient',because:'High BP or low potassium with absent puberty or under-virilisation. Corticosterone covers glucocorticoid need, so crisis is unusual.'+SRC('Yang & White 2025, Table 1'),confirm:'High DOC, corticosterone and progesterone; low renin, androgens and oestrogens; karyotype; CYP17A1 genotype.',next:['Physiological glucocorticoid to suppress DOC; avoid over-treatment.','Sex-steroid replacement at the age of puberty.','46,XY: gonadal management with the DSD team.','Treat residual hypertension; a mineralocorticoid antagonist is logical (verify).'],ddx:'Complete androgen insensitivity (normal BP), 46,XY or 46,XX gonadal dysgenesis, apparent mineralocorticoid excess.'},
+ nc_htn:{name:'Raised 17-OHP with hypertension: separate 11β-OHD from non-classic 21-OHD',cat:'Resolve before labelling',because:'17-OHP of 1,000–10,000 ng/dL suggests non-classic 21-hydroxylase deficiency, but that does not cause hypertension by itself.',confirm:'11-deoxycortisol, DOC, androstenedione and renin after cosyntropin.',next:['High 11-deoxycortisol: treat as 11β-hydroxylase deficiency.','Normal 11-deoxycortisol: non-classic 21-hydroxylase deficiency with coincident hypertension; work up the hypertension separately.'],ddx:'Primary aldosteronism, obesity-related hypertension with PCOS, Cushing syndrome.'},
+ infant_grey:{name:'Indeterminate 17-OHP in an infant',cat:'Do not label yet',because:'Values between normal and 10,000 ng/dL are seen with prematurity, illness, early sampling, milder 21-hydroxylase deficiency and other enzyme defects.',confirm:'Cosyntropin 0.25 mg IV (0.125 mg if very low birth weight), baseline and 60 min, with a full adrenocortical profile.'+SRC('ES 2018 rec 3.3; Nokoff 2025'),next:['Do the test after the first 24–48 h of life.'+SRC('ES 2018'),'Follow weight, sodium and potassium closely until resolved. If unwell or electrolytes are abnormal, sample and treat.','Preterm: repeat the 17-OHP; use gestation-specific limits.','Virilised 46,XX baby: genotype early.'],ddx:'Prematurity, sepsis, 11β-OHD, 3β-HSD deficiency, POR deficiency, non-classic 21-OHD.'},
+ screen_neg:{name:'Classic 21-hydroxylase deficiency unlikely',cat:'Infant',because:'17-OHP is below 1,000 ng/dL without salt loss or atypical genitalia.',confirm:'Clinical follow-up. Repeat if the sample was before 24 h of life, the baby is preterm, or antenatal steroids were given.',next:['Tell parents that a normal screen does not exclude non-classic or rarer forms.'+SRC('Nokoff 2025'),'Return at once for vomiting, lethargy or poor weight gain.'],ddx:'Transient rise from prematurity or stress.'},
+ salt_other:{name:'Salt loss without a high 17-OHP: look beyond 21-hydroxylase',cat:'Not 21-hydroxylase deficiency',because:'17-OHP below 1,000 ng/dL makes classic 21-hydroxylase deficiency very unlikely as the cause of salt loss.',confirm:'Cortisol, ACTH, renin, aldosterone and a cosyntropin test with full profile.',next:['Low cortisol, all steroids low: StAR or CYP11A1 deficiency, adrenal hypoplasia.','High 17-OH-pregnenolone and DHEA: 3β-HSD deficiency.','Normal cortisol, low aldosterone, high renin: aldosterone synthase deficiency (CYP11B2).'+SRC('Yang & White 2025, Table 1'),'Normal cortisol, high aldosterone: pseudohypoaldosteronism; get urine culture and renal ultrasound (verify).','If unwell, cover with hydrocortisone after sampling.'],ddx:'Autoimmune adrenalitis in older children and adults, renal salt loss, gastroenteritis.'},
+ rare:{name:'Atypical genitalia, 17-OHP not diagnostic: rarer CAH or non-CAH DSD',cat:'Widen the search',because:'21-hydroxylase deficiency severe enough to alter genitalia normally gives a very high 17-OHP.',confirm:'Karyotype, cosyntropin test with full adrenocortical profile, pelvic ultrasound.',next:['Under-virilised 46,XY: 17α-hydroxylase, 3β-HSD, StAR or POR deficiency.','Virilised 46,XX: 11β-hydroxylase, 3β-HSD or POR deficiency; also ask about maternal virilisation (POR, aromatase).'+SRC('Yang & White 2025, Table 1'),'Skeletal signs of Antley-Bixler syndrome point to POR deficiency.','Use the <a href="../../pediatric-approach/dsd/" style="color:var(--cyan)">DSD pathway</a> for non-CAH causes.'],ddx:'Androgen insensitivity, 5α-reductase deficiency, gonadal dysgenesis, ovotesticular DSD.'},
+ xy_high:{name:'High 17-OHP in an under-virilised 46,XY infant: not simple 21-hydroxylase deficiency',cat:'Suspect POR or 3β-HSD deficiency',because:'21-hydroxylase deficiency does not under-virilise a 46,XY baby. POR and 3β-HSD deficiency can cause atypical genitalia in both sexes.'+SRC('Yang & White 2025, Table 1'),confirm:'Full adrenocortical profile after cosyntropin: progesterone and pregnenolone (POR); 17-OH-pregnenolone and DHEA (3β-HSD). Then genotype.',next:['Recheck the karyotype and that the sample was LC-MS/MS.','Watch sodium, potassium and glucose; treat as adrenal insufficiency if unwell.','Look for skeletal signs of Antley-Bixler syndrome (POR).','Involve the DSD team.'],ddx:'46,XX baby with wrong or awaited karyotype; coincident hypospadias with 21-hydroxylase deficiency.',dose:'full'},
+ nc:{name:'Non-classic 21-hydroxylase deficiency',cat:'CYP21A2 · mild form',because:'Basal or stimulated 17-OHP is 1,000–10,000 ng/dL (30–300 nmol/L).'+SRC('Balagamage 2024'),confirm:'CYP21A2 genotype. If only a basal value is available, do the cosyntropin test and measure cortisol with it.',next:null,ddx:'Late-diagnosed simple virilising CAH, 11β-hydroxylase deficiency, PCOS, androgen-secreting tumour (rapid onset, very high testosterone).',nc:1},
+ nc_salt:{name:'17-OHP in the non-classic range, but with abnormal electrolytes',cat:'Does not fit non-classic CAH',because:'Non-classic disease keeps enough aldosterone to prevent salt loss.'+SRC('Balagamage 2024'),confirm:'Repeat electrolytes on an unhaemolysed sample; renin, aldosterone, cortisol; ask about steroids taken before sampling, which lower 17-OHP.',next:['If confirmed, manage as classic CAH until proved otherwise and genotype.','Check renal function and drugs (ACE inhibitor, spironolactone, trimethoprim) (verify).'],ddx:'Partly treated classic CAH, other primary adrenal insufficiency, renal disease.',dose:'full'},
+ acth:{name:'Borderline 17-OHP: do a cosyntropin test',cat:'200–1,000 ng/dL (6–30 nmol/L)',because:'A basal value above 200 ng/dL needs a stimulated 17-OHP with cortisol.'+SRC('Balagamage 2024; ES 2018 rec 3.3'),confirm:'Cosyntropin 0.25 mg IV; 17-OHP and cortisol at 0 and 60 min.',next:['Stimulated above 1,000 ng/dL (30 nmol/L): non-classic 21-hydroxylase deficiency; genotype.','Stimulated above 10,000 ng/dL (300 nmol/L): classic.','Stimulated cortisol below 14–18 µg/dL (400–500 nmol/L): needs stress cover.'+SRC('ES 2018 rec 5.6'),'Woman: repeat in the follicular phase, because luteal progesterone raises 17-OHP (verify).'],ddx:'Heterozygous carrier, PCOS, luteal-phase sample, premature adrenarche.'},
+ nc_out:{name:'21-hydroxylase deficiency not supported',cat:'Stimulated 17-OHP below 1,000 ng/dL',because:'The stimulated value is below the 1,000 ng/dL (30 nmol/L) threshold. Carriers fall in this range and cannot be told apart from unaffected people biochemically.'+SRC('Balagamage 2024; Korula 2022'),confirm:'Genotype only if suspicion stays high or for partner counselling.',next:['Work up the presenting problem: PCOS, premature adrenarche, tumour, Cushing syndrome.','Rapid virilisation or very high testosterone or DHEAS: image adrenals and ovaries.'],ddx:'Heterozygote; steroid taken before the test (falsely low).'},
+ nc_unlikely:{name:'Non-classic 21-hydroxylase deficiency unlikely',cat:'Basal 17-OHP 200 ng/dL or less',because:'An early-morning 17-OHP at or below 200 ng/dL (6 nmol/L) is under the threshold for a cosyntropin test.'+SRC('Balagamage 2024'),confirm:'Check that it was drawn before 8 AM and off steroids. Some adults with non-classic CAH have a low morning value, so stimulate if the picture is severe or unusually early.'+SRC('Balagamage 2024'),next:['Work up other causes of the presentation.'],ddx:'PCOS, idiopathic hirsutism, premature adrenarche, tumour, Cushing syndrome; in men, Leydig cell tumour or primary testicular disease.'},
+ k_dose:{name:'Maintenance and monitoring',cat:'Known 21-hydroxylase deficiency',because:'Aim for normal growth and near-normal androgens, not a normal 17-OHP. A normal 17-OHP usually means over-treatment.'+SRC('ES 2018 rec 4.17; Nokoff 2025'),confirm:'17-OHP, androstenedione, testosterone and renin at a fixed time relative to the dose.',next:['Visits: often in the first 3 months, every 3 months to 18 months of age, then every 4 months; yearly in adults.'+SRC('ES 2018 recs 4.12, 4.15'),'Bone age yearly after 2 years of age until near-adult height.'+SRC('Nokoff 2025'),'Fast growth, virilisation, high androstenedione: more glucocorticoid, after checking adherence. Slow growth, weight gain, striae, suppressed androgens: less.','High BP or suppressed renin: reduce fludrocortisone or salt.'+SRC('Nokoff 2025, Table 2'),'Males: testicular ultrasound every 1–2 years.'+SRC('ES 2018, expert opinion'),'Crinecerfont is FDA-approved from 4 years of age as an add-on; confirm availability in India before discussing it.'],ddx:'High 17-OHP: missed or late dose, sample before the morning dose, growth, intercurrent illness.',dose:'full'},
+ k_sick:{name:'Sick-day plan',cat:'Known 21-hydroxylase deficiency',because:'ES 2018 rec 4.7 advises more glucocorticoid for fever above 38.5 °C, gastroenteritis with dehydration, major surgery and major trauma. It advises against it for everyday stress, minor illness and routine exercise (rec 4.8).',confirm:'If drowsy, in shock or vomiting repeatedly, use the crisis branch.',next:['Fever above 38 °C: double the daily dose. Above 39 °C, vomiting or diarrhoea: triple.'+SRC('Engberg 2025, Table 2'),'Children: 30–50 mg/m²/day divided every 6 h is the per-m² equivalent.'+SRC('Nokoff 2025'),'Cannot keep tablets down: give the emergency injection and go to hospital.','Offer sugar-containing fluids and salt; children can become hypoglycaemic.','Fludrocortisone stays the same.','Return to the usual dose when recovered, usually in 2–3 days.'+SRC('Canadian table 2018')],ddx:'Note the two fever limits: ES 2018 uses 38.5 °C, Engberg 2025 uses 38 °C. Agree one with the family.',dose:'full'},
+ k_surgery:{name:'Peri-operative cover',cat:'Known 21-hydroxylase deficiency',because:'Major surgery needs stress dosing.'+SRC('ES 2018 rec 4.7'),confirm:'Tell the anaesthetist; check sodium, potassium and glucose before surgery.',next:['Child, major surgery with general anaesthesia: hydrocortisone 50 mg/m² IV at induction, then 50–100 mg/m²/day divided every 6 h.','Child, minor to moderate surgery: 50 mg/m² IM or IV, or double to triple the usual dose.','Run dextrose-containing saline while fasting; monitor glucose.'+SRC('Canadian table 2018'),'Adult: 100 mg IV, then 25 mg IV every 6 h.'+SRC('ES 2018 Table 4'),'Taper quickly to the usual oral dose as intake returns.'],ddx:'Post-operative hypotension is adrenal crisis until proved otherwise.',dose:'full',calc:'surg'},
+ k_preg:{name:'Pregnancy and preconception',cat:'Known 21-hydroxylase deficiency',because:'Most women who want children can conceive. Raised follicular progesterone is a treatable cause of failure.'+SRC('Engberg 2025'),confirm:'Follicular-phase progesterone below 0.6 ng/mL (2 nmol/L).'+SRC('ES 2018; Engberg 2025'),next:['Use hydrocortisone or prednisolone. Avoid dexamethasone, which crosses the placenta.'+SRC('ES 2018 rec 6.8'),'Continue pre-pregnancy doses; need may rise in the second or third trimester. Do not titrate to 17-OHP.'+SRC('Engberg 2025; Turkish WG 2025'),'Stress-dose hydrocortisone in labour. Planned caesarean after previous vulvovaginal surgery.'+SRC('Engberg 2025'),'Screen for gestational diabetes, which is more than three times as common.'+SRC('Engberg 2025'),'Genotype the partner. Risk of a classic child is about 1 in 120 when his status is unknown.'+SRC('Engberg 2025'),'Prenatal dexamethasone for the fetus remains experimental.'+SRC('ES 2018 section 2')],ddx:'Infertility from other causes: tubal, male factor, PCOS.'},
+};
+function ncNext(d){
+  const o=[],adult=d.age>=18||d.grown;
+  if(d.pres==='man')o.push('Men with non-classic CAH generally need no daily glucocorticoid.'+SRC('ES 2018 rec 5.5'),'Adrenal rest tumour is rare in non-classic CAH (2 of 124 men), so work up the testicular mass separately.'+SRC('Tizianel 2026'));
+  else if(!adult&&d.pres!=='woman')o.push('Treat with hydrocortisone only for early, rapidly progressing pubarche, fast bone-age advance or overt virilisation.'+SRC('ES 2018 rec 5.1; Turkish WG 2025'),'No symptoms: no treatment, follow growth and bone age.'+SRC('ES 2018 rec 5.2'));
+  else o.push('Hirsutism or irregular periods, not planning pregnancy: combined pill first, add an anti-androgen with contraception if needed.'+SRC('Turkish WG 2025'),'Infertility or previous miscarriage: hydrocortisone or prednisolone, never dexamethasone.'+SRC('ES 2018 recs 6.5, 6.8'),'No symptoms: no treatment.'+SRC('ES 2018 rec 5.2'));
+  if(d.cort!==undefined)o.push(d.cort<14?'<b>Stimulated cortisol is low ('+r1(d.cort)+' µg/dL): give stress cover</b> for major surgery, trauma and childbirth.'+SRC('ES 2018 rec 5.6'):d.cort<=18?'<b>Stimulated cortisol is in the 14–18 µg/dL grey zone ('+r1(d.cort)+'):</b> plan stress cover according to your assay.'+SRC('ES 2018 rec 5.6'):'Stimulated cortisol is adequate ('+r1(d.cort)+' µg/dL): no stress cover needed.'+SRC('ES 2018 rec 5.6'));
+  else o.push('Measure cortisol with the stimulated 17-OHP. Give stress cover only if it is below 14–18 µg/dL (400–500 nmol/L).'+SRC('ES 2018 rec 5.6'));
+  o.push('Offer partner genotyping before pregnancy, because one severe allele can be hidden in a mild patient.');
+  return o;
+}
+/* ---------- interface ---------- */
+const $=s=>document.querySelector(s),stage=$('#stage');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=k=>esc(A.f[k]);
+const inp=(k,l,u,x)=>`<div class="f" data-f="${k}"><label for="i_${k}">${l}</label><div class="in"><input id="i_${k}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${val(k)}">${u||''}</div>${x||''}<div class="err" role="alert"></div></div>`;
+const sel=(k,l,o)=>`<div class="f" data-f="${k}"><label for="i_${k}">${l}</label><select id="i_${k}" data-k="${k}">${o.map(x=>`<option value="${x[0]}" ${A.f[k]===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><div class="err" role="alert"></div></div>`;
+const usel=(k,o)=>`<select data-k="${k}" aria-label="Unit">${o.map(x=>`<option value="${x[0]}" ${A.f[k]===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+function render(focus){
+  if(cur.startsWith('R:')){renderR(cur.slice(2));trail();rail(true);if(focus)head();return;}
+  rail(false); const n=Q[cur]; let h=`<div class="qcard"><div class="qtag">${n.tag}</div><h2 class="qtitle" tabindex="-1">${n.title}</h2><div class="qhint">${n.hint||''}</div>`;
+  if(n.type==='choice'){ const o=typeof n.opts==='function'?n.opts():n.opts; if(A.p[cur]&&!o.some(x=>x.v===A.p[cur]))delete A.p[cur];
+    h+='<div class="opts">'+o.map(x=>`<button type="button" class="opt ${x.c||''} ${A.p[cur]===x.v?'sel':''}" aria-pressed="${A.p[cur]===x.v}" data-v="${x.v}"><span class="rb"></span><span class="ol"><span>${x.t}</span>${x.s?`<span class="sub">${x.s}</span>`:''}</span></button>`).join('')+'</div>'; }
+  if(n.type==='basic') h+='<div class="fg">'+inp('age','Age (required)',usel('ageU',[['d','days'],['m','months'],['y','years']]))+inp('wt','Weight (kg)')+inp('ht','Height or length (cm)')+sel('grown','Growth complete?',[['','By age (18 y and over)'],['yes','Yes'],['no','No']])+'</div>';
+  if(n.type==='labs') h+='<div class="fg">'+inp('b','17-OHP, basal',usel('ohpU',[['ngdl','ng/dL'],['ngml','ng/mL'],['nmol','nmol/L']]),'<div class="conv" id="c_b"></div>')+inp('s','17-OHP, 60 min after cosyntropin (same unit)','','<div class="conv" id="c_s"></div>')+inp('na','Sodium (mmol/L)')+inp('k','Potassium (mmol/L)')+sel('bp','Blood pressure for age',[['unk','Not known'],['normal','Normal or low'],['high','High']])+inp('cort','Cortisol, 60 min after cosyntropin',usel('cortU',[['ug','µg/dL'],['nmol','nmol/L']]))+sel('steroid','Steroid before the sample?',[['no','No'],['yes','Yes or unsure']])+'</div>';
+  h+=`<div class="nav"><button type="button" class="btn back" id="back" ${path.length?'':'style="visibility:hidden"'}>Back</button><button type="button" class="btn next" id="next">Next</button></div></div>`;
+  stage.innerHTML=h; trail(); if(focus)head();
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A.p[cur]=b.dataset.v;stage.querySelectorAll('.opt').forEach(x=>{const y=x===b;x.classList.toggle('sel',y);x.setAttribute('aria-pressed',y)});$('#next').disabled=false;});
+  stage.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{A.f[e.dataset.k]=e.value;conv();const p=e.closest('.f');p.classList.remove('bad');p.querySelector('.err').textContent='';});
+  if(n.type==='choice')$('#next').disabled=!A.p[cur];
+  $('#back').onclick=back; $('#next').onclick=next; conv();
+}
+function head(){const t=stage.querySelector('h2');if(t){t.focus({preventScroll:true});stage.scrollIntoView({block:'nearest'});}}
+function conv(){ ['b','s'].forEach(k=>{const e=$('#c_'+k);if(!e)return;const v=num(A.f[k]);if(v===null||isNaN(v)||v<0){e.textContent='';return;}const x=toNgdl(v,A.f.ohpU);e.textContent='= '+Math.round(x).toLocaleString('en-IN')+' ng/dL = '+r1(x*NG_TO_NMOL).toLocaleString('en-IN')+' nmol/L';}); }
+function next(){
+  const n=Q[cur];
+  if(n.type!=='choice'){ const c=n.type==='basic'?checkBasics(A.f):checkLabs(A.f);
+    if(!c.ok){ let first; stage.querySelectorAll('.f').forEach(f=>{const m=c.err[f.dataset.f]||'';f.classList.toggle('bad',!!m);f.querySelector('.err').textContent=m;if(m&&!first)first=f;}); if(first)first.querySelector('input,select').focus(); return; } }
+  path.push(cur);cur=n.next();render(true);
+}
+function back(){if(path.length){cur=path.pop();render(true);}}
+function table(rows){return `<div class="tw stack"><table><thead><tr><th>Item</th><th>Rule</th><th>This patient</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} <span class="src">(${r[3]})</span></td><td>${r[2]?'<b>'+r[2]+'</b>':'<span class="src">Add weight and height</span>'}</td></tr>`).join('')}</tbody></table></div>`;}
+function calcBox(k){return `<h4>Dose calculator (optional)</h4><div class="fg">${inp('age','Age',usel('ageU',[['d','days'],['m','months'],['y','years']]))}${inp('wt','Weight (kg)')}${inp('ht','Height (cm)')}</div><div id="calcOut" style="margin-top:10px"></div>`;}
+function calcRun(k){
+  const c=checkBasics(Object.assign({},A.f,{grown:''})),d=c.d,o=$('#calcOut'); stage.querySelectorAll('.f').forEach(f=>{const m=num(A.f[f.dataset.f])===null?'':(c.err[f.dataset.f]||'');f.classList.toggle('bad',!!m);f.querySelector('.err').textContent=m;});
+  if(!c.ok){o.innerHTML='<span class="src">Enter a valid age to see doses. Do not delay treatment for this.</span>';return;}
+  const rows=[],p=parenteral(d.age),ad=d.age>=18;
+  if(!ad)rows.push(['Hydrocortisone bolus',k==='crisis'?'50–100 mg/m² IV or IM':'50 mg/m² IV',d.bsa?(k==='crisis'?band(50*d.bsa,100*d.bsa,'mg'):r1(50*d.bsa)+' mg'):null,'Canadian table 2018'],['Then','50–100 mg/m²/day divided every 6 h',d.bsa?band(12.5*d.bsa,25*d.bsa,'mg every 6 h'):null,'Canadian table 2018']);
+  rows.push(['Fixed dose by age','25, 50 or 100 mg, then a quarter every 6 h',p+' mg, then '+p/4+' mg every 6 h','ES 2018 Table 4']);
+  if(k==='crisis'&&!ad){rows.push(['0.9% saline','20 mL/kg fast',d.wt?r1(20*d.wt)+' mL per bolus; maximum '+r1(60*d.wt)+' mL in the first hour':null,'Canadian table 2018']); if(d.age<12)rows.push(['10% dextrose, if glucose is low','5–10 mL/kg slowly',d.wt?band(5*d.wt,10*d.wt,'mL'):null,'Canadian table 2018']);}
+  o.innerHTML=table(rows)+'<div class="src" style="margin-top:6px">School age is taken as 6 to 11 years, and 100 mg from 12 years. Large children: use clinical judgement on maximum volumes.</div>';
+}
+function renderR(k){
+  const n=R[k],d=merged(),fl=[];
+  if(d.steroid&&!k.startsWith('k_')&&k!=='crisis')fl.push('A steroid before sampling can lower 17-OHP. A low or borderline value here is not reliable.');
+  if((d.basal!==undefined||d.stim!==undefined)&&d.age<2/365.25)fl.push('Sample taken in the first 48 h of life: 17-OHP is physiologically high and falsely positive results are common. Repeat after 48 h.');
+  if(!k.startsWith('k_')&&k!=='crisis'){const s=salt(d); if(s.any)fl.push('Electrolytes flagged: '+[s.lowNa?'sodium below 135':'',s.hiK?'potassium above '+(d.age<NEO?'6.0':'5.5'):''].filter(Boolean).join(', ')+' mmol/L. These are general laboratory limits; verify against yours and exclude haemolysis.');}
+  const nx=n.nc?ncNext(d):n.next;
+  let h=`<div class="dx ${n.red?'red':''}"><div class="lead">${n.red?'Act now':k.startsWith('k_')?'Plan':'Most likely conclusion'}</div><h2 class="name" tabindex="-1">${n.name}</h2><div class="cat">${n.cat}</div>
+   ${fl.map(x=>`<div class="flag">${x}</div>`).join('')}<h4>Why</h4><p>${n.because}</p>
+   ${n.red?'':`<div class="confirm"><b>${k.startsWith('k_')?'Check':'Confirm with'}:</b> ${n.confirm}</div>`}
+   <h4>${n.red?'Treatment':'Next steps'}</h4><ul>${nx.map(x=>`<li>${x}</li>`).join('')}</ul>
+   ${n.dose?`<h4>Doses</h4>${d.bsa?`<div class="src">BSA = √(${d.ht} × ${d.wt} ÷ 3600) = ${d.bsa.toFixed(2)} m²</div>`:''}${table(doses(d,n.dose))}`:''}
+   ${n.calc?calcBox(n.calc):''}
+   <div class="ddx"><b>Still consider:</b> ${n.ddx}</div>
+   <div class="nav"><button type="button" class="btn back" id="back">Back</button><button type="button" class="btn back" id="copy">Copy note</button><button type="button" class="btn next" id="again">New patient</button></div></div>`;
+  stage.innerHTML=h; $('#back').onclick=back; $('#again').onclick=restart;
+  $('#copy').onclick=e=>{const t=note(n,d,nx),b=e.target,ok=()=>{b.textContent='Copied'},no=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():b.textContent='Copy blocked'}catch(x){b.textContent='Copy blocked'}a.remove();};
+    try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}};
+  if(n.calc){stage.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{A.f[e.dataset.k]=e.value;calcRun(n.calc)});calcRun(n.calc);}
+}
+function strip(s){const x=document.createElement('div');x.innerHTML=s;return x.textContent.trim();}
+function note(n,d,nx){return ['CAH decision maker: '+n.name,...path.map(p=>'- '+Q[p].read+': '+ans(p)),'Why: '+strip(n.because),'Confirm: '+strip(n.confirm),'Next steps:',...nx.map(x=>'- '+strip(x)),...(n.dose?['Doses:',...doses(d,n.dose).map(r=>'- '+r[0]+': '+(r[2]||r[1])+' ('+r[3]+')')]:[]),'For education; verify against the source guideline.'].join('\n');}
+function ans(id){const n=Q[id]; if(n.type==='choice'){const o=(typeof n.opts==='function'?n.opts():n.opts).find(x=>x.v===A.p[id]);return o?o.t:'';}
+  if(n.type==='basic'){const d=checkBasics(A.f).d;return [A.f.age+' '+({d:'days',m:'months',y:'years'})[A.f.ageU],d.wt?d.wt+' kg':'',d.ht?d.ht+' cm':''].filter(Boolean).join(', ');}
+  const d=checkLabs(A.f).d,x=v=>Math.round(v).toLocaleString('en-IN')+' ng/dL';return [d.basal!==undefined?'17-OHP '+x(d.basal):'',d.stim!==undefined?'stimulated '+x(d.stim):'',d.na!==undefined?'Na '+d.na:'',d.k!==undefined?'K '+d.k:'',d.bp==='high'?'BP high':''].filter(Boolean).join(', ')||'None entered';}
+function trail(){$('#trail').innerHTML=path.length?path.map(p=>`<li><b>${Q[p].read}</b><span class="ans">${esc(ans(p))}</span></li>`).join(''):'<li class="empty">Your answers will appear here.</li>';}
+function rail(f){const c=path.length,t=Math.max(5,c+(f?0:1));$('#rail').innerHTML=Array.from({length:f?Math.max(c,1):t},(_,i)=>`<div class="seg ${i<c||f?'done':i===c?'cur':''}"></div>`).join('');}
+function restart(){A.f={ageU:'y',ohpU:'ngdl',cortU:'ug'};A.p={};path=[];cur='q_crisis';render(true);}
+$('#reset').onclick=restart; render(false);
+</script>
+</body>
+</html>
