@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-22T13:37:07+05:30",
+ "updated": "2026-12-27T00:13:39+05:30",
  "items": [
+  {
+   "u": "notes/reproductive-endocrinology/gender-incongruence/",
+   "d": "2026-12-27",
+   "k": "new",
+   "t": "Gender incongruence: endocrine essentials",
+   "s": "Notes"
+  },
   {
    "u": "pathways/pediatric-approach/short-stature/",
    "d": "2026-12-22",
@@ -277,13 +284,6 @@
    "d": "2026-12-17",
    "k": "new",
    "t": "Metabolic index panel",
-   "s": "Clinical tools"
-  },
-  {
-   "u": "clinical-tools/gh-initiation-protocol/",
-   "d": "2026-12-17",
-   "k": "new",
-   "t": "GH initiation protocol",
    "s": "Clinical tools"
   }
  ]
