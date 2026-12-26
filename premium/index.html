@@ -23,6 +23,8 @@
 .mods{columns:2 260px;padding-left:20px}.mods li{margin:4px 0}
 .small{color:var(--mute);font-size:15px;max-width:70ch}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.card .btn.pay{margin-top:12px;align-self:flex-start}
+.card select{width:100%;margin:10px 0 0;padding:8px;border-radius:8px;border:1px solid #cfd6e4;font:inherit}
 </style>
 </head>
 <body>
@@ -32,26 +34,29 @@
  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
  <nav id="nav" aria-label="Main"><a href="../notes/">Notes</a><a href="../clinical-tools/">Clinical tools</a><a href="../labs/">Lab guide</a><a href="../pathways/">Pathways</a><a href="../exam-corner/">DM residents</a><a href="../media/">Media</a><a href="../about/">About</a></nav>
 </div></header>
-<div class="band"><div class="wrap"><div class="crumb"><a href="../">Home</a> · <a href="../exam-corner/">DM residents</a></div><h1>Premium viva packs</h1><p>Point-wise viva notes for DM Endocrinology, written by Dr Rohil Jain. Pay by UPI or card and get your pack on Telegram within a minute, any time of day.</p><span class="soon" id="soon">Payments open soon</span><div class="btns"><a class="btn" id="botbtn" href="https://t.me/KYHVivaBot" target="_blank" rel="noopener" aria-disabled="true" onclick="gtag('event','premium_bot_click')">Open @KYHVivaBot on Telegram</a></div></div></div>
+<div class="band"><div class="wrap"><div class="crumb"><a href="../">Home</a> · <a href="../exam-corner/">DM residents</a></div><h1>Premium viva packs</h1><p>Point-wise viva notes for DM Endocrinology, written by Dr Rohil Jain. Pay here by UPI or card, or inside Telegram, and get your pack on Telegram within a minute, any time of day.</p><span class="soon" id="soon">Payments open soon</span><div class="btns"><a class="btn" id="botbtn" href="https://t.me/KYHVivaBot" target="_blank" rel="noopener" aria-disabled="true" onclick="gtag('event','premium_bot_click')">Open @KYHVivaBot on Telegram</a></div></div></div>
 <main id="main" class="wrap">
 <section><h2>Packs and prices</h2><div class="grid">
-<div class="card"><b>Thyroid viva: full pack</b><span>All 11 modules in one place: physiology to thyroid cancer. You get access to a private Telegram channel with the full PDF.</span><span class="price">₹400</span></div>
-<div class="card"><b>Thyroid viva: single module</b><span>Any one of the 11 thyroid modules as a PDF.</span><span class="price">₹50 each</span></div>
-<div class="card"><b>Daily endocrine MCQs: monthly membership</b><span>Twice-daily MCQs, chapter-wise from Williams Textbook of Endocrinology, with answers and page references, in a private Telegram channel. Each payment adds 30 days; the bot reminds you before it ends.</span><span class="price">₹100 / month</span></div>
-<div class="card"><b>ATA 2026 guideline: thyroid and pregnancy</b><span>Viva pack on thyroid disease before, during and after pregnancy.</span><span class="price">₹99</span></div>
-<div class="card"><b>ATA 2025 guideline: differentiated thyroid cancer</b><span>Viva pack on the adult differentiated thyroid cancer guideline.</span><span class="price">₹99</span></div>
+<div class="card"><b>Thyroid viva: full pack</b><span>All 11 modules in one place: physiology to thyroid cancer. You get access to a private Telegram channel with the full PDF.</span><span class="price">₹400</span><a class="btn pay" href="https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack=thy_full" rel="nofollow noopener" aria-disabled="true" onclick="gtag('event','premium_pay_click',{pack:'thy_full'})">Pay ₹400</a></div>
+<div class="card"><b>Thyroid viva: single module</b><span>Any one of the 11 thyroid modules as a PDF.</span><span class="price">₹50 each</span><label class="small" for="modsel">Pick a module</label><select id="modsel" onchange="document.getElementById('modpay').href='https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack='+this.value"><option value="thy_m01">1. Thyroid physiology, iodine and hormone action</option><option value="thy_m02">2. Thyroid assessment, assay techniques and TFT interpretation</option><option value="thy_m03">3. Thyrotoxicosis and Graves disease</option><option value="thy_m04">4. Graves orbitopathy and dermopathy</option><option value="thy_m05">5. Other causes of hyperthyroidism</option><option value="thy_m06">6. Thyroiditis</option><option value="thy_m07">7. Hypothyroidism</option><option value="thy_m08">8. Thyroid emergencies: storm and myxoedema coma</option><option value="thy_m09">9. Thyroid in pregnancy, fetus, newborn and children</option><option value="thy_m10">10. Goitre, nodules, imaging and FNA</option><option value="thy_m11">11. Thyroid cancer</option></select><a class="btn pay" id="modpay" href="https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack=thy_m01" rel="nofollow noopener" aria-disabled="true" onclick="gtag('event','premium_pay_click',{pack:document.getElementById('modsel').value})">Pay ₹50</a></div>
+<div class="card"><b>Daily endocrine MCQs: monthly membership</b><span>Twice-daily MCQs, chapter-wise from Williams Textbook of Endocrinology, with answers and page references, in a private Telegram channel. Each payment adds 30 days; the bot reminds you before it ends.</span><span class="price">₹100 / month</span><a class="btn pay" href="https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack=mcq_month" rel="nofollow noopener" aria-disabled="true" onclick="gtag('event','premium_pay_click',{pack:'mcq_month'})">Pay ₹100</a></div>
+<div class="card"><b>ATA 2026 guideline: thyroid and pregnancy</b><span>Viva pack on thyroid disease before, during and after pregnancy.</span><span class="price">₹99</span><a class="btn pay" href="https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack=ata_preg26" rel="nofollow noopener" aria-disabled="true" onclick="gtag('event','premium_pay_click',{pack:'ata_preg26'})">Pay ₹99</a></div>
+<div class="card"><b>ATA 2025 guideline: differentiated thyroid cancer</b><span>Viva pack on the adult differentiated thyroid cancer guideline.</span><span class="price">₹99</span><a class="btn pay" href="https://kyh-sales-bot.rohiljain07.workers.dev/buy?pack=ata_dtc25" rel="nofollow noopener" aria-disabled="true" onclick="gtag('event','premium_pay_click',{pack:'ata_dtc25'})">Pay ₹99</a></div>
 </div></section>
 <section><h2>The 11 thyroid modules</h2><ol class="mods">
 <li>Thyroid physiology, iodine and hormone action</li><li>Thyroid assessment, assay techniques and TFT interpretation</li><li>Thyrotoxicosis and Graves disease</li><li>Graves orbitopathy and dermopathy</li><li>Other causes of hyperthyroidism</li><li>Thyroiditis</li><li>Hypothyroidism</li><li>Thyroid emergencies: storm and myxoedema coma</li><li>Thyroid in pregnancy, fetus, newborn and children</li><li>Goitre, nodules, imaging and FNA</li><li>Thyroid cancer</li></ol></section>
-<section><h2>How it works</h2><ol class="steps">
-<li>Open <b>@KYHVivaBot</b> on Telegram and tap Start.</li>
-<li>Pick a pack. The bot sends you a Razorpay payment link.</li>
-<li>Pay with UPI or card. The link works for 30 minutes.</li>
-<li>Your PDF arrives in the chat right away. The full pack comes as a one-time invite to its private channel.</li>
-<li>Lost it? Send <b>/mypacks</b> to the bot and it sends your packs again.</li></ol></section>
+<section><h2>How it works</h2>
+<h3>Pay on this website</h3><ol class="steps">
+<li>Press <b>Pay</b> on a pack above and pay with UPI or card on Razorpay.</li>
+<li>After paying, press <b>Get my pack in Telegram</b>. It opens <b>@KYHVivaBot</b>; tap Start.</li>
+<li>Your PDF or private channel invite arrives in the chat right away. The code on the thank-you page works for one Telegram account.</li></ol>
+<h3>Or pay inside Telegram</h3><ol class="steps">
+<li>Open <b>@KYHVivaBot</b>, tap Start and pick a pack.</li>
+<li>Pay on the Razorpay link the bot sends. It works for 30 minutes.</li></ol>
+<p class="small">Lost a pack? Send <b>/mypacks</b> to the bot and it sends your packs again. You need the Telegram app for delivery.</p></section>
 <section><h2>Good to know</h2><p class="small">Payments are handled by Razorpay; this site never sees your card or UPI details. Each PDF is for the buyer's personal study only, so please don't share or resell it. Educational notes only: verify against current guidelines and specialist advice before clinical use.</p><p class="small"><a href="../policies/">Contact, terms, privacy and refunds</a></p></section>
 </main>
-<script>/* COMING_SOON: change to false when live payments start */var COMING_SOON=true;if(!COMING_SOON){document.getElementById('soon').remove();document.getElementById('botbtn').removeAttribute('aria-disabled');}</script>
+<script>/* COMING_SOON: change to false when live payments start */var COMING_SOON=true;if(!COMING_SOON){document.getElementById('soon').remove();document.getElementById('botbtn').removeAttribute('aria-disabled');document.querySelectorAll('.btn.pay').forEach(function(b){b.removeAttribute('aria-disabled');});}</script>
 <footer><div class="wrap">
  <div><b>Know Your Hormones</b><br>Evidence-based endocrinology for students, residents and consultants.</div>
  <div><b>Dr Rohil Jain</b> · Endocrinology · @thesugardoc<br><a href="https://www.youtube.com/@TheSugarDr">YouTube @TheSugarDr</a></div>
