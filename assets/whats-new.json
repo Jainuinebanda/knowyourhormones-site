@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:03:59Z",
+ "updated": "2026-12-26T22:16:52Z",
  "items": [
   {
    "u": "notes/reproductive-endocrinology/gender-incongruence/",
@@ -7,6 +7,27 @@
    "k": "new",
    "t": "Gender incongruence: endocrine essentials",
    "s": "Notes"
+  },
+  {
+   "u": "policies/",
+   "d": "2026-12-26",
+   "k": "new",
+   "t": "Contact, terms, privacy and refunds",
+   "s": "Contact, terms, privacy and refunds"
+  },
+  {
+   "u": "premium/",
+   "d": "2026-12-26",
+   "k": "new",
+   "t": "Premium viva packs",
+   "s": "Premium viva packs"
+  },
+  {
+   "u": "exam-corner/",
+   "d": "2026-12-26",
+   "k": "updated",
+   "t": "Exam corner",
+   "s": "Exam corner"
   },
   {
    "u": "pathways/pediatric-approach/short-stature/",
@@ -154,13 +175,6 @@
    "s": "Exam corner"
   },
   {
-   "u": "exam-corner/",
-   "d": "2026-12-17",
-   "k": "updated",
-   "t": "Exam corner",
-   "s": "Exam corner"
-  },
-  {
    "u": "notes/pituitary/nelson-syndrome/",
    "d": "2026-12-17",
    "k": "new",
@@ -271,20 +285,6 @@
    "k": "new",
    "t": "Inborn errors of metabolism: clinical approach",
    "s": "Notes"
-  },
-  {
-   "u": "notes/diabetes/incretin-axis/",
-   "d": "2026-12-17",
-   "k": "new",
-   "t": "The incretin axis: GLP-1, GIP and glucagon",
-   "s": "Notes"
-  },
-  {
-   "u": "clinical-tools/metabolic-index-panel/",
-   "d": "2026-12-17",
-   "k": "new",
-   "t": "Metabolic index panel",
-   "s": "Clinical tools"
   }
  ]
 }
