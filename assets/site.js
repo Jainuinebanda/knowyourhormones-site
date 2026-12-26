@@ -130,7 +130,7 @@
   var STOP={the:1,and:1,for:1,with:1,from:1,of:1,in:1,on:1,to:1,a:1,an:1,is:1,or:1,by:1,at:1,how:1,what:1};
   var IDEAS=['Thyroid nodule','DKA','Cushing','PCOS','Hyponatremia','Bone age','Primary aldosteronism','Puberty'];
   var data=null,loading=null,vocab=null,lastSent='',sendT=0,act=-1,shown=[],openedBy=null;
-  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/(^|[a-z ])[ao]e/g,'$1e').trim();} /* paediatric = pediatric, oestrogen = estrogen */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
   function load(){
     if(loading)return loading;
@@ -182,18 +182,24 @@
       out.push({x:x,s:s});
     });
     out.sort(function(a,b){return b.s-a.s||a.x.e.t.length-b.x.e.t.length;});
+    if(terms.length>1&&out.length<8){ /* few pages have every word: add pages that have most of them */
+      var more=[],need=Math.ceil(terms.length/2);
+      data.forEach(function(x){if(out.some(function(o){return o.x===x}))return;var s=0,n=0;
+        terms.forEach(function(t){var v=score(x,t);if(v){n++;s+=v;}});if(n>=need&&s>=8)more.push({x:x,s:s,part:1});});
+      more.sort(function(a,b){return b.s-a.s});out=out.concat(more.slice(0,15));
+    }
     return {list:out.slice(0,40),terms:terms,fixed:fixed};
   }
   function mark(text,terms){
     var h=esc(text);terms.forEach(function(t){if(t.length<2)return;
-      h=h.replace(new RegExp('(^|[^a-z0-9])('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z0-9]*)','gi'),'$1<mark>$2</mark>');});
+      h=h.replace(new RegExp('(^|[^a-z0-9])('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/(.)e/g,'$1[ao]?e').replace(/^e/,'[ao]?e')+'[a-z0-9]*)','gi'),'$1<mark>$2</mark>');});
     return h;
   }
   function where(x,terms){ /* the heading inside the page that matched, else the opening line */
     var hs=x.e.h||[];
     for(var i=0;i<hs.length;i++){var n=' '+norm(hs[i])+' ';if(terms.every(function(t){return hit(n,t)}))return 'Inside: '+hs[i];}
     for(i=0;i<hs.length;i++){n=' '+norm(hs[i])+' ';if(terms.some(function(t){return hit(n,t)>1}))return 'Inside: '+hs[i];}
-    return x.e.d||'';
+    return hs.length?hs.slice(0,4).join(' · '):(x.e.d||'');
   }
   /* the panel */
   var dlg=document.createElement('div');dlg.className='ks';dlg.hidden=true;
@@ -222,7 +228,7 @@
     info.innerHTML=n?(n>=40?'Top 40 matches':n+(n==1?' match':' matches'))+(r.fixed.length?' · showing results for <b>'+esc(r.fixed.join(', '))+'</b>':''):
       'Nothing found for “'+esc(q.trim())+'”. Try a shorter word, or browse the <a href="'+root+'notes/">Notes</a> and <a href="'+root+'clinical-tools/">Clinical tools</a>.';
     list.innerHTML=r.list.map(function(o,i){var e=o.x.e,img=e.i?'<img src="'+root+esc(e.i)+'" alt="" loading="lazy" width="48" height="64">':'';
-      return '<li role="option" id="ks-o'+i+'"><a href="'+root+esc(e.u)+'" data-i="'+i+'">'+img+'<span><em class="ks-k">'+esc(e.k)+'</em><b>'+mark(e.t,r.terms)+'</b>'+
+      return '<li role="option" id="ks-o'+i+'"><a href="'+root+esc(e.u)+'" data-i="'+i+'">'+img+'<span><span class="ks-row"><b>'+mark(e.t,r.terms)+'</b><em class="ks-k">'+esc(e.k)+'</em></span>'+
         '<small>'+esc(e.s||'')+'</small>'+(e.i?'':'<span class="ks-d">'+mark(where(o.x,r.terms),r.terms)+'</span>')+'</span></a></li>';}).join('');
   }
   list.addEventListener('click',function(ev){var a=ev.target.closest('a[data-i]');if(!a)return;var o=shown[+a.getAttribute('data-i')];

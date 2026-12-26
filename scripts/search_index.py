@@ -101,6 +101,7 @@ def main():
         d = text[:400]
         if t and d.lower().startswith(t.lower()):
             d = d[len(t):].strip(' :-·')
+        d = d.lstrip(' —–-:·|')
         d = d[:180].rsplit(' ', 1)[0] + ('…' if len(d) > 180 else '')
         items.append({'u': url, 't': t, 's': sec if sec != t else sections.get(top, ''),
                       'k': KIND.get(top, 'Page'), 'h': heads, 'd': d, 'w': ' '.join(words(text))})
@@ -120,6 +121,20 @@ def main():
                 stem = os.path.splitext(os.path.basename(src))[0]
                 items.append({'u': url + '#img=' + stem, 't': clean(cap.group(1)), 's': t + (' · ' + cur if cur else ''),
                               'k': 'Infographic', 'i': src})
+    # a picture shown on two galleries is listed once, on its own topic gallery
+    seen, kept = {}, []
+    for e in items:
+        if e['k'] != 'Infographic':
+            kept.append(e)
+            continue
+        old = seen.get(e['i'])
+        if old is None:
+            seen[e['i']] = e
+            kept.append(e)
+        elif old['u'].startswith('infographics/#'):
+            kept[kept.index(old)] = e
+            seen[e['i']] = e
+    items = kept
     items.sort(key=lambda e: (e['k'] == 'Infographic', e['u']))
     os.makedirs('assets', exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
