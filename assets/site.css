@@ -142,3 +142,41 @@ main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;
 .wn-more{margin-top:14px}
 .wn-empty{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.wn-badge{animation:none}}
+/* ---------- site search (button in every header, panel opened by site.js) ---------- */
+.ks-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.ks-btn:hover{border-color:var(--brand2);color:var(--brand2)}
+.ks-btn svg,.ks-top svg,.hero-search svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;flex:none}
+@media(max-width:900px){.ks-btn{order:2;padding:0 12px}#menu{order:3;margin-left:0}.ks-btn{margin-left:auto}}
+@media(max-width:520px){.ks-btn span{display:none}.ks-btn{width:44px;justify-content:center;padding:0}.mark b{font-size:18px}}
+.ks{position:fixed;inset:0;z-index:40;background:rgba(6,20,34,.55);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,8vh,90px) 12px 12px}
+.ks[hidden]{display:none}
+html.ks-open{overflow:hidden}
+.ks-box{width:min(720px,100%);max-height:min(80vh,760px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c1);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);overflow:hidden;animation:kyh-pop .2s ease-out}
+.ks-top{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.ks-top svg{color:var(--brand2)}
+.ks-top input{flex:1;font:500 18px Inter,sans-serif;border:0;background:none;color:var(--ink);min-height:44px;outline:none}
+.ks-top input::-webkit-search-cancel-button{display:none}
+.ks-x{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--mute);border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer}
+.ks-info{margin:0;padding:10px 16px 4px;font-size:14px;color:var(--mute)}
+.ks-info a{color:var(--brand2);font-weight:600}
+.ks-list{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
+.ks-list a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;padding:10px 10px;border-radius:12px}
+.ks-list a:hover,.ks-list a.on{background:var(--soft)}
+.ks-list a.on{outline:2px solid var(--brand2);outline-offset:-2px}
+.ks-list img{width:48px;height:64px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff;flex:none}
+.ks-list b{display:block;font-size:16px;line-height:1.3}
+.ks-list small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ks-d{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ks-k{float:right;margin-left:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--brand2);background:color-mix(in srgb,var(--c1) 14%,transparent);padding:3px 7px;border-radius:999px}
+.ks-list mark{background:color-mix(in srgb,#f2c14e 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.ks-ideas{display:flex;flex-wrap:wrap;gap:8px;padding:8px}
+.ks-ideas button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
+.ks-ideas button:hover{border-color:var(--brand2);color:var(--brand2)}
+@media(max-width:600px){.ks{padding:0}.ks-box{max-height:100%;height:100%;border-radius:0}}
+.shot.ks-hl{outline:4px solid #f2c14e;outline-offset:3px;animation:ks-glow 1.6s ease-out 2}
+@keyframes ks-glow{50%{box-shadow:0 0 0 10px rgba(242,193,78,.35)}}
+/* the big search box on the home page */
+.hero-search{display:flex;align-items:center;gap:10px;width:min(520px,100%);margin-top:22px;min-height:54px;padding:0 18px;border-radius:14px;border:0;background:#fff;color:#4a5d70;font:500 16px Inter,sans-serif;text-align:left;cursor:text;box-shadow:0 10px 26px -12px rgba(0,0,0,.45)}
+.hero-search svg{color:#0f8b8d}
+.hero-search kbd{margin-left:auto;font:600 12px Inter,sans-serif;border:1px solid #d6e1ea;border-radius:6px;padding:2px 7px;color:#4a5d70}
+@media(max-width:600px){.hero-search kbd{display:none}}
