@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-27T11:12:30Z",
+ "updated": "2026-12-27T11:47:34Z",
  "items": [
+  {
+   "u": "clinical-tools/quick-access/",
+   "d": "2026-12-27",
+   "k": "updated",
+   "t": "Quick access",
+   "s": "Clinical tools"
+  },
+  {
+   "u": "clinical-tools/cushing-screening/",
+   "d": "2026-12-27",
+   "k": "new",
+   "t": "Cushing's screening flowchart",
+   "s": "Clinical tools"
+  },
   {
    "u": "infographics/thyroid/",
    "d": "2026-12-27",
@@ -121,13 +135,6 @@
    "k": "new",
    "t": "CAH long question",
    "s": "Exam corner"
-  },
-  {
-   "u": "clinical-tools/quick-access/",
-   "d": "2026-12-22",
-   "k": "updated",
-   "t": "Quick access",
-   "s": "Clinical tools"
   },
   {
    "u": "clinical-tools/",
@@ -278,13 +285,6 @@
    "d": "2026-12-17",
    "k": "new",
    "t": "Primary amenorrhoea to MRKH: a gene-by-gene guide",
-   "s": "Notes"
-  },
-  {
-   "u": "notes/diabetes/glp1-skeletal-muscle/",
-   "d": "2026-12-17",
-   "k": "new",
-   "t": "GLP-1 receptor agonists and skeletal muscle",
    "s": "Notes"
   }
  ]
