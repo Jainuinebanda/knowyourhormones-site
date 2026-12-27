@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-27T10:12:13Z",
+ "updated": "2026-12-27T10:36:21Z",
  "items": [
+  {
+   "u": "notes/thyroid/thyroid-updates-2026/",
+   "d": "2026-12-27",
+   "k": "new",
+   "t": "Thyroid updates 2023 to 2026",
+   "s": "Notes"
+  },
   {
    "u": "infographics/daily-updates/",
    "d": "2026-12-27",
@@ -278,13 +285,6 @@
    "d": "2026-12-17",
    "k": "new",
    "t": "GLP-1 receptor agonists and skeletal muscle",
-   "s": "Notes"
-  },
-  {
-   "u": "notes/diabetes/glp1-field-guide/",
-   "d": "2026-12-17",
-   "k": "new",
-   "t": "Newer GLP-1s: a field guide for MBBS students",
    "s": "Notes"
   }
  ]
