@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cushing's screening flowchart</title>
+<style>
+:root{color-scheme:dark;--bg:#17121b;--card:#221a28;--line:#46384f;--ink:#f3edf6;--mut:#bfb0c8;--acc:#d2a8ff;--red:#ff8585;--grn:#74d99a;--yel:#f2d06b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+main,header,footer{max-width:1080px;margin:auto;padding:0 14px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:20px 0 4px}h2{font-size:21px;margin:30px 0 8px}h3{font-size:16px;margin:0 0 6px}
+p{margin:6px 0}.mut{color:var(--mut)}small,.s{font-size:13.5px}a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.ref{display:inline-block;font-size:13px;color:var(--acc);white-space:nowrap}
+.ver{color:var(--yel);font-size:13px;font-weight:600}
+[hidden]{display:none!important}
+label.c{display:flex;gap:10px;padding:8px 0;min-height:44px;align-items:flex-start;border-top:1px solid var(--line)}label.c:first-of-type{border:0}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:1px 0}
+input[type=text],select{width:100%;min-height:44px;font:16px system-ui;background:#120d15;color:var(--ink);border:1px solid #7b6888;border-radius:7px;padding:8px}
+input[aria-invalid=true]{border:2px solid var(--red)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f label{font-size:14px;color:var(--mut)}
+.out{margin-top:8px;font-size:14.5px}.err{color:var(--red);font-weight:600}
+.pos{color:var(--red)}.neg{color:var(--grn)}.unc{color:var(--yel)}
+button{font:600 15px system-ui;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #7b6888;background:#2f2338;color:var(--ink);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--mut)}
+ol,ul{margin:4px 0;padding-left:22px}li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Cushing's screening flowchart</h1>
+<p class="mut">Dr. Rohil Jain (@thesugardoc) · for DM residents</p></header>
+<main>
+<style>#as{border:2px solid var(--yel)}#as h2{margin:0 0 4px;color:var(--yel)}#as ol{columns:2 340px;column-gap:28px;font-size:14.5px}#as li{break-inside:avoid;margin-left:8px}</style>
+<section id="as" class="card"><h2>Assumptions and limits</h2>
+<ol>
+<li><b>Guideline:</b> Endocrine Society 2008 (ES) is the backbone. Pituitary Society 2021 (PS) and ESE/ENSAT 2023 fill gaps and are tagged where used.</li>
+<li><b>AIMS protocol:</b> none supplied, so no local deviation is shown. Every node follows the guideline.</li>
+<li><b>DST cut-off:</b> abnormal if cortisol is <b>&gt;1.8 µg/dL (&gt;50 nmol/L)</b>, for both 1 mg and 48 h tests. Exactly 1.8 or 50 counts as suppressed.</li>
+<li><b>LNSC cut-off:</b> abnormal if <b>&gt;145 ng/dL (&gt;4 nmol/L)</b>, unless you enter your lab's own upper limit.</li>
+<li><b>UFC cut-off:</b> above your lab's ULN, which you must enter. No default.</li>
+<li><b>Paired samples:</b> UFC and LNSC need 2 samples. One high + one normal = "mixed", not positive.</li>
+<li><b>Two DSTs:</b> 1 mg and 48 h count as two different tests, with a warning that they share confounders.</li>
+<li><b>Renal:</b> CrCl &lt;60 mL/min voids a normal UFC (ES). "Severe" renal failure, where an abnormal DST is not diagnostic, is set at CrCl &lt;30. ES gives no number. <span class="ver">verify</span></li>
+<li><b>Drugs:</b> inducers and oral oestrogen void an <i>abnormal</i> DST only. CYP3A4 inhibitors void a <i>normal</i> DST only. This is my reading of ES Table 3.</li>
+<li><b>Pregnancy:</b> only UFC counts. In trimesters 2–3 abnormal is &gt;3× ULN; 1–3× is indeterminate. DST and LNSC are not counted.</li>
+<li><b>Children:</b> 48 h test at ≥40 kg uses the adult dose; &lt;40 kg uses 30 µg/kg/day, split 6-hourly. ES does not say what to do at exactly 40 kg, or fix the interval. <span class="ver">verify</span></li>
+<li><b>Incidentaloma without overt features:</b> 1 mg DST &gt;1.8 µg/dL goes to the MACS branch (ESE/ENSAT 2023) unless UFC is also high.</li>
+<li><b>Scope:</b> stops at "hypercortisolism established". ACTH, imaging and IPSS are not covered.</li>
+<li><b>Input limits:</b> the valid ranges and "check unit" prompts are my typing-error guards, not guideline values. <span class="ver">verify</span></li>
+</ol></section>
+
+<h2>1. Patient</h2>
+<div class="grid">
+<div class="card"><h3>Stop check and indication</h3>
+<label class="c"><input type="checkbox" id="exo"><span><b>Any exogenous glucocorticoid?</b> Oral, inhaled, injected, intra-articular, skin or fairness creams, unlabelled herbal/ayurvedic remedies <span class="ref">ES 3.1</span></span></label>
+<label class="c"><input type="checkbox" id="indA"><span>Multiple, progressive features. Most telling: easy bruising, facial plethora, proximal myopathy, red-purple striae &gt;1 cm <span class="ref">ES 3.2, Table 1</span></span></label>
+<label class="c"><input type="checkbox" id="indB"><span>Unusual for age: e.g. early osteoporosis or hypertension <span class="ref">ES 3.2</span></span></label>
+<label class="c"><input type="checkbox" id="indC"><span>Child: weight rising, height percentile falling <span class="ref">ES 3.2</span></span></label>
+<label class="c"><input type="checkbox" id="indD"><span>Adrenal incidentaloma compatible with adenoma <span class="ref">ES 3.2</span></span></label>
+<label class="s" for="pre">Pre-test probability (your judgement)</label><select id="pre"><option value="">Choose…</option><option value="low">Low</option><option value="high">High</option></select>
+</div>
+<div class="card"><h3>What could distort the tests</h3>
+<label class="c"><input type="checkbox" id="inducer"><span>Enzyme inducer: phenytoin, phenobarbital, carbamazepine, primidone, rifampicin, rifapentine, ethosuximide, pioglitazone</span></label>
+<label class="c"><input type="checkbox" id="inhib"><span>CYP3A4 inhibitor: itraconazole, ritonavir, diltiazem, fluoxetine, cimetidine, aprepitant</span></label>
+<label class="c"><input type="checkbox" id="oest"><span>Oral oestrogen/OCP in last 6 weeks, or mitotane (raises CBG)</span></label>
+<label class="c"><input type="checkbox" id="ufcdrug"><span>Raises UFC: carbamazepine or fenofibrate (some assays), liquorice, carbenoxolone</span></label>
+<label class="c"><input type="checkbox" id="shift"><span>Shift work or disrupted sleep–wake cycle <span class="ref">PS 2021</span></span></label>
+<label class="c"><input type="checkbox" id="cyc"><span>Cyclic Cushing's suspected <span class="ref">ES 4.4</span></span></label>
+<label class="c"><input type="checkbox" id="phys"><span>Physiological hypercortisolism likely: depression, alcohol dependence, severe obesity, uncontrolled diabetes, acute illness, anorexia <span class="ref">ES Table 2</span></span></label>
+<div class="f"><label>Pregnancy<select id="preg"><option value="">No</option><option value="t1">Trimester 1</option><option value="t23">Trimester 2–3</option></select></label>
+<label>CrCl, mL/min (1–250)<input type="text" inputmode="decimal" id="crcl"></label></div>
+</div></div>
+
+<h2>2. Which test suits this patient</h2>
+<div class="card"><table><tbody id="pick"></tbody></table></div>
+
+<h2>3. Results</h2><p class="s mut">Leave blank what was not done. Values such as &lt;0.5 are accepted.</p>
+<div class="grid" id="tests"></div>
+
+<style>#res{border-width:2px}#res[data-t=pos]{border-color:var(--red)}#res[data-t=neg]{border-color:var(--grn)}#res[data-t=unc]{border-color:var(--yel)}#res h3{font-size:22px;line-height:1.2}</style>
+<h2 id="next">4. Next step</h2><section id="res" class="card" aria-live="polite"></section>
+<div class="row" style="margin-top:10px"><button id="copy">Copy summary</button><button id="clear">Clear all</button><span id="cp" class="s mut" role="status" style="align-self:center"></span></div>
+
+<style>
+.fl{display:grid;gap:22px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.n{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:9px;font-size:14.5px;opacity:.62;grid-column:span 6}
+.n b{display:block}.n.h{grid-column:span 3}.n.t{grid-column:span 2}
+.n:not(.top)::before{content:"";position:absolute;left:50%;top:-23px;height:22px;border-left:2px solid var(--line)}
+.n.on{opacity:1;border-color:var(--acc);background:#38264a;box-shadow:0 0 0 1px var(--acc)}.n.on::before{border-color:var(--acc)}
+@media(max-width:600px){.fl{gap:18px 7px}.n{padding:7px;font-size:13.5px}.n.t{grid-column:span 6}.n.t::before,.n:not(.top)::before{height:18px;top:-19px}}
+</style>
+<h2>Flowchart</h2><p class="s mut">The lit path follows what you entered.</p>
+<div class="fl">
+<div class="n top" id="n1"><b>Exclude exogenous glucocorticoids</b><span class="ref">ES 3.1</span> If present: stop here.</div>
+<div class="n h" id="n2"><b>Indication present</b>Features, unusual for age, child, incidentaloma <span class="ref">ES 3.2</span></div>
+<div class="n h" id="n2x"><b>No indication</b>Do not test <span class="ref">ES 3.3</span></div>
+<div class="n" id="n3"><b>One first-line test</b>1 mg DST · 48 h DST · UFC ×2 · LNSC ×2 <span class="ref">ES 3.4</span></div>
+<div class="n h" id="n4n"><b class="neg">Normal</b></div>
+<div class="n h" id="n4a"><b class="pos">Any abnormal</b>Endocrine evaluation; exclude physiological causes <span class="ref">ES 3.8</span></div>
+<div class="n t" id="n5l"><b>Low probability</b>Re-evaluate at 6 months if features progress <span class="ref">ES 3.7</span></div>
+<div class="n t" id="n5h"><b>High probability</b>Endocrine evaluation; test again <span class="ref">ES 3.6</span></div>
+<div class="n t" id="n5m"><b>Incidentaloma, no overt features, DST &gt;1.8</b>MACS pathway <span class="ref">ESE/ENSAT 2023</span></div>
+<div class="n" id="n6"><b>Second, different first-line test</b><span class="ref">ES 3.9</span></div>
+<div class="n t" id="n7n"><b class="neg">Both normal</b>Stop, unless cyclic disease suspected <span class="ref">ES 3.9.3</span></div>
+<div class="n t" id="n7d"><b class="unc">Discordant</b>Further evaluation and follow-up <span class="ref">ES 3.9.5</span></div>
+<div class="n t" id="n7p"><b class="pos">Both abnormal</b><span class="ref">ES 3.9.4</span></div>
+<div class="n h" id="n8c"><b>Cyclic suspected</b>Repeat UFC or LNSC over time <span class="ref">ES 4.4</span></div>
+<div class="n h" id="n8p"><b>Physiological cause a concern</b>Treat cause, retest; Dex-CRH or midnight cortisol <span class="ref">ES 3.9.1</span></div>
+<div class="n" id="n8x"><b>Hypercortisolism established</b>Look for the cause, starting with ACTH <span class="ref">ES 3.9.4</span></div>
+</div>
+
+<h2>Try a worked case</h2><div class="row" id="cases"></div>
+
+<h2>How to do each test</h2>
+<div class="card"><table><thead><tr><th>Test</th><th>Protocol</th><th>Accuracy</th></tr></thead><tbody>
+<tr><td><b>1 mg DST</b><br><span class="ref">ES 3.4.3</span></td><td>1 mg at 23:00–24:00; serum cortisol 08:00–09:00. With 0.5 mg tablets, give two. <span class="ver">verify local strength</span></td><td>At 1.8 µg/dL: sens &gt;95%, spec ~80%</td></tr>
+<tr><td><b>48 h, 2 mg/day</b><br><span class="ref">ES 3.4.4</span></td><td>0.5 mg at 09:00, 15:00, 21:00, 03:00 for 48 h; cortisol at 09:00, 6 h after last dose</td><td>Sens &gt;95% early reports; spec 70% in a later series</td></tr>
+<tr><td><b>UFC ×2</b><br><span class="ref">ES 3.4.1</span></td><td>24 h collections. Check volume and urine creatinine for completeness. Unreliable if fluid intake ≥5 L/day</td><td>Sens 91%, spec 81.5% <span class="ref">PS 2021</span></td></tr>
+<tr><td><b>LNSC ×2</b><br><span class="ref">ES 3.4.2</span></td><td>23:00–24:00 on 2 evenings. No smoking that day; no food, drink or brushing for 15 min (PS). Avoid steroid creams, liquorice, chewing tobacco</td><td>Sens 92–100%, spec 93–100%</td></tr>
+</tbody></table>
+<div class="f" style="margin-top:12px"><label>Child's weight, kg (5–150)<input type="text" inputmode="decimal" id="wt"></label><div id="wtout" class="s" aria-live="polite" style="align-self:end"></div></div>
+<p class="s mut">ES notes there are no specific data on the 1 mg test in children.</p></div>
+
+<h2>If the picture stays unclear</h2>
+<div class="card"><table><tbody>
+<tr><td><b>Midnight serum cortisol, asleep</b></td><td>&lt;1.8 µg/dL (50 nmol/L) effectively excludes Cushing's at that time. Needs ≥48 h inpatient stay; draw within 5–10 min of waking <span class="ref">ES 3.9.1</span></td></tr>
+<tr><td><b>Midnight serum cortisol, awake</b></td><td>&gt;7.5 µg/dL (207 nmol/L) favours Cushing's; specificity falls to 83% in obesity <span class="ref">ES 3.9.1</span></td></tr>
+<tr><td><b>Dex-CRH</b></td><td>48 h DST, then CRH 1 µg/kg IV 2 h after last dose; cortisol at 15 min. Abnormal &gt;1.4 µg/dL (38 nmol/L) <span class="ver">verify cut-off</span>. Check CRH supply first <span class="ref">ES 3.9.1</span></td></tr>
+<tr><td><b>Desmopressin test</b></td><td>ES 2008 advises against it outside research (3.9.2). PS 2021 accepts it for separating Cushing's disease from physiological states</td></tr>
+<tr><td><b>Not for diagnosis</b></td><td>Random cortisol, ACTH, 17-ketosteroids, insulin tolerance, loperamide, 8 mg DST, pituitary or adrenal imaging <span class="ref">ES 3.5</span></td></tr>
+</tbody></table></div>
+
+<h2>Formulas and valid input</h2>
+<div class="card s"><ul>
+<li>Serum cortisol: nmol/L = µg/dL × 27.59. Accepted: 0.1–100 µg/dL or 3–2760 nmol/L. The result is judged in the unit you entered (1.8 or 50).</li>
+<li>Salivary cortisol: nmol/L = ng/dL ÷ 36.25; 100 ng/dL = 0.1 µg/dL = 1 ng/mL. Accepted: 5–5000 ng/dL or equivalent.</li>
+<li>UFC ratio = result ÷ lab ULN, same unit for both. Accepted: result 0.5–30000, ULN 5–1000. nmol = µg × 2.759.</li>
+<li>Dexamethasone level: adequate if &gt;5.6 nmol/L (0.22 µg/dL = 2.2 ng/mL) <span class="ref">ES 3.4 remarks</span>. PS 2021 prefers lab-specific ranges.</li>
+<li>Child &lt;40 kg: total µg/day = 30 × weight; per dose = total ÷ 4.</li></ul></div>
+
+<h2>Sources</h2>
+<div class="card s"><ul>
+<li><b>ES:</b> Nieman LK et al. J Clin Endocrinol Metab 2008;93:1526–40. <a href="https://doi.org/10.1210/jc.2008-0125">doi 10.1210/jc.2008-0125</a>. Numbers follow the summary of recommendations; the body text numbers 3.9.x as 3.8.x.</li>
+<li><b>PS:</b> Fleseriu M et al. Lancet Diabetes Endocrinol 2021;9:847–75. <a href="https://doi.org/10.1016/S2213-8587(21)00235-7">doi 10.1016/S2213-8587(21)00235-7</a></li>
+<li><b>ESE/ENSAT:</b> Fassnacht M et al. Eur J Endocrinol 2023;189:G1–42. <a href="https://doi.org/10.1093/ejendo/lvad066">doi 10.1093/ejendo/lvad066</a></li></ul></div>
+</main>
+<footer><p class="s mut" style="margin:22px 0">For education; verify doses and cut-offs against the source guideline.<br>@thesugardoc · knowyourhormones.in</p></footer>
+<style>#bar{position:fixed;inset:auto 0 0 0;background:#2f2338;border-top:2px solid var(--acc);padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;display:block}#bar span{display:block;max-width:1052px;margin:auto}</style>
+<a id="bar" href="#next"><span id="bartxt"></span></a>
+
+<script id="core">
+// ---------- pure logic (no DOM) ----------
+const NAMES={odst:'1 mg DST',lddst:'48 h DST',ufc:'UFC',lnsc:'LNSC'};
+const SER={'µg/dL':{cut:1.8,lo:.1,hi:100,toN:27.59},'nmol/L':{cut:50,lo:3,hi:2760,toN:1}};
+const SAL={'ng/dL':{f:1,cut:145},'nmol/L':{f:36.25,cut:4},'µg/dL':{f:1000,cut:.145},'ng/mL':{f:100,cut:1.45}};
+const DEX={'nmol/L':{cut:5.6,hi:200},'µg/dL':{cut:.22,hi:8},'ng/mL':{cut:2.2,hi:80}};
+const r=(x,d=2)=>+x.toFixed(d);
+function num(s){s=String(s??'').trim();if(!s)return null;const m=/^(<?)\s*(\d+(?:\.\d+)?)$/.exec(s);return m?{v:+m[2],lt:!!m[1]}:{bad:1}}
+function rng(s,lo,hi,name){const n=num(s);if(!n)return null;if(n.bad)return{e:`${name}: enter a plain number, with a dot for decimals`};
+  if(n.v<lo&&!n.lt||n.v>hi||n.v<=0)return{e:`${name}: ${n.v} is outside the valid range ${lo}–${hi}`};return n}
+function dst(x,k,p){const U=SER[x.u],n=rng(x.v,U.lo,U.hi,'Cortisol');if(!n)return String(x.dex??'').trim()?{st:'error',msg:'Enter the cortisol as well as the dexamethasone level'}:{st:'none'};if(n.e)return{st:'error',msg:n.e};
+  const other=x.u==='nmol/L'?`${r(n.v/27.59)} µg/dL`:`${r(n.v*27.59,0)} nmol/L`,show=`${n.lt?'<':''}${n.v} ${x.u} (= ${other})`;
+  if((x.u==='nmol/L'?n.v<28:n.v>25)&&!x.ok)return{st:'error',unit:1,msg:`${show}. Unusual for ${x.u}: check the unit, then tick "unit checked"`};
+  if(n.lt&&n.v>U.cut)return{st:'error',msg:`Reporting limit <${n.v} is above the cut-off, so this cannot be interpreted`};
+  let dx=null;const d=rng(x.dex,.01,DEX[x.du].hi,'Dexamethasone level');if(d){if(d.e)return{st:'error',msg:d.e};dx=!d.lt&&d.v>DEX[x.du].cut}
+  const hi=n.v>U.cut,base=`${show}: ${hi?'not suppressed':'suppressed'}`,bad=w=>({st:'void',msg:`${base}. Not counted: ${w}`,raw:hi});
+  if(p.preg)return bad('DST is not recommended in pregnancy (ES 4.1)');
+  if(hi){if(dx===false)return bad('dexamethasone level inadequate, so likely false positive');
+    if(p.inducer&&dx!==true)return bad('enzyme inducer may cause a false positive (ES 4.2). An adequate dexamethasone level would rescue it');
+    if(p.oest)return bad('raised CBG may cause a false positive. Stop oestrogen for 6 weeks and repeat, if safe');
+    if(p.cr!=null&&p.cr<30)return bad('abnormal DST is not diagnostic in severe renal failure (ES 4.3)');
+    return{st:'pos',msg:base}}
+  if(p.inhib)return bad('CYP3A4 inhibitor may cause a false normal');
+  return{st:'neg',msg:base}}
+function pair(a,b,name){const A=rng(a,...name.l,name.n+' 1'),B=rng(b,...name.l,name.n+' 2');return[A,B]}
+function combine(hs,msg,name){if(hs.length<2)return{st:'part',raw:hs[0],msg:`${msg}. Only one sample: ${name} needs two`};
+  return hs[0]&&hs[1]?{st:'pos',msg}:!hs[0]&&!hs[1]?{st:'neg',msg}:{st:'mixed',msg:msg+'. Mixed pair: repeat'}}
+function ufc(x,p){const S=pair(x.a,x.b,{l:[.5,30000],n:'UFC'}),U=rng(x.uln,5,1000,'Lab ULN'),V=rng(x.vol,.2,20,'Urine volume');
+  for(const q of[...S,U,V])if(q?.e)return{st:'error',msg:q.e};const s=S.filter(Boolean);
+  if(!s.length)return{st:'none'};if(!U||U.lt)return{st:'error',msg:"Enter your lab's upper limit; there is no universal UFC cut-off"};
+  const rat=s.map(q=>q.v/U.v),msg=rat.map(q=>r(q)+'× ULN').join(' and ');
+  if(s.some(q=>q.lt&&q.v>U.v))return{st:'error',msg:'Reporting limit is above the ULN'};
+  if(rat.some(q=>q>20||q<.05)&&!x.ok)return{st:'error',unit:1,msg:`${msg}. Extreme ratio: check result and ULN are in the same unit, then tick "unit checked"`};
+  const t=p.preg==='t23'?3:1,o=combine(rat.map(q=>q>t),msg,'UFC'),v=w=>({st:'void',msg:`${msg}. Not counted: ${w}`,raw:rat.some(q=>q>1)});
+  const anyHi=rat.some(q=>q>t),anyLo=rat.some(q=>q<=t);
+  if(t===3&&rat.some(q=>q>1&&q<=3))return v('1–3× ULN is indeterminate in trimesters 2–3 (ES 4.1)');
+  if(anyLo&&p.cr!=null&&p.cr<60)return v('UFC is falsely low when CrCl is <60 mL/min');
+  if(anyHi&&p.ufcdrug)return v('an interfering drug may be raising UFC');
+  if(anyHi&&V&&V.v>=5)return v('urine volume ≥5 L/day can raise UFC');
+  if(o.st==='neg'&&p.indD)o.msg+='. UFC is insensitive for mild adrenal disease (ES 4.5)';
+  return o}
+function lnsc(x,p){const F=SAL[x.u],l=[r(5/F.f,3),r(5000/F.f,3)],S=pair(x.a,x.b,{l,n:'LNSC'}),U=rng(x.uln,...l,'Lab upper limit');
+  for(const q of[...S,U])if(q?.e)return{st:'error',msg:q.e};const s=S.filter(Boolean);if(!s.length)return{st:'none'};
+  const cut=U?U.v:F.cut,ng=q=>q.v*F.f,msg=s.map(q=>`${q.lt?'<':''}${q.v} ${x.u} (= ${x.u==='nmol/L'?r(ng(q),0)+' ng/dL':r(ng(q)/36.25)+' nmol/L'})`).join(' and ')+`; cut-off ${cut} ${x.u}`;
+  if(s.some(q=>q.lt&&q.v>cut))return{st:'error',msg:'Reporting limit is above the cut-off'};
+  const odd={'ng/dL':q=>q.v<20,'nmol/L':q=>q.v<1,'µg/dL':q=>q.v>1.5,'ng/mL':q=>q.v>20}[x.u];
+  if(s.some(odd)&&!x.ok)return{st:'error',unit:1,msg:`${msg}. Unusual for ${x.u}: check the unit, then tick "unit checked"`};
+  if(p.shift)return{st:'void',msg:`${msg}. Not counted: LNSC should not be used with a disrupted circadian rhythm (PS 2021)`};
+  if(p.preg)return{st:'void',msg:`${msg}. Not counted: no pregnancy cut-off in the sources used`};
+  return combine(s.map(q=>q.v>cut),msg,'LNSC')}
+function advise(p){const o={odst:[1,'Simple first choice'],lddst:[1,'Alternative to 1 mg'],ufc:[1,'Two collections'],lnsc:[1,'Two evenings; check local availability']},set=(k,s,w)=>{if(o[k][0]===1||s===0&&o[k][0]!==0)o[k]=[s,w];else if(s===0)o[k][1]+='; '+w};
+  const D=(s,w)=>{set('odst',s,w);set('lddst',s,w)};
+  if(p.preg){D(0,'not recommended in pregnancy (ES 4.1)');set('lnsc',0,'no pregnancy cut-off in sources used')}
+  if(p.inducer)D(0,'inducer speeds dexamethasone clearance (ES 4.2)');
+  if(p.oest)D(0,'high CBG: false positives; stop oestrogen 6 weeks first');
+  if(p.inhib)D(0,'inhibitor may give a false normal (ES Table 3)');
+  if(p.cyc)D(0,'may miss cyclic disease (ES 4.4)');
+  if(p.shift)set('lnsc',0,'not valid with disrupted sleep–wake cycle (PS 2021)');
+  if(p.cr!=null&&p.cr<60)set('ufc',0,'falsely low at CrCl <60 (ES 3.4.1)');
+  if(p.ufcdrug)set('ufc',0,'interfering drug (ES Table 3)');
+  if(p.indD&&!p.preg)set('ufc',0,'insensitive in incidentaloma (ES 4.5)');
+  if(p.preg)set('ufc',2,'test of choice in pregnancy (ES 4.1)');
+  if(p.cyc){set('ufc',2,'preferred in cyclic disease (ES 4.4)');set('lnsc',2,'preferred in cyclic disease (ES 4.4)')}
+  if(p.inducer){set('lnsc',2,'does not depend on dexamethasone (ES 4.2)');set('ufc',2,'does not depend on dexamethasone (ES 4.2)')}
+  if(p.oest){set('lnsc',2,'measures free cortisol');set('ufc',2,'measures free cortisol')}
+  if(p.indD)set('odst',2,'start here in incidentaloma (ES 4.5, PS 2021)');
+  if(p.cr!=null&&p.cr<60)set('odst',2,p.cr<30?'preferred in severe renal failure (ES 4.3)':'does not depend on urine cortisol');
+  if(p.shift)set('odst',2,'preferred in shift workers (PS 2021)');
+  if(p.indC&&o.odst[0]===1)o.odst[1]='No specific data on interpretation in children';
+  return o}
+function evaluate(i){
+  const p={...i},c=rng(i.crcl,1,250,'CrCl');p.cr=c&&!c.e?c.v:null;
+  const T={odst:dst(i.odst,'odst',p),lddst:dst(i.lddst,'lddst',p),ufc:ufc(i.ufc,p),lnsc:lnsc(i.lnsc,p)},K=Object.keys(T),by=s=>K.filter(k=>T[k].st===s),nm=a=>a.map(k=>NAMES[k]).join(', ');
+  const out=(tone,title,steps,path)=>({tone,title,steps,path,T,adv,crErr:c?.e});const adv=advise(p);
+  if(i.exo)return out('unc','Stop: exogenous glucocorticoid exposure',['Do not run biochemical tests yet (ES 3.1).','Identify drug, dose, route and duration. Do not stop it abruptly: assess for adrenal suppression (general practice, not from ES 2008; verify).','Restart this pathway once exposure is excluded.'],['n1']);
+  if(!(i.indA||i.indB||i.indC||i.indD))return out('unc','No indication ticked',['ES recommends against testing outside the listed groups (ES 3.3).','Tick an indication in step 1 to continue.'],['n1','n2x']);
+  const E=by('error');if(E.length||c?.e)return out('unc','Fix the input first',[...(c?.e?[c.e]:[]),...E.map(k=>`${NAMES[k]}: ${T[k].msg}`)],['n1','n2','n3']);
+  const P=by('pos'),N=by('neg'),M=by('mixed'),X=by('void'),I=by('part'),B=['n1','n2','n3'];
+  const best=ks=>{const a=ks.filter(k=>T[k].st==='none'&&adv[k][0]>0).sort((a,b)=>adv[b][0]-adv[a][0]);return a.length?`Suitable for this patient: ${nm(a)}.`:'No unused first-line test suits this patient; discuss midnight serum cortisol with a senior.'};
+  const extra=[];if(X.length)extra.push(`Not counted: ${nm(X)}. See the reason under the result.`);if(I.length)extra.push(`Complete the second sample: ${nm(I)}.`);
+  const kid=i.indC?['Child: involve paediatric endocrinology.']:[];
+  if(!P.length&&!N.length&&!M.length){
+    if(X.length||I.length)return out('unc','No interpretable result yet',[...extra,...(I.some(k=>T[k].raw)?['The single sample is high: do not dismiss it (ES 3.8).']:[]),best(K)],B);
+    return out('unc','Do one first-line test',['Choose one, based on the patient (ES 3.4).',best(K),...kid],B)}
+  const phys=i.phys?['Physiological hypercortisolism is a concern: treat the cause and retest. UFC is usually <3× ULN in these states (PS 2021).']:['Look for physiological causes: depression, alcohol, obesity, uncontrolled diabetes, acute illness (ES Table 2).'];
+  const mild=i.indD&&!i.indA&&T.odst.st==='pos'&&T.ufc.st!=='pos'&&T.ufc.st!=='mixed';
+  if(mild)return out('pos','Possible mild autonomous cortisol secretion (MACS)',['1 mg DST >1.8 µg/dL with an incidentaloma and no overt features fits MACS (ESE/ENSAT 2023).','Repeat the DST and confirm ACTH independence.','Screen for hypertension, type 2 diabetes and other cortisol-related comorbidities.','If overt features appear, tick them in step 1: the path changes.',...(i.phys?phys:[]),...extra],[...B,'n4a','n5m']);
+  if(P.length>=2){const st=[`Abnormal: ${nm(P)}.`];if(N.length||M.length)st.push(`${nm([...N,...M])} did not agree: explain this before moving on.`);
+    if(P.length===2&&P.includes('odst')&&P.includes('lddst'))st.push('Both are dexamethasone tests with shared confounders. Add UFC or LNSC, or a dexamethasone level.');
+    if(i.phys)return out('unc','Two abnormal tests, but physiological cause is a concern',[...st,...phys,'Consider Dex-CRH or midnight serum cortisol (ES 3.9.1).',...extra],[...B,'n4a','n6','n7p','n8p']);
+    return out('pos','Hypercortisolism established: find the cause',[...st,'Proceed to tests for the cause, starting with plasma ACTH (ES 3.9.4).',...kid,...extra],[...B,'n4a','n6','n7p','n8x'])}
+  if(P.length&&(N.length||M.length))return out('unc','Discordant results',[`Abnormal: ${nm(P)}. ${N.length?`Normal: ${nm(N)}. `:''}${M.length?`Mixed: ${nm(M)}.`:''}`,'Evaluate further and follow up, especially if pre-test probability is high (ES 3.9.5).',...phys,'Options: a third test, midnight serum cortisol, or waiting for features to progress.',best(K),...kid,...extra],[...B,'n4a','n6','n7d',...(i.cyc?['n8c']:[]),...(i.phys?['n8p']:[])]);
+  if(P.length)return out('pos','Abnormal: do a second, different test',['One abnormal test does not make the diagnosis. Endocrine evaluation (ES 3.8).',...phys,'Then repeat with another first-line test (ES 3.9). '+best(K),...kid,...extra],[...B,'n4a','n6']);
+  if(M.length)return out('unc','Mixed samples: repeat',[`${nm(M)}: one high, one normal. Repeat the sample.`,...(N.length?[`${nm(N)} was normal: results do not agree (ES 3.9.5).`]:[]),'Add a different test (ES 3.9).',best(K),'Think of cyclic disease if results keep varying.',...kid,...extra],[...B,'n4a','n6',...(N.length?['n7d']:[])]);
+  if(i.cyc)return out('unc','Normal now, but cyclic disease suspected',['Normal results do not exclude cyclic Cushing\'s.','Repeat UFC or LNSC over time, ideally when symptomatic (ES 4.4).',...extra],[...B,'n4n',...(N.length>1?['n6','n7n']:[]),'n8c']);
+  if(i.indD&&!i.preg&&T.odst.st!=='neg'&&T.lddst.st!=='neg')return out('unc','Incidentaloma: a usable DST is still needed',[`Normal: ${nm(N)}. This does not exclude mild autonomous cortisol secretion.`,'Do a 1 mg DST (ES 4.5, ESE/ENSAT 2023).',...extra],[...B,'n4n','n6']);
+  if(N.length>=2){const hi=I.some(k=>T[k].raw);if(hi)return out('unc','Two normal tests, but one unpaired high sample',[`Normal: ${nm(N)}.`,...extra],[...B,'n4n','n6']);
+    return out('neg','Two normal tests: stop testing',[`Normal: ${nm(N)}. No further testing (ES 3.9.3).`,...(i.pre==='high'?['You rated probability high: reconsider cyclic disease and review clinically.']:[]),...(N.length===2&&N.includes('odst')&&N.includes('lddst')&&i.pre==='high'?['Both were dexamethasone tests: UFC or LNSC would add independent evidence.']:[]),...extra],[...B,'n4n','n6','n7n'])}
+  if(I.some(k=>T[k].raw))return out('unc','Complete the high unpaired sample',[`Normal: ${nm(N)}.`,...extra],[...B]);
+  if(i.pre==='high')return out('unc','Normal test, high suspicion: evaluate further',['Endocrine evaluation to confirm or exclude (ES 3.6).',best(K),...kid,...extra],[...B,'n4n','n5h','n6']);
+  if(i.pre==='low')return out('neg','Normal test, low suspicion: Cushing\'s unlikely',['Re-evaluate in 6 months if features progress (ES 3.7).',...(i.indD&&T.odst.st==='neg'?['Incidentaloma: cortisol is within the ≤1.8 µg/dL cut-off, so no MACS (ESE/ENSAT 2023).']:[]),...extra],[...B,'n4n','n5l']);
+  return out('unc','Normal test: set pre-test probability',['The next step depends on it. Choose low or high in step 1 (ES 3.6, 3.7).',...extra],[...B,'n4n'])}
+function kidDose(s){const n=rng(s,5,150,'Weight');if(!n)return'';if(n.e||n.lt)return{e:n.e||'Enter an exact weight'};
+  return n.v>=40?{t:'≥40 kg: adult protocol, 0.5 mg every 6 h for 48 h'}:{t:`30 × ${n.v} = ${r(30*n.v,0)} µg/day = ${r(7.5*n.v,0)} µg (${r(.0075*n.v,3)} mg) every 6 h for 48 h`}}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts=a=>a.map(x=>`<option>${x}</option>`).join(''),inp=(id,l)=>`<label>${l}<input type="text" inputmode="text" autocomplete="off" id="${id}"></label>`,sel=(id,l,a)=>`<label>${l}<select id="${id}">${opts(a)}</select></label>`,ok=id=>`<label class="c s" id="${id}w" hidden><input type="checkbox" id="${id}"><span>Unit checked against the lab report</span></label>`;
+const D=(k,t)=>`<div class="card"><h3>${t}</h3><div class="f">${inp(k+'V','Morning cortisol')}${sel(k+'U','Unit',Object.keys(SER))}${inp(k+'D','Dexamethasone level (optional)')}${sel(k+'DU','Unit',Object.keys(DEX))}</div>${ok(k+'K')}<div class="out" id="${k}O"></div></div>`;
+$('tests').innerHTML=D('odst','1 mg overnight DST')+D('lddst','48 h, 2 mg/day DST')+
+`<div class="card"><h3>24 h urine free cortisol</h3><div class="f">${inp('ufcA','Collection 1')}${inp('ufcB','Collection 2')}${inp('ufcL',"Lab ULN (same unit)")}${inp('ufcVol','Highest volume, L/24 h (optional)')}</div>${ok('ufcK')}<div class="out" id="ufcO"></div></div>`+
+`<div class="card"><h3>Late-night salivary cortisol</h3><div class="f">${inp('lnscA','Evening 1')}${inp('lnscB','Evening 2')}${sel('lnscU','Unit',Object.keys(SAL))}${inp('lnscL','Lab upper limit (optional)')}</div>${ok('lnscK')}<div class="out" id="lnscO"></div></div>`;
+const chk=['exo','indA','indB','indC','indD','inducer','inhib','oest','ufcdrug','shift','cyc','phys'];
+const read=()=>{const i={};chk.forEach(k=>i[k]=$(k).checked);['pre','preg','crcl'].forEach(k=>i[k]=$(k).value);
+ for(const k of['odst','lddst'])i[k]={v:$(k+'V').value,u:$(k+'U').value,dex:$(k+'D').value,du:$(k+'DU').value,ok:$(k+'K').checked};
+ i.ufc={a:$('ufcA').value,b:$('ufcB').value,uln:$('ufcL').value,vol:$('ufcVol').value,ok:$('ufcK').checked};i.lnsc={a:$('lnscA').value,b:$('lnscB').value,u:$('lnscU').value,uln:$('lnscL').value,ok:$('lnscK').checked};return i};
+const LAB={pos:['pos','Abnormal'],neg:['neg','Normal'],mixed:['unc','Mixed'],part:['unc','Incomplete'],void:['unc','Not usable'],error:['err','Check input']};let last;
+const draw=()=>{const o=last=evaluate(read());
+ for(const k in o.T){const t=o.T[k],L=LAB[t.st];$(k+'O').innerHTML=L?`<b class="${L[0]}">${L[1]}.</b> ${esc(t.msg)}`:'';$(k+'Kw').hidden=!(t.unit||$(k+'K').checked)}
+ $('crcl').setAttribute('aria-invalid',!!o.crErr);
+ $('pick').innerHTML=Object.entries(o.adv).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[s,w]])=>`<tr><td><b>${NAMES[k]}</b></td><td><b class="${['pos','','neg'][s]}">${['Avoid','Suitable','Preferred'][s]}</b><br>${esc(w)}</td></tr>`).join('');
+ $('res').dataset.t=o.tone;$('res').innerHTML=`<h3 class="${o.tone}">${esc(o.title)}</h3><ul>${o.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;$('bartxt').textContent=o.title;
+ document.querySelectorAll('.n').forEach(n=>n.classList.toggle('on',o.path.includes(n.id)));
+ const w=kidDose($('wt').value);$('wtout').innerHTML=w?(w.e?`<span class="err">${esc(w.e)}</span>`:`<b>${esc(w.t)}</b>`):''};
+const clear=()=>{document.querySelectorAll('main input').forEach(e=>e.type==='checkbox'?e.checked=false:e.value='');document.querySelectorAll('main select').forEach(e=>e.selectedIndex=0)};
+const CASES=[['Normal DST, low suspicion',{indB:1,pre:'low',odstV:'1.1'}],['Two abnormal tests',{indA:1,pre:'high',odstV:'12.4',lnscA:'310',lnscB:'275'}],['OCP and high DST',{indA:1,pre:'low',oest:1,odstV:'4.6'}],['Incidentaloma, DST 3.2',{indD:1,pre:'low',odstV:'3.2'}],['Pregnant, UFC 2× ULN',{indA:1,pre:'high',preg:'t23',ufcA:'100',ufcB:'105',ufcL:'50'}],['Phenytoin, LNSC normal',{indA:1,pre:'high',inducer:1,odstV:'6',lnscA:'60',lnscB:'70'}]];
+$('cases').innerHTML=CASES.map((c,n)=>`<button data-c="${n}">${c[0]}</button>`).join('');
+$('cases').onclick=e=>{const n=e.target.dataset.c;if(n==null)return;clear();for(const[k,v]of Object.entries(CASES[n][1]))v===1?$(k).checked=true:$(k).value=v;draw();$('next').scrollIntoView()};
+document.addEventListener('input',e=>{const m=/^(odst|lddst|ufc|lnsc)(V|A|B|U|L)$/.exec(e.target.id);if(m)$(m[1]+'K').checked=false;draw()});document.addEventListener('change',draw);
+$('clear').onclick=()=>{clear();draw();$('cp').textContent='Cleared'};
+$('copy').onclick=async()=>{const t=["Cushing's screening: "+last.title,...Object.keys(last.T).filter(k=>last.T[k].st!=='none').map(k=>`${NAMES[k]}: ${LAB[last.T[k].st][1]}. ${last.T[k].msg}`),...last.steps.map(s=>'- '+s),'For education; verify against the source guideline. @thesugardoc'].join('\n');
+ try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();$('cp').textContent=document.execCommand('copy')?'Copied':'Copy was blocked by the browser';a.remove()}};
+draw();
+}
+</script>
+</body></html>
