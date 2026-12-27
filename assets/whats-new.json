@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-26T22:47:28Z",
+ "updated": "2026-12-27T05:00:12Z",
  "items": [
+  {
+   "u": "premium/",
+   "d": "2026-12-27",
+   "k": "updated",
+   "t": "Premium viva packs",
+   "s": "Premium viva packs"
+  },
   {
    "u": "notes/reproductive-endocrinology/gender-incongruence/",
    "d": "2026-12-27",
@@ -14,13 +21,6 @@
    "k": "new",
    "t": "Contact, terms, privacy and refunds",
    "s": "Contact, terms, privacy and refunds"
-  },
-  {
-   "u": "premium/",
-   "d": "2026-12-26",
-   "k": "new",
-   "t": "Premium viva packs",
-   "s": "Premium viva packs"
   },
   {
    "u": "exam-corner/",
