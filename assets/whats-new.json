@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-27T10:36:21Z",
+ "updated": "2026-12-27T11:12:30Z",
  "items": [
+  {
+   "u": "infographics/thyroid/",
+   "d": "2026-12-27",
+   "k": "images",
+   "n": 1,
+   "t": "Thyroid infographics",
+   "s": "Infographics"
+  },
   {
    "u": "notes/thyroid/thyroid-updates-2026/",
    "d": "2026-12-27",
@@ -134,14 +142,6 @@
    "k": "new",
    "t": "ADA Standards of Care in Diabetes 2027: highlights",
    "s": "Notes"
-  },
-  {
-   "u": "infographics/thyroid/",
-   "d": "2026-12-17",
-   "k": "images",
-   "n": 1,
-   "t": "Thyroid infographics",
-   "s": "Infographics"
   },
   {
    "u": "infographics/female-reproductive/",
