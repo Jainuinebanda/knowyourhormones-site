@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-27T11:47:34Z",
+ "updated": "2026-12-28T19:01:45Z",
  "items": [
+  {
+   "u": "infographics/daily-updates/",
+   "d": "2026-12-28",
+   "k": "images",
+   "n": 2,
+   "t": "Daily evidence updates",
+   "s": "Infographics"
+  },
   {
    "u": "clinical-tools/quick-access/",
    "d": "2026-12-27",
@@ -29,14 +37,6 @@
    "k": "new",
    "t": "Thyroid updates 2023 to 2026",
    "s": "Notes"
-  },
-  {
-   "u": "infographics/daily-updates/",
-   "d": "2026-12-27",
-   "k": "new",
-   "n": 5,
-   "t": "Daily evidence updates",
-   "s": "Infographics"
   },
   {
    "u": "media/",
