@@ -1,20 +1,19 @@
 {
- "updated": "2026-12-31T02:32:33+05:30",
+ "updated": "2026-12-31T08:09:30Z",
  "items": [
+  {
+   "u": "infographics/daily-updates/",
+   "d": "2026-12-31",
+   "k": "updated",
+   "t": "Daily evidence updates",
+   "s": "Infographics"
+  },
   {
    "u": "premium/",
    "d": "2026-12-31",
    "k": "updated",
    "t": "Premium viva packs",
    "s": "Premium viva packs"
-  },
-  {
-   "u": "infographics/daily-updates/",
-   "d": "2026-12-30",
-   "k": "images",
-   "n": 2,
-   "t": "Daily evidence updates",
-   "s": "Infographics"
   },
   {
    "u": "clinical-tools/quick-access/",
